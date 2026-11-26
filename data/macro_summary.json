@@ -1,13 +1,22 @@
 {
-  "generated_at": "2026-11-10",
-  "as_of": "2026-11-09",
+  "generated_at": "2026-11-26",
+  "as_of": "2026-11-25",
   "metrics": [
     {
       "id": "fed_rate",
       "label": "Current Fed Rate",
       "value": 3.88,
       "unit": "%",
-      "date": "2026-11-06",
+      "date": "2026-11-24",
+      "quantile": null,
+      "decimals": 2
+    },
+    {
+      "id": "prime_rate",
+      "label": "Bank Prime Loan Rate",
+      "value": 7.0,
+      "unit": "%",
+      "date": "2026-11-23",
       "quantile": null,
       "decimals": 2
     },
@@ -33,28 +42,28 @@
     {
       "id": "vix",
       "label": "VIX",
-      "value": 25.64,
+      "value": 26.36,
       "unit": "",
-      "date": "2026-11-06",
-      "quantile": 84.43935926773455,
+      "date": "2026-11-24",
+      "quantile": 86.21441928111365,
       "decimals": 2
     },
     {
       "id": "oil",
       "label": "Brent Oil Price",
-      "value": 107.03,
+      "value": 91.8,
       "unit": "$",
-      "date": "2026-11-03",
-      "quantile": 90.48081593006314,
+      "date": "2026-11-24",
+      "quantile": 85.16003879728419,
       "decimals": 2
     },
     {
       "id": "treasury_spread",
       "label": "10Y-3M Treasury Spread",
-      "value": 0.64,
+      "value": 0.51,
       "unit": "%",
-      "date": "2026-11-09",
-      "quantile": 26.98914622681822,
+      "date": "2026-11-25",
+      "quantile": 23.18791086826603,
       "decimals": 2
     }
   ]

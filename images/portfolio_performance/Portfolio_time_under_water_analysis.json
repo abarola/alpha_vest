@@ -1,55 +1,55 @@
 {
   "schema_version": 1,
   "start": "2017-11-13",
-  "as_of": "2026-11-05",
-  "reference_end": "2026-11-04",
-  "observations": 2183,
-  "current_days": 30,
+  "as_of": "2026-11-24",
+  "reference_end": "2026-11-23",
+  "observations": 2196,
+  "current_days": 49,
   "at_high": false,
   "comparisons": {
     "all": {
-      "count": 2182,
+      "count": 2195,
       "counts": {
-        "longer": 1185,
-        "same_duration": 8,
-        "deeper": 279,
+        "longer": 1055,
+        "same_duration": 9,
+        "deeper": 285,
         "same_depth": 0
       },
       "percentages": {
-        "longer": 54.31,
-        "same_duration": 0.37,
-        "deeper": 12.79,
+        "longer": 48.06,
+        "same_duration": 0.41,
+        "deeper": 12.98,
         "same_depth": 0.0
       },
       "duration_quantiles": {
-        "50": 42.5,
-        "75": 195.0,
-        "90": 396.7,
-        "95": 559.95
+        "50": 43.0,
+        "75": 197.5,
+        "90": 412.6,
+        "95": 576.9
       }
     },
     "underwater": {
-      "count": 1876,
+      "count": 1894,
       "counts": {
-        "longer": 1185,
-        "same_duration": 8,
-        "deeper": 279,
+        "longer": 1055,
+        "same_duration": 9,
+        "deeper": 285,
         "same_depth": 0
       },
       "percentages": {
-        "longer": 63.17,
-        "same_duration": 0.43,
-        "deeper": 14.87,
+        "longer": 55.7,
+        "same_duration": 0.48,
+        "deeper": 15.05,
         "same_depth": 0.0
       },
       "duration_quantiles": {
-        "50": 72.0,
-        "75": 225.25,
-        "90": 440.5,
-        "95": 581.25
+        "50": 72.5,
+        "75": 229.75,
+        "90": 455.7,
+        "95": 600.35
       }
     }
   },
   "method": "Daily observed dates, latest excluded; strict worse-than comparisons; equal values counted as ties. Duration in calendar days. Monetary drawdown depth, not percentage loss. Reconstructed portfolio, not realized account performance.",
-  "image_sha256": "4e6d67e454878c0c53ec2124e5b85494a5724fa713833b2f0acf8bc8b094f323"
+  "image_sha256": "c230af84ee5706b5a48f64c667de94b96c6c3eb88500e82d4d2dc6ac76fc42b9"
 }

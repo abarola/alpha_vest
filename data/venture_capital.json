@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-10T09:36:02+00:00",
+  "generated_at": "2026-11-26T19:52:56+00:00",
   "source": "Venture_Capital_portfolio_analysis.xlsx",
   "summary": {
     "company_count": 499,
@@ -17,7 +17,7 @@
     {
       "id": "kleiner_perkins_portfolio_invested",
       "name": "Kleiner Perkins",
-      "company_count": 86
+      "company_count": 87
     },
     {
       "id": "founders_fund_portfolio_invested",
@@ -40,13 +40,13 @@
       "company_count": 23
     },
     {
-      "id": "y_combinator_portfolio_invested",
-      "name": "Y Combinator",
-      "company_count": 23
-    },
-    {
       "id": "greylock_portfolio_invested",
       "name": "Greylock",
+      "company_count": 22
+    },
+    {
+      "id": "y_combinator_portfolio_invested",
+      "name": "Y Combinator",
       "company_count": 22
     },
     {
@@ -714,6 +714,13 @@
       "total_invested": 1,
       "funds": [
         "NEA"
+      ]
+    },
+    {
+      "name": "Anthropic",
+      "total_invested": 1,
+      "funds": [
+        "Kleiner Perkins"
       ]
     },
     {
@@ -3479,13 +3486,6 @@
       "total_invested": 1,
       "funds": [
         "Founders Fund"
-      ]
-    },
-    {
-      "name": "Weave",
-      "total_invested": 1,
-      "funds": [
-        "Y Combinator"
       ]
     },
     {
