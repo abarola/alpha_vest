@@ -1,21 +1,24 @@
 {
-  "generated_at": "2026-09-12T09:41:19.769227",
-  "policy_name": "exploit_roequality_defense_threshold07_standard_policy_v1",
-  "policy_signature": "f3e987d1789d",
-  "weights_signature": "a8d0ad239fae",
+  "generated_at": "2026-11-28T21:07:19.794856",
+  "policy_name": "explore_lowRoic_cashFocus_topk15_qual43_cost21_nov14_standard_policy_v1",
+  "policy_signature": "49d3afb8bc64",
+  "weights_signature": "a7fbabbd2a50",
   "run_mode": "script_deploy_standard_policy_v1",
   "data_window": {
-    "start_date": "2016-12-31",
-    "end_date": "2026-06-30",
-    "rebalance_periods": 38,
-    "panel_rows": 12004,
-    "exclusion_rows": 7748,
-    "dropped_sparse_periods": 2,
+    "start_date": "2012-12-31",
+    "end_date": "2026-09-30",
+    "rebalance_periods": 55,
+    "panel_rows": 13973,
+    "exclusion_rows": 38603,
+    "unresolved_outcome_rows": 0,
+    "point_in_time_contract": "legacy_fiscal_date_unverified",
+    "factor_coverage_contract": "optional_revenue_acceleration_v1",
+    "dropped_sparse_periods": 1,
     "min_eval_eligible_rows": 5
   },
   "metrics": {
-    "cagr": 0.2697341204168813,
-    "annualized_volatility": 0.21661937707205484,
-    "max_drawdown": 0.18623221993197092
+    "cagr": 0.27730735608953716,
+    "annualized_volatility": 0.21676199159313764,
+    "max_drawdown": 0.20785770021525618
   }
 }

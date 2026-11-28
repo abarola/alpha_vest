@@ -8,6 +8,7 @@ const MACRO_SUMMARY_PATH = "data/macro_summary.json";
 
 // Fallback images list (edit this if you don't use a manifest.json)
 const DEFAULT_IMAGES = [
+  "nyse_advance_decline_volume_ratio.png",
   "mises_stationarity_index_quantiles.png",
   "bank_prime_loan_rate.png",
   "macro_inflation_m1_treasuries.png",
@@ -31,6 +32,7 @@ const DEFAULT_IMAGES = [
 ];
 
 const DEFAULT_TAGS = {
+  "nyse_advance_decline_volume_ratio.png": ["overview", "equity", "sentiment"],
   "bank_prime_loan_rate.png": ["overview", "rates"],
   "mises_stationarity_index_quantiles.png": ["overview", "equity", "valuation"],
   "macro_inflation_m1_treasuries.png": [
@@ -150,6 +152,7 @@ function toTitle(tag) {
 }
 
 function formatMetricValue(metric) {
+  if (metric.id === "nyse_volume_ratio" && metric.status === "zero_declining_volume") return "∞×";
   if (metric.value === null || metric.value === undefined) return "n/a";
   const decimals = Number.isInteger(metric.decimals) ? metric.decimals : 2;
   const value = Number(metric.value).toLocaleString(undefined, {
@@ -232,6 +235,7 @@ function renderMacroSummary(summary) {
     const detail = document.createElement("div");
     detail.className = "macro-summary-detail";
     const parts = [];
+    if (metric.id === "nyse_volume_ratio" && metric.interpretation) parts.push(metric.interpretation);
     const quantile = formatQuantile(metric);
     if (quantile) parts.push(quantile);
     if (metric.date) parts.push(`as of ${metric.date}`);
@@ -240,6 +244,12 @@ function renderMacroSummary(summary) {
     card.appendChild(label);
     card.appendChild(value);
     card.appendChild(detail);
+    if (metric.id === "nyse_volume_ratio" && metric.note) {
+      const note = document.createElement("div");
+      note.className = "macro-summary-detail";
+      note.textContent = metric.note;
+      card.appendChild(note);
+    }
     if (alertLabel) {
       const signal = document.createElement("div");
       signal.className = "macro-summary-signal";

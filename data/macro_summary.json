@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-26",
-  "as_of": "2026-11-25",
+  "generated_at": "2026-11-28",
+  "as_of": "2026-11-27",
   "metrics": [
     {
       "id": "fed_rate",
@@ -65,6 +65,21 @@
       "date": "2026-11-25",
       "quantile": 23.18791086826603,
       "decimals": 2
+    },
+    {
+      "id": "nyse_volume_ratio",
+      "label": "NYSE Advance/Decline Volume Ratio",
+      "value": 6.136894682702249,
+      "unit": "\u00d7",
+      "date": "2026-11-27",
+      "quantile": null,
+      "decimals": 2,
+      "source": "https://www.tradingview.com/symbols/USI-UVOL/",
+      "interpretation": "Strong bullish participation",
+      "note": "Illustrative thresholds; not calibrated trading signals.",
+      "status": "ok",
+      "uvol": 581069406.0,
+      "dvol": 94684598.0
     }
   ]
 }
