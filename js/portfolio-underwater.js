@@ -10,6 +10,34 @@
     return (n - deeper - tied) * 10 > n * 9;
   }
 
+  // Reuse the chart-verified aggregate. The overview always compares all earlier dates.
+  function showRiskBrief(data) {
+    const brief = document.getElementById('risk-brief');
+    if (!brief) return;
+    const date = brief.querySelector('#brief-risk-date');
+    const sample = data?.comparisons?.all;
+    if (!sample?.count || typeof data.at_high !== 'boolean' ||
+        sample.count !== data.observations - 1 ||
+        sample.counts.deeper + sample.counts.same_depth > sample.count ||
+        !Number.isFinite(Date.parse(data.as_of)) || !new Date(data.as_of).toISOString().startsWith(data.as_of)) {
+      date.textContent = 'Drawdown history unavailable';
+      return;
+    }
+    const deep = isDeepDrawdown(sample, data.at_high);
+    date.textContent = 'As of ' + new Date(data.as_of).toLocaleDateString(undefined, {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+    });
+    brief.querySelector('#brief-days').textContent = data.at_high ? 'At high' : data.current_days;
+    brief.querySelector('#brief-duration').textContent = data.at_high ? '' :
+      (data.current_days === 1 ? 'day below high' : 'days below high');
+    const depth = brief.querySelector('#brief-depth');
+    depth.classList.toggle('brief-alert', deep);
+    depth.textContent = (deep ? 'Top 10% by depth. ' : '') +
+      `${sample.percentages.deeper.toFixed(1)}% of earlier dates had a deeper drawdown.`;
+    brief.querySelector('#brief-duration-history').textContent =
+      `${sample.percentages.longer.toFixed(1)}% had a longer time below the high.`;
+  }
+
   async function mountStatistics(card, img) {
     const section = document.createElement('section');
     section.className = 'underwater-statistics';
@@ -101,7 +129,9 @@
         }
       }
       section.querySelector('select').addEventListener('change',render); render();
+      showRiskBrief(data);
     } catch (error) {
+      showRiskBrief(null);
       card.classList.remove('underwater-reader--alert');
       section.classList.remove('underwater-statistics--alert');
       section.replaceChildren();
@@ -113,10 +143,10 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const card = document.getElementById('chart-Portfolio_time_under_water_analysis');
-    if (!card) return;
+    if (!card) return showRiskBrief(null);
     const frame = card.querySelector('.chart-reader-frame');
     const img = frame?.querySelector('img');
-    if (!img) return;
+    if (!img) return showRiskBrief(null);
     card.classList.add('underwater-reader');
     const toolbar = card.querySelector('.chart-reader-toolbar');
     toolbar.hidden = true;

@@ -1,0 +1,121 @@
+// Keep existing fragment URLs usable from bookmarks, stock pages and chart controls.
+(() => {
+  const overview = document.getElementById("overview");
+  const sections = [...document.querySelectorAll("main > [id]")];
+  const titles = new Map(sections.map(section => [
+    section, section === overview ? "Overview" : section.querySelector("h2").textContent,
+  ]));
+  function showSection(event) {
+    const target = document.getElementById(location.hash.slice(1));
+    const selected = target?.closest("main > [id]") || overview;
+    for (const section of sections) section.hidden = section !== selected;
+    document.title = titles.get(selected) + " | BayesDemon";
+    if (event) {
+      const heading = selected.querySelector("h1, h2");
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    if (target && target !== selected) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  showSection();
+  // Some chart fragments are assigned only when the gallery mounts.
+  if (location.hash && !document.getElementById(location.hash.slice(1))) {
+    document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => showSection()));
+  }
+  window.addEventListener("hashchange", showSection);
+
+  async function loadMacro() {
+    const status = document.getElementById("brief-macro-date");
+    const format = (day) => {
+      if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+      const date = new Date(day);
+      if (!Number.isFinite(date.getTime()) || !date.toISOString().startsWith(day)) return null;
+      return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    };
+    try {
+      const response = await fetch("data/macro_summary.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Missing macro snapshot");
+      const data = await response.json();
+      const generated = format(data.generated_at);
+      if (!Array.isArray(data.metrics) || !generated) throw new Error("Invalid macro snapshot");
+      let available = 0;
+      for (const id of ["ism", "vix", "oil"]) {
+        const metric = data.metrics.find(item => item?.id === id);
+        const date = format(metric?.date);
+        if (!date || !Number.isFinite(metric.value) || metric.date > data.generated_at) continue;
+        const output = document.getElementById("brief-" + id);
+        output.previousElementSibling.querySelector("small").textContent = date;
+        const alert = id === "ism" ? metric.value < 50
+          : Number.isFinite(metric.quantile) && metric.quantile > 90 && metric.quantile <= 100;
+        output.textContent = (id === "oil" ? "$" : "") + metric.value.toFixed(id === "ism" ? 1 : 2);
+        const context = document.createElement("small");
+        if (id === "ism") {
+          context.textContent = alert ? "Contraction" : metric.value === 50 ? "Neutral" : "Expansion";
+        } else if (Number.isFinite(metric.quantile) && metric.quantile >= 0 && metric.quantile <= 100) {
+          context.textContent = alert ? "Top 10% of history" : "Percentile " + metric.quantile.toFixed(1);
+        }
+        if (alert) output.classList.add("brief-alert");
+        if (context.textContent) output.append(context);
+        available++;
+      }
+      status.textContent = available ? "Snapshot · " + generated : "Macro data unavailable";
+    } catch {
+      status.textContent = "Macro data unavailable";
+    }
+  }
+  loadMacro();
+
+  document.addEventListener("rankings-ready", ({ detail: entries }) => {
+    const form = document.getElementById("company-search");
+    const input = form.querySelector("input");
+    const results = document.getElementById("ticker-results");
+    if (!entries?.length) {
+      input.placeholder = "Ticker search unavailable";
+      return;
+    }
+    function row(entry) {
+      const link = document.createElement("a");
+      link.href = entry.href;
+      const rank = document.createElement("span");
+      rank.textContent = Number.isFinite(entry.rank) ? "Elo #" + entry.rank : "Unranked";
+      link.append(entry.symbol, rank);
+      return link;
+    }
+    input.disabled = form.querySelector("button").disabled = false;
+    const dismiss = () => { results.hidden = true; };
+    function suggest() {
+      const term = input.value.trim().toUpperCase();
+      if (!term) return dismiss();
+      const matches = entries.filter(entry => entry.symbol.startsWith(term));
+      matches.sort((a, b) => Number(b.symbol.split(":")[0] === term) - Number(a.symbol.split(":")[0] === term));
+      results.replaceChildren(...matches.slice(0, 5).map(row));
+      if (!matches.length) results.textContent = "No ranked ticker matches this search.";
+      results.hidden = false;
+    }
+    input.addEventListener("input", suggest);
+    input.addEventListener("focus", suggest);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!input.value.trim()) return input.focus();
+      suggest();
+      const first = results.querySelector("a");
+      const term = input.value.trim().toUpperCase();
+      if (results.childElementCount === 1 || entries.some(({ symbol }) =>
+        symbol === term || symbol.split(":")[0] === term)) first?.click();
+      else first?.focus();
+    });
+    form.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") { input.focus(); dismiss(); }
+      if (!["ArrowDown", "ArrowUp"].includes(event.key) || results.hidden) return;
+      event.preventDefault();
+      const choices = [input, ...results.querySelectorAll("a")];
+      const next = choices.indexOf(event.target) + (event.key === "ArrowDown" ? 1 : -1);
+      choices[(next + choices.length) % choices.length].focus();
+    });
+    form.addEventListener("focusout", (event) => {
+      if (!form.contains(event.relatedTarget)) dismiss();
+    });
+    window.addEventListener("hashchange", dismiss);
+  });
+})();

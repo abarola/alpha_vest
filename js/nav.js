@@ -4,19 +4,49 @@ document.addEventListener("DOMContentLoaded", () => {
   const nav = document.getElementById("primary-nav");
   if (!header || !menuBtn || !nav) return;
 
-  // Shared Research links also serve generated stock pages.
+  // Resolve from the brand link so nested company pages and subdirectory hosts work.
   const siteIndex = new URL(header.querySelector(".brand a").href);
-  const research = nav.querySelector("#research-nav");
-  if (research) {
-    for (const [page, label] of [["spinoffs.html", "Spinoffs"], ["sector-monitor.html", "Sector Monitor"]]) {
-      if (research.querySelector(`a[href$="${page}"]`)) continue;
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = new URL(page, siteIndex).href;
-      link.textContent = label;
-      item.append(link);
-      research.append(item);
-    }
+  const groups = {
+    Stocks: [["#rankings", "Stock rankings"], ["company_verdict_overview.html", "Company verdicts"]],
+    Markets: [["#stats", "Index statistics"], ["#market-movers", "Market movers"],
+      ["sector-monitor.html", "Sector monitor"], ["macro.html", "Macro dashboard"],
+      ["#portfolio", "Portfolio risk signals"]],
+    Strategy: [["#current-portfolio", "Model portfolio targets"], ["backtest.html", "Strategy backtest"],
+      ["power_law.html", "Power law"]],
+    Research: [["spinoffs.html", "Spinoffs"], ["superinvestors.html", "Superinvestors"],
+      ["venture-capital.html", "Venture capital"], ["#compounding-insight", "Compounding"],
+      ["#break-even", "Break-even calculator"], ["#links", "Resources"]],
+  };
+  const pathKey = (url) => url.pathname.replace(/(index)?[.]html$/, "");
+  const onHome = pathKey(location) === pathKey(siteIndex);
+  function navLink(href, label) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = onHome && href.startsWith("#") ? href : new URL(href, siteIndex);
+    link.textContent = label;
+    item.append(link);
+    return item;
+  }
+  nav.replaceChildren(navLink("#overview", "Overview"));
+  for (const [label, links] of Object.entries(groups)) {
+    const group = document.createElement("li");
+    group.className = "has-dropdown";
+    const toggle = document.createElement("button");
+    toggle.className = "dropdown-toggle";
+    toggle.type = "button";
+    toggle.textContent = label;
+    const caret = document.createElement("span");
+    caret.setAttribute("aria-hidden", "true");
+    caret.textContent = " ⌄";
+    toggle.append(caret);
+    const menu = document.createElement("ul");
+    menu.id = label.toLowerCase() + "-nav";
+    menu.className = "dropdown";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", menu.id);
+    menu.append(...links.map(([href, text]) => navLink(href, text)));
+    group.append(toggle, menu);
+    nav.append(group);
   }
 
   const mobile = window.matchMedia("(max-width: 768px)");
@@ -87,20 +117,22 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   mobile.addEventListener("change", closeMenu);
 
-  const currentPath = location.pathname.endsWith("/")
-    ? `${location.pathname}index.html`
-    : location.pathname;
   const updateCurrent = () => {
+    const section = document.getElementById(location.hash.slice(1))?.closest("main > [id]");
+    const hash = location.hash === "#market-movers" ? location.hash : "#" + (section?.id || "overview");
     nav.querySelectorAll("a").forEach((link) => {
-      const target = new URL(link.href);
-      const isIndex = currentPath === siteIndex.pathname;
-      const active = target.pathname === currentPath &&
-        (!isIndex || target.hash === (location.hash || "#current-portfolio"));
-      if (active) link.setAttribute("aria-current", isIndex ? "location" : "page");
-      else link.removeAttribute("aria-current");
+      const current = onHome
+        ? link.hash === hash
+        : !link.hash && pathKey(link) === pathKey(location);
+      if (current) {
+        link.setAttribute("aria-current", onHome ? "location" : "page");
+      } else link.removeAttribute("aria-current");
     });
+    const stock = location.pathname.includes("/stocks/") || pathKey(location).endsWith("/stock-details");
     toggles.forEach((button) => {
-      button.classList.toggle("is-current", Boolean(button.nextElementSibling.querySelector("[aria-current]")));
+      const menu = button.nextElementSibling;
+      button.classList.toggle("is-current", Boolean(menu.querySelector("[aria-current]")) ||
+        (stock && menu.id === "stocks-nav"));
     });
   };
   updateCurrent();

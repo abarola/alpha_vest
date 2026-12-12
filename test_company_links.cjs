@@ -59,6 +59,47 @@ async function check(browser) {
   console.log("Matched ranked and model links:", ranked.length, model.length, expected);
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(root + "index.html#overview");
+  await page.waitForSelector("#macro-brief");
+  assert.equal(await page.locator('#overview a[href*="backtest"], #overview input, #overview a[href*="stocks/"]').count(), 0);
+  assert.deepEqual(await page.locator("#overview article h2").allTextContents(),
+    ["Macro conditions", "S&P 500 tracker", "Portfolio risk"]);
+  await page.waitForFunction(() => document.getElementById("brief-depth").textContent.length > 0);
+  await page.click("#risk-brief a");
+  await page.waitForSelector(".underwater-statistics");
+  await page.goBack();
+  await page.waitForSelector("#overview");
+  assert.equal(await page.locator("main > [id]:visible").count(), 1);
+  assert.ok(await page.evaluate(() => document.body.scrollHeight < 3 * innerHeight));
+  await page.click(".menu-toggle");
+  await page.click('[aria-controls="stocks-nav"]');
+  await page.click('#stocks-nav a[href$="#rankings"]');
+  await page.fill("#rank-filter", "zzzzzzzzzz");
+  await page.getByText(/No ranked ticker/).waitFor();
+  await page.fill("#rank-filter", rows[0].symbol.toLowerCase());
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("[data-result]");
+  assert.equal(await page.textContent("#stock-symbol-header"), rows[0].symbol);
+  await page.click(".menu-toggle");
+  await page.click('[aria-controls="markets-nav"]');
+  await page.click('#markets-nav a[href$="#stats"]');
+  await page.waitForSelector("#index-status-card");
+  await page.click(".index-source-link");
+  await page.waitForSelector("#long-run-return-drawdown");
+  await page.goBack();
+  await page.waitForSelector("#stats");
+  await page.click(".menu-toggle");
+  await page.click('[aria-controls="strategy-nav"]');
+  await page.click('#strategy-nav a[href$="#current-portfolio"]');
+  await page.waitForSelector("#current-holdings-table a");
+  await page.click(".menu-toggle");
+  await page.click('[aria-controls="research-nav"]');
+  await page.click('#research-nav a[href$="#break-even"]');
+  await page.waitForSelector("#break-even-loss");
+  await page.click(".menu-toggle");
+  await page.click('#primary-nav a[href$="#overview"]');
+  await page.waitForSelector("#overview");
   await home();
   await page.click('[data-preset="top10"]');
   await page.click("#snapshot-top-link");
@@ -97,8 +138,28 @@ async function check(browser) {
     await home();
     assert.equal(await page.textContent("#rankings-updated-at"), "Unavailable");
   }
-  overrides.set(ranking, { status: 503 });
+  const day = "2026-01-02";
+  overrides.set("data/macro_summary.json", { json: { generated_at: day, metrics: [
+    { id: "ism", value: 49.9, date: day },
+    { id: "vix", value: 25, quantile: 90, date: day },
+    { id: "oil", value: 99, quantile: 90.01, date: day },
+  ] } });
+  overrides.set("images/portfolio_performance/Portfolio_time_under_water_analysis.png", { body: "mismatch" });
+  overrides.set("data/market_movers.json", { status: 503 });
   await page.goto(root + "index.html");
+  await page.getByText("Drawdown history unavailable", { exact: true }).waitFor();
+  await page.getByText("Market breadth unavailable.", { exact: true }).waitFor();
+  assert.equal(await page.textContent("#brief-days"), "—");
+  assert.deepEqual(await page.locator("#macro-brief .brief-alert").evaluateAll(items => items.map(i => i.id)),
+    ["brief-ism", "brief-oil"]);
+  overrides.set("data/macro_summary.json", { status: 503 });
+  overrides.set(ranking, { status: 503 });
+  await page.reload();
+  await page.getByText("Macro data unavailable").waitFor();
+  await page.click(".menu-toggle");
+  await page.click('[aria-controls="stocks-nav"]');
+  await page.click('#stocks-nav a[href$="#rankings"]');
+  assert.ok(await page.isDisabled("#rank-filter"));
   await page.waitForSelector("#rankings .table-error");
   assert.equal(await page.textContent("#rankings-updated-at"), "Unavailable");
   assert.deepEqual(errors, []);

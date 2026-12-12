@@ -16,8 +16,8 @@ async function render(data,ok=true,reject=false){
 }
 (async()=>{
  let el=await render(payload); assert.equal(el['index-status-card'].dataset.state,'expensive');assert.equal(el['index-score'].textContent,'77.97');assert.match(el['index-snapshot-date'].textContent,/1 Oct 2026/);assert.equal(el['index-score-marker'].style.left,'77.97351619768267%');
- for(const [score,state] of cases){el=await render({...payload,invquant_dd:score});assert.equal(el['index-status-card'].dataset.state,state);assert.equal(el['index-score-marker'].hidden,false)}
- for (const data of [{...payload,invquant_dd:null},{...payload,symbol:'VTI'},{...payload,schema_version:2},{...payload,analysis_date:'2026-02-30'},{}]){el=await render(data);assert.equal(el['index-status-card'].dataset.state,'unavailable');assert.equal(el['index-score'].textContent,'—');assert.equal(el['index-score-marker'].hidden,true)}
+ for(const [score,state] of cases){el=await render({...payload,invquant_dd:score});assert.equal(el['index-status-card'].dataset.state,state);assert.equal(el['index-score-marker'].hidden,false);assert.equal(el['brief-score'].textContent,score.toFixed(2));assert.equal(el['brief-marker'].style.left,score+'%')}
+ for (const data of [{...payload,invquant_dd:null},{...payload,symbol:'VTI'},{...payload,schema_version:2},{...payload,analysis_date:'2026-02-30'},{}]){el=await render(data);assert.equal(el['index-status-card'].dataset.state,'unavailable');assert.equal(el['index-score'].textContent,'—');assert.equal(el['index-score-marker'].hidden,true);assert.equal(el['brief-score'].textContent,'—');assert.equal(el['brief-marker'].hidden,true)}
  for(const [ok,reject] of [[false,false],[true,true]]){el=await render(payload,ok,reject);assert.equal(el['index-status-card'].dataset.state,'unavailable')}
  console.log('PASS: 18 classification cases; valid render/date/marker; 9 boundary renders; 7 schema/fetch failures');
 })();

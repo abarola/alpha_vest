@@ -719,12 +719,19 @@ document.addEventListener("DOMContentLoaded", () => {
       initRankingQuickActions("rank-table", "rank-filter");
       makeSortable("rank-table");
       rememberRankingView();
+      document.dispatchEvent(new CustomEvent("rankings-ready", {
+        detail: rows.map(row => ({
+          symbol: normalizeSymbol(row.symbol), rank: row.Elo_Rank,
+          href: stockDetailsHref(row.symbol, pages),
+        })),
+      }));
       await currentHoldingsReady;
       window.dispatchEvent(new Event("chart-layout-ready"));
     })
     .catch((err) => {
       console.error("Unable to load rank table:", err);
       updateRankingsTrustStrip([]);
+      document.dispatchEvent(new CustomEvent("rankings-ready"));
       showTableLoadError(
         "rank-table",
         "Unable to load ranking data on this device/network."
@@ -800,10 +807,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const table = document.getElementById(tableId);
     if (!input || !table) return;
 
-    input.placeholder = "Filter by symbol or any text...";
-    input.style.width = "100%";
-    input.style.maxWidth = "400px";
-
     input.addEventListener("input", () => {
       const q = input.value.trim().toLowerCase();
       const rows = table.querySelectorAll("tbody tr");
@@ -834,7 +837,7 @@ document.addEventListener("DOMContentLoaded", () => {
       updateFilterCount(table, visibleCount, rows.length);
     });
 
-    addClearButton(input);
+
   }
 
   function updateRankingsTrustStrip(rows) {
@@ -961,31 +964,6 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       counter.style.display = "none";
     }
-  }
-
-  function addClearButton(input) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "filter-wrapper";
-    input.parentNode.insertBefore(wrapper, input);
-    wrapper.appendChild(input);
-
-    const clearBtn = document.createElement("button");
-    clearBtn.className = "clear-filter";
-    clearBtn.innerHTML = "×";
-    clearBtn.setAttribute("aria-label", "Clear filter");
-    clearBtn.style.display = "none";
-
-    wrapper.appendChild(clearBtn);
-
-    input.addEventListener("input", () => {
-      clearBtn.style.display = input.value ? "block" : "none";
-    });
-
-    clearBtn.addEventListener("click", () => {
-      input.value = "";
-      input.dispatchEvent(new Event("input"));
-      input.focus();
-    });
   }
 
   function makeSortable(tableId) {

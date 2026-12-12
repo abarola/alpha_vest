@@ -19,7 +19,22 @@
   const setText = (id, value) => { document.getElementById(id).textContent = value; };
   const marker = document.getElementById("index-score-marker");
 
+  function updateOverview(score, date) {
+    const value = document.getElementById("brief-score");
+    if (!value) return;
+    value.textContent = score == null ? "—" : score.toFixed(2);
+    setText("brief-market-date", date
+      ? "Analysis date · " + date.toLocaleDateString(undefined, {
+          day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+        })
+      : "Analysis date unavailable");
+    const pin = document.getElementById("brief-marker");
+    pin.hidden = score == null;
+    if (!pin.hidden) pin.style.left = score + "%";
+  }
+
   function unavailable() {
+    updateOverview(null, null);
     card.dataset.state = "unavailable";
     setText("index-signal", "Signal unavailable");
     setText("index-score", "—");
@@ -42,6 +57,7 @@
           !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== stamp) {
         throw new Error("Invalid index snapshot");
       }
+      updateOverview(data.invquant_dd, parsed);
       card.dataset.state = signal.state;
       setText("index-score", data.invquant_dd.toLocaleString("en-GB", { maximumFractionDigits: 2, minimumFractionDigits: 2 }));
       setText("index-signal", signal.label);

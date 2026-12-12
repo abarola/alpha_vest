@@ -112,12 +112,17 @@
   }
 
   async function load() {
+    const breadth = document.getElementById("brief-breadth");
     status.textContent = "Loading market movers…";
     try {
       const response = await fetch("data/market_movers.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("Market movers fetch failed");
       const snapshot = readSnapshot(await response.json());
       render(snapshot);
+      if (breadth) {
+        const daily = snapshot.periods["1d"];
+        breadth.textContent = `${daily.advancing} of ${daily.ranked} stocks rose on ${dateFormat.format(snapshot.asOf)}.`;
+      }
       controls.hidden = false;
       results.hidden = false;
       buttons.forEach((button) => button.addEventListener("click", () => {
@@ -130,6 +135,7 @@
         render(snapshot);
       });
     } catch {
+      if (breadth) breadth.textContent = "Market breadth unavailable.";
       status.textContent = "Market movers data is temporarily unavailable.";
     }
   }
