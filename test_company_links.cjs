@@ -162,6 +162,38 @@ async function check(browser) {
   assert.ok(await page.isDisabled("#rank-filter"));
   await page.waitForSelector("#rankings .table-error");
   assert.equal(await page.textContent("#rankings-updated-at"), "Unavailable");
+  overrides.clear();
+  const momentum = JSON.parse(fs.readFileSync(file("data/momentum.json")));
+  const openMomentum = async () => {
+    await page.goto("about:blank");
+    await page.goto(root + "index.html#chart-stock_momentum_dashboard");
+    await page.waitForSelector("#momentum tbody tr");
+  };
+  await openMomentum();
+  assert.equal(await page.locator("#momentum iframe, #momentum-data").count(), 0);
+  const tickerView = page.locator(".mom-views button").last();
+  if (momentum.tracked) {
+    for (const row of momentum.tracked) assert.deepEqual(Object.keys(row).sort(), ["gaps", "ticker"]);
+    await tickerView.click();
+    assert.equal(await page.locator("#momentum tbody tr").count(), momentum.tracked.length);
+    await page.fill("#momentum input", momentum.tracked[0].ticker);
+    assert.ok(await page.locator("#momentum tbody tr[data-score]").count());
+    await page.locator(".mom-views button").first().click();
+    for (const group of momentum.groups.filter(g => g.count)) {
+      await page.locator('.mom-cards button').nth(group.score).click();
+      assert.equal(await page.locator("#momentum tbody tr").count(), group.count);
+      assert.equal(await tickerView.getAttribute("aria-pressed"), "true");
+      await page.locator(".mom-views button").first().click();
+    }
+    overrides.set("data/momentum.json", { json: {...momentum, tracked: momentum.tracked.slice(1)} });
+    await openMomentum();
+    assert.equal(await tickerView.count(), 0);
+  }
+  delete momentum.tracked;
+  overrides.set("data/momentum.json", { json: momentum });
+  await openMomentum();
+  assert.equal(await tickerView.count(), 0);
+  assert.equal(await page.locator("#momentum tbody tr").count(), 4);
   assert.deepEqual(errors, []);
   console.log("Passed mobile return, XLSX, verified redirects, false successes and date failure cases.");
 }

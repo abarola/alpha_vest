@@ -18,8 +18,31 @@
     b.addEventListener("click", action);
     return b;
   }
+  // Optional release-specific research rows. Recompute every comparison
+  // from signed gaps and fall back to the overview on inconsistent coverage.
+  function trackedRows({tracked, latest, older, groups}, total) {
+    if (!Array.isArray(tracked) || tracked.length !== total || older) return null;
+    const seen = new Set();
+    const rows = [];
+    for (const item of tracked) {
+      const {ticker, gaps} = item || {};
+      if (typeof ticker !== "string" || !/^[a-z0-9.^=-]{1,20}$/i.test(ticker) ||
+          seen.has(ticker) || !Array.isArray(gaps) || gaps.length !== 3 ||
+          !gaps.every(Number.isFinite)) return null;
+      seen.add(ticker);
+      const signals = gaps.map(Math.sign);
+      rows.push({name:ticker, day:latest, gaps, signals, score:signals.filter(n => n > 0).length});
+    }
+    for (const group of groups) {
+      const members = rows.filter(r => r.score === group.score);
+      if (members.length !== group.count || group.above.some((n, i) =>
+        members.filter(r => r.signals[i] > 0).length !== n ||
+        members.filter(r => r.signals[i] === 0).length !== group.ties[i])) return null;
+    }
+    return rows;
+  }
   function render(data, details = false, selected = null) {
-    const local = Boolean(offlineData && details);
+
     const { groups, latest, report, short, long, older } = data;
     if (data.version !== 1 || !validDay(latest) || !validDay(report) || !count(short) || !count(long)
         || !short || short >= long || groups.length !== 4 || !groups.every((g, i) =>
@@ -28,10 +51,11 @@
           && g.above.reduce((a,b) => a + b, 0) === i * g.count)) throw Error("Invalid snapshot");
     const total = groups.reduce((sum,g) => sum + g.count, 0);
     if (!total || !count(older) || older >= total || (!offlineData && "assets" in data)) throw Error("Invalid coverage");
+    const tickers = offlineData ? data.assets : trackedRows(data, total);
     const labels = ["Strong negative", "Negative", "Positive", "Strong positive"];
     const comparisons = ["Price vs " + short + "D", "Price vs " + long + "D", short + "D vs " + long + "D"];
-    const columns = local ? ["Ticker", "Score", ...comparisons, "Observed"] : ["Score", "Assets", ...comparisons];
-    const rows = local ? data.assets : groups.map(g => ({
+    const columns = details ? ["Ticker", "Score", ...comparisons, "Observed"] : ["Score", "Assets", ...comparisons];
+    const rows = details ? tickers : groups.map(g => ({
       score: g.score, count: g.count, ties: g.ties,
       gaps: g.above.map(n => g.count ? n / g.count * 100 : null),
     }));
@@ -39,19 +63,19 @@
     const cards = node("div", "mom-cards");
     const bar = node("div", "mom-bar");
     bar.setAttribute("aria-hidden", "true");
-    let filter = selected, sort = local ? 1 : 0, direction = 1;
+    let filter = selected, sort = details ? 1 : 0, direction = 1;
     const views = node("div", "mom-views");
-    if (offlineData) {
+    if (tickers) {
       views.setAttribute("role", "group");
       views.setAttribute("aria-label", "Momentum view");
       ["Overview", "Ticker details"].forEach((label, index) => {
         const target = index === 1;
         const choice = button(label, () => {
-          if (local === target) return;
+          if (details === target) return;
           render(data, target);
           panel.querySelector(".mom-views [aria-pressed=true]").focus({preventScroll:true});
         });
-        choice.setAttribute("aria-pressed", String(local === target));
+        choice.setAttribute("aria-pressed", String(details === target));
         views.append(choice);
       });
     }
@@ -60,7 +84,7 @@
     info.setAttribute("role", "status");
     const reset = button("Reset", () => {
       filter = null;
-      sort = local ? 1 : 0;
+      sort = details ? 1 : 0;
       direction = 1;
       search.value = "";
       draw();
@@ -76,14 +100,14 @@
       for (const dir of [1,-1]) select.add(new Option(name + (dir === 1 ? " ↑" : " ↓"), i + "/" + dir));
     });
     select.onchange = () => { [sort, direction] = select.value.split("/").map(Number); draw(); };
-    if (local) tools.append(search);
+    if (details) tools.append(search);
     tools.append(info, select, reset);
     const scroll = node("div", "mom-scroll");
     scroll.tabIndex = 0;
     scroll.setAttribute("role", "region");
     scroll.setAttribute("aria-label", "Momentum heatmap");
     const table = node("table");
-    table.setAttribute("aria-label", local ? "Percentage gaps by asset" : "Share above each moving average by score");
+    table.setAttribute("aria-label", details ? "Percentage gaps by asset" : "Share above each moving average by score");
     const header = table.createTHead().insertRow();
     const body = table.createTBody();
     columns.forEach((label, index) => {
@@ -99,7 +123,7 @@
     scroll.append(table);
     groups.forEach(g => {
       const b = button("", () => {
-        if (offlineData && !local) {
+        if (tickers && !details) {
           render(data, true, g.score);
           panel.querySelector(".mom-info").focus({preventScroll:true});
           panel.querySelector(".mom-tools").scrollIntoView({block:"nearest"});
@@ -112,7 +136,7 @@
       b.dataset.score = g.score;
       b.append(node("span", "", g.score + "/3 · " + labels[g.score]),
         node("strong", "", (100*g.count/total).toFixed(1) + "%"),node("small", "", g.count + " of " + total));
-      b.title = (offlineData && !local ? "View tickers scoring " : "Filter by ") + g.score + "/3";
+      b.title = (tickers && !details ? "View tickers scoring " : "Filter by ") + g.score + "/3";
       b.disabled = !g.count;
       cards.append(b);
       const slice = node("i");
@@ -120,18 +144,18 @@
       slice.style.flexGrow = g.count;
       bar.append(slice);
     });
-    const values = r => local ? [r.name, r.score, ...r.gaps, r.day] : [r.score, r.count, ...r.gaps];
+    const values = r => details ? [r.name, r.score, ...r.gaps, r.day] : [r.score, r.count, ...r.gaps];
     function compare(a, b) {
       const x = values(a)[sort], y = values(b)[sort];
       if (x == null || y == null) return Number(x == null) - Number(y == null);
       const delta = typeof x === "string" ? x.localeCompare(y) : x - y;
-      return direction * (delta || (local && sort === 1 ?
+      return direction * (delta || (details && sort === 1 ?
         a.gaps[2] - b.gaps[2] || a.gaps[1] - b.gaps[1] : 0));
     }
     function draw() {
       const shown = rows.filter(r => (filter === null || r.score === filter)
-        && (!local || r.name.toUpperCase().includes(search.value.trim().toUpperCase()))).sort(compare);
-      info.textContent = (local ? shown.length + " assets" : "Share passing each test") +
+        && (!details || r.name.toUpperCase().includes(search.value.trim().toUpperCase()))).sort(compare);
+      info.textContent = (details ? shown.length + " assets" : "Share passing each test") +
         (filter === null ? " · All scores" : " · " + filter + "/3");
       select.value = sort + "/" + direction;
       [...cards.children].forEach((el,i) => el.setAttribute("aria-pressed", String(filter === i)));
@@ -142,7 +166,7 @@
         const tr = body.insertRow();
         tr.dataset.score = r.score;
         const identity = tr.insertCell();
-        if (local) {
+        if (details) {
           identity.append(node("span", "mom-name", r.name));
           const toggle = button(r.name, () => {
             const expanded = tr.classList.toggle("mom-expanded");
@@ -154,24 +178,24 @@
           if (r.day < latest) identity.append(node("small", "mom-warn", "Earlier quote"));
         } else identity.textContent = r.score + "/3";
         const secondary = tr.insertCell();
-        secondary.textContent = local ? r.score + "/3" : r.count;
-        if (!local) secondary.append(node("span", "mom-unit", r.count === 1 ? " asset" : " assets"));
-        (local ? secondary : identity).className = "mom-score";
+        secondary.textContent = details ? r.score + "/3" : r.count;
+        if (!details) secondary.append(node("span", "mom-unit", r.count === 1 ? " asset" : " assets"));
+        (details ? secondary : identity).className = "mom-score";
         r.gaps.forEach((x,i) => {
           const td = tr.insertCell();
           td.dataset.label = comparisons[i];
           if (x == null) { td.textContent = "—"; return; }
-          const signal = local ? r.signals[i] : Math.sign(x - 50);
-          const intensity = local ? Math.abs(x) / 20 : Math.abs(x - 50) / 50;
-          const sign = local && signal !== 0 ? (signal > 0 ? "+" : "−") : "";
-          const digits = local && signal && Math.abs(x) < .05 ? "<0.05" : Math.abs(x).toFixed(1);
+          const signal = details ? r.signals[i] : Math.sign(x - 50);
+          const intensity = details ? Math.abs(x) / 20 : Math.abs(x - 50) / 50;
+          const sign = details && signal !== 0 ? (signal > 0 ? "+" : "−") : "";
+          const digits = details && signal && Math.abs(x) < .05 ? "<0.05" : Math.abs(x).toFixed(1);
           const heat = node("span", "mom-heat", sign + digits + "%");
           heat.dataset.sign = signal;
           heat.style.setProperty("--intensity", .09 + .24 * Math.min(intensity,1));
           td.append(heat);
-          if (!local && r.ties[i]) td.append(node("small", "", r.ties[i] + " tied"));
+          if (!details && r.ties[i]) td.append(node("small", "", r.ties[i] + " tied"));
         });
-        if (local) {
+        if (details) {
           const day = tr.insertCell();
           day.dataset.label = "Observed";
           day.textContent = date(r.day);
@@ -186,18 +210,21 @@
       scroll.scrollTop = 0;
     }
     info.tabIndex = -1;
-    const note = local
+    const note = details
       ? "Select a score to filter. Gaps are signed percentages. Positive tests earn one point each. Deeper shading indicates a larger gap, capped at 20%. D = trading observations."
-      : (offlineData ? "Select a score to see its tickers. " : "Select a score to filter. ") +
+      : (tickers ? "Select a score to see its tickers. " : "Select a score to filter. ") +
         "Cells show the share above each moving average. Teal means above 50%, coral below. D = days.";
     panel.replaceChildren(dateLine, cards, bar, node("p", "mom-note", note), tools, scroll);
-    if (offlineData) dateLine.after(views);
+    if (tickers) {
+      dateLine.after(views);
+      if (!offlineData) views.after(node("p", "mom-note",
+        "Research list including watchlist names. Each ticker counts once. Inclusion does not indicate ownership."));
+    }
     if (older) dateLine.append(node("strong", "mom-warn", " · " + older + " earlier quotes included"));
     draw();
     panel.closest("figure")?.classList.add("mom-ready");
   }
-  // The static site never receives ticker data. Only a local, sandboxed
-  // report can replace the aggregate chart, after it reports its height.
+  // The private preview is available only on the two local origins.
   function attachPrivatePreview() {
     const preview = "http://127.0.0.1:8793";
     if (![preview, "http://127.0.0.1:56360"].includes(location.origin)) return;
@@ -228,7 +255,7 @@
   async function load() {
     if (offlineData) return render(JSON.parse(offlineData.textContent));
     try {
-      const response = await fetch("data/momentum.json", {cache: "no-cache"});
+      const response = await fetch("data/momentum.json?v=20261212f", {cache: "no-cache"});
       if (!response.ok) throw Error("Missing snapshot");
       render(await response.json());
     } catch {

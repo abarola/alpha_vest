@@ -62,8 +62,8 @@
   #momentum .mom-toggle { display:block; width:100%; min-height:42px; text-align:left; overflow-wrap:anywhere; }
   #momentum .mom-toggle::before { content:"▸ "; }
   #momentum .mom-toggle[aria-expanded=true]::before { content:"▾ "; }
-  .momentum-local #momentum tr { align-items:center; }
-  .momentum-local #momentum tr:has(.mom-toggle):not(.mom-expanded) td[data-label]:not(:nth-child(4)) { display:none; }
+  #momentum tr { align-items:center; }
+  #momentum tr:has(.mom-toggle):not(.mom-expanded) td[data-label]:not(:nth-child(4)) { display:none; }
   #momentum .mom-cards button { align-content:space-between; }
 }
 #momentum .mom-views {
