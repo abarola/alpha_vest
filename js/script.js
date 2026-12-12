@@ -367,6 +367,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return safeSymbols;
   }
 
+  function stockDetailsHref(symbol, pages) {
+    const normalized = normalizeSymbol(symbol);
+    const safe = sanitizeSymbolForPath(normalized);
+    return pages.has(safe)
+      ? `stocks/${safe}.html`
+      : `stock-details.html?symbol=${encodeURIComponent(normalized)}`;
+  }
+
   function formatPercent(value) {
     const number = Number(value);
     return Number.isFinite(number) ? `${(number * 100).toFixed(2)}%` : "--";
@@ -439,7 +447,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  async function initCurrentHoldings() {
+  async function initCurrentHoldings(stockPages) {
     const status = document.getElementById("current-portfolio-status");
     const table = document.getElementById("current-holdings-table");
     if (!table) return;
@@ -452,7 +460,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
       const holdings = Array.isArray(data.holdings) ? data.holdings : [];
-      const prerenderedSafeSymbols = await loadPrerenderedStockPages();
+      const prerenderedSafeSymbols = await stockPages;
 
       document.getElementById("current-rebalance-date").textContent = formatDate(
         data.current_rebalance_date
@@ -484,10 +492,7 @@ document.addEventListener("DOMContentLoaded", () => {
       holdings.forEach((row) => {
         const tr = document.createElement("tr");
         const symbol = normalizeSymbol(row.symbol || `${row.symbol_yf}:US`);
-        const safe = sanitizeSymbolForPath(symbol);
-        const href = prerenderedSafeSymbols.has(safe)
-          ? `stocks/${safe}.html`
-          : `stock-details.html?symbol=${encodeURIComponent(symbol)}`;
+        const href = stockDetailsHref(symbol, prerenderedSafeSymbols);
 
         const weightPercent = Math.max(
           0,
@@ -546,7 +551,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function updateRankingSnapshot(rows, stockDetailsHref) {
+  function updateRankingSnapshot(rows, pages) {
     const topSymbolEl = document.getElementById("snapshot-top-symbol");
     const topLinkEl = document.getElementById("snapshot-top-link");
     const topRow = Array.isArray(rows) ? rows[0] : null;
@@ -558,7 +563,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (topLinkEl) {
       if (topSymbol) {
-        topLinkEl.href = stockDetailsHref(topSymbol);
+        topLinkEl.href = stockDetailsHref(topSymbol, pages);
         topLinkEl.setAttribute("aria-disabled", "false");
       } else {
         topLinkEl.href = "#rankings";
@@ -659,7 +664,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "Your browser is too old to load ranking data. Please update it."
     );
   } else {
-    const currentHoldingsReady = initCurrentHoldings();
+    const stockPages = document.querySelector("#rank-table, #current-holdings-table")
+      ? loadPrerenderedStockPages() : null;
+    const currentHoldingsReady = initCurrentHoldings(stockPages);
 
   if (document.getElementById("rank-table")) {
     fetch("rank_companies/rank_companies.json", { cache: "no-store" })
@@ -667,32 +674,21 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
       }
-      const rows = await resp.json();
-      return {
-        rows,
-        lastModified: resp.headers.get("Last-Modified"),
-      };
+      return resp.json();
     })
-    .then(async ({ rows, lastModified }) => {
-      updateRankingsTrustStrip(rows.length, lastModified);
-      if (!rows.length) return;
+    .then(async (rows) => {
+      if (!Array.isArray(rows) || !rows.length) throw new Error("Missing rankings");
+      updateRankingsTrustStrip(rows);
+      const pages = await stockPages;
 
-      const prerenderedSafeSymbols = await loadPrerenderedStockPages();
-      const stockDetailsHref = (symbol) => {
-        const normalized = normalizeSymbol(symbol);
-        const safe = sanitizeSymbolForPath(normalized);
-        if (prerenderedSafeSymbols.has(safe)) return `stocks/${safe}.html`;
-        return `stock-details.html?symbol=${encodeURIComponent(normalized)}`;
-      };
-
-      updateRankingSnapshot(rows, stockDetailsHref);
+      updateRankingSnapshot(rows, pages);
 
       const table = document.getElementById("rank-table");
       if (!table) return;
       const theadTr = table.querySelector("thead tr");
       const tbody = table.querySelector("tbody");
 
-      const cols = Object.keys(rows[0]);
+      const cols = Object.keys(rows[0]).filter((key) => key !== "ranking_generated_on");
       cols.forEach((col) => {
         const th = document.createElement("th");
         th.textContent = col.replace(/_/g, " ");
@@ -706,7 +702,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const td = document.createElement("td");
           if (col.toLowerCase() === "symbol") {
             const link = document.createElement("a");
-            link.href = stockDetailsHref(row[col]);
+            link.href = stockDetailsHref(row[col], pages);
             link.textContent = row[col];
             td.appendChild(link);
             td.dataset.symbol = row[col];
@@ -728,6 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .catch((err) => {
       console.error("Unable to load rank table:", err);
+      updateRankingsTrustStrip([]);
       showTableLoadError(
         "rank-table",
         "Unable to load ranking data on this device/network."
@@ -840,27 +837,20 @@ document.addEventListener("DOMContentLoaded", () => {
     addClearButton(input);
   }
 
-  function updateRankingsTrustStrip(totalRows, lastModifiedHeader) {
+  function updateRankingsTrustStrip(rows) {
     const updatedAtEl = document.getElementById("rankings-updated-at");
     const universeEl = document.getElementById("rankings-universe-size");
 
     if (universeEl) {
-      universeEl.textContent = `${totalRows} companies`;
+      universeEl.textContent = rows.length ? `${rows.length} companies` : "Unavailable";
     }
     if (updatedAtEl) {
-      updatedAtEl.textContent = formatLastModifiedHeader(lastModifiedHeader);
+      const day = rows[0]?.ranking_generated_on;
+      const valid = typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)
+        && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day
+        && rows.every((row) => row.ranking_generated_on === day);
+      updatedAtEl.textContent = valid ? formatDate(day) : "Unavailable";
     }
-  }
-
-  function formatLastModifiedHeader(lastModifiedHeader) {
-    if (!lastModifiedHeader) return "Not available";
-    const parsed = new Date(lastModifiedHeader);
-    if (Number.isNaN(parsed.getTime())) return "Not available";
-    return parsed.toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
   }
 
   function initRankingQuickActions(rankTableId, rankInputId) {

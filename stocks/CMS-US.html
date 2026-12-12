@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Stock Details - CMS:US</title>
+<title>CMS:US financial analysis</title>
 <link href="../styles.css?v=20260906d" rel="stylesheet"/>
+<link href="../stock-details.css?v=20261129b" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" rel="stylesheet"/>
 </head>
-<body data-prerendered="1" data-stock-symbol="CMS:US">
+<body class="stock-details-page" data-prerendered="1" data-stock-symbol="CMS:US">
 <header class="main-header">
 <nav aria-label="Main navigation" class="navbar">
 <div class="brand"><a href="../index.html">BayesDemon</a></div>
@@ -35,457 +36,399 @@
 </ul>
 </nav>
 </header>
-<main>
-<div class="company-page-heading"><a class="back-to-rankings" href="../index.html#rankings">← Back to rankings</a><h1>
-        Stock Financial Analysis: <span id="stock-symbol-header">CMS:US</span>
-</h1></div>
-<!-- Executive Summary Scorecard -->
-<section class="scorecard-section">
-<div class="scorecard-grid">
-<div class="score-card status-good" id="card-balance-sheet-strength">
-<div class="score-header">
-<span class="score-icon">🛡️</span>
-<h3>Balance Sheet</h3>
+<main class="stock-main" data-median-band="0.15">
+<div class="company-page-heading stock-heading">
+<a class="back-to-rankings" href="../index.html#rankings">← Back to rankings</a>
+<h1><span id="stock-symbol-header">CMS:US</span> financial analysis</h1>
+<p class="stock-period"><span id="stock-period">Fiscal year 2025 · Period ended 2025-12-31</span></p>
 </div>
-<div class="score-body">
-<div class="score-number" id="score-val-balance-sheet-strength">5/5</div>
-<div class="score-bar-bg">
-<div class="score-bar-fill" id="score-bar-balance-sheet-strength" style="width: 100%;"></div>
-</div>
-</div>
-<div class="score-label" id="score-label-balance-sheet-strength">Strong</div>
-</div>
-<div class="score-card status-poor" id="card-debt-service">
-<div class="score-header">
-<span class="score-icon">💳</span>
-<h3>Debt Service</h3>
-</div>
-<div class="score-body">
-<div class="score-number" id="score-val-debt-service">0/1</div>
-<div class="score-bar-bg">
-<div class="score-bar-fill" id="score-bar-debt-service" style="width: 0%;"></div>
-</div>
-</div>
-<div class="score-label" id="score-label-debt-service">Weak</div>
-</div>
-<div class="score-card status-mixed" id="card-profitability">
-<div class="score-header">
-<span class="score-icon">📈</span>
-<h3>Profitability</h3>
-</div>
-<div class="score-body">
-<div class="score-number" id="score-val-profitability">2/5</div>
-<div class="score-bar-bg">
-<div class="score-bar-fill" id="score-bar-profitability" style="width: 40%;"></div>
-</div>
-</div>
-<div class="score-label" id="score-label-profitability">Mixed</div>
-</div>
-<div class="score-card status-poor" id="card-valuation">
-<div class="score-header">
-<span class="score-icon">🏷️</span>
-<h3>Valuation</h3>
-</div>
-<div class="score-body">
-<div class="score-number" id="score-val-valuation">2/6</div>
-<div class="score-bar-bg">
-<div class="score-bar-fill" id="score-bar-valuation" style="width: 33%;"></div>
-</div>
-</div>
-<div class="score-label" id="score-label-valuation">Weak</div>
-</div>
-<div class="score-card status-mixed" id="card-growth">
-<div class="score-header">
-<span class="score-icon">🚀</span>
-<h3>Growth</h3>
-</div>
-<div class="score-body">
-<div class="score-number" id="score-val-growth">5/8</div>
-<div class="score-bar-bg">
-<div class="score-bar-fill" id="score-bar-growth" style="width: 62%;"></div>
-</div>
-</div>
-<div class="score-label" id="score-label-growth">Mixed</div>
-</div>
-<!-- NEW: Graham Value Investor Indicator -->
-<div class="score-card status-poor" id="card-graham-value-investor-indicator">
-<div class="score-header">
-<span class="score-icon">📚</span>
-<h3>Graham Indicator</h3>
-</div>
-<div class="score-body">
-<div class="score-number" id="score-val-graham-value-investor-indicator">1/4</div>
-<div class="score-bar-bg">
-<div class="score-bar-fill" id="score-bar-graham-value-investor-indicator" style="width: 25%;"></div>
-</div>
-</div>
-<div class="score-label" id="score-label-graham-value-investor-indicator">Weak</div>
-</div>
-</div>
-</section>
-<!-- Legend for median comparison -->
-<div class="comparison-legend">
-<strong>Legend:</strong>
-<div class="legend-item">
-<span class="legend-icon better">▲</span>
-<span>Above median (better)</span>
-</div>
-<div class="legend-item">
-<span class="legend-icon worse">▼</span>
-<span>Below median (worse)</span>
-</div>
-<div class="legend-item">
-<span class="legend-icon equal">▬</span>
-<span>At median</span>
-</div>
-</div>
-<!-- Section Navigation Pills (Sticky on mobile) -->
-<nav class="section-nav">
-<div class="section-nav-scroll">
-<a class="section-pill active" href="#balance-sheet-strength">
-            Balance Sheet
-          </a>
-<a class="section-pill" href="#debt-service"> Debt Service </a>
-<a class="section-pill" href="#profitability"> Profitability </a>
-<a class="section-pill" href="#valuation"> Valuation </a>
-<a class="section-pill" href="#growth"> Growth </a>
-<!-- NEW -->
-<a class="section-pill" href="#graham-value-investor-indicator">
-            Graham Indicator
-          </a>
-</div>
+
+
+<section aria-labelledby="stock-overview-title" class="stock-overview">
+<h2 id="stock-overview-title">At a glance</h2>
+<p>“Typical company” means the middle value across the dashboard. Choose a section to see where this stock stands.</p>
+<nav aria-label="Financial metrics" class="stock-overview-grid">
+<a class="stock-overview-link" href="#balance-sheet-strength">
+<strong>Balance sheet</strong>
+<span data-summary="balance-sheet-strength">4 better · 1 unavailable</span>
+</a>
+<a class="stock-overview-link" href="#debt-service">
+<strong>Debt</strong>
+<span data-summary="debt-service">1 worse · 1 unavailable</span>
+</a>
+<a class="stock-overview-link" href="#profitability">
+<strong>Profitability</strong>
+<span data-summary="profitability">2 better · 1 similar · 2 worse</span>
+</a>
+<a class="stock-overview-link" href="#valuation">
+<strong>Valuation</strong>
+<span data-summary="valuation">6 better · 1 similar · 1 worse</span>
+</a>
+<a class="stock-overview-link" href="#growth">
+<strong>Growth</strong>
+<span data-summary="growth">1 better · 1 similar · 2 worse</span>
+</a>
+<a class="stock-overview-link" href="#graham-value-investor-indicator">
+<strong>Graham-style checks</strong>
+<span data-summary="graham-value-investor-indicator">1 better · 1 similar · 2 worse</span>
+</a>
 </nav>
-<section class="financial-section" id="balance-sheet-strength">
-<h2>Balance Sheet Strength<span class="section-score good">5/5 above median</span></h2>
-<div class="metrics-container">
-<div class="metric">
-<span class="metric-label">Tangible Equity / Total Liabilities:</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">0.28</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="tang_equity_over_tot_liab_median">0.18</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Capital Intensity (Reversed):</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">8539000000.00</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="capital_intensity_reverse_median">32.26</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">CAGR 5Y Tangible Book Value Per Share:</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">9.42%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="cagr_tangible_book_per_share_median">6.83%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">CAGR 5Y Cash and Equivalent:</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">24.82%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="cagr_cash_and_equiv_median">0.88%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Goodwill to Assets:</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">0.00%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="goodwill_to_assets_median">12.09%</span>)</span>
-</div>
+<details class="stock-method">
+<summary>How to read the comparison</summary>
+<p><strong>Typical company</strong> is the median (middle value) among companies with a usable figure in this dashboard. <span id="stock-cohort">1,072 companies in the dashboard.</span> The comparison pools industries and uses each company’s available fiscal period. Similar businesses can be a more useful comparison for some metrics.</p>
+<p><strong>Better</strong> and <strong>Worse</strong> follow the direction shown on each card. Values within 15% of the median, or equal at the shown precision, are treated as similar. At a zero median, the comparison uses the sign of the difference. A move from 8% to 10% is 2 percentage points (pp). Graham-style targets appear alongside the usual comparison.</p>
+</details>
+</section>
+<section aria-labelledby="balance-sheet-strength-title" class="stock-section" id="balance-sheet-strength">
+<h2 id="balance-sheet-strength-title">Balance sheet</h2>
+<p class="stock-section-intro">What does the company own, and how much of a cushion does it have?</p>
+<div class="stock-metrics">
+<article class="stock-metric" data-direction="higher" data-metric="tang_equity_over_tot_liab" data-positive="total_liabilities" data-result="better" data-unit="multiple">
+<h3>Hard-asset cushion</h3>
+<p class="stock-metric-definition">Net assets after removing goodwill and other intangibles, divided by everything the company owes.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">0.28×</dd></div>
+<div><dt>Typical company</dt><dd data-median="">0.20×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 0.08× higher</p>
+<p class="stock-metric-guide">Higher means a larger cushion.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="capital_intensity_reverse" data-minimum="0" data-positive="capex_outflow" data-result="missing" data-unit="multiple">
+<h3>Sales per dollar of capital spending</h3>
+<p class="stock-metric-definition">Sales divided by spending on long-lived assets such as buildings and equipment.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">—</dd></div>
+<div><dt>Typical company</dt><dd data-median="">29.85×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Data unavailable</p>
+<p class="stock-metric-guide">Higher usually means less spending is needed to support sales.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="cagr_tangible_book_per_share" data-result="better" data-unit="percent">
+<h3>Hard-asset value growth per share</h3>
+<p class="stock-metric-definition">Annualized change in net assets excluding intangibles, per share, over up to five years.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">9.42%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">5.73%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 3.69 pp higher</p>
+<p class="stock-metric-guide">Higher usually means more asset value per share.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="cagr_cash_and_equiv" data-result="better" data-unit="percent">
+<h3>Cash balance growth</h3>
+<p class="stock-metric-definition">Annualized change in cash and cash equivalents over up to five years.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">24.82%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">1.23%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 23.59 pp higher</p>
+<p class="stock-metric-guide">Higher means the cash balance grew faster. Borrowing can also raise cash.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="goodwill_to_assets" data-result="better" data-unit="percent">
+<h3>Goodwill as a share of assets</h3>
+<p class="stock-metric-definition">Share of assets made up of goodwill, which generally comes from paying a premium for acquired businesses.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">0.00%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">10.71%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 10.71 pp lower</p>
+<p class="stock-metric-guide">Lower means less of the balance sheet depends on that premium.</p>
+</article>
 </div>
 </section>
-<section class="financial-section" id="debt-service">
-<h2>Debt Service<span class="section-score poor">0/1 above median</span></h2>
-<div class="metrics-container">
-<div class="metric">
-<span class="metric-label">Leverage Ratio:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">6.18</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="leverage_ratio_median">1.76</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Interest Coverage Ratio:</span>
-<div class="metric-value-wrapper"><span aria-label="equal" class="metric-indicator equal">▬</span><span class="metric-value">N/A</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="interest_coverage_ratio_median">10.64</span>)</span>
-</div>
-</div>
-</section>
-<section class="financial-section" id="profitability">
-<h2>Profitability<span class="section-score mixed">2/5 above median</span></h2>
-<div class="metrics-container">
-<div class="metric">
-<span class="metric-label">ROE (Tangible Equity):</span>
-<div class="metric-value-wrapper"><span aria-label="equal" class="metric-indicator equal">▬</span><span class="metric-value">11.71%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="roe_tangible_equity_median">12.15%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">ROIC / WACC:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">0.91</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="roic_over_wacc_median">1.54</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Rule of 40:</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">33.85</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="rule_of_40_median">25.95</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Cash Conversion Ratio:</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">443.32%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="cash_conversion_ratio_median">99.89%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Avg. 5 Years ROE:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">13.60%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="avg_5years_roe_growth_median">16.40%</span>
-              )
-            </span>
-</div>
+<section aria-labelledby="debt-service-title" class="stock-section" id="debt-service">
+<h2 id="debt-service-title">Debt</h2>
+<p class="stock-section-intro">How easily can the business carry its debt and cover interest?</p>
+<div class="stock-metrics">
+<article class="stock-metric" data-direction="lower" data-metric="leverage_ratio" data-minimum="0" data-positive="ebitda" data-result="worse" data-unit="multiple">
+<h3>Debt relative to operating earnings</h3>
+<p class="stock-metric-definition">Total short- and long-term debt divided by earnings before interest, taxes, depreciation and amortization (EBITDA).</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">6.18×</dd></div>
+<div><dt>Typical company</dt><dd data-median="">2.04×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Worse than typical · 4.14× higher</p>
+<p class="stock-metric-guide">Lower is usually easier to carry. The comparison requires positive EBITDA.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="interest_coverage_ratio" data-result="missing" data-unit="multiple">
+<h3>Interest coverage</h3>
+<p class="stock-metric-definition">Earnings before interest, taxes, depreciation and amortization (EBITDA) divided by annual interest expense.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">—</dd></div>
+<div><dt>Typical company</dt><dd data-median="">6.40×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Data unavailable</p>
+<p class="stock-metric-guide">Higher means a bigger cushion for paying interest.</p>
+</article>
 </div>
 </section>
-<section class="financial-section" id="valuation">
-<h2>Valuation<span class="section-score poor">2/6 above median</span></h2>
-<div class="metrics-container">
-<div class="metric">
-<span class="metric-label">Earnings Yield:</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">5.17%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="earnings_yield_median">3.96%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Price to Earnings (P/E):</span>
-<div class="metric-value-wrapper"><span aria-label="equal" class="metric-indicator equal">▬</span><span class="metric-value">19.36</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="price_to_earnings_median">22.66</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">FCF Yield:</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">22.90%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="fcf_yield_median">3.84%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">PEG Ratio:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">1.61</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="peg_median">0.64</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Price to Tangible Book Value:</span>
-<div class="metric-value-wrapper"><span aria-label="equal" class="metric-indicator equal">▬</span><span class="metric-value">2.27</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="price_to_tangible_book_median">2.13</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Relative P/E vs History:</span>
-<div class="metric-value-wrapper"><span aria-label="equal" class="metric-indicator equal">▬</span><span class="metric-value">1.40</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="relative_PE_vs_history_median">1.40</span>)</span>
-</div>
-</div>
-</section>
-<section class="financial-section" id="growth">
-<h2>Growth<span class="section-score mixed">5/8 above median</span></h2>
-<div class="metrics-container">
-<div class="metric">
-<span class="metric-label">Avg. 5 Years EPS Growth:</span>
-<div class="metric-value-wrapper"><span aria-label="equal" class="metric-indicator equal">▬</span><span class="metric-value">11.99%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="avg_5years_eps_growth_median">13.51%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Avg. 5 Years Revenue Growth:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">5.63%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="avg_5years_revenue_growth_median">8.45%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Revenue Growth Acceleration (mean(0,1) - mean(2,3)):</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">5.12%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="revenue_growth_acceleration_median">-1.24%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">CAGR 5Y Shares Diluted:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">1.19%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="cagr_shares_diluted_median">-0.65%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Expected Growth Market Cap (10Y):</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">-1.83%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="expected_growth_market_cap_10Y_median">-1.69%</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Final Earnings (10Y Growth @ 10%):</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">3.88B</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="final_earnings_for_10y_growth_10perc_median">7.91B</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Final Earnings (10Y Growth @ 15%):</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">6.05B</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="final_earnings_for_10y_growth_15perc_median">12.34B</span>)</span>
-</div>
-<div class="metric">
-<span class="metric-label">Implied Perpetual Growth (Current Market Cap):</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">0.42%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="implied_perpetual_growth_curr_market_cap_median">4.38%</span>)
-            </span>
-</div>
+<section aria-labelledby="profitability-title" class="stock-section" id="profitability">
+<h2 id="profitability-title">Profitability</h2>
+<p class="stock-section-intro">How efficiently does the company turn sales and capital into profit and cash?</p>
+<div class="stock-metrics">
+<article class="stock-metric" data-direction="higher" data-metric="roe_tangible_equity" data-positive="tangible_book_value" data-result="worse" data-unit="percent">
+<h3>Profit on tangible equity</h3>
+<p class="stock-metric-definition">Net profit divided by shareholders’ equity after removing goodwill and other intangibles.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">11.71%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">16.62%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Worse than typical · 4.91 pp lower</p>
+<p class="stock-metric-guide">Higher generally means more profit per dollar of positive tangible equity.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="roic_over_wacc" data-positive="wacc" data-result="worse" data-unit="multiple">
+<h3>Return on capital vs. its cost</h3>
+<p class="stock-metric-definition">Return on money invested in the business (ROIC) divided by the estimated cost of that money (WACC).</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">0.91×</dd></div>
+<div><dt>Typical company</dt><dd data-median="">1.25×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Worse than typical · 0.34× lower</p>
+<p class="stock-metric-guide">Higher is better here. Above 1× means returns exceed the estimated cost.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="rule_of_40" data-result="better" data-unit="points">
+<h3>Sales growth plus operating margin</h3>
+<p class="stock-metric-definition">Adds annual sales growth and the share of sales kept as operating profit. A 20% growth rate plus a 15% margin gives 35 points.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">33.85 pts</dd></div>
+<div><dt>Typical company</dt><dd data-median="">21.74 pts</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 12.11 pts higher</p>
+<p class="stock-metric-guide">Higher combines more growth, more profit or both. The Rule of 40 is a software-industry heuristic.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="cash_conversion_ratio" data-positive="net_income" data-result="better" data-unit="percent">
+<h3>Profit turned into free cash flow</h3>
+<p class="stock-metric-definition">The dashboard’s free cash flow estimate divided by net profit. A reading of 100% means one dollar of cash flow per dollar of profit.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">443.32%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">101.54%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 341.78 pp higher</p>
+<p class="stock-metric-guide">Higher usually means more cash backs each dollar of positive profit. The cash flow estimate includes changes in debt.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="avg_5years_roe_growth" data-result="similar" data-unit="percent">
+<h3>Average return on equity</h3>
+<p class="stock-metric-definition">Average annual net profit relative to shareholders’ equity over up to five fiscal years. The dashboard caps this at 100%.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">13.60%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">12.92%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Similar to typical</p>
+<p class="stock-metric-guide">Higher generally means more profit per dollar of equity. Heavy borrowing can lift it.</p>
+</article>
 </div>
 </section>
-<!-- NEW: Graham Value Investor Indicator section -->
-<section class="financial-section" id="graham-value-investor-indicator">
-<h2>Graham Value Investor Indicator<span class="section-score poor">1/4 above median</span></h2>
-<div class="metrics-container">
-<div class="metric">
-<span class="metric-label">Current Ratio:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">0.98</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="current_ratio_median">1.24</span>)
-            </span>
+<section aria-labelledby="valuation-title" class="stock-section" id="valuation">
+<h2 id="valuation-title">Valuation</h2>
+<p class="stock-section-intro">How much are investors paying for the company’s earnings, cash and assets?</p>
+<div class="stock-metrics">
+<article class="stock-metric" data-direction="higher" data-metric="earnings_yield" data-positive="market_cap" data-result="better" data-unit="percent">
+<h3>Earnings yield</h3>
+<p class="stock-metric-definition">Annual net profit divided by the stock market value of the company.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">5.17%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">3.84%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 1.33 pp higher</p>
+<p class="stock-metric-guide">Higher means more earnings for the price paid.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="price_to_earnings" data-minimum="positive" data-positive="net_income" data-result="better" data-unit="multiple">
+<h3>Price to earnings (P/E)</h3>
+<p class="stock-metric-definition">How much investors pay for each dollar of annual profit. A P/E of 20× means paying 20 dollars for one dollar of profit.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">19.36×</dd></div>
+<div><dt>Typical company</dt><dd data-median="">22.98×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 3.62× lower</p>
+<p class="stock-metric-guide">Lower means a cheaper price per dollar of positive profit. Growth prospects can justify a premium.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="fcf_yield" data-positive="market_cap" data-result="better" data-unit="percent">
+<h3>Free cash flow yield</h3>
+<p class="stock-metric-definition">The dashboard’s free cash flow estimate divided by the stock market value of the company.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">22.90%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">4.00%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 18.90 pp higher</p>
+<p class="stock-metric-guide">Higher means more cash flow for the price paid. The cash flow estimate includes changes in debt.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="peg" data-minimum="positive" data-positive="net_income price_to_earnings avg_5years_eps_growth" data-result="worse" data-unit="multiple">
+<h3>Price to earnings adjusted for growth (PEG)</h3>
+<p class="stock-metric-definition">P/E divided by average past earnings-per-share growth. A P/E of 20× and growth of 10% give a PEG of 2×.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">1.61×</dd></div>
+<div><dt>Typical company</dt><dd data-median="">1.04×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Worse than typical · 0.57× higher</p>
+<p class="stock-metric-guide">Lower is cheaper for the measured growth. Both earnings and growth need to be positive.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="price_to_tangible_book" data-minimum="positive" data-positive="market_cap tangible_book_value" data-result="better" data-unit="multiple">
+<h3>Price to tangible book</h3>
+<p class="stock-metric-definition">Stock market value divided by net assets after removing goodwill and other intangibles.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">2.27×</dd></div>
+<div><dt>Typical company</dt><dd data-median="">4.68×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 2.41× lower</p>
+<p class="stock-metric-guide">Lower means paying less for each dollar of positive net tangible assets.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="relative_PE_vs_history" data-minimum="positive" data-positive="net_income price_to_earnings" data-result="similar" data-unit="multiple">
+<h3>Price to earnings vs. its own history</h3>
+<p class="stock-metric-definition">The company’s current dashboard P/E divided by its historical median P/E, with a floor of 5× for the historical figure.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">1.40×</dd></div>
+<div><dt>Typical company</dt><dd data-median="">1.41×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Similar to typical</p>
+<p class="stock-metric-guide">Below 1× means a lower multiple than its own reference. The typical figure compares that ratio across companies.</p>
+</article>
 </div>
-<div class="metric">
-<span class="metric-label">Negative EPS Count (5Y):</span>
-<div class="metric-value-wrapper"><span aria-label="better" class="metric-indicator better">▲</span><span class="metric-value metric-better">0</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="negative_eps_count_5y_median">0</span>)
-            </span>
+<h3 class="stock-subheading">Valuation scenarios</h3>
+<p class="stock-section-intro">These estimates show what different growth and price assumptions imply.</p>
+<div class="stock-metrics">
+<article class="stock-metric" data-direction="higher" data-metric="expected_growth_market_cap_10Y" data-minimum="-1" data-positive="market_cap net_income median_price_to_earnings" data-present="median_net_income_growth" data-result="better" data-unit="percent">
+<h3>Modeled annual change in market value</h3>
+<p class="stock-metric-definition">Estimated annual change in the company’s stock market value over ten years, assuming reduced historical profit growth and a reduced historical P/E.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">-1.83%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">-3.08%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 1.25 pp higher</p>
+<p class="stock-metric-guide">Higher is more favorable under the model’s assumptions. Actual results depend on future growth and valuation.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="implied_perpetual_growth_curr_market_cap" data-positive="market_cap net_income wacc" data-result="better" data-unit="percent">
+<h3>Long-run growth implied by the price</h3>
+<p class="stock-metric-definition">Estimated cost of capital minus the earnings yield. This simple model estimates the growth rate suggested by the current price.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">0.42%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">3.87%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 3.45 pp lower</p>
+<p class="stock-metric-guide">Lower means the valuation assumes less growth under the model.</p>
+</article>
+<article class="stock-metric" data-metric="final_earnings_for_10y_growth_10perc" data-minimum="positive" data-positive="market_cap median_price_to_earnings" data-result="scenario" data-unit="billions">
+<h3>Profit needed for 10% annual value growth</h3>
+<p class="stock-metric-definition">Annual profit needed in year ten if market value grows 10% a year and the exit P/E is based on the company’s history, capped at 20×.</p>
+<dl class="stock-metric-values">
+<div><dt>Year-10 annual profit</dt><dd data-value="">3.88 billion</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Scenario estimate</p>
+<p class="stock-metric-guide">Amounts reflect company size. Currency unspecified in the dashboard.</p>
+</article>
+<article class="stock-metric" data-metric="final_earnings_for_10y_growth_15perc" data-minimum="positive" data-positive="market_cap median_price_to_earnings" data-result="scenario" data-unit="billions">
+<h3>Profit needed for 15% annual value growth</h3>
+<p class="stock-metric-definition">Annual profit needed in year ten if market value grows 15% a year and the exit P/E is based on the company’s history, capped at 20×.</p>
+<dl class="stock-metric-values">
+<div><dt>Year-10 annual profit</dt><dd data-value="">6.05 billion</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Scenario estimate</p>
+<p class="stock-metric-guide">Amounts reflect company size. Currency unspecified in the dashboard.</p>
+</article>
 </div>
-<!-- NEW -->
-<div class="metric">
-<span class="metric-label">current eps - 5 yeasr eps total growth:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">75.75%</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="eps_growth_5y_total_median">127.37%</span>)
-            </span>
+</section>
+<section aria-labelledby="growth-title" class="stock-section" id="growth">
+<h2 id="growth-title">Growth</h2>
+<p class="stock-section-intro">Are sales and earnings per share growing, and is that growth speeding up?</p>
+<div class="stock-metrics">
+<article class="stock-metric" data-direction="higher" data-metric="avg_5years_eps_growth" data-result="similar" data-unit="percent">
+<h3>Average earnings growth per share</h3>
+<p class="stock-metric-definition">Average annual change in profit per share over up to five fiscal years. The share count includes potential dilution.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">11.99%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">12.88%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Similar to typical</p>
+<p class="stock-metric-guide">Higher means faster profit growth per share.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="avg_5years_revenue_growth" data-result="worse" data-unit="percent">
+<h3>Average sales growth</h3>
+<p class="stock-metric-definition">Average annual change in sales over up to five fiscal years.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">5.63%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">8.70%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Worse than typical · 3.07 pp lower</p>
+<p class="stock-metric-guide">Higher means sales grew faster.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="revenue_growth_acceleration" data-result="better" data-unit="percentage-points">
+<h3>Change in sales growth</h3>
+<p class="stock-metric-definition">Average sales growth in the latest two years minus the average in the two years before that.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">5.12 pp</dd></div>
+<div><dt>Typical company</dt><dd data-median="">-2.32 pp</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 7.44 pp higher</p>
+<p class="stock-metric-guide">Positive means growth sped up. Negative means it slowed.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="cagr_shares_diluted" data-result="worse" data-unit="percent">
+<h3>Change in diluted share count</h3>
+<p class="stock-metric-definition">Annualized change in the number of shares, including potential shares, over up to five years.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">1.19%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">-0.42%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Worse than typical · 1.61 pp higher</p>
+<p class="stock-metric-guide">Lower means less dilution. A negative number means the share count shrank.</p>
+</article>
 </div>
-<div class="metric">
-<span class="metric-label">P/E × P/B:</span>
-<div class="metric-value-wrapper"><span aria-label="worse" class="metric-indicator worse">▼</span><span class="metric-value metric-worse">43.88</span></div>
-<span class="metric-median-container">
-              (Median:
-              <span class="metric-value-median" id="pe_times_pb_median">81.87</span>
-              )
-            </span>
-</div>
+</section>
+<section aria-labelledby="graham-value-investor-indicator-title" class="stock-section" id="graham-value-investor-indicator">
+<h2 id="graham-value-investor-indicator-title">Graham-style checks</h2>
+<p class="stock-section-intro">Four simple checks for liquidity, earnings stability, growth and price.</p>
+<div class="stock-metrics">
+<article class="stock-metric" data-direction="higher" data-metric="current_ratio" data-minimum="0" data-result="worse" data-screen="at-least" data-target="1.5" data-target-label="at least 1.50×" data-unit="multiple">
+<h3>Short-term assets vs. bills</h3>
+<p class="stock-metric-definition">Assets expected to turn into cash within a year divided by bills due within a year.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">0.98×</dd></div>
+<div><dt>Typical company</dt><dd data-median="">1.39×</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Worse than typical · 0.41× lower</p>
+<p class="stock-metric-guide">Higher generally means a bigger cushion for near-term bills.</p>
+<p class="stock-screen" data-screen="">Misses target · Graham-style target is at least 1.50×.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="negative_eps_count_5y" data-minimum="0" data-result="similar" data-screen="equal" data-target="0" data-target-label="zero loss years" data-unit="years">
+<h3>Loss-making years</h3>
+<p class="stock-metric-definition">Number of years with a reported loss per diluted share among the latest five fiscal years of available history.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">0 years</dd></div>
+<div><dt>Typical company</dt><dd data-median="">0 years</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Similar to typical</p>
+<p class="stock-metric-guide">Fewer loss years generally means steadier profits.</p>
+<p class="stock-screen" data-screen="">Meets target · Graham-style target is zero loss years.</p>
+</article>
+<article class="stock-metric" data-direction="higher" data-metric="eps_growth_5y_total" data-offset="-1" data-result="worse" data-screen="above" data-target="0" data-target-label="positive earnings change" data-unit="percent">
+<h3>Total earnings change per share</h3>
+<p class="stock-metric-definition">Change in earnings per share from the oldest to the latest observation in a window of up to five fiscal years, divided by the magnitude of the starting earnings.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">-24.25%</dd></div>
+<div><dt>Typical company</dt><dd data-median="">24.67%</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Worse than typical · 48.92 pp lower</p>
+<p class="stock-metric-guide">Positive means earnings per share improved over the period.</p>
+<p class="stock-screen" data-screen="">Misses target · Graham-style target is positive earnings change.</p>
+</article>
+<article class="stock-metric" data-direction="lower" data-metric="pe_times_pb" data-minimum="positive" data-positive="net_income price_to_earnings price_to_book" data-result="better" data-screen="below" data-target="30" data-target-label="below 30" data-unit="product">
+<h3>Price to earnings × price to book</h3>
+<p class="stock-metric-definition">Multiplies how much investors pay for profit by how much they pay for net assets on the books.</p>
+<dl class="stock-metric-values">
+<div><dt>This stock</dt><dd data-value="">43.88</dd></div>
+<div><dt>Typical company</dt><dd data-median="">86.62</dd></div>
+</dl>
+<p class="stock-metric-comparison" data-comparison="">Better than typical · 42.74 lower</p>
+<p class="stock-metric-guide">Lower is cheaper on this measure when profit and book value are positive.</p>
+<p class="stock-screen" data-screen="">Misses target · Graham-style target is below 30.</p>
+</article>
 </div>
 </section>
 <div class="navigation-links">
+<a href="#stock-overview-title">Back to overview</a>
 <a href="../index.html#rankings">Back to rankings</a>
 </div>
 </main>
-<footer>
-<p>© <span id="current-year"></span> Financial Portfolio Analysis</p>
-</footer>
-<script src="../js/xlsx.full.min.js"></script>
-<script src="../js/stock_details_page.js"></script>
-<script>
-      // Set the current year in the footer
-      document.getElementById("current-year").textContent =
-        new Date().getFullYear();
+<footer><p>Financial Portfolio Analysis</p></footer>
 
-      // Section navigation highlighting
-      document.addEventListener("DOMContentLoaded", function () {
-        const pills = document.querySelectorAll(".section-pill");
-        const sections = document.querySelectorAll(".financial-section");
 
-        // Update active pill on click
-        pills.forEach((pill) => {
-          pill.addEventListener("click", function (e) {
-            pills.forEach((p) => p.classList.remove("active"));
-            this.classList.add("active");
-          });
-        });
-
-        // Function to update active pill based on scroll position
-        function updateActivePill() {
-          const scrollPosition = window.scrollY + 150; // Offset for sticky nav
-          const windowHeight = window.innerHeight;
-          const documentHeight = document.documentElement.scrollHeight;
-
-          // If we're at the bottom of the page, activate the last section
-          if (windowHeight + window.scrollY >= documentHeight - 50) {
-            pills.forEach((pill) => pill.classList.remove("active"));
-            const lastPill = pills[pills.length - 1];
-            if (lastPill) lastPill.classList.add("active");
-            return;
-          }
-
-          // Otherwise, find which section is currently in view
-          let currentSection = null;
-          sections.forEach((section) => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-
-            if (
-              scrollPosition >= sectionTop &&
-              scrollPosition < sectionTop + sectionHeight
-            ) {
-              currentSection = section;
-            }
-          });
-
-          // Update active pill
-          if (currentSection) {
-            pills.forEach((pill) => {
-              pill.classList.remove("active");
-              if (pill.getAttribute("href") === `#${currentSection.id}`) {
-                pill.classList.add("active");
-              }
-            });
-          }
-        }
-
-        // Update on scroll with throttling for performance
-        let scrollTimeout;
-        window.addEventListener("scroll", function () {
-          if (scrollTimeout) {
-            window.cancelAnimationFrame(scrollTimeout);
-          }
-          scrollTimeout = window.requestAnimationFrame(function () {
-            updateActivePill();
-          });
-        });
-
-        // Initial update
-        updateActivePill();
-      });
-    </script>
 <script defer="" src="../js/nav.js?v=20260906a"></script>
 </body>
 </html>
