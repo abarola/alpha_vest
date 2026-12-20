@@ -58,7 +58,16 @@
         !["1d", "3m"].every((key) => validWindow(data.periods[key], data.universe_size))) {
       throw new Error("Invalid market movers snapshot");
     }
-    return { ...data, asOf, starts: { "1d": daily, "3m": quarterly } };
+    const starts = { "1d": daily, "3m": quarterly };
+    let previousStart = quarterly;
+    for (const key of ["6m", "1y"]) {
+      const start = parseDate(data.periods[key]?.start_date);
+      if (start && start < previousStart && validWindow(data.periods[key], data.universe_size)) {
+        starts[key] = start;
+        previousStart = start;
+      }
+    }
+    return { ...data, asOf, starts };
   }
 
   function element(tag, className, text = "") {
@@ -125,11 +134,16 @@
       }
       controls.hidden = false;
       results.hidden = false;
-      buttons.forEach((button) => button.addEventListener("click", () => {
-        if (period === button.dataset.period) return;
-        period = button.dataset.period;
-        render(snapshot);
-      }));
+      buttons.forEach((button) => {
+        const key = button.dataset.period;
+        button.hidden = !snapshot.starts[key];
+        if (button.hidden) return;
+        button.addEventListener("click", () => {
+          if (period === key) return;
+          period = key;
+          render(snapshot);
+        });
+      });
       expand.addEventListener("click", () => {
         expanded = !expanded;
         render(snapshot);

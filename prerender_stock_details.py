@@ -194,7 +194,7 @@ def render_html(
     company_count: int,
 ) -> str:
     soup = BeautifulSoup(template_html, "html.parser")
-    soup.title.string = f"{symbol} financial analysis"
+    soup.title.string = f"{symbol} Financial Analysis | BayesDemon"
     soup.find(id="stock-symbol-header").string = symbol
     soup.body["data-stock-symbol"] = symbol
     soup.body["data-prerendered"] = "1"

@@ -17,6 +17,11 @@ async function check(browser) {
   });
   page.setDefaultTimeout(7500);
   const errors = [];
+  const requests = [];
+  page.on("request", request => {
+    const url = new URL(request.url());
+    if (url.origin === new URL(root).origin) requests.push(url.pathname);
+  });
   page.on("pageerror", (e) => errors.push(e.message));
   const overrides = new Map();
   await page.route("**/*", (route) => {
@@ -34,7 +39,7 @@ async function check(browser) {
     // Force a new document even after returning to the same fragment.
     await page.goto("about:blank");
     await page.goto(root + "index.html#rankings");
-    await page.waitForSelector("#rank-table tbody a");
+    await page.waitForSelector("#rank-table tbody a:visible");
   };
   const links = (selector) => page.locator(selector).evaluateAll((items) => items.map(a => a.href));
   const report = async (href, symbol) => {
@@ -50,23 +55,78 @@ async function check(browser) {
   assert.equal(await page.textContent("#rankings-updated-at"), expected);
   assert.equal(await page.locator("#rank-table th").count(), 4);
   const ranked = await links("#rank-table tbody a");
+  assert.equal(requests.includes("/rank_companies/current_holdings.json"), false);
+  await page.goto(root + "index.html#current-portfolio");
+  await page.waitForSelector("#current-holdings-table tbody a");
   const model = await links("#current-holdings-table tbody a");
+  await page.goBack();
+  await page.waitForSelector("#rank-table tbody a");
   assert.equal(ranked.length, rows.length);
   assert.equal(model.length, targets.length);
-  assert.equal((await links("#snapshot-top-link"))[0], ranked[0]);
+  assert.equal(requests.filter(path => path === "/sitemap.xml").length, 1);
+  const visibleSymbols = () => page.locator("#rank-table tbody tr:visible a").allTextContents();
+  const headers = page.locator("#rank-table th button");
+  for (let column = 0; column < 4; column++) {
+    for (const direction of ["ascending", "descending"]) {
+      await headers.nth(column).press("Enter");
+      assert.equal(await page.locator("#rank-table th").nth(column).getAttribute("aria-sort"), direction);
+      for (const limit of [10, 25, 50]) {
+        await page.click(`[data-preset="top${limit}"]`);
+        const expected = rows.filter(row => row.Elo_Rank > 0 && row.Elo_Rank <= limit);
+        assert.deepEqual((await visibleSymbols()).sort(), expected.map(row => row.symbol).sort());
+      }
+    }
+  }
+  await page.click('[data-preset="reset"]');
+  assert.deepEqual(await visibleSymbols(), rows.map(row => row.symbol));
+  assert.equal(await page.locator("#rank-table th[data-sort]").count(), 0);
+
+  // An older session could have saved the bottom ten under the top-ten preset.
+  await page.evaluate(() => {
+    sessionStorage.setItem("bayesdemon:rankings:/index.html", JSON.stringify({
+      query: "", preset: "top10", visibleSymbols: ["OLD:US"], sortColumn: 1, sortDirection: "desc",
+    }));
+  });
+  await home();
+  assert.deepEqual(await visibleSymbols(), rows.slice(0, 10).reverse().map(row => row.symbol));
+  await page.click('[data-preset="reset"]');
+  const partial = rows.find(row => row.symbol.split(":")[0].length >= 3).symbol.split(":")[0].slice(1);
+  await page.fill("#rank-filter", partial.toLowerCase());
+  const matches = rows.filter(row => row.symbol.split(":")[0].includes(partial));
+  assert.deepEqual(await visibleSymbols(), matches.map(row => row.symbol));
+  assert.equal(await page.locator("#ticker-results a").count(), Math.min(5, matches.length));
+  await page.keyboard.press("Escape");
+  await page.click('[data-preset="reset"]');
+  assert.equal(await page.inputValue("#rank-filter"), "");
+  assert.deepEqual(await visibleSymbols(), rows.map(row => row.symbol));
   for (const [i, href] of ranked.entries()) await report(href, rows[i].symbol);
   for (const [i, href] of model.entries()) await report(href, targets[i].symbol);
   console.log("Matched ranked and model links:", ranked.length, model.length, expected);
 
   await page.setViewportSize({ width: 390, height: 844 });
+  requests.length = 0;
   await page.goto(root + "index.html#overview");
   await page.waitForSelector("#macro-brief");
   assert.equal(await page.locator('#overview a[href*="backtest"], #overview input, #overview a[href*="stocks/"]').count(), 0);
   assert.deepEqual(await page.locator("#overview article h2").allTextContents(),
     ["Macro conditions", "S&P 500 tracker", "Portfolio risk"]);
   await page.waitForFunction(() => document.getElementById("brief-depth").textContent.length > 0);
+  assert.deepEqual(requests.filter(path => path.endsWith(".png")),
+    ["/images/portfolio_performance/Portfolio_time_under_water_analysis.png"]);
+  const localBytes = [...new Set(requests)].reduce((bytes, name) =>
+    bytes + (fs.existsSync(file(name)) ? fs.statSync(file(name)).size : 0), 0);
+  assert.ok(localBytes < 1_000_000, `Overview requested ${localBytes} bytes of local files`);
+  for (const hidden of [ranking, "rank_companies/current_holdings.json", "data/momentum.json", "data/valuation-map.json"]) {
+    assert.ok(!requests.includes("/" + hidden), hidden);
+  }
+  assert.ok(await page.locator(".brief-action").evaluateAll(links =>
+    links.length === 3 && links.every(link => link.getBoundingClientRect().bottom <= innerHeight)
+  ), "All three overview routes should be visible at 390 × 844");
   await page.click("#risk-brief a");
   await page.waitForSelector(".underwater-statistics");
+  assert.equal(await page.locator("#gallery-portfolio .chart-shortcuts button").count(), 2);
+  assert.equal(await page.locator(".chart-preview-enlarge, .next-action").count(), 0);
+  assert.equal(await page.textContent(".index-score-label"), "Drawdown score");
   await page.goBack();
   await page.waitForSelector("#overview");
   assert.equal(await page.locator("main > [id]:visible").count(), 1);
@@ -102,7 +162,7 @@ async function check(browser) {
   await page.waitForSelector("#overview");
   await home();
   await page.click('[data-preset="top10"]');
-  await page.click("#snapshot-top-link");
+  await page.locator("#rank-table tbody a:visible").first().click();
   await page.waitForSelector("[data-result]");
   assert.equal(await page.textContent("#stock-symbol-header"), rows[0].symbol);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -110,6 +170,24 @@ async function check(browser) {
   await page.waitForSelector("#rank-table tbody a");
   assert.equal(await page.locator("#rank-table tbody tr:visible").count(), 10);
   await page.click('[data-preset="reset"]');
+
+  // Cold mobile visits should reach evidence without scrolling past introductory material.
+  for (const [path, selector] of [
+    ["index.html#rankings", "#rank-table tbody tr:nth-child(3)"],
+    ["index.html#current-portfolio", "#current-holdings-table tbody tr"],
+    ["company_verdict_overview.html", "#verdict-table-data tbody tr"],
+    ["spinoffs.html", ".sp-event h3"],
+    ["venture-capital.html", "#vc-company-table tbody tr"],
+  ]) {
+    await page.goto("about:blank");
+    await page.goto(root + path);
+    const result = page.locator(selector).first();
+    await result.waitFor();
+    assert.ok(await result.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return box.top >= 0 && box.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth;
+    }), path + " should show results on the first phone screen");
+  }
 
   // No sitemap should still give a working dashboard link.
   overrides.set("sitemap.xml", { status: 404 });
@@ -171,6 +249,7 @@ async function check(browser) {
   };
   await openMomentum();
   assert.equal(await page.locator("#momentum iframe, #momentum-data").count(), 0);
+  assert.ok(await page.locator("#chart-stock_momentum_dashboard .chart-reader-toolbar button").last().isVisible());
   const tickerView = page.locator(".mom-views button").last();
   if (momentum.tracked) {
     for (const row of momentum.tracked) assert.deepEqual(Object.keys(row).sort(), ["gaps", "ticker"]);
@@ -194,6 +273,29 @@ async function check(browser) {
   await openMomentum();
   assert.equal(await tickerView.count(), 0);
   assert.equal(await page.locator("#momentum tbody tr").count(), 4);
+
+  // Each Macro chart needs a direct snapshot action or a preview, never both.
+  await page.goto(root + "macro.html");
+  await page.waitForSelector("#macro-gallery .chart-preview-open");
+  const gallery = page.locator("#macro-gallery");
+  const files = await gallery.locator(".image-card img").evaluateAll(images =>
+    images.map(img => img.src.split("/").pop()));
+  const linked = await page.locator(".macro-chart").evaluateAll(buttons =>
+    buttons.map(button => button.dataset.chartFile));
+  const previews = () => gallery.locator(".chart-preview img").evaluateAll(images =>
+    images.map(img => img.src.split("/").pop()));
+  assert.deepEqual(await previews(), files.filter(file => !linked.includes(file)));
+  assert.ok(await gallery.locator(".chart-preview").evaluateAll(cards =>
+    cards.every(card => card.querySelectorAll("button").length === 1)));
+  await page.click('.chip[data-tag="rates"]');
+  await gallery.locator(".chart-shortcuts button").first().click();
+  await gallery.locator(".image-card:visible").waitFor();
+  await page.click('.chip[data-tag="all"]');
+  await gallery.locator(".chart-preview-open").first().waitFor();
+  overrides.set("data/macro_summary.json", { status: 503 });
+  await page.reload();
+  await page.waitForSelector("#macro-gallery .chart-preview-open");
+  assert.deepEqual(await previews(), files);
   assert.deepEqual(errors, []);
   console.log("Passed mobile return, XLSX, verified redirects, false successes and date failure cases.");
 }

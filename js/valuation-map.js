@@ -222,7 +222,7 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", async () => {
+  async function load() {
     const card = document.getElementById(cardId);
     if (!card?.querySelector(".chart-reader-frame")) return;
     try {
@@ -242,5 +242,9 @@
       card.querySelector(".valuation-explorer")?.remove();
       console.warn("Interactive valuation map unavailable; using original chart.", error);
     }
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.onFirstSectionOpen) window.onFirstSectionOpen("portfolio", load);
+    else load();
   });
 })();

@@ -60,7 +60,7 @@
     ];
   }
 
-  const dimensions = {"sp500_real_price_bubble_indicator":[4764,3580],"cumulative_return_BT_strategy_offset_8":[1280,960],"CSSPX_Mi_price_moving_averages":[4771,2985],"cumulative_return_BT_strategy_offset_1":[1280,960],"cumulative_return_BT_strategy_offset_2":[1280,960],"cumulative_return_BT_strategy_offset_3":[1280,960],"cumulative_return_BT_strategy_offset_7":[1280,960],"cumulative_return_BT_strategy_offset_6":[1280,960],"cumulative_return_BT_strategy_offset_4":[1280,960],"cumulative_return_BT_strategy_offset_5":[1280,960],"CSSPX_Mi_CAGR":[1200,1000],"composite_indicator_analysis":[4771,3575],"distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2024_vs_invquant_dd":[4771,3575],"distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd":[4772,3575],"stock_momentum_dashboard":[1200,600],"distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2021_vs_invquant_dd":[4772,3575],"portfolio_company_valuation_map_yahoo_ttm":[3260,2000],"performance_oversold_strategy":[1200,1000],"bubble_chart_CAGR_for_Year_2021_invquant_dd":[4769,3575],"portfolio_company_roic_roe_wacc_dashboard":[3440,2958],"bubble_chart_CAGR_for_Year_2024_invquant_dd":[4769,3575],"distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2023_vs_invquant_dd":[4771,3575],"return_required_for_all_time_high":[1280,960],"Portfolio_time_under_water_analysis":[1280,960],"inverse_quantile_dd":[1280,960],"relative_pe_analysis":[8981,2233],"compounding_effect_analysis":[4772,3544],"distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2020_vs_invquant_dd":[4772,3577],"potential_buying_signals":[1280,960],"bubble_chart_Average_CAGR_invquant_dd":[4769,3575],"implied_eps_growth_comparison":[3008,9646],"top_stocks_superinvestors_count":[1057,805],"top_stocks_superinvestors_weighted_top_position":[1056,805],"top_stocks_superinvestors_weighted_portfolio_value":[1058,805],"10Y_3M_treasury_spread_quantiles":[4769,3575],"ism_manufacturing_actual":[1800,1200],"asset_classes_levels":[4769,3575],"gold_vol_quantiles":[4769,3575],"real_estate_cycle":[4769,3575],"short_term_debt_cycle":[4769,3575],"vix_quantiles":[4766,3575],"asset_classes_returns":[4766,3575],"macro_environment_analysis":[4769,3552],"oil_price_quantiles":[4769,3575],"housing_price_index_and_debt_service":[4769,3552],"unemployment_rate_US_quantiles":[4766,3575],"usd_purchasing_power_depreciation":[4765,3579],"copper_gold_ratio_quantiles":[4769,3575],"M1_change_quantiles":[4769,3575],"coal_price_history":[1200,600],"macro_inflation_m1_treasuries":[4766,3575],"high_yield_quantiles":[4769,3575],"equity_risk_premium_quantiles":[4769,3575],"aggregate_ranking_power_law_multi_scale":[1492,901],"heatmap_mean_return":[1342,1048],"box_by_offset":[1491,876],"current_vs_next_scatter":[1492,899],"offset1_ytd_bars":[1788,935],"return_histogram":[1491,899]};
+  const dimensions = {"CSSPX_Mi_CAGR":[1200,1000],"CSSPX_Mi_price_moving_averages":[2386,1493],"cumulative_return_BT_strategy_offset_1":[1280,960],"cumulative_return_BT_strategy_offset_2":[1280,960],"cumulative_return_BT_strategy_offset_3":[1280,960],"cumulative_return_BT_strategy_offset_4":[1280,960],"cumulative_return_BT_strategy_offset_5":[1280,960],"cumulative_return_BT_strategy_offset_6":[1280,960],"cumulative_return_BT_strategy_offset_7":[1280,960],"cumulative_return_BT_strategy_offset_8":[1280,960],"10Y_3M_treasury_spread_quantiles":[2384,1790],"M1_change_quantiles":[2384,1790],"bank_prime_loan_rate":[1920,960],"coal_price_history":[1200,600],"cobalt_price_history":[1200,600],"copper_gold_ratio_quantiles":[2383,1790],"equity_risk_premium_quantiles":[2384,1790],"gold_vol_quantiles":[2384,1790],"high_yield_quantiles":[2384,1790],"housing_price_index_and_debt_service":[2384,1776],"ism_manufacturing_actual":[1800,1200],"lithium_price_history":[1200,600],"macro_inflation_m1_treasuries":[2384,1790],"mises_stationarity_index_quantiles":[2880,1800],"nyse_advance_decline_volume_ratio":[2080,1120],"oil_price_quantiles":[2384,1790],"real_estate_cycle":[2384,1790],"short_term_debt_cycle":[2383,1790],"unemployment_rate_US_quantiles":[2383,1790],"usd_purchasing_power_depreciation":[2384,1790],"vix_quantiles":[2384,1790],"Portfolio_time_under_water_analysis":[1280,960],"bubble_chart_Average_CAGR_invquant_dd":[2386,1790],"bubble_chart_CAGR_for_Year_2021_invquant_dd":[2386,1790],"bubble_chart_CAGR_for_Year_2024_invquant_dd":[2386,1790],"composite_indicator_analysis":[2387,1790],"compounding_effect_analysis":[2386,1772],"distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd":[2387,1790],"distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2020_vs_invquant_dd":[2386,1788],"distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2023_vs_invquant_dd":[2386,1788],"implied_eps_growth_comparison":[3008,10396],"inverse_quantile_dd":[1280,960],"performance_oversold_strategy":[1200,1000],"portfolio_company_roic_roe_wacc_dashboard":[3440,3044],"portfolio_company_valuation_map_yahoo_ttm":[3260,2000],"potential_buying_signals":[1280,960],"relative_pe_analysis":[9230,2294],"return_required_for_all_time_high":[1280,960],"stock_momentum_dashboard":[1200,600],"aggregate_ranking_power_law_multi_scale":[1492,901],"box_by_offset":[1491,873],"current_vs_next_scatter":[1492,896],"heatmap_mean_return":[1343,1045],"offset1_ytd_bars":[1788,930],"return_histogram":[1491,896],"sp500_real_price_bubble_indicator":[2384,1788],"top_stocks_superinvestors_count":[1057,804],"top_stocks_superinvestors_weighted_portfolio_value":[1056,804],"top_stocks_superinvestors_weighted_top_position":[1057,804]};
 
   const galleries = "#gallery-portfolio, #gallery-indext-stat, #gallery-strategy-return, #macro-gallery, #si-metrics, #pl-historical, #pl-ytd, #pl-multi-timeframe";
   let sequence = 0;
@@ -102,7 +102,7 @@
         img.height = size[1];
         card.style.setProperty("--chart-reading-width", `${Math.min(1600, Math.max(960, Math.round(size[0] * 0.5)))}px`);
       }
-      img.loading = index === 0 ? "eager" : "lazy";
+      img.loading = "lazy";
       const frame = document.createElement("div");
       frame.className = "chart-reader-frame";
       frame.classList.toggle("is-fitted", window.matchMedia("(min-width: 769px)").matches);
@@ -156,11 +156,11 @@
     modebar.className = "chart-reader-modebar";
     const back = document.createElement("button");
     back.type = "button";
-    back.textContent = "← Back to overview";
-    const overviewNote = document.createElement("p");
-    overviewNote.textContent = `${items.length} charts · Scan the overview, then choose a chart to read in detail.`;
-    modebar.append(overviewNote, back);
-    root.prepend(modebar, overview);
+    back.textContent = "← Back to charts";
+    modebar.append(back);
+    const shortcuts = document.createElement("div");
+    shortcuts.className = "chart-shortcuts";
+    root.prepend(modebar, shortcuts, overview);
     let overviewMode = items.length > 1;
     let returnPosition = null;
     let previewOpener = null;
@@ -174,10 +174,9 @@
     const activate = (index, updateURL = false) => {
       activeIndex = index;
       overview.hidden = !overviewMode;
+      shortcuts.hidden = !overviewMode;
       controls.hidden = overviewMode;
-      overviewNote.hidden = !overviewMode;
-      back.hidden = overviewMode || items.length === 1;
-      modebar.hidden = items.length === 1;
+      modebar.hidden = overviewMode || items.length === 1;
       items.forEach((item, i) => {
         item.card.hidden = overviewMode || i !== index;
         if (tabs[i]) {
@@ -187,30 +186,17 @@
       });
       if (select) select.value = String(index);
       counter.textContent = `Chart ${index + 1} of ${items.length}`;
-      items[index].img.loading = "eager";
+      if (!overviewMode) items[index].img.loading = "eager";
       items[index].refreshHint();
       if (updateURL) history.replaceState(null, "", `#${items[index].card.id}`);
     };
     items.forEach((item, index) => {
-      const preview = document.createElement("article");
-      preview.className = "chart-preview";
+      // Keep every chart in the reader and its selector, even without a thumbnail.
+      if (items.length === 1 || item.card.dataset.preview === "none") return;
       const open = document.createElement("button");
       open.type = "button";
-      open.className = "chart-preview-open";
-      open.setAttribute("aria-label", `Read chart: ${item.title}`);
-      const title = document.createElement("span");
-      title.className = "chart-preview-title";
-      title.textContent = item.title;
-      const thumbnail = item.img.cloneNode(false);
-      thumbnail.removeAttribute("id");
-      thumbnail.removeAttribute("tabindex");
-      thumbnail.removeAttribute("fetchpriority");
-      thumbnail.loading = "lazy";
-      thumbnail.alt = "";
-      const prompt = document.createElement("span");
-      prompt.className = "chart-preview-prompt";
-      prompt.textContent = "Read chart →";
-      open.append(title, thumbnail, prompt);
+      item.opener = open;
+      open.setAttribute("aria-label", `Open chart: ${item.title}`);
       open.addEventListener("click", () => {
         returnPosition = window.scrollY;
         previewOpener = open;
@@ -219,30 +205,42 @@
         back.focus({ preventScroll: true });
         root.scrollIntoView({ behavior: "instant", block: "start" });
       });
-      const enlarge = document.createElement("button");
-      enlarge.type = "button";
-      enlarge.className = "chart-preview-enlarge";
-      enlarge.textContent = "Enlarge ↗";
-      enlarge.setAttribute("aria-label", `Enlarge chart: ${item.title}`);
-      enlarge.addEventListener("click", () => {
-        // Existing lightboxes open the original image, even while its reader is hidden.
-        item.img.click();
-        document.dispatchEvent(new CustomEvent("chart-reader-opener", { detail: enlarge }));
-      });
+      if (item.card.dataset.preview === "link") {
+        open.textContent = `${item.title} →`;
+        shortcuts.append(open);
+        return;
+      }
+      const preview = document.createElement("article");
+      preview.className = "chart-preview";
+      open.className = "chart-preview-open";
+      const title = document.createElement("span");
+      title.className = "chart-preview-title";
+      title.textContent = item.title;
+      // Cloning a populated image can start its request before lazy loading applies.
+      const thumbnail = document.createElement("img");
+      thumbnail.loading = "lazy";
+      thumbnail.decoding = "async";
+      thumbnail.alt = "";
+      thumbnail.src = item.img.src;
+      const prompt = document.createElement("span");
+      prompt.className = "chart-preview-prompt";
+      prompt.textContent = "Open chart →";
+      open.append(title, thumbnail, prompt);
       item.img.addEventListener("load", () => {
         if (thumbnail.src !== item.img.src) thumbnail.src = item.img.src;
       });
-      preview.append(open, enlarge);
+      preview.append(open);
       overview.append(preview);
     });
     back.addEventListener("click", () => {
       overviewMode = true;
       activate(activeIndex);
       history.replaceState(null, "", `#${root.id}`);
-      const target = previewOpener || overview.querySelectorAll(".chart-preview-open")[activeIndex];
+      const target = previewOpener || items[activeIndex].opener || overview.querySelector("button");
       target?.focus({ preventScroll: true });
       if (returnPosition !== null) window.scrollTo({ top: returnPosition, behavior: "instant" });
       else target?.scrollIntoView({ block: "center", behavior: "instant" });
+      returnPosition = previewOpener = null;
     });
     if (useTabs) {
       const tablist = document.createElement("div");
@@ -299,9 +297,10 @@
     const restoreHash = () => {
       const index = items.findIndex((item) => `#${item.card.id}` === location.hash);
       if (index >= 0) {
+        returnPosition = previewOpener = null;
         overviewMode = false;
         activate(index);
-        requestAnimationFrame(() => items[index].card.scrollIntoView({ behavior: "instant", block: "start" }));
+        requestAnimationFrame(() => root.scrollIntoView({ behavior: "instant", block: "start" }));
       } else if (location.hash === `#${root.id}` || location.hash === `#${root.closest("section")?.id}`) {
         overviewMode = items.length > 1;
         activate(activeIndex);
@@ -348,5 +347,4 @@
     });
   });
   window.addEventListener("hashchange", () => readers.forEach((restore) => restore()));
-  window.addEventListener("chart-layout-ready", () => readers.forEach((restore) => restore()));
 })();

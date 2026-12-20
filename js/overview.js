@@ -5,10 +5,18 @@
   const titles = new Map(sections.map(section => [
     section, section === overview ? "Overview" : section.querySelector("h2").textContent,
   ]));
+  // Each report can initialize on its first visit, including a direct bookmark.
+  window.onFirstSectionOpen = (id, initialize) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    if (section.hidden) section.addEventListener("sectionopen", initialize, { once: true });
+    else initialize();
+  };
   function showSection(event) {
     const target = document.getElementById(location.hash.slice(1));
     const selected = target?.closest("main > [id]") || overview;
     for (const section of sections) section.hidden = section !== selected;
+    selected.dispatchEvent(new Event("sectionopen"));
     document.title = titles.get(selected) + " | BayesDemon";
     if (event) {
       const heading = selected.querySelector("h1, h2");
@@ -66,11 +74,11 @@
   }
   loadMacro();
 
-  document.addEventListener("rankings-ready", ({ detail: entries }) => {
+  document.addEventListener("rankings-ready", ({ detail: findMatches }) => {
     const form = document.getElementById("company-search");
     const input = form.querySelector("input");
     const results = document.getElementById("ticker-results");
-    if (!entries?.length) {
+    if (!findMatches) {
       input.placeholder = "Ticker search unavailable";
       return;
     }
@@ -84,25 +92,26 @@
     }
     input.disabled = form.querySelector("button").disabled = false;
     const dismiss = () => { results.hidden = true; };
+    const isExact = ({ symbol }, term) => symbol === term || symbol.split(":")[0] === term;
     function suggest() {
       const term = input.value.trim().toUpperCase();
       if (!term) return dismiss();
-      const matches = entries.filter(entry => entry.symbol.startsWith(term));
-      matches.sort((a, b) => Number(b.symbol.split(":")[0] === term) - Number(a.symbol.split(":")[0] === term));
+      const matches = findMatches(term);
+      matches.sort((a, b) => Number(isExact(b, term)) - Number(isExact(a, term)));
       results.replaceChildren(...matches.slice(0, 5).map(row));
       if (!matches.length) results.textContent = "No ranked ticker matches this search.";
       results.hidden = false;
+      return matches;
     }
     input.addEventListener("input", suggest);
     input.addEventListener("focus", suggest);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!input.value.trim()) return input.focus();
-      suggest();
+      const matches = suggest();
       const first = results.querySelector("a");
       const term = input.value.trim().toUpperCase();
-      if (results.childElementCount === 1 || entries.some(({ symbol }) =>
-        symbol === term || symbol.split(":")[0] === term)) first?.click();
+      if (matches.length === 1 || (first && isExact(matches[0], term))) first.click();
       else first?.focus();
     });
     form.addEventListener("keydown", (event) => {

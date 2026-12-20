@@ -18,21 +18,24 @@
     b.addEventListener("click", action);
     return b;
   }
-  // Optional release-specific research rows. Recompute every comparison
-  // from signed gaps and fall back to the overview on inconsistent coverage.
+  // Allowlisted tracked research rows. Recompute every comparison from
+  // signed gaps and fall back to the overview on inconsistent coverage.
   function trackedRows({tracked, latest, older, groups}, total) {
-    if (!Array.isArray(tracked) || tracked.length !== total || older) return null;
+    if (!Array.isArray(tracked) || tracked.length !== total) return null;
     const seen = new Set();
     const rows = [];
+    let olderCount = 0;
     for (const item of tracked) {
-      const {ticker, gaps} = item || {};
+      const {ticker, gaps, day = latest} = item || {};
       if (typeof ticker !== "string" || !/^[a-z0-9.^=-]{1,20}$/i.test(ticker) ||
           seen.has(ticker) || !Array.isArray(gaps) || gaps.length !== 3 ||
-          !gaps.every(Number.isFinite)) return null;
+          !gaps.every(Number.isFinite) || !validDay(day) || day > latest) return null;
+      if (day < latest) olderCount++;
       seen.add(ticker);
       const signals = gaps.map(Math.sign);
-      rows.push({name:ticker, day:latest, gaps, signals, score:signals.filter(n => n > 0).length});
+      rows.push({name:ticker, day, gaps, signals, score:signals.filter(n => n > 0).length});
     }
+    if (olderCount !== older) return null;
     for (const group of groups) {
       const members = rows.filter(r => r.score === group.score);
       if (members.length !== group.count || group.above.some((n, i) =>
@@ -263,5 +266,6 @@
     }
     attachPrivatePreview();
   }
-  load();
+  if (window.onFirstSectionOpen && !offlineData) window.onFirstSectionOpen("portfolio", load);
+  else load();
 })();

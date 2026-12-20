@@ -3,15 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Superinvestor Portfolio</title>
-    <link rel="stylesheet" href="styles.css?v=20260906d" />
-    <!-- Add this to the <head> section of your HTML files -->
+    <title>Superinvestor Holdings | BayesDemon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
+    <link rel="stylesheet" href="styles.css?v=abbc7a5c" />
   </head>
   <!-- Reuse macro-page styles for controls/chips -->
   <body class="macro-page superinvestors-page">
@@ -20,19 +16,40 @@
         <div class="brand"><a href="index.html">BayesDemon</a></div>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
         <ul id="primary-nav" class="nav-links">
-          <li><a href="index.html#current-portfolio">Portfolio</a></li>
-          <li><a href="index.html#rankings">Rankings</a></li>
-          <li><a href="macro.html">Macro</a></li>
-          <li><a href="backtest.html">Backtest</a></li>
+          <li><a href="index.html#overview">Overview</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+            <ul id="stocks-nav" class="dropdown">
+              <li><a href="index.html#rankings">Stock rankings</a></li>
+              <li><a href="company_verdict_overview.html">Company verdicts</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+            <ul id="markets-nav" class="dropdown">
+              <li><a href="index.html#stats">Index statistics</a></li>
+              <li><a href="index.html#market-movers">Market movers</a></li>
+              <li><a href="sector-monitor.html">Sector monitor</a></li>
+              <li><a href="macro.html">Macro dashboard</a></li>
+              <li><a href="index.html#portfolio">Portfolio risk signals</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+            <ul id="strategy-nav" class="dropdown">
+              <li><a href="index.html#current-portfolio">Model portfolio targets</a></li>
+              <li><a href="backtest.html">Strategy backtest</a></li>
+              <li><a href="power_law.html">Power law</a></li>
+            </ul>
+          </li>
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
             <ul id="research-nav" class="dropdown">
-              <li><a href="company_verdict_overview.html">Company Verdicts</a></li>
+              <li><a href="spinoffs.html">Spinoffs</a></li>
               <li><a href="superinvestors.html">Superinvestors</a></li>
-              <li><a href="venture-capital.html">Venture Capital</a></li>
-              <li><a href="power_law.html">Power Law</a></li>
-              <li><a href="index.html#portfolio">Portfolio Risk Signals</a></li>
-              <li><a href="index.html#stats">Index Statistics</a></li>
+              <li><a href="venture-capital.html">Venture capital</a></li>
+              <li><a href="index.html#compounding-insight">Compounding</a></li>
+              <li><a href="index.html#break-even">Break-even calculator</a></li>
               <li><a href="index.html#links">Resources</a></li>
             </ul>
           </li>
@@ -41,38 +58,18 @@
     </header>
 
     <main>
-      <section class="hero">
-        <h2>Superinvestor Portfolio</h2>
-        <p class="hero-description">
-          Explore top holdings of notable investors
-        </p>
+      <section class="hero hero-compact">
+        <h1>Superinvestor holdings</h1>
       </section>
 
       <section class="content-section">
-        <div class="macro-controls">
-          <div class="macro-info">
-            <strong>Folder:</strong> images/superinvestors
-          </div>
-        </div>
-
-        <!-- Optional snapshot metrics -->
-        <div class="financial-section">
-          <h2>Investor Snapshot</h2>
-          <div
-            class="metrics-container"
-            id="si-metrics"
-            data-folder="images/superinvestors"
-          >
-            <!-- Populated by JS -->
-            <div class="loading">Loading images...</div>
-          </div>
+        <div class="metrics-container" id="si-metrics" data-folder="images/superinvestors">
+          <div class="loading">Loading charts...</div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <p>&copy; 2025 Financial Analysis Portfolio. All rights reserved.</p>
-    </footer>
+    <footer><p>BayesDemon · Independent investment research</p></footer>
 
     <!-- Lightbox -->
     <div id="lightbox" class="lightbox-backdrop" aria-hidden="true">
@@ -81,8 +78,8 @@
       <div id="lightbox-caption" class="lightbox-caption"></div>
     </div>
 
-    <script src="js/chart-reader.js?v=20260906c" defer></script>
-    <script src="js/nav.js?v=20260906c" defer></script>
-    <script src="js/superinvestor.js?v=20260906c" defer></script>
+    <script src="js/chart-reader.js?v=d699bc09" defer></script>
+    <script src="js/nav.js?v=31bcd235" defer></script>
+    <script src="js/superinvestor.js?v=7f63ef8b" defer></script>
   </body>
 </html>

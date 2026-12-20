@@ -3,15 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Company Verdict Overview | 2026-11-29</title>
-    <link rel="stylesheet" href="styles.css?v=20260906a" />
+    <title>Company Verdicts · 2026-11-29 | BayesDemon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
+    <link rel="stylesheet" href="styles.css?v=abbc7a5c" />
     <style>
+      #verdict-table { margin-top: 2rem; }
+      #verdict-table h1 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin: 0; }
+      .verdict-date { margin: .4rem 0 1.3rem; font-size: .9rem; }
+      .verdict-date a { display: inline-block; white-space: nowrap; }
+      #verdict-filter { min-height: 44px; width: min(100%, 28rem); }
+      .verdict-tools { justify-content: flex-start; }
+      #verdict-table-data th { text-align: left; }
+      .verdict-tool-row .preset-btn { min-height: 40px; }
+      #verdict-table-data summary { color: var(--text-accent); cursor: pointer; }
+      #verdict-table-data time { display: block; font-size: .8rem; overflow-wrap: anywhere; white-space: normal; }
+      @media (max-width: 600px) {
+        #verdict-table .verdict-tool-row { gap: .3rem; }
+        #verdict-table .preset-btn { padding: .3rem .55rem; font-size: .78rem; }
+        #verdict-table-data :is(th, td) {
+          padding: .75rem .35rem;
+          letter-spacing: 0;
+          text-transform: none;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+        #verdict-table-data th { font-size: .8rem; }
+        #verdict-table-data .verdict-chip { min-width: 0; padding: .28rem .45rem; white-space: nowrap; }
+        #verdict-table-data details { max-width: 7rem; }
+      }
+
       .verdict-summary-grid {
         display: grid;
         gap: 1.5rem;
@@ -176,19 +198,40 @@
         <div class="brand"><a href="index.html">BayesDemon</a></div>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
         <ul id="primary-nav" class="nav-links">
-          <li><a href="index.html#current-portfolio">Portfolio</a></li>
-          <li><a href="index.html#rankings">Rankings</a></li>
-          <li><a href="macro.html">Macro</a></li>
-          <li><a href="backtest.html">Backtest</a></li>
+          <li><a href="index.html#overview">Overview</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+            <ul id="stocks-nav" class="dropdown">
+              <li><a href="index.html#rankings">Stock rankings</a></li>
+              <li><a href="company_verdict_overview.html">Company verdicts</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+            <ul id="markets-nav" class="dropdown">
+              <li><a href="index.html#stats">Index statistics</a></li>
+              <li><a href="index.html#market-movers">Market movers</a></li>
+              <li><a href="sector-monitor.html">Sector monitor</a></li>
+              <li><a href="macro.html">Macro dashboard</a></li>
+              <li><a href="index.html#portfolio">Portfolio risk signals</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+            <ul id="strategy-nav" class="dropdown">
+              <li><a href="index.html#current-portfolio">Model portfolio targets</a></li>
+              <li><a href="backtest.html">Strategy backtest</a></li>
+              <li><a href="power_law.html">Power law</a></li>
+            </ul>
+          </li>
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
             <ul id="research-nav" class="dropdown">
-              <li><a href="company_verdict_overview.html">Company Verdicts</a></li>
+              <li><a href="spinoffs.html">Spinoffs</a></li>
               <li><a href="superinvestors.html">Superinvestors</a></li>
-              <li><a href="venture-capital.html">Venture Capital</a></li>
-              <li><a href="power_law.html">Power Law</a></li>
-              <li><a href="index.html#portfolio">Portfolio Risk Signals</a></li>
-              <li><a href="index.html#stats">Index Statistics</a></li>
+              <li><a href="venture-capital.html">Venture capital</a></li>
+              <li><a href="index.html#compounding-insight">Compounding</a></li>
+              <li><a href="index.html#break-even">Break-even calculator</a></li>
               <li><a href="index.html#links">Resources</a></li>
             </ul>
           </li>
@@ -197,17 +240,44 @@
     </header>
 
     <main>
-      <section class="hero">
-        <h2>Company Verdict Overview</h2>
-        <p class="hero-description">
-          Date-based sentiment dashboard from your stored fundamental analyses.
-          Use it to spot conviction concentration before drilling into details.
+      <section id="verdict-table" class="content-section">
+        <h1>Company verdicts</h1>
+        <p class="verdict-date">
+          Latest through 2026-11-29 ·
+          <a href="#verdict-summary">View distribution ↓</a>
         </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#verdict-table">Explore Verdicts</a>
-          <a class="btn btn-secondary" href="index.html#rankings"
-            >Open Ranking Table</a
-          >
+        <div class="verdict-tool-row">
+          <button class="preset-btn verdict-toggle active" type="button" data-verdict="all">All</button>
+          <button class="preset-btn verdict-toggle" type="button" data-verdict="positive">Positive</button>
+          <button class="preset-btn verdict-toggle" type="button" data-verdict="neutral">Neutral</button>
+          <button class="preset-btn verdict-toggle" type="button" data-verdict="negative">Negative</button>
+          <button class="preset-btn verdict-toggle" type="button" data-verdict="unknown">Unknown</button>
+        </div>
+        <div class="table-tools verdict-tools">
+          <input
+            id="verdict-filter"
+            type="search"
+            placeholder="Search ticker, quarter, date or verdict"
+            aria-label="Filter company verdict table"
+          />
+        </div>
+        <div id="verdict-filter-count" class="verdict-filter-count" role="status" hidden>
+          Showing 47 of 47 companies
+        </div>
+        <div class="table-container">
+          <table id="verdict-table-data">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Quarter</th>
+                <th>Analyzed</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-verdict='negative' data-search='amkr q1 2026 2026-02-20t20:48:10.483957 20 feb 2026 negative'><td>AMKR</td><td>Q1 2026</td><td><details><summary>20 Feb 2026</summary><time datetime='2026-02-20T20:48:10.483957'>2026-02-20T20:48:10.483957</time></details></td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='hog q1 2026 2026-02-28t22:05:03.442023 28 feb 2026 negative'><td>HOG</td><td>Q1 2026</td><td><details><summary>28 Feb 2026</summary><time datetime='2026-02-28T22:05:03.442023'>2026-02-28T22:05:03.442023</time></details></td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='lin q1 2026 2026-02-15t11:26:10.920623 15 feb 2026 negative'><td>LIN</td><td>Q1 2026</td><td><details><summary>15 Feb 2026</summary><time datetime='2026-02-15T11:26:10.920623'>2026-02-15T11:26:10.920623</time></details></td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='lpx q1 2026 2026-02-18t20:15:06.804953 18 feb 2026 negative'><td>LPX</td><td>Q1 2026</td><td><details><summary>18 Feb 2026</summary><time datetime='2026-02-18T20:15:06.804953'>2026-02-18T20:15:06.804953</time></details></td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='mpwr q2 2026 2026-05-10t09:49:38.300011 10 may 2026 negative'><td>MPWR</td><td>Q2 2026</td><td><details><summary>10 May 2026</summary><time datetime='2026-05-10T09:49:38.300011'>2026-05-10T09:49:38.300011</time></details></td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='nvo q1 2026 2026-02-13t20:29:40.875852 13 feb 2026 negative'><td>NVO</td><td>Q1 2026</td><td><details><summary>13 Feb 2026</summary><time datetime='2026-02-13T20:29:40.875852'>2026-02-13T20:29:40.875852</time></details></td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='shop q4 2026 2026-10-04t09:49:29.843804 4 oct 2026 negative'><td>SHOP</td><td>Q4 2026</td><td><details><summary>4 Oct 2026</summary><time datetime='2026-10-04T09:49:29.843804'>2026-10-04T09:49:29.843804</time></details></td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='tsla q1 2026 2026-02-01t12:44:07.851651 1 feb 2026 negative'><td>TSLA</td><td>Q1 2026</td><td><details><summary>1 Feb 2026</summary><time datetime='2026-02-01T12:44:07.851651'>2026-02-01T12:44:07.851651</time></details></td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='neutral' data-search='aapl q2 2026 2026-05-17t10:52:33.927210 17 may 2026 neutral'><td>AAPL</td><td>Q2 2026</td><td><details><summary>17 May 2026</summary><time datetime='2026-05-17T10:52:33.927210'>2026-05-17T10:52:33.927210</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='abnb q1 2026 2026-02-22t08:44:35.216895 22 feb 2026 neutral'><td>ABNB</td><td>Q1 2026</td><td><details><summary>22 Feb 2026</summary><time datetime='2026-02-22T08:44:35.216895'>2026-02-22T08:44:35.216895</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='adp q2 2026 2026-05-31t19:43:06.266290 31 may 2026 neutral'><td>ADP</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T19:43:06.266290'>2026-05-31T19:43:06.266290</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='amr q2 2026 2026-05-16t20:57:18.920261 16 may 2026 neutral'><td>AMR</td><td>Q2 2026</td><td><details><summary>16 May 2026</summary><time datetime='2026-05-16T20:57:18.920261'>2026-05-16T20:57:18.920261</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='aos q1 2026 2026-02-19t19:07:52.872498 19 feb 2026 neutral'><td>AOS</td><td>Q1 2026</td><td><details><summary>19 Feb 2026</summary><time datetime='2026-02-19T19:07:52.872498'>2026-02-19T19:07:52.872498</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='app q3 2026 2026-08-30t08:29:15.431031 30 aug 2026 neutral'><td>APP</td><td>Q3 2026</td><td><details><summary>30 Aug 2026</summary><time datetime='2026-08-30T08:29:15.431031'>2026-08-30T08:29:15.431031</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='appf q2 2026 2026-04-25t15:27:32.210379 25 apr 2026 neutral'><td>APPF</td><td>Q2 2026</td><td><details><summary>25 Apr 2026</summary><time datetime='2026-04-25T15:27:32.210379'>2026-04-25T15:27:32.210379</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='ccsi q3 2026 2026-08-29t20:52:26.173757 29 aug 2026 neutral'><td>CCSI</td><td>Q3 2026</td><td><details><summary>29 Aug 2026</summary><time datetime='2026-08-29T20:52:26.173757'>2026-08-29T20:52:26.173757</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='crox q2 2026 2026-05-31t19:22:32.751386 31 may 2026 neutral'><td>CROX</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T19:22:32.751386'>2026-05-31T19:22:32.751386</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='fcx q1 2026 2026-01-31t17:48:11.128989 31 jan 2026 neutral'><td>FCX</td><td>Q1 2026</td><td><details><summary>31 Jan 2026</summary><time datetime='2026-01-31T17:48:11.128989'>2026-01-31T17:48:11.128989</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='ftnt q2 2026 2026-05-30t18:42:01.522251 30 may 2026 neutral'><td>FTNT</td><td>Q2 2026</td><td><details><summary>30 May 2026</summary><time datetime='2026-05-30T18:42:01.522251'>2026-05-30T18:42:01.522251</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='goog q2 2026 2026-05-09t10:45:43.687125 9 may 2026 neutral'><td>GOOG</td><td>Q2 2026</td><td><details><summary>9 May 2026</summary><time datetime='2026-05-09T10:45:43.687125'>2026-05-09T10:45:43.687125</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='googl q2 2026 2026-05-01t19:16:13.596709 1 may 2026 neutral'><td>GOOGL</td><td>Q2 2026</td><td><details><summary>1 May 2026</summary><time datetime='2026-05-01T19:16:13.596709'>2026-05-01T19:16:13.596709</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='gs q1 2026 2026-03-31t05:57:58.550439 31 mar 2026 neutral'><td>GS</td><td>Q1 2026</td><td><details><summary>31 Mar 2026</summary><time datetime='2026-03-31T05:57:58.550439'>2026-03-31T05:57:58.550439</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='hrb q3 2026 2026-09-28t20:39:05.295531 28 sep 2026 neutral'><td>HRB</td><td>Q3 2026</td><td><details><summary>28 Sep 2026</summary><time datetime='2026-09-28T20:39:05.295531'>2026-09-28T20:39:05.295531</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='klac q4 2026 2026-11-29t19:37:04.529594 29 nov 2026 neutral'><td>KLAC</td><td>Q4 2026</td><td><details><summary>29 Nov 2026</summary><time datetime='2026-11-29T19:37:04.529594'>2026-11-29T19:37:04.529594</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='knsl q3 2026 2026-08-29t21:08:49.910399 29 aug 2026 neutral'><td>KNSL</td><td>Q3 2026</td><td><details><summary>29 Aug 2026</summary><time datetime='2026-08-29T21:08:49.910399'>2026-08-29T21:08:49.910399</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='meta q2 2026 2026-05-31t21:48:51.703578 31 may 2026 neutral'><td>META</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T21:48:51.703578'>2026-05-31T21:48:51.703578</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='mkl q2 2026 2026-05-31t19:13:05.753906 31 may 2026 neutral'><td>MKL</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T19:13:05.753906'>2026-05-31T19:13:05.753906</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='msft q2 2026 2026-05-31t21:16:00.959416 31 may 2026 neutral'><td>MSFT</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T21:16:00.959416'>2026-05-31T21:16:00.959416</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='mtg q2 2026 2026-05-30t21:38:54.586271 30 may 2026 neutral'><td>MTG</td><td>Q2 2026</td><td><details><summary>30 May 2026</summary><time datetime='2026-05-30T21:38:54.586271'>2026-05-30T21:38:54.586271</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='nvda q3 2026 2026-09-28t20:28:48.448562 28 sep 2026 neutral'><td>NVDA</td><td>Q3 2026</td><td><details><summary>28 Sep 2026</summary><time datetime='2026-09-28T20:28:48.448562'>2026-09-28T20:28:48.448562</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='pdd q2 2026 2026-05-31t21:42:26.900714 31 may 2026 neutral'><td>PDD</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T21:42:26.900714'>2026-05-31T21:42:26.900714</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='pltr q2 2026 2026-05-31t21:20:57.296265 31 may 2026 neutral'><td>PLTR</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T21:20:57.296265'>2026-05-31T21:20:57.296265</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='qcom q2 2026 2026-05-30t21:34:32.251379 30 may 2026 neutral'><td>QCOM</td><td>Q2 2026</td><td><details><summary>30 May 2026</summary><time datetime='2026-05-30T21:34:32.251379'>2026-05-30T21:34:32.251379</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='rig q3 2026 2026-08-24t06:13:07.376979 24 aug 2026 neutral'><td>RIG</td><td>Q3 2026</td><td><details><summary>24 Aug 2026</summary><time datetime='2026-08-24T06:13:07.376979'>2026-08-24T06:13:07.376979</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='scco q3 2026 2026-09-13t10:02:19.582477 13 sep 2026 neutral'><td>SCCO</td><td>Q3 2026</td><td><details><summary>13 Sep 2026</summary><time datetime='2026-09-13T10:02:19.582477'>2026-09-13T10:02:19.582477</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='syf q1 2026 2026-03-24t06:17:23.353538 24 mar 2026 neutral'><td>SYF</td><td>Q1 2026</td><td><details><summary>24 Mar 2026</summary><time datetime='2026-03-24T06:17:23.353538'>2026-03-24T06:17:23.353538</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='tsmc q3 2026 2026-08-22t20:51:16.699158 22 aug 2026 neutral'><td>TSMC</td><td>Q3 2026</td><td><details><summary>22 Aug 2026</summary><time datetime='2026-08-22T20:51:16.699158'>2026-08-22T20:51:16.699158</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='ulta q1 2026 2026-02-18t06:21:29.375874 18 feb 2026 neutral'><td>ULTA</td><td>Q1 2026</td><td><details><summary>18 Feb 2026</summary><time datetime='2026-02-18T06:21:29.375874'>2026-02-18T06:21:29.375874</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='v q2 2026 2026-05-31t21:12:11.982396 31 may 2026 neutral'><td>V</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T21:12:11.982396'>2026-05-31T21:12:11.982396</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='vrsn q2 2026 2026-05-30t22:21:11.332387 30 may 2026 neutral'><td>VRSN</td><td>Q2 2026</td><td><details><summary>30 May 2026</summary><time datetime='2026-05-30T22:21:11.332387'>2026-05-30T22:21:11.332387</time></details></td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='positive' data-search='acgl q3 2026 2026-08-24t06:17:30.880413 24 aug 2026 positive'><td>ACGL</td><td>Q3 2026</td><td><details><summary>24 Aug 2026</summary><time datetime='2026-08-24T06:17:30.880413'>2026-08-24T06:17:30.880413</time></details></td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='coin q1 2026 2026-02-22t14:20:44.104878 22 feb 2026 positive'><td>COIN</td><td>Q1 2026</td><td><details><summary>22 Feb 2026</summary><time datetime='2026-02-22T14:20:44.104878'>2026-02-22T14:20:44.104878</time></details></td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='eog q3 2026 2026-08-22t15:42:30.644295 22 aug 2026 positive'><td>EOG</td><td>Q3 2026</td><td><details><summary>22 Aug 2026</summary><time datetime='2026-08-22T15:42:30.644295'>2026-08-22T15:42:30.644295</time></details></td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='gct q2 2026 2026-05-31t21:25:26.617564 31 may 2026 positive'><td>GCT</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T21:25:26.617564'>2026-05-31T21:25:26.617564</time></details></td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='thg q2 2026 2026-05-31t19:31:18.676337 31 may 2026 positive'><td>THG</td><td>Q2 2026</td><td><details><summary>31 May 2026</summary><time datetime='2026-05-31T19:31:18.676337'>2026-05-31T19:31:18.676337</time></details></td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='vst q1 2026 2026-01-18t10:27:30.169456 18 jan 2026 positive'><td>VST</td><td>Q1 2026</td><td><details><summary>18 Jan 2026</summary><time datetime='2026-01-18T10:27:30.169456'>2026-01-18T10:27:30.169456</time></details></td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='yeti q1 2026 2026-02-20t18:31:50.087446 20 feb 2026 positive'><td>YETI</td><td>Q1 2026</td><td><details><summary>20 Feb 2026</summary><time datetime='2026-02-20T18:31:50.087446'>2026-02-20T18:31:50.087446</time></details></td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -265,63 +335,15 @@
         </div>
       </section>
 
-      <section id="verdict-table" class="content-section">
-        <h2>Per Company Verdicts</h2>
-        <div class="verdict-tool-row">
-          <button class="preset-btn verdict-toggle active" type="button" data-verdict="all">All</button>
-          <button class="preset-btn verdict-toggle" type="button" data-verdict="positive">Positive</button>
-          <button class="preset-btn verdict-toggle" type="button" data-verdict="neutral">Neutral</button>
-          <button class="preset-btn verdict-toggle" type="button" data-verdict="negative">Negative</button>
-          <button class="preset-btn verdict-toggle" type="button" data-verdict="unknown">Unknown</button>
-        </div>
-        <div class="table-tools verdict-tools">
-          <input
-            id="verdict-filter"
-            type="search"
-            placeholder="Filter by ticker, quarter, timestamp, verdict..."
-            aria-label="Filter company verdict table"
-          />
-        </div>
-        <div id="verdict-filter-count" class="verdict-filter-count" hidden>
-          Showing 47 of 47 companies
-        </div>
-        <div class="table-container">
-          <table id="verdict-table-data">
-            <thead>
-              <tr>
-                <th>Ticker</th>
-                <th>Quarter</th>
-                <th>Timestamp</th>
-                <th>Verdict</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-verdict='negative' data-search='amkr q1 2026 2026-02-20t20:48:10.483957 negative'><td>AMKR</td><td>Q1 2026</td><td>2026-02-20T20:48:10.483957</td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='hog q1 2026 2026-02-28t22:05:03.442023 negative'><td>HOG</td><td>Q1 2026</td><td>2026-02-28T22:05:03.442023</td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='lin q1 2026 2026-02-15t11:26:10.920623 negative'><td>LIN</td><td>Q1 2026</td><td>2026-02-15T11:26:10.920623</td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='lpx q1 2026 2026-02-18t20:15:06.804953 negative'><td>LPX</td><td>Q1 2026</td><td>2026-02-18T20:15:06.804953</td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='mpwr q2 2026 2026-05-10t09:49:38.300011 negative'><td>MPWR</td><td>Q2 2026</td><td>2026-05-10T09:49:38.300011</td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='nvo q1 2026 2026-02-13t20:29:40.875852 negative'><td>NVO</td><td>Q1 2026</td><td>2026-02-13T20:29:40.875852</td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='shop q4 2026 2026-10-04t09:49:29.843804 negative'><td>SHOP</td><td>Q4 2026</td><td>2026-10-04T09:49:29.843804</td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='negative' data-search='tsla q1 2026 2026-02-01t12:44:07.851651 negative'><td>TSLA</td><td>Q1 2026</td><td>2026-02-01T12:44:07.851651</td><td><span class='verdict-chip verdict-negative'>Negative</span></td></tr><tr data-verdict='neutral' data-search='aapl q2 2026 2026-05-17t10:52:33.927210 neutral'><td>AAPL</td><td>Q2 2026</td><td>2026-05-17T10:52:33.927210</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='abnb q1 2026 2026-02-22t08:44:35.216895 neutral'><td>ABNB</td><td>Q1 2026</td><td>2026-02-22T08:44:35.216895</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='adp q2 2026 2026-05-31t19:43:06.266290 neutral'><td>ADP</td><td>Q2 2026</td><td>2026-05-31T19:43:06.266290</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='amr q2 2026 2026-05-16t20:57:18.920261 neutral'><td>AMR</td><td>Q2 2026</td><td>2026-05-16T20:57:18.920261</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='aos q1 2026 2026-02-19t19:07:52.872498 neutral'><td>AOS</td><td>Q1 2026</td><td>2026-02-19T19:07:52.872498</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='app q3 2026 2026-08-30t08:29:15.431031 neutral'><td>APP</td><td>Q3 2026</td><td>2026-08-30T08:29:15.431031</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='appf q2 2026 2026-04-25t15:27:32.210379 neutral'><td>APPF</td><td>Q2 2026</td><td>2026-04-25T15:27:32.210379</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='ccsi q3 2026 2026-08-29t20:52:26.173757 neutral'><td>CCSI</td><td>Q3 2026</td><td>2026-08-29T20:52:26.173757</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='crox q2 2026 2026-05-31t19:22:32.751386 neutral'><td>CROX</td><td>Q2 2026</td><td>2026-05-31T19:22:32.751386</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='fcx q1 2026 2026-01-31t17:48:11.128989 neutral'><td>FCX</td><td>Q1 2026</td><td>2026-01-31T17:48:11.128989</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='ftnt q2 2026 2026-05-30t18:42:01.522251 neutral'><td>FTNT</td><td>Q2 2026</td><td>2026-05-30T18:42:01.522251</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='goog q2 2026 2026-05-09t10:45:43.687125 neutral'><td>GOOG</td><td>Q2 2026</td><td>2026-05-09T10:45:43.687125</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='googl q2 2026 2026-05-01t19:16:13.596709 neutral'><td>GOOGL</td><td>Q2 2026</td><td>2026-05-01T19:16:13.596709</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='gs q1 2026 2026-03-31t05:57:58.550439 neutral'><td>GS</td><td>Q1 2026</td><td>2026-03-31T05:57:58.550439</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='hrb q3 2026 2026-09-28t20:39:05.295531 neutral'><td>HRB</td><td>Q3 2026</td><td>2026-09-28T20:39:05.295531</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='klac q4 2026 2026-11-29t19:37:04.529594 neutral'><td>KLAC</td><td>Q4 2026</td><td>2026-11-29T19:37:04.529594</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='knsl q3 2026 2026-08-29t21:08:49.910399 neutral'><td>KNSL</td><td>Q3 2026</td><td>2026-08-29T21:08:49.910399</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='meta q2 2026 2026-05-31t21:48:51.703578 neutral'><td>META</td><td>Q2 2026</td><td>2026-05-31T21:48:51.703578</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='mkl q2 2026 2026-05-31t19:13:05.753906 neutral'><td>MKL</td><td>Q2 2026</td><td>2026-05-31T19:13:05.753906</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='msft q2 2026 2026-05-31t21:16:00.959416 neutral'><td>MSFT</td><td>Q2 2026</td><td>2026-05-31T21:16:00.959416</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='mtg q2 2026 2026-05-30t21:38:54.586271 neutral'><td>MTG</td><td>Q2 2026</td><td>2026-05-30T21:38:54.586271</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='nvda q3 2026 2026-09-28t20:28:48.448562 neutral'><td>NVDA</td><td>Q3 2026</td><td>2026-09-28T20:28:48.448562</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='pdd q2 2026 2026-05-31t21:42:26.900714 neutral'><td>PDD</td><td>Q2 2026</td><td>2026-05-31T21:42:26.900714</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='pltr q2 2026 2026-05-31t21:20:57.296265 neutral'><td>PLTR</td><td>Q2 2026</td><td>2026-05-31T21:20:57.296265</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='qcom q2 2026 2026-05-30t21:34:32.251379 neutral'><td>QCOM</td><td>Q2 2026</td><td>2026-05-30T21:34:32.251379</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='rig q3 2026 2026-08-24t06:13:07.376979 neutral'><td>RIG</td><td>Q3 2026</td><td>2026-08-24T06:13:07.376979</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='scco q3 2026 2026-09-13t10:02:19.582477 neutral'><td>SCCO</td><td>Q3 2026</td><td>2026-09-13T10:02:19.582477</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='syf q1 2026 2026-03-24t06:17:23.353538 neutral'><td>SYF</td><td>Q1 2026</td><td>2026-03-24T06:17:23.353538</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='tsmc q3 2026 2026-08-22t20:51:16.699158 neutral'><td>TSMC</td><td>Q3 2026</td><td>2026-08-22T20:51:16.699158</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='ulta q1 2026 2026-02-18t06:21:29.375874 neutral'><td>ULTA</td><td>Q1 2026</td><td>2026-02-18T06:21:29.375874</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='v q2 2026 2026-05-31t21:12:11.982396 neutral'><td>V</td><td>Q2 2026</td><td>2026-05-31T21:12:11.982396</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='neutral' data-search='vrsn q2 2026 2026-05-30t22:21:11.332387 neutral'><td>VRSN</td><td>Q2 2026</td><td>2026-05-30T22:21:11.332387</td><td><span class='verdict-chip verdict-neutral'>Neutral</span></td></tr><tr data-verdict='positive' data-search='acgl q3 2026 2026-08-24t06:17:30.880413 positive'><td>ACGL</td><td>Q3 2026</td><td>2026-08-24T06:17:30.880413</td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='coin q1 2026 2026-02-22t14:20:44.104878 positive'><td>COIN</td><td>Q1 2026</td><td>2026-02-22T14:20:44.104878</td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='eog q3 2026 2026-08-22t15:42:30.644295 positive'><td>EOG</td><td>Q3 2026</td><td>2026-08-22T15:42:30.644295</td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='gct q2 2026 2026-05-31t21:25:26.617564 positive'><td>GCT</td><td>Q2 2026</td><td>2026-05-31T21:25:26.617564</td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='thg q2 2026 2026-05-31t19:31:18.676337 positive'><td>THG</td><td>Q2 2026</td><td>2026-05-31T19:31:18.676337</td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='vst q1 2026 2026-01-18t10:27:30.169456 positive'><td>VST</td><td>Q1 2026</td><td>2026-01-18T10:27:30.169456</td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr><tr data-verdict='positive' data-search='yeti q1 2026 2026-02-20t18:31:50.087446 positive'><td>YETI</td><td>Q1 2026</td><td>2026-02-20T18:31:50.087446</td><td><span class='verdict-chip verdict-positive'>Positive</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="next-action">
-          <p class="next-action-text">
-            Next best action: cross-check high-conviction names with your main
-            ranking and macro setup before execution.
-          </p>
-          <div class="next-action-links">
-            <a class="next-action-link" href="index.html#rankings"
-              >Open Rankings</a
-            >
-            <a class="next-action-link" href="macro.html"
-              >Open Macro Dashboard</a
-            >
-          </div>
-        </div>
-      </section>
+      <nav class="next-action-links" aria-label="Related research">
+        <a class="next-action-link" href="index.html#rankings">Open rankings</a>
+        <a class="next-action-link" href="macro.html">Open Macro dashboard</a>
+      </nav>
     </main>
 
-    <footer>
-      <p>&copy; 2025 Financial Analysis Portfolio. All rights reserved.</p>
-    </footer>
+    <footer><p>BayesDemon · Independent investment research</p></footer>
 
-    <script src="js/nav.js?v=20260906a" defer></script>
+    <script src="js/nav.js?v=31bcd235" defer></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const input = document.getElementById("verdict-filter");
@@ -337,6 +359,11 @@
           const query = (input?.value || "").trim().toLowerCase();
           let visible = 0;
 
+          toggles.forEach((button) => {
+            const active = button.dataset.verdict === activeVerdict;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", String(active));
+          });
           rows.forEach((row) => {
             const searchBlob = row.dataset.search || "";
             const verdict = row.dataset.verdict || "unknown";
@@ -359,9 +386,6 @@
         toggles.forEach((btn) => {
           btn.addEventListener("click", () => {
             activeVerdict = btn.dataset.verdict || "all";
-            toggles.forEach((node) =>
-              node.classList.toggle("active", node === btn)
-            );
             applyFilters();
           });
         });

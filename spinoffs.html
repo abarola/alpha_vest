@@ -7,9 +7,8 @@
   <meta name="description" content="Browse public corporate separation events and their source documents." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20260906d" />
-  <link rel="stylesheet" href="spinoffs.css?v=20260927a" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
+  <link rel="stylesheet" href="styles.css?v=abbc7a5c" />
 </head>
 <body class="spinoffs-page">
   <header class="main-header">
@@ -17,20 +16,40 @@
       <div class="brand"><a href="index.html">BayesDemon</a></div>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
       <ul id="primary-nav" class="nav-links">
-        <li><a href="index.html#current-portfolio">Portfolio</a></li>
-        <li><a href="index.html#rankings">Rankings</a></li>
-        <li><a href="macro.html">Macro</a></li>
-        <li><a href="backtest.html">Backtest</a></li>
+        <li><a href="index.html#overview">Overview</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+          <ul id="stocks-nav" class="dropdown">
+            <li><a href="index.html#rankings">Stock rankings</a></li>
+            <li><a href="company_verdict_overview.html">Company verdicts</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+          <ul id="markets-nav" class="dropdown">
+            <li><a href="index.html#stats">Index statistics</a></li>
+            <li><a href="index.html#market-movers">Market movers</a></li>
+            <li><a href="sector-monitor.html">Sector monitor</a></li>
+            <li><a href="macro.html">Macro dashboard</a></li>
+            <li><a href="index.html#portfolio">Portfolio risk signals</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+          <ul id="strategy-nav" class="dropdown">
+            <li><a href="index.html#current-portfolio">Model portfolio targets</a></li>
+            <li><a href="backtest.html">Strategy backtest</a></li>
+            <li><a href="power_law.html">Power law</a></li>
+          </ul>
+        </li>
         <li class="has-dropdown">
           <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
           <ul id="research-nav" class="dropdown">
-            <li><a href="company_verdict_overview.html">Company Verdicts</a></li>
-            <li><a href="superinvestors.html">Superinvestors</a></li>
-            <li><a href="venture-capital.html">Venture Capital</a></li>
             <li><a href="spinoffs.html">Spinoffs</a></li>
-            <li><a href="power_law.html">Power Law</a></li>
-            <li><a href="index.html#portfolio">Portfolio Risk Signals</a></li>
-            <li><a href="index.html#stats">Index Statistics</a></li>
+            <li><a href="superinvestors.html">Superinvestors</a></li>
+            <li><a href="venture-capital.html">Venture capital</a></li>
+            <li><a href="index.html#compounding-insight">Compounding</a></li>
+            <li><a href="index.html#break-even">Break-even calculator</a></li>
             <li><a href="index.html#links">Resources</a></li>
           </ul>
         </li>
@@ -38,23 +57,8 @@
     </nav>
   </header>
   <main>
-    <section class="sp-hero" aria-labelledby="sp-title">
-      <div class="sp-hero-inner">
-        <p class="sp-eyebrow">Event research / public sources</p>
-        <h1 id="sp-title">Spinoff<br /><em>Research</em></h1>
-        <p>Explore corporate separations, keep their original descriptions in view, and go straight to the supporting documents. A starting point for research, not an investment ranking.</p>
-        <a class="sp-browse" href="#browse">Browse events <span aria-hidden="true">↘</span></a>
-      </div>
-      <div class="sp-hero-mark" aria-hidden="true"><span>1</span><i></i><span>2</span></div>
-    </section>
-
-    <section class="sp-main" id="browse" aria-labelledby="sp-browse-title">
-      <div class="sp-section-head"><div><p class="sp-eyebrow">The event archive</p><h2 id="sp-browse-title">Browse the separations</h2></div><p>From the source table, with historical tickers and document links intact.</p></div>
-      <div class="sp-stat-grid" aria-label="Archive summary">
-        <div class="sp-stat"><span>Listed events</span><strong id="sp-total">—</strong></div>
-        <div class="sp-stat"><span>Years covered</span><strong id="sp-years">—</strong></div>
-        <div class="sp-stat"><span>Latest listed event</span><strong id="sp-latest">—</strong></div>
-      </div>
+    <section class="sp-main" id="browse" aria-labelledby="sp-title">
+      <h1 id="sp-title">Spinoff research</h1>
       <div class="sp-provenance" id="sp-provenance" aria-live="polite">Loading source dates…</div>
       <div class="sp-controls" role="search" aria-label="Filter events">
         <label class="sp-search">Search names or tickers<input id="sp-search" type="search" placeholder="Company, business, ticker…" autocomplete="off" /></label>
@@ -64,15 +68,21 @@
       </div>
       <div class="sp-results-line"><p id="sp-status" role="status" aria-live="polite">Loading events…</p><p id="sp-count" aria-live="polite"></p></div>
       <div id="sp-events" class="sp-events"></div>
+      <button id="sp-more" type="button" aria-controls="sp-events" hidden>Show more events</button>
     </section>
     <section class="sp-method" aria-labelledby="sp-method-title">
+      <div class="sp-stat-grid" aria-label="Archive summary">
+        <div class="sp-stat"><span>Listed events</span><strong id="sp-total">—</strong></div>
+        <div class="sp-stat"><span>Years covered</span><strong id="sp-years">—</strong></div>
+        <div class="sp-stat"><span>Latest listed event</span><strong id="sp-latest">—</strong></div>
+      </div>
       <p class="sp-eyebrow">How to use this archive</p>
       <h2 id="sp-method-title">Follow the source</h2>
       <p>Events and descriptions are reported by <a href="https://thezenofinvesting.com/recent-spinoffs/" target="_blank" rel="noopener noreferrer">The Zen of Investing</a>. Coverage is not exhaustive. Historical tickers and transaction plans may change; the listed timing and links should be checked against current filings. Some rows describe partial separations or spin-mergers. Inclusion alone says nothing about investment merit.</p>
     </section>
   </main>
   <footer><p>BayesDemon · Independent investment research</p></footer>
-  <script src="js/nav.js?v=20260927a" defer></script>
-  <script src="js/spinoffs.js?v=20260927a" defer></script>
+  <script src="js/nav.js?v=31bcd235" defer></script>
+  <script src="js/spinoffs.js?v=c6fc03a4" defer></script>
 </body>
 </html>

@@ -65,23 +65,12 @@ async function initInvestorSnapshot() {
   } catch (err) {
     console.error(err);
     container.innerHTML =
-      '<div class="error">Could not load investor images. Ensure manifest.json exists in the folder.</div>';
+      '<div class="error">Investor charts are unavailable. Please try again later.</div>';
   }
 }
 
-async function getImageList(folder) {
-  const url = `${folder}/manifest.json`;
-  try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error(`Manifest not found at ${url}`);
-    const data = await res.json();
-    const list = Array.isArray(data) ? data : data.images;
-    const filtered = (list || []).filter((name) => /\.png$/i.test(name));
-    return filtered.length ? filtered : DEFAULT_IMAGES;
-  } catch (e) {
-    // Fallback to hardcoded list if manifest is missing/unreachable
-    return DEFAULT_IMAGES;
-  }
+async function getImageList() {
+  return DEFAULT_IMAGES;
 }
 
 function toTitle(filename) {

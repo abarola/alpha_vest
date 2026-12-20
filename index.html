@@ -6,41 +6,50 @@
     <title>Overview | BayesDemon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=20260906d" />
-    <link rel="stylesheet" href="homepage.css?v=20261212c" />
-    <link rel="stylesheet" href="market-movers.css?v=20261109a" />
-    <link rel="stylesheet" href="break-even.css?v=20261110a" />
-    <link rel="stylesheet" href="valuation-map.css?v=20260908a" />
-    <link rel="stylesheet" href="momentum.css?v=20261212f" />
-    <link rel="stylesheet" href="portfolio-underwater.css?v=20260920a" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
+    <link rel="stylesheet" href="styles.css?v=abbc7a5c" />
   </head>
   <body class="homepage">
-    <!-- Add a proper header with navigation -->
     <header class="main-header">
       <nav class="navbar" aria-label="Main navigation">
         <div class="brand"><a href="index.html">BayesDemon</a></div>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
         <ul id="primary-nav" class="nav-links">
-          <li><a href="index.html#current-portfolio">Portfolio</a></li>
-          <li><a href="index.html#rankings">Rankings</a></li>
-          <li><a href="macro.html">Macro</a></li>
-          <li><a href="backtest.html">Backtest</a></li>
+          <li><a href="#overview">Overview</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+            <ul id="stocks-nav" class="dropdown">
+              <li><a href="#rankings">Stock rankings</a></li>
+              <li><a href="company_verdict_overview.html">Company verdicts</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+            <ul id="markets-nav" class="dropdown">
+              <li><a href="#stats">Index statistics</a></li>
+              <li><a href="#market-movers">Market movers</a></li>
+              <li><a href="sector-monitor.html">Sector monitor</a></li>
+              <li><a href="macro.html">Macro dashboard</a></li>
+              <li><a href="#portfolio">Portfolio risk signals</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+            <ul id="strategy-nav" class="dropdown">
+              <li><a href="#current-portfolio">Model portfolio targets</a></li>
+              <li><a href="backtest.html">Strategy backtest</a></li>
+              <li><a href="power_law.html">Power law</a></li>
+            </ul>
+          </li>
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
             <ul id="research-nav" class="dropdown">
-              <li><a href="company_verdict_overview.html">Company Verdicts</a></li>
-              <li><a href="superinvestors.html">Superinvestors</a></li>
-              <li><a href="venture-capital.html">Venture Capital</a></li>
               <li><a href="spinoffs.html">Spinoffs</a></li>
-              <li><a href="sector-monitor.html">Sector Monitor</a></li>
-              <li><a href="power_law.html">Power Law</a></li>
-              <li><a href="index.html#portfolio">Portfolio Risk Signals</a></li>
-              <li><a href="index.html#stats">Index Statistics</a></li>
-              <li><a href="index.html#links">Resources</a></li>
+              <li><a href="superinvestors.html">Superinvestors</a></li>
+              <li><a href="venture-capital.html">Venture capital</a></li>
+              <li><a href="#compounding-insight">Compounding</a></li>
+              <li><a href="#break-even">Break-even calculator</a></li>
+              <li><a href="#links">Resources</a></li>
             </ul>
           </li>
         </ul>
@@ -52,17 +61,7 @@
       <section class="homepage-intro" aria-labelledby="homepage-title">
         <div class="homepage-intro-copy">
           <p class="homepage-eyebrow">Independent investment research</p>
-          <h1 id="homepage-title">Evidence before<br />conviction.</h1>
-        </div>
-        <div class="signature" aria-hidden="true">
-          <svg class="signature-graphic" viewBox="0 0 520 220" focusable="false">
-            <g class="signature-fallback" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 8">
-              <path d="M25 183 C130 183 157 173 198 110 C222 70 231 42 260 42 C289 42 298 70 322 110 C363 173 390 183 495 183" />
-              <path opacity=".45" d="M25 193 C130 193 157 183 198 120 C222 80 231 52 260 52 C289 52 298 80 322 120 C363 183 390 193 495 193" />
-            </g>
-            <g class="signature-particles"></g>
-          </svg>
-          <span class="signature-caption">Signals <span>→</span> structure</span>
+          <h1 id="homepage-title">Evidence before<br /> conviction.</h1>
         </div>
       </section>
 
@@ -115,11 +114,11 @@
             <h2>Model portfolio targets</h2>
             <p class="section-lead">Policy-generated holdings for the open quarter.</p>
           </div>
-          <div id="current-portfolio-status" class="portfolio-status" aria-live="polite">Loading current holdings...</div>
+          <div id="current-portfolio-status" class="portfolio-status" aria-live="polite">Loading model targets…</div>
         </div>
         <div class="portfolio-overview" aria-live="polite">
-          <div class="portfolio-summary-group" role="group" aria-label="Current allocation">
-            <h3 class="portfolio-group-label">Current allocation</h3>
+          <div class="portfolio-summary-group" role="group" aria-label="Model allocation">
+            <h3 class="portfolio-group-label">Model allocation</h3>
             <article class="snapshot-card">
               <span class="snapshot-label">Rebalance date</span>
               <strong id="current-rebalance-date">--</strong>
@@ -136,6 +135,24 @@
               <span class="snapshot-meta" id="current-target-weight-sum">Target sum --</span>
             </article>
           </div>
+        </div>
+        <p class="target-scroll-hint">Scroll the table for policy ranks and prices →</p>
+        <div class="table-container current-holdings-container" role="region" aria-label="Model portfolio targets" tabindex="0">
+          <table id="current-holdings-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Symbol</th>
+                <th scope="col">Target weight</th>
+                <th scope="col">Policy rank</th>
+                <th scope="col">Price date</th>
+                <th scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="portfolio-overview">
           <div class="portfolio-summary-group portfolio-backtest" role="group" aria-label="Historical policy backtest">
             <h3 class="portfolio-group-label">Historical backtest</h3>
             <article class="snapshot-card">
@@ -162,34 +179,18 @@
             <span><strong>Policy signature:</strong> <span id="current-policy-signature">--</span></span>
           </div>
         </details>
-        <div class="table-container current-holdings-container" role="region" aria-label="Current holdings" tabindex="0">
-          <table id="current-holdings-table">
-            <thead>
-              <tr>
-                <th scope="col">Rank</th>
-                <th scope="col">Symbol</th>
-                <th scope="col">Target weight</th>
-                <th scope="col">Policy rank</th>
-                <th scope="col">Price date</th>
-                <th scope="col">Price</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
       </section>
 
       <!-- Rankings section -->
       <section id="rankings" class="content-section" data-no-reveal>
-        <h2>Company Rankings by Fundamental Analysis</h2>
+        <h2>Company rankings</h2>
         <p class="section-lead">
-          Filter the ranked universe and open company-level fundamentals when a
-          current target needs deeper validation.
+          Top 50 by Elo rank plus selected companies from the wider ranking.
         </p>
           <form id="company-search" role="search">
             <div class="lookup-field">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-              <input id="rank-filter" type="search" aria-label="Search ranked companies by ticker" autocomplete="off" placeholder="Search ranked tickers" aria-controls="ticker-results" disabled />
+              <input id="rank-filter" type="search" aria-label="Search ranked companies by ticker" autocomplete="off" placeholder="Search tickers" aria-controls="ticker-results" disabled />
               <button type="submit" disabled>Search</button>
             </div>
             <div id="ticker-results" aria-live="polite" hidden></div>
@@ -201,54 +202,28 @@
               <span id="rankings-updated-at">Checking...</span></span
             >
             <span class="trust-item"
-              ><strong>Universe:</strong>
+              ><strong>Full list:</strong>
               <span id="rankings-universe-size">--</span></span
-            >
-            <span class="trust-item"
-              ><strong>Method:</strong> ELO</span
             >
           </div>
           <div
             class="ranking-quick-actions"
             role="group"
-            aria-label="Quick ranking presets"
+            aria-label="Filter by Elo rank"
           >
             <button type="button" class="preset-btn" data-preset="top10">
-              Top 10
+              Elo top 10
             </button>
             <button type="button" class="preset-btn" data-preset="top25">
-              Top 25
+              Elo top 25
             </button>
             <button type="button" class="preset-btn" data-preset="top50">
-              Top 50
+              Elo top 50
             </button>
             <button type="button" class="preset-btn" data-preset="reset">
               Reset
             </button>
           </div>
-        </div>
-        <div class="ranking-snapshot" aria-live="polite">
-          <article class="snapshot-card">
-            <span class="snapshot-label">Current #1</span>
-            <strong id="snapshot-top-symbol">--</strong>
-            <a
-              id="snapshot-top-link"
-              class="snapshot-link"
-              href="#rankings"
-              aria-disabled="true"
-              >Open details</a
-            >
-          </article>
-          <article class="snapshot-card">
-            <span class="snapshot-label">Primary Use</span>
-            <strong>Validation</strong>
-            <span class="snapshot-meta">Compare targets with ranked alternatives</span>
-          </article>
-          <article class="snapshot-card">
-            <span class="snapshot-label">Next Step</span>
-            <strong>Open Details</strong>
-            <span class="snapshot-meta">Click any symbol for fundamentals</span>
-          </article>
         </div>
         <div class="table-container">
           <table id="rank-table">
@@ -257,23 +232,6 @@
             </thead>
             <tbody></tbody>
           </table>
-        </div>
-        <div class="next-action">
-          <p class="next-action-text">
-            Next best action: compare ranking signals with portfolio risk
-            charts and macro context before investigating a company.
-          </p>
-          <div class="next-action-links">
-            <a class="next-action-link" href="macro.html"
-              >Open Macroeconomic Dashboard</a
-            >
-            <a class="next-action-link" href="#portfolio"
-              >Review Portfolio Signals</a
-            >
-            <a class="next-action-link" href="backtest.html"
-              >Open Backtest</a
-            >
-          </div>
         </div>
       </section>
 
@@ -286,7 +244,7 @@
               <img
                 src="images/portfolio_performance/compounding_effect_analysis.png"
                 alt="Compounding Effect Analysis"
-                loading="eager"
+                loading="lazy"
                 tabindex="0"
               />
               <figcaption>Click to enlarge</figcaption>
@@ -302,15 +260,6 @@
               the most powerful wealth-building tools, not exceptional
               stock-picking ability.
             </p>
-          </div>
-        </div>
-        <div class="next-action">
-          <p class="next-action-text">
-            Next best action: move from principle to execution with the live
-            ranking table.
-          </p>
-          <div class="next-action-links">
-            <a class="next-action-link" href="#rankings">Go to Rankings</a>
           </div>
         </div>
       </section>
@@ -376,17 +325,13 @@
       <!-- Portfolio section -->
       <section id="portfolio" class="content-section">
         <h2>Portfolio risk signals</h2>
-        <p class="section-lead">
-          Review portfolio valuation and capital efficiency, then compare
-          momentum, drawdowns and recovery signals across the tracked universe.
-        </p>
 
         <div id="gallery-portfolio" class="image-section">
           <figure class="image-card">
             <img
               src="images/portfolio_performance/portfolio_company_valuation_map_yahoo_ttm.png"
               alt="Portfolio valuation map comparing Yahoo Finance trailing twelve month free cash flow yield with price to tangible book value"
-              loading="eager"
+              loading="lazy"
               decoding="async"
               tabindex="0"
             />
@@ -492,7 +437,7 @@
             </details>
           </figure>
 
-          <figure class="image-card">
+          <figure class="image-card" data-preview="link">
             <img
               src="images/portfolio_performance/Portfolio_time_under_water_analysis.png"
               alt="Portfolio time under water analysis"
@@ -660,78 +605,75 @@
             <figcaption>Performance oversold strategy</figcaption>
           </figure>
 
-          <figure id="long-run-return-drawdown" class="image-card">
+          <figure id="long-run-return-drawdown" class="image-card" data-preview="link">
             <img
               src="images/portfolio_performance/bubble_chart_Average_CAGR_invquant_dd.png"
-              alt="Bubble chart average CAGR invquant dd"
+              alt="Long-run returns and drawdown context"
               loading="lazy"
               decoding="async"
               tabindex="0"
             />
-            <figcaption>Bubble chart average CAGR invquant dd</figcaption>
+            <figcaption>Long-run returns and drawdown context</figcaption>
           </figure>
 
           <figure class="image-card">
             <img
               src="images/portfolio_performance/bubble_chart_CAGR_for_Year_2021_invquant_dd.png"
-              alt="Bubble chart CAGR for year 2021 invquant dd"
+              alt="2021 returns and drawdown context"
               loading="lazy"
               decoding="async"
               tabindex="0"
             />
-            <figcaption>Bubble chart CAGR for year 2021 invquant dd</figcaption>
+            <figcaption>2021 returns and drawdown context</figcaption>
           </figure>
 
           <figure class="image-card">
             <img
               src="images/portfolio_performance/bubble_chart_CAGR_for_Year_2024_invquant_dd.png"
-              alt="Bubble chart CAGR for year 2024 invquant dd"
+              alt="2024 returns and drawdown context"
               loading="lazy"
               decoding="async"
               tabindex="0"
             />
-            <figcaption>Bubble chart CAGR for year 2024 invquant dd</figcaption>
+            <figcaption>2024 returns and drawdown context</figcaption>
           </figure>
 
           <figure class="image-card">
             <img
               src="images/portfolio_performance/distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd.png"
-              alt="Distance chart Euclidean distances from VTI average CAGR vs invquant dd"
+              alt="Distance from VTI by return and drawdown (long-run average)"
               loading="lazy"
               decoding="async"
               tabindex="0"
             />
             <figcaption>
-              Distance chart Euclidean distances from VTI average CAGR vs
-              invquant dd
+              Distance from VTI by return and drawdown (long-run average)
             </figcaption>
           </figure>
 
           <figure class="image-card">
             <img
               src="images/portfolio_performance/distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2020_vs_invquant_dd.png"
-              alt="Distance chart Euclidean distances from VTI CAGR for year 2020 vs invquant dd"
+              alt="Distance from VTI by return and drawdown (2020)"
               loading="lazy"
               decoding="async"
               tabindex="0"
             />
             <figcaption>
-              Distance chart Euclidean distances from VTI CAGR for year 2020 vs
-              invquant dd
+              Distance from VTI by return and drawdown (2020)
             </figcaption>
           </figure>
 
           <figure class="image-card">
             <img
               src="images/portfolio_performance/distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2023_vs_invquant_dd.png"
-              alt="Distance chart Euclidean distances from VTI CAGR for year 2023 vs invquant dd"
+              alt="Distance from VTI by return and drawdown (2023)"
               loading="lazy"
               decoding="async"
               tabindex="0"
             />
             <figcaption>
-              Distance chart Euclidean distances from VTI CAGR for year 2023 vs
-              invquant dd
+              Distance from VTI by return and drawdown (2023)
             </figcaption>
           </figure>
 
@@ -839,16 +781,6 @@
             </details>
           </figure>
         </div>
-        <div class="next-action">
-          <p class="next-action-text">
-            Next best action: benchmark these signals against index behavior or
-            open the backtest page for strategy evidence.
-          </p>
-          <div class="next-action-links">
-            <a class="next-action-link" href="#stats">Compare with Index</a>
-            <a class="next-action-link" href="backtest.html">View Backtest</a>
-          </div>
-        </div>
       </section>
 
       <!-- Index Stats section -->
@@ -871,7 +803,7 @@
           </div>
           <div class="index-score-panel">
             <div class="index-score-heading">
-              <span class="index-score-label">Drawdown score <span>invquant_dd</span></span>
+              <span class="index-score-label">Drawdown score</span>
               <div class="index-score-number"><strong id="index-score">—</strong><span> / 100</span></div>
             </div>
             <div id="index-score-scale" class="index-score-scale" role="img" aria-label="Index drawdown score loading">
@@ -901,8 +833,10 @@
               <p class="market-movers-lead">The strongest gains and steepest losses across the index.</p>
             </div>
             <div class="market-movers-switch" role="group" aria-label="Return period" hidden>
-              <button type="button" data-period="1d" aria-pressed="true" aria-controls="market-movers-lists">1 day</button>
-              <button type="button" data-period="3m" aria-pressed="false" aria-controls="market-movers-lists">3 months</button>
+              <button type="button" data-period="1d" aria-label="1 day" aria-pressed="true" aria-controls="market-movers-lists">1D</button>
+              <button type="button" data-period="3m" aria-label="3 months" aria-pressed="false" aria-controls="market-movers-lists">3M</button>
+              <button type="button" data-period="6m" aria-label="6 months" aria-pressed="false" aria-controls="market-movers-lists" hidden>6M</button>
+              <button type="button" data-period="1y" aria-label="1 year" aria-pressed="false" aria-controls="market-movers-lists" hidden>1Y</button>
             </div>
           </div>
           <p class="market-movers-status" role="status">Market movers data is unavailable.</p>
@@ -927,7 +861,7 @@
               <button class="market-movers-expand" type="button" aria-expanded="false" aria-controls="market-movers-lists">Show all 15 per side</button>
               <details class="market-movers-notes">
                 <summary>Data and method</summary>
-                <p>Yahoo Finance closes adjusted for dividends and splits, for the current S&amp;P 500 constituents. The one-day window uses consecutive trading closes. The three-month window starts at the trading close on or before the calendar cutoff. Both lists share a linear scale for the selected window.</p>
+                <p>Yahoo Finance closes adjusted for dividends and splits, for the current S&amp;P 500 constituents. The one-day window uses consecutive trading closes. Longer windows start at the last trading close on or before their calendar cutoff. Both lists share a linear scale for the selected window.</p>
                 <p class="market-movers-missing"></p>
               </details>
             </div>
@@ -1071,17 +1005,6 @@
             </details>
           </figure>
         </div>
-        <div class="next-action">
-          <p class="next-action-text">
-            Next best action: confirm whether the ranking strategy outperforms
-            this baseline.
-          </p>
-          <div class="next-action-links">
-            <a class="next-action-link" href="backtest.html"
-              >Open Backtest Results</a
-            >
-          </div>
-        </div>
       </section>
 
       <!-- Resources section -->
@@ -1157,20 +1080,17 @@
     <!-- Scroll to top -->
     <button class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
-    <footer>
-      <p>BayesDemon · Independent investment research</p>
-    </footer>
+    <footer><p>BayesDemon · Independent investment research</p></footer>
 
-    <script src="js/overview.js?v=20261212d" defer></script>
-    <script src="js/index-snapshot.js?v=20261212c" defer></script>
-    <script src="js/market-movers.js?v=20261212c" defer></script>
-    <script src="js/break-even.js?v=20261110a" defer></script>
-    <script src="js/homepage-motion.js?v=20260907b" defer></script>
-    <script src="js/chart-reader.js?v=20261212d" defer></script>
-    <script src="js/momentum.js?v=20261212f" defer></script>
-    <script src="js/portfolio-underwater.js?v=20261212c" defer></script>
-    <script src="js/valuation-map.js?v=20260908a" defer></script>
-    <script src="js/nav.js?v=20261212c" defer></script>
-    <script src="js/script.js?v=20261212c" defer></script>
+    <script src="js/overview.js?v=b85fe84b" defer></script>
+    <script src="js/index-snapshot.js?v=3742293d" defer></script>
+    <script src="js/market-movers.js?v=6da2a1ce" defer></script>
+    <script src="js/break-even.js?v=a99448b6" defer></script>
+    <script src="js/chart-reader.js?v=d699bc09" defer></script>
+    <script src="js/momentum.js?v=37f68b48" defer></script>
+    <script src="js/portfolio-underwater.js?v=3a8f0046" defer></script>
+    <script src="js/valuation-map.js?v=6fef5220" defer></script>
+    <script src="js/nav.js?v=31bcd235" defer></script>
+    <script src="js/script.js?v=fb1bd9ba" defer></script>
   </body>
 </html>

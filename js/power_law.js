@@ -201,8 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       () => {
         const p = document.createElement("p");
-        p.textContent =
-          "YTD chart not found (looked for offset1_ytd_bars.{png,svg,webp,jpg,jpeg}).";
+        p.textContent = "The year-to-date chart is unavailable.";
         ytdContainer.appendChild(p);
       }
     );

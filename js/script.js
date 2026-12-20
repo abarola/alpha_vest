@@ -9,7 +9,6 @@
  */
 document.addEventListener("DOMContentLoaded", () => {
   initDecisionPath();
-  initScrollReveal();
 
   /* ==================== 1. Images (static HTML, JS enhances behavior) ==================== */
 
@@ -286,44 +285,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return { open, close };
   }
 
-  /* ==================== 1c. Optional: refresh images only when files change ==================== */
-  // If you create this file, JS will append ?v=... ONLY for images listed there.
-  // If the file doesn't exist, nothing happens.
-  applyImageManifest("images/image-manifest.json");
-
-  async function applyImageManifest(manifestUrl) {
-    try {
-      const resp = await fetch(manifestUrl, { cache: "no-store" });
-      if (!resp.ok) return;
-
-      /** manifest format: { "images/foo.png": "2025-12-30T10:03:22Z", "images/bar.png": "a1b2c3" } */
-      const manifest = await resp.json();
-      if (!manifest || typeof manifest !== "object") return;
-
-      const imgs = Array.from(
-        document.querySelectorAll(
-          "figure.image-card img, #compounding-insight img"
-        )
-      );
-      imgs.forEach((img) => {
-        const rawSrc = img.getAttribute("src");
-        if (!rawSrc) return;
-
-        const abs = new URL(rawSrc, window.location.href);
-        const key = abs.pathname.replace(/^\//, ""); // "images/....png"
-
-        const version = manifest[key];
-        if (!version) return;
-
-        // keep existing query params; only set/overwrite v
-        abs.searchParams.set("v", String(version));
-        img.src = abs.toString();
-      });
-    } catch (_err) {
-      // silent: manifest is optional
-    }
-  }
-
   function normalizeSymbol(symbol) {
     return String(symbol || "")
       .trim()
@@ -541,34 +502,13 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       console.error("Unable to load current holdings:", err);
       if (status) {
-        status.textContent = "Current holdings are not available yet.";
+        status.textContent = "Model targets are unavailable.";
         status.classList.add("is-error");
       }
       showTableLoadError(
         "current-holdings-table",
-        "Unable to load current portfolio holdings."
+        "Refresh the page to try again."
       );
-    }
-  }
-
-  function updateRankingSnapshot(rows, pages) {
-    const topSymbolEl = document.getElementById("snapshot-top-symbol");
-    const topLinkEl = document.getElementById("snapshot-top-link");
-    const topRow = Array.isArray(rows) ? rows[0] : null;
-    const topSymbol = normalizeSymbol(topRow && topRow.symbol);
-
-    if (topSymbolEl) {
-      topSymbolEl.textContent = topSymbol || "--";
-    }
-
-    if (topLinkEl) {
-      if (topSymbol) {
-        topLinkEl.href = stockDetailsHref(topSymbol, pages);
-        topLinkEl.setAttribute("aria-disabled", "false");
-      } else {
-        topLinkEl.href = "#rankings";
-        topLinkEl.setAttribute("aria-disabled", "true");
-      }
     }
   }
 
@@ -620,68 +560,36 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach((section) => observer.observe(section));
   }
 
-  function initScrollReveal() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const revealTargets = Array.from(
-      document.querySelectorAll(".decision-path, .content-section")
-    ).filter((element) => !element.hasAttribute("data-no-reveal") && !element.querySelector(".chart-reader"));
-    if (!revealTargets.length) return;
-
-    revealTargets.forEach((el) => el.classList.add("reveal-on-scroll"));
-
-    if (typeof window.IntersectionObserver !== "function") {
-      revealTargets.forEach((target) => target.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        });
-      },
-      {
-        root: null,
-        rootMargin: "0px 0px -10% 0px",
-        threshold: 0.08,
-      }
-    );
-
-    revealTargets.forEach((target) => observer.observe(target));
-  }
-
   /* ==================== 2. build the ranking table ==================== */
   if (typeof window.fetch !== "function") {
     showTableLoadError(
       "current-holdings-table",
-      "Your browser is too old to load current holdings data. Please update it."
+      "Your browser is too old to load model targets. Please update it."
     );
     showTableLoadError(
       "rank-table",
       "Your browser is too old to load ranking data. Please update it."
     );
   } else {
-    const stockPages = document.querySelector("#rank-table, #current-holdings-table")
-      ? loadPrerenderedStockPages() : null;
-    const currentHoldingsReady = initCurrentHoldings(stockPages);
+    let pagesPromise;
+    const stockPages = () => pagesPromise ??= loadPrerenderedStockPages();
+    if (window.onFirstSectionOpen) {
+      window.onFirstSectionOpen("current-portfolio", () => initCurrentHoldings(stockPages()));
+      window.onFirstSectionOpen("rankings", () => initRankings(stockPages()));
+    } else {
+      if (document.getElementById("current-holdings-table")) initCurrentHoldings(stockPages());
+      if (document.getElementById("rank-table")) initRankings(stockPages());
+    }
+  }
 
-  if (document.getElementById("rank-table")) {
-    fetch("rank_companies/rank_companies.json", { cache: "no-store" })
-    .then(async (resp) => {
-      if (!resp.ok) {
-        throw new Error(`HTTP ${resp.status}`);
-      }
-      return resp.json();
-    })
-    .then(async (rows) => {
+  async function initRankings(stockPages) {
+    try {
+      const resp = await fetch("rank_companies/rank_companies.json", { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const rows = await resp.json();
       if (!Array.isArray(rows) || !rows.length) throw new Error("Missing rankings");
       updateRankingsTrustStrip(rows);
       const pages = await stockPages;
-
-      updateRankingSnapshot(rows, pages);
 
       const table = document.getElementById("rank-table");
       if (!table) return;
@@ -691,11 +599,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const cols = Object.keys(rows[0]).filter((key) => key !== "ranking_generated_on");
       cols.forEach((col) => {
         const th = document.createElement("th");
-        th.textContent = col.replace(/_/g, " ");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = col === "symbol" ? "Symbol" : col.replace(/_Rank$/, "").replace(/_/g, " ");
+        button.setAttribute("aria-label", col.replace(/_/g, " "));
+        th.appendChild(button);
         theadTr.appendChild(th);
       });
 
-      rows.forEach((row) => {
+      const entries = rows.map((row) => {
         const tr = document.createElement("tr");
 
         cols.forEach((col) => {
@@ -713,22 +625,17 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         tbody.appendChild(tr);
+        return {
+          row: tr,
+          symbol: normalizeSymbol(row.symbol),
+          rank: row.Elo_Rank,
+          href: tr.querySelector("a").href,
+        };
       });
 
-      attachSymbolFilter("rank-filter", "rank-table");
-      initRankingQuickActions("rank-table", "rank-filter");
       makeSortable("rank-table");
-      rememberRankingView();
-      document.dispatchEvent(new CustomEvent("rankings-ready", {
-        detail: rows.map(row => ({
-          symbol: normalizeSymbol(row.symbol), rank: row.Elo_Rank,
-          href: stockDetailsHref(row.symbol, pages),
-        })),
-      }));
-      await currentHoldingsReady;
-      window.dispatchEvent(new Event("chart-layout-ready"));
-    })
-    .catch((err) => {
+      initRankingView(table, entries);
+    } catch (err) {
       console.error("Unable to load rank table:", err);
       updateRankingsTrustStrip([]);
       document.dispatchEvent(new CustomEvent("rankings-ready"));
@@ -736,108 +643,96 @@ document.addEventListener("DOMContentLoaded", () => {
         "rank-table",
         "Unable to load ranking data on this device/network."
       );
-    });
-  }
+    }
   }
 
   /* ==================== 4. Optional: table filter & sorting helpers ==================== */
-  function rememberRankingView() {
-    const table = document.getElementById("rank-table");
+  function initRankingView(table, entries) {
     const input = document.getElementById("rank-filter");
-    const presets = document.querySelector(".ranking-quick-actions");
+    const presets = [...document.querySelectorAll(".ranking-quick-actions .preset-btn")];
+    const headers = [...table.querySelectorAll("thead th")];
     const key = `bayesdemon:rankings:${new URL("index.html", location.href).pathname}`;
-    let restoring = false;
+    const limits = { top10: 10, top25: 25, top50: 50 };
+    let preset = "";
 
-    const save = () => {
-      if (restoring) return;
-      const headers = Array.from(table.querySelectorAll("thead th"));
-      const sorted = headers.findIndex((th) => th.dataset.sort);
-      const preset = presets.querySelector(".active")?.dataset.preset || "";
+    function findMatches(term) {
+      // Ignore exchange suffixes unless the search includes one.
+      return entries.filter(({ symbol }) => {
+        const ticker = term.includes(":") ? symbol : symbol.split(":")[0];
+        return ticker.includes(term);
+      });
+    }
+
+    function filterRows() {
+      const term = normalizeSymbol(input.value);
+      const limit = limits[preset];
+      const matches = limit
+        ? entries.filter(({ rank }) => Number.isFinite(rank) && rank > 0 && rank <= limit)
+        : findMatches(term);
+      const selected = new Set(matches);
+      for (const entry of entries) {
+        const visible = selected.has(entry);
+        entry.row.style.display = visible ? "" : "none";
+        entry.row.querySelector("[data-symbol]").classList.toggle("highlight-match", visible && !!term);
+      }
+      for (const button of presets) {
+        const active = button.dataset.preset === preset;
+        button.classList.toggle("active", active);
+        if (button.dataset.preset !== "reset") button.setAttribute("aria-pressed", String(active));
+      }
+      updateFilterCount(table, matches.length, entries.length);
+    }
+
+    function save() {
+      const sortColumn = headers.findIndex((header) => header.dataset.sort);
       const state = {
         query: input.value,
         preset,
-        sortColumn: sorted,
-        sortDirection: sorted >= 0 ? headers[sorted].dataset.sort : "",
-        // Sorting moves hidden rows too. Keep the chosen top group on return.
-        visibleSymbols: Array.from(table.querySelectorAll("tbody tr"))
-          .filter((row) => row.style.display !== "none")
-          .map((row) => row.querySelector("[data-symbol]")?.dataset.symbol),
+        sortColumn,
+        sortDirection: headers[sortColumn]?.dataset.sort || "",
       };
       try { sessionStorage.setItem(key, JSON.stringify(state)); } catch (_) { /* Storage is optional. */ }
-    };
+    }
 
+    // Older saved views include visibleSymbols, which can reflect an inverted sort.
+    // Always derive the selection from the loaded ranks.
     try {
       const state = JSON.parse(sessionStorage.getItem(key) || "null");
-      if (state && typeof state.query === "string") {
-        restoring = true;
+      if (typeof state?.query === "string" && state.preset !== "reset") {
         input.value = state.query;
-        input.dispatchEvent(new Event("input"));
-        const preset = Array.from(presets.querySelectorAll(".preset-btn"))
-          .find((button) => button.dataset.preset === state.preset);
-        if (preset && !state.query) {
-          preset.click();
-          if (state.preset !== "reset" && Array.isArray(state.visibleSymbols)) {
-            const selected = new Set(state.visibleSymbols);
-            const rows = Array.from(table.querySelectorAll("tbody tr"));
-            rows.forEach((row) => {
-              row.style.display = selected.has(row.querySelector("[data-symbol]")?.dataset.symbol) ? "" : "none";
-            });
-            updateFilterCount(table, rows.filter((row) => row.style.display !== "none").length, rows.length);
-          }
-        }
-        const header = table.querySelectorAll("thead th")[state.sortColumn];
+        if (!input.value && Object.hasOwn(limits, state.preset)) preset = state.preset;
+        const header = headers[state.sortColumn];
         if (header && ["asc", "desc"].includes(state.sortDirection)) {
           header.click();
           if (state.sortDirection === "desc") header.click();
         }
       }
     } catch (_) { /* Ignore unavailable storage or an obsolete saved view. */ }
-    restoring = false;
-    input.addEventListener("input", save);
-    presets.addEventListener("click", save);
-    table.addEventListener("click", save);
-    window.addEventListener("pagehide", save);
+    filterRows();
+
+    input.addEventListener("input", () => {
+      preset = "";
+      filterRows();
+      save();
+    });
+    for (const button of presets) {
+      button.addEventListener("click", () => {
+        input.value = "";
+        preset = button.dataset.preset;
+        if (preset === "reset") {
+          preset = "";
+          table.tBodies[0].replaceChildren(...entries.map((entry) => entry.row));
+          clearSort(headers);
+        }
+        filterRows();
+        save();
+      });
+    }
+    table.tHead.addEventListener("click", save);
+    document.dispatchEvent(new CustomEvent("rankings-ready", { detail: findMatches }));
     if (location.hash === "#rankings") {
       requestAnimationFrame(() => document.getElementById("rankings").scrollIntoView({ behavior: "instant" }));
     }
-  }
-
-  function attachSymbolFilter(inputId, tableId) {
-    const input = document.getElementById(inputId);
-    const table = document.getElementById(tableId);
-    if (!input || !table) return;
-
-    input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      const rows = table.querySelectorAll("tbody tr");
-      let visibleCount = 0;
-
-      rows.forEach((tr) => {
-        const text = tr.innerText.toLowerCase();
-        const symbolCell = tr.querySelector("[data-symbol]");
-        const symbol = symbolCell
-          ? symbolCell.dataset.symbol.toLowerCase()
-          : "";
-
-        const matches = symbol.includes(q) || text.includes(q);
-
-        if (matches) {
-          tr.style.display = "";
-          visibleCount++;
-
-          if (symbolCell && q && symbol.includes(q))
-            symbolCell.classList.add("highlight-match");
-          else if (symbolCell) symbolCell.classList.remove("highlight-match");
-        } else {
-          tr.style.display = "none";
-          if (symbolCell) symbolCell.classList.remove("highlight-match");
-        }
-      });
-
-      updateFilterCount(table, visibleCount, rows.length);
-    });
-
-
   }
 
   function updateRankingsTrustStrip(rows) {
@@ -856,100 +751,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function initRankingQuickActions(rankTableId, rankInputId) {
-    const rankTable = document.getElementById(rankTableId);
-    const rankInput = document.getElementById(rankInputId);
-    const container = document.querySelector(".ranking-quick-actions");
-    if (!rankTable || !container) return null;
-
-    const buttons = Array.from(container.querySelectorAll(".preset-btn"));
-    if (!buttons.length) return null;
-
-    const getRows = (table) =>
-      table ? Array.from(table.querySelectorAll("tbody tr")) : [];
-
-    const clearActivePreset = () => {
-      buttons.forEach((btn) => btn.classList.remove("active"));
-    };
-
-    const setActivePreset = (preset) => {
-      buttons.forEach((btn) =>
-        btn.classList.toggle("active", btn.dataset.preset === preset)
-      );
-    };
-
-    const showAllRows = (table) => {
-      if (!table) return;
-      const rows = getRows(table);
-      rows.forEach((tr) => {
-        tr.style.display = "";
-        tr
-          .querySelectorAll(".highlight-match")
-          .forEach((el) => el.classList.remove("highlight-match"));
-      });
-      updateFilterCount(table, rows.length, rows.length);
-    };
-
-    const applyTopRows = (limit) => {
-      const rows = getRows(rankTable);
-      rows.forEach((tr, idx) => {
-        tr.style.display = idx < limit ? "" : "none";
-        const symbolCell = tr.querySelector("[data-symbol]");
-        if (symbolCell) symbolCell.classList.remove("highlight-match");
-      });
-      updateFilterCount(rankTable, Math.min(limit, rows.length), rows.length);
-    };
-
-    const clearInputsAndHighlights = () => {
-      if (rankInput && rankInput.value) {
-        rankInput.value = "";
-        rankInput.dispatchEvent(new Event("input"));
-      }
-    };
-
-    const applyPreset = (preset, setActive = true) => {
-      if (!preset) return;
-
-      clearInputsAndHighlights();
-
-      if (preset === "reset") {
-        showAllRows(rankTable);
-        if (setActive) setActivePreset("reset");
-        return;
-      }
-
-      if (preset === "top10") {
-        applyTopRows(10);
-      }
-      if (preset === "top25") {
-        applyTopRows(25);
-      }
-      if (preset === "top50") {
-        applyTopRows(50);
-      }
-
-      if (setActive) setActivePreset(preset);
-    };
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyPreset(btn.dataset.preset, true);
-      });
-    });
-
-    if (rankInput) rankInput.addEventListener("input", clearActivePreset);
-
-    return {
-      applyActivePreset: () => {
-        const activeBtn = buttons.find((btn) =>
-          btn.classList.contains("active")
-        );
-        if (!activeBtn) return;
-        applyPreset(activeBtn.dataset.preset, false);
-      },
-    };
-  }
-
   function updateFilterCount(table, visible, total) {
     let counter = table.parentElement.querySelector(".filter-count");
     if (!counter) {
@@ -963,6 +764,13 @@ document.addEventListener("DOMContentLoaded", () => {
       counter.style.display = "block";
     } else {
       counter.style.display = "none";
+    }
+  }
+
+  function clearSort(headers) {
+    for (const header of headers) {
+      delete header.dataset.sort;
+      header.setAttribute("aria-sort", "none");
     }
   }
 
@@ -987,10 +795,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!isNaN(nA) && !isNaN(nB)) return asc ? nA - nB : nB - nA;
           return asc ? A.localeCompare(B) : B.localeCompare(A);
         });
-        ths.forEach((h) => {
-          delete h.dataset.sort;
-          h.setAttribute("aria-sort", "none");
-        });
+        clearSort(ths);
         th.dataset.sort = asc ? "asc" : "desc";
         th.setAttribute("aria-sort", asc ? "ascending" : "descending");
         rows.forEach((r) => tbody.appendChild(r));

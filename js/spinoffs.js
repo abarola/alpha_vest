@@ -5,9 +5,11 @@
     total: $("sp-total"), years: $("sp-years"), latest: $("sp-latest"),
     provenance: $("sp-provenance"), search: $("sp-search"), year: $("sp-year"),
     sort: $("sp-sort"), clear: $("sp-clear"), status: $("sp-status"),
-    count: $("sp-count"), events: $("sp-events"),
+    count: $("sp-count"), events: $("sp-events"), more: $("sp-more"),
   };
   let events = [];
+  let matching = [];
+  const batchSize = 20;
   let loaded = false;
 
   const safeUrl = (value) => {
@@ -76,17 +78,31 @@
     if (!loaded) return;
     const query = elements.search.value.trim().toLocaleLowerCase();
     const year = elements.year.value;
-    const matching = events.filter((event) => {
+    matching = events.filter((event) => {
       const haystack = [event.parent, event.details, event.timing,
         ...event.parent_tickers.map((item) => item.symbol),
         ...event.separated_tickers.map((item) => item.symbol)].join(" ").toLocaleLowerCase();
       return (!year || eventYear(event) === year) && (!query || haystack.includes(query));
     });
     sortEvents(matching, elements.sort.value);
-    elements.events.replaceChildren(...matching.map(renderEvent));
+    elements.events.replaceChildren();
+    showNextEvents();
     if (!matching.length) elements.events.append(text("p", "No events match these filters. Try another name, ticker, or year.", "sp-empty"));
     elements.status.textContent = "";
-    elements.count.textContent = `${matching.length} of ${events.length} events`;
+  }
+
+  function showNextEvents() {
+    const start = elements.events.childElementCount;
+    const batch = matching.slice(start, start + batchSize).map(renderEvent);
+    elements.events.append(...batch);
+    const shown = start + batch.length;
+    elements.count.textContent = `Showing ${shown} of ${matching.length} events`;
+    elements.more.hidden = shown >= matching.length;
+    if (start && batch.length) {
+      batch[0].tabIndex = -1;
+      batch[0].focus({ preventScroll: true });
+      batch[0].scrollIntoView({ block: "start" });
+    }
   }
 
   function populate(data) {
@@ -112,6 +128,7 @@
     render();
   }
 
+  elements.more.addEventListener("click", showNextEvents);
   for (const key of ["search", "year", "sort"]) elements[key].addEventListener(key === "search" ? "input" : "change", render);
   elements.clear.addEventListener("click", () => {
     elements.search.value = "";

@@ -10,11 +10,8 @@
     <title>Venture Capital Portfolio Signals | BayesDemon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=20260906d" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
+    <link rel="stylesheet" href="styles.css?v=abbc7a5c" />
   </head>
   <body class="venture-capital-page">
     <header class="main-header">
@@ -22,19 +19,40 @@
         <div class="brand"><a href="index.html">BayesDemon</a></div>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
         <ul id="primary-nav" class="nav-links">
-          <li><a href="index.html#current-portfolio">Portfolio</a></li>
-          <li><a href="index.html#rankings">Rankings</a></li>
-          <li><a href="macro.html">Macro</a></li>
-          <li><a href="backtest.html">Backtest</a></li>
+          <li><a href="index.html#overview">Overview</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+            <ul id="stocks-nav" class="dropdown">
+              <li><a href="index.html#rankings">Stock rankings</a></li>
+              <li><a href="company_verdict_overview.html">Company verdicts</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+            <ul id="markets-nav" class="dropdown">
+              <li><a href="index.html#stats">Index statistics</a></li>
+              <li><a href="index.html#market-movers">Market movers</a></li>
+              <li><a href="sector-monitor.html">Sector monitor</a></li>
+              <li><a href="macro.html">Macro dashboard</a></li>
+              <li><a href="index.html#portfolio">Portfolio risk signals</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+            <ul id="strategy-nav" class="dropdown">
+              <li><a href="index.html#current-portfolio">Model portfolio targets</a></li>
+              <li><a href="backtest.html">Strategy backtest</a></li>
+              <li><a href="power_law.html">Power law</a></li>
+            </ul>
+          </li>
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
             <ul id="research-nav" class="dropdown">
-              <li><a href="company_verdict_overview.html">Company Verdicts</a></li>
+              <li><a href="spinoffs.html">Spinoffs</a></li>
               <li><a href="superinvestors.html">Superinvestors</a></li>
-              <li><a href="venture-capital.html">Venture Capital</a></li>
-              <li><a href="power_law.html">Power Law</a></li>
-              <li><a href="index.html#portfolio">Portfolio Risk Signals</a></li>
-              <li><a href="index.html#stats">Index Statistics</a></li>
+              <li><a href="venture-capital.html">Venture capital</a></li>
+              <li><a href="index.html#compounding-insight">Compounding</a></li>
+              <li><a href="index.html#break-even">Break-even calculator</a></li>
               <li><a href="index.html#links">Resources</a></li>
             </ul>
           </li>
@@ -43,25 +61,78 @@
     </header>
 
     <main>
-      <section class="hero hero-compact vc-hero">
-        <p class="vc-eyebrow">Cross-fund portfolio intelligence</p>
-        <h2>Where leading venture investors converge</h2>
-        <p class="hero-description">
-          Compare public and exited companies across ten venture portfolios.
-          Repeated backing highlights the names with the strongest shared signal.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#company-explorer"
-            >Explore Companies</a
-          >
-          <a class="btn btn-secondary" href="#methodology">How It Works</a>
+      <section id="company-explorer" class="content-section">
+        <h1>Venture capital explorer</h1>
+        <p class="vc-intro">Compare public and exited companies across venture portfolios.</p>
+        <div id="vc-status" class="portfolio-status" aria-live="polite">
+          Loading the latest venture capital dataset...
+        </div>
+        <nav class="vc-shortcuts" aria-label="Venture research">
+          <a href="#overview">Overlap</a>
+          <a href="#fund-coverage">Fund coverage</a>
+          <a href="#methodology">Methodology</a>
+        </nav>
+        <div class="vc-explorer-controls">
+          <label class="vc-control vc-search-control">
+            <span>Search company</span>
+            <input
+              id="vc-search"
+              type="search"
+              placeholder="Company name…"
+              autocomplete="off"
+            />
+          </label>
+          <label class="vc-control">
+            <span>Min. funds</span>
+            <select id="vc-min-funds">
+              <option value="1">All companies</option>
+              <option value="2" selected>2+ funds</option>
+              <option value="3">3+ funds</option>
+              <option value="4">4+ funds</option>
+              <option value="5">5+ funds</option>
+            </select>
+          </label>
+          <label class="vc-control">
+            <span>Portfolio</span>
+            <select id="vc-fund-filter">
+              <option value="">All portfolios</option>
+            </select>
+          </label>
+          <label class="vc-control">
+            <span>Sort by</span>
+            <select id="vc-sort">
+              <option value="overlap">Most shared</option>
+              <option value="name">Company name</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="vc-table-summary">
+          <span id="vc-results-count" role="status">— companies</span>
+          <button id="vc-reset" class="vc-reset-button" type="button">
+            Reset filters
+          </button>
+        </div>
+        <div class="table-container vc-table-container">
+          <table id="vc-company-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Company</th>
+                <th scope="col">Funds</th>
+                <th scope="col">Backing portfolios</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="vc-empty" class="vc-empty" hidden>
+            No companies match these filters.
+          </p>
         </div>
       </section>
 
       <section id="overview" class="content-section vc-overview">
-        <div id="vc-status" class="portfolio-status" aria-live="polite">
-          Loading the latest venture capital dataset...
-        </div>
+        <h2>Portfolio overlap</h2>
         <div class="vc-kpi-grid" aria-live="polite">
           <article class="snapshot-card vc-kpi-card">
             <span class="snapshot-label">Companies tracked</span>
@@ -132,71 +203,6 @@
         <div id="vc-fund-bars" class="vc-fund-bars" aria-live="polite"></div>
       </section>
 
-      <section id="company-explorer" class="content-section">
-        <h2>Company Explorer</h2>
-        <p class="section-lead">
-          Search the merged universe or isolate companies shared by multiple
-          venture portfolios.
-        </p>
-        <div class="vc-explorer-controls">
-          <label class="vc-control vc-search-control">
-            <span>Search company</span>
-            <input
-              id="vc-search"
-              type="search"
-              placeholder="Try Airbnb, Figma, Coinbase..."
-              autocomplete="off"
-            />
-          </label>
-          <label class="vc-control">
-            <span>Minimum fund count</span>
-            <select id="vc-min-funds">
-              <option value="1">All companies</option>
-              <option value="2" selected>2+ funds</option>
-              <option value="3">3+ funds</option>
-              <option value="4">4+ funds</option>
-              <option value="5">5+ funds</option>
-            </select>
-          </label>
-          <label class="vc-control">
-            <span>Portfolio</span>
-            <select id="vc-fund-filter">
-              <option value="">All portfolios</option>
-            </select>
-          </label>
-          <label class="vc-control">
-            <span>Sort by</span>
-            <select id="vc-sort">
-              <option value="overlap">Most shared</option>
-              <option value="name">Company name</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="vc-table-summary">
-          <span id="vc-results-count">— companies</span>
-          <button id="vc-reset" class="vc-reset-button" type="button">
-            Reset filters
-          </button>
-        </div>
-        <div class="table-container vc-table-container">
-          <table id="vc-company-table">
-            <thead>
-              <tr>
-                <th scope="col">Rank</th>
-                <th scope="col">Company</th>
-                <th scope="col">Fund count</th>
-                <th scope="col">Backing portfolios</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-          <p id="vc-empty" class="vc-empty" hidden>
-            No companies match these filters.
-          </p>
-        </div>
-      </section>
-
       <section id="methodology" class="content-section vc-methodology">
         <h2>Methodology</h2>
         <div class="vc-method-grid">
@@ -234,11 +240,9 @@
       </section>
     </main>
 
-    <footer>
-      <p>&copy; 2026 BayesDemon. Financial analysis for educational purposes.</p>
-    </footer>
+    <footer><p>BayesDemon · Independent investment research</p></footer>
 
-    <script src="js/nav.js?v=20260906a" defer></script>
-    <script src="js/venture-capital.js?v=20260905a" defer></script>
+    <script src="js/nav.js?v=31bcd235" defer></script>
+    <script src="js/venture-capital.js?v=dc97a303" defer></script>
   </body>
 </html>

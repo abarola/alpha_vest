@@ -150,6 +150,8 @@ document.addEventListener("DOMContentLoaded", () => {
     return filtered;
   }
 
+  const narrowTable = window.matchMedia("(max-width: 768px)");
+
   function renderTable() {
     if (!elements.tableBody) return;
     const companies = filteredCompanies();
@@ -172,12 +174,20 @@ document.addEventListener("DOMContentLoaded", () => {
       company.funds.forEach((fundName) => {
         list.appendChild(createElement("span", "vc-fund-tag", fundName));
       });
-      funds.appendChild(list);
-      row.append(rank, name, overlap, funds);
+      row.append(rank, name, overlap);
+      if (narrowTable.matches) {
+        const details = document.createElement("details");
+        details.append(createElement("summary", "", company.name), list);
+        name.replaceChildren(details);
+      } else {
+        funds.appendChild(list);
+        row.appendChild(funds);
+      }
       fragment.appendChild(row);
     });
 
     elements.tableBody.replaceChildren(fragment);
+    elements.tableBody.closest(".vc-table-container").scrollTop = 0;
     setText(
       elements.resultsCount,
       `${formatNumber.format(companies.length)} ${companies.length === 1 ? "company" : "companies"}`,
@@ -186,6 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function wireControls() {
+    narrowTable.addEventListener("change", renderTable);
     [elements.search, elements.minFunds, elements.fundFilter, elements.sort].forEach(
       (control) => {
         control?.addEventListener(control === elements.search ? "input" : "change", renderTable);
@@ -222,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("Unable to load venture capital data", error);
       setText(
         elements.status,
-        "Venture capital data is temporarily unavailable. Run the portfolio deployment to refresh it.",
+        "Venture capital data is temporarily unavailable. Please try again later.",
       );
       elements.status?.classList.add("is-error");
     }

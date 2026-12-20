@@ -1,12 +1,9 @@
 // Macroeconomic gallery renderer.
 // Images are expected under: images/macro
-// Option A (automatic): provide images/macro/manifest.json with { "images": ["file1.png", ...], "tags": { "file1.png":["rates","inflation"] } }
-// Option B (manual): edit DEFAULT_IMAGES below.
 
 const MACRO_DIR = "images/macro";
 const MACRO_SUMMARY_PATH = "data/macro_summary.json";
 
-// Fallback images list (edit this if you don't use a manifest.json)
 const DEFAULT_IMAGES = [
   "nyse_advance_decline_volume_ratio.png",
   "mises_stationarity_index_quantiles.png",
@@ -75,18 +72,7 @@ const TAG_ORDER = [
 ];
 
 async function loadManifest() {
-  try {
-    const res = await fetch(`${MACRO_DIR}/manifest.json`, {
-      cache: "no-store",
-    });
-    if (!res.ok) throw new Error("no manifest");
-    const data = await res.json();
-    const images = Array.isArray(data.images) ? data.images : [];
-    const tags = typeof data.tags === "object" && data.tags ? data.tags : {};
-    return { images, tags };
-  } catch {
-    return { images: DEFAULT_IMAGES, tags: DEFAULT_TAGS };
-  }
+  return { images: DEFAULT_IMAGES, tags: DEFAULT_TAGS };
 }
 
 async function loadMacroSummary() {
@@ -137,11 +123,12 @@ function buildChips(allTags, currentTag) {
         .querySelectorAll(".chip")
         .forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
-      renderGallery(window.__macroData.images, window.__macroData.tags, tag);
       const url = new URL(window.location.href);
+      if (url.hash.startsWith("#chart-")) url.hash = "";
       if (tag === "all") url.searchParams.delete("tag");
       else url.searchParams.set("tag", tag);
       window.history.replaceState({}, "", url.toString());
+      renderGallery(window.__macroData.images, window.__macroData.tags, tag);
     });
     container.appendChild(chip);
   }
@@ -249,7 +236,10 @@ function renderSnapshotCard(metric) {
     openLightbox(`${MACRO_DIR}/${file}`, metric.label);
   });
   footer.append(snapshotElement("span", "", date || "Date unavailable"));
-  if (file) footer.appendChild(chart);
+  if (file) {
+    chart.dataset.chartFile = file;
+    footer.appendChild(chart);
+  }
   card.append(heading, snapshotElement("p", "macro-description", context), reading, scale,
     snapshotElement("div", "macro-history", ranked
       ? `${metric.observations.toLocaleString("en-GB")} observations since ${start}` : ""), footer);
@@ -339,21 +329,25 @@ function renderGallery(images, tagsMap, activeTag = "all") {
   if (filtered.length === 0) {
     const msg = document.createElement("p");
     msg.style.color = "var(--text-light)";
-    msg.textContent =
-      "No images to display. Add files to images/macro or update manifest.json / DEFAULT_IMAGES.";
+    msg.textContent = activeTag === "all" ? "Macro charts are unavailable." : "No charts match this filter.";
     root.appendChild(msg);
     return;
   }
 
+  // Only skip previews covered by a live snapshot action. Keep filtered matches accessible.
+  const linked = new Set(Array.from(document.querySelectorAll("#macro-summary .macro-chart"),
+    button => button.dataset.chartFile));
+  const showLinks = activeTag !== "all" || filtered.every(file => linked.has(file));
   for (const file of filtered) {
     const fig = document.createElement("figure");
     fig.className = "image-card";
+    if (linked.has(file)) fig.dataset.preview = showLinks ? "link" : "none";
 
     const img = document.createElement("img");
-    img.src = `${MACRO_DIR}/${file}`;
     img.alt = fileToCaption(file);
     img.loading = "lazy";
     img.decoding = "async";
+    img.src = `${MACRO_DIR}/${file}`;
     img.addEventListener("click", () => openLightbox(img.src, img.alt));
 
     const cap = document.createElement("figcaption");
