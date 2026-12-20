@@ -1,85 +1,134 @@
 {
-  "generated_at": "2026-11-28",
-  "as_of": "2026-11-27",
+  "generated_at": "2026-12-20",
+  "as_of": "2026-12-18",
   "metrics": [
     {
       "id": "fed_rate",
       "label": "Current Fed Rate",
-      "value": 3.88,
       "unit": "%",
-      "date": "2026-11-24",
-      "quantile": null,
-      "decimals": 2
+      "decimals": 2,
+      "value": 4.14,
+      "date": "2026-12-17",
+      "quantile": 49.4370560677044,
+      "history_start": "1954-07-01",
+      "observations": 26468
     },
     {
       "id": "prime_rate",
       "label": "Bank Prime Loan Rate",
-      "value": 7.0,
       "unit": "%",
-      "date": "2026-11-23",
-      "quantile": null,
-      "decimals": 2
+      "decimals": 2,
+      "value": 7.25,
+      "date": "2026-12-14",
+      "quantile": 77.68959435626103,
+      "history_start": "2000-01-03",
+      "observations": 6804
     },
     {
       "id": "inflation",
       "label": "Yearly Inflation Rate",
-      "value": 3.7172508442689933,
       "unit": "%",
-      "date": "2026-09-01",
-      "quantile": null,
-      "decimals": 2
+      "decimals": 2,
+      "value": 3.732507237058674,
+      "date": "2026-11-01",
+      "quantile": 67.3015873015873,
+      "history_start": "1948-01-01",
+      "observations": 945
     },
     {
       "id": "ism",
       "label": "ISM Manufacturing PMI",
-      "value": 55.5,
       "unit": "",
-      "date": "2026-11-02",
-      "reference_period": "2026-10",
-      "quantile": null,
-      "decimals": 1
+      "decimals": 1,
+      "value": 55.4,
+      "date": "2026-12-01",
+      "quantile": 70.2020202020202,
+      "history_start": "1994-01-01",
+      "observations": 396,
+      "reference_period": "2026-11"
     },
     {
       "id": "vix",
       "label": "VIX",
-      "value": 26.36,
       "unit": "",
-      "date": "2026-11-24",
-      "quantile": 86.21441928111365,
-      "decimals": 2
+      "decimals": 2,
+      "value": 20.38,
+      "date": "2026-12-17",
+      "quantile": 64.7620035258737,
+      "history_start": "1990-01-02",
+      "observations": 9643
     },
     {
       "id": "oil",
       "label": "Brent Oil Price",
-      "value": 91.8,
       "unit": "$",
-      "date": "2026-11-24",
-      "quantile": 85.16003879728419,
-      "decimals": 2
+      "decimals": 2,
+      "value": 83.33,
+      "date": "2026-12-15",
+      "quantile": 80.89104116222761,
+      "history_start": "1987-05-20",
+      "observations": 10325
     },
     {
       "id": "treasury_spread",
       "label": "10Y-3M Treasury Spread",
-      "value": 0.51,
       "unit": "%",
-      "date": "2026-11-25",
-      "quantile": 23.18791086826603,
-      "decimals": 2
+      "decimals": 2,
+      "value": 0.56,
+      "date": "2026-12-18",
+      "quantile": 25.012787723785166,
+      "history_start": "1982-01-04",
+      "observations": 11730
     },
     {
       "id": "nyse_volume_ratio",
       "label": "NYSE Advance/Decline Volume Ratio",
-      "value": 6.136894682702249,
       "unit": "\u00d7",
-      "date": "2026-11-27",
-      "quantile": null,
       "decimals": 2,
+      "value": 3.1070489533794077,
+      "date": "2026-12-18",
+      "quantile": 87.11217183770883,
+      "history_start": "2016-12-19",
+      "observations": 2514,
       "source": "https://www.tradingview.com/symbols/USI-UVOL/",
       "interpretation": "Strong bullish participation",
       "note": "Illustrative thresholds; not calibrated trading signals.",
       "status": "ok",
-      "uvol": 581069406.0,
-      "dvol": 94684598.0
+      "uvol": 2983987500.0,
+      "dvol": 960392818.0
+    },
+    {
+      "id": "equity_rp",
+      "label": "Equity risk premium",
+      "unit": "%",
+      "decimals": 2,
+      "value": -1.2182809824,
+      "date": "2026-12-17",
+      "quantile": 2.7096774193548385,
+      "history_start": "2023-12-19",
+      "observations": 775
+    },
+    {
+      "id": "hy_spread",
+      "label": "High-yield spread",
+      "unit": " bp",
+      "decimals": 0,
+      "value": 371.0,
+      "date": "2026-12-17",
+      "quantile": 96.09571788413098,
+      "history_start": "2023-12-19",
+      "observations": 794
+    },
+    {
+      "id": "coal",
+      "label": "Coal price",
+      "unit": "$/t",
+      "decimals": 2,
+      "value": 160.55,
+      "date": "2026-12-17",
+      "quantile": 88.96103896103897,
+      "history_start": "2021-09-06",
+      "observations": 770
     }
   ]
 }

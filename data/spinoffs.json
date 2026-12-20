@@ -3,10 +3,43 @@
   "source": {
     "name": "The Zen of Investing — Recent Spinoffs",
     "url": "https://thezenofinvesting.com/recent-spinoffs/",
-    "source_updated_at": "2026-10-27"
+    "source_updated_at": "2026-12-07"
   },
-  "fetched_at": "2026-11-26T19:52:57Z",
+  "fetched_at": "2026-12-19T17:39:59Z",
   "events": [
+    {
+      "id": "b6c4c3fdbdf3e0fe",
+      "parent": "International Paper ( IP )",
+      "details": "Partial spin of DS Smith EMEA packaging business ( SMDS )",
+      "parent_tickers": [
+        {
+          "symbol": "IP",
+          "url": "http://finance.yahoo.com/q?s=IP"
+        }
+      ],
+      "separated_tickers": [
+        {
+          "symbol": "SMDS",
+          "url": "http://finance.yahoo.com/q?s=SMDS"
+        }
+      ],
+      "timing": "12/7/2026",
+      "date": "2026-12-07",
+      "documents": [
+        {
+          "label": "Press release",
+          "url": "https://internationalpaper2022rd.q4web.com/news/news-details/2026/International-Paper-to-Create-Two-Independent-Public-Companies/default.aspx"
+        },
+        {
+          "label": "Investor presentation",
+          "url": "http://thezenofinvesting.com/wp-content/uploads/DS_Smith_Investor_Presentation_2026.pdf"
+        },
+        {
+          "label": "Prospectus",
+          "url": "https://www.sec.gov/Archives/edgar/data/2145470/000162828026075413/internationalpaper-20fr12ba.htm"
+        }
+      ]
+    },
     {
       "id": "49f87801bbe87fa6",
       "parent": "Madison Square Garden Sports ( MSGS )( MSGK )",

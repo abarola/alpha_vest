@@ -35,7 +35,7 @@
       } else if (![row.p10, row.p50, row.p90, row.latest_percentile].every(numeric) ||
           row.p10 > row.p50 || row.p50 > row.p90 || row.latest_percentile < 0 || row.latest_percentile > 100) return false;
     }
-    const hosts = new Set(["www.ecb.europa.eu", "www.bundesbank.de", "fred.stlouisfed.org", "home.treasury.gov"]);
+    const hosts = new Set(["www.ecb.europa.eu", "www.bundesbank.de", "fred.stlouisfed.org", "www.federalreserve.gov", "home.treasury.gov"]);
     if (!Array.isArray(data.sources) || !data.sources.length || !data.sources.every(source => {
       try { const url = new URL(source.url); return url.protocol === "https:" && hosts.has(url.hostname) && validDate(source.as_of) && typeof source.series_id === "string"; }
       catch { return false; }

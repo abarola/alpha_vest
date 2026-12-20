@@ -153,30 +153,115 @@ function toTitle(tag) {
 
 function formatMetricValue(metric) {
   if (metric.id === "nyse_volume_ratio" && metric.status === "zero_declining_volume") return "∞×";
-  if (metric.value === null || metric.value === undefined) return "n/a";
-  const decimals = Number.isInteger(metric.decimals) ? metric.decimals : 2;
+  if (!Number.isFinite(metric.value)) return "n/a";
+  const decimals = Number.isInteger(metric.decimals) && metric.decimals >= 0 && metric.decimals <= 6 ? metric.decimals : 2;
   const value = Number(metric.value).toLocaleString(undefined, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
+  if (metric.unit === "$/t") return `$${value}/t`;
   if (metric.unit === "$") return `$${value}`;
   return `${value}${metric.unit || ""}`;
 }
 
+// Keep the order stable as readings cross thresholds.
+const snapshotCharts = new Map([
+  ["equity_rp", ["equity_risk_premium_quantiles.png", "Equity risk premium", "Trailing proxy · S&P 500 less BBB yield"]],
+  ["hy_spread", ["high_yield_quantiles.png", "High-yield spread", "US option-adjusted credit spread"]],
+  ["coal", ["coal_price_history.png", "Coal price", "US dollars per metric ton"]],
+  ["oil", ["oil_price_quantiles.png", "Brent oil", "US dollars per barrel"]],
+  ["vix", ["vix_quantiles.png", "VIX", "S&P 500 implied volatility"]],
+  ["nyse_volume_ratio", ["nyse_advance_decline_volume_ratio.png", "NYSE volume ratio", "Advancing vs. declining volume"]],
+  ["treasury_spread", ["10Y_3M_treasury_spread_quantiles.png", "Treasury spread", "10-year minus 3-month yield"]],
+  ["ism", ["ism_manufacturing_actual.png", "ISM manufacturing", "Purchasing Managers’ Index"]],
+  ["fed_rate", ["macro_inflation_m1_treasuries.png", "Fed funds rate", "Effective overnight rate"]],
+  ["prime_rate", ["bank_prime_loan_rate.png", "Bank prime rate", "US prime lending rate"]],
+  ["inflation", ["macro_inflation_m1_treasuries.png", "US inflation", "Year-over-year CPI change"]],
+]);
+
+function hasPercentile(metric) {
+  return Number.isFinite(metric.value) && Number.isFinite(metric.quantile)
+    && metric.quantile >= 0 && metric.quantile <= 100;
+}
+
 function formatQuantile(metric) {
-  if (metric.quantile === null || metric.quantile === undefined) return "";
-  const quantile = Number(metric.quantile).toFixed(0);
-  return `${quantile}th percentile`;
+  return hasPercentile(metric) ? `Percentile ${metric.quantile.toFixed(1)}` : "";
+}
+
+function snapshotBand(rank) {
+  if (rank < 10) return ["very-low", "Very low"];
+  if (rank < 20) return ["low", "Low"];
+  if (rank > 90) return ["very-high", "Very high"];
+  if (rank > 80) return ["high", "High"];
+  return ["typical", "Typical"];
+}
+
+function snapshotDate(day, monthOnly = false) {
+  if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return "";
+  const date = new Date(day);
+  if (!Number.isFinite(date.getTime()) || !date.toISOString().startsWith(day)) return "";
+  return date.toLocaleDateString("en-GB", {
+    day: monthOnly ? undefined : "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
+}
+
+function snapshotElement(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function renderSnapshotCard(metric) {
+  const [file, title, description] = snapshotCharts.get(metric.id) || [null, metric.label, ""];
+  const breadth = metric.id === "nyse_volume_ratio";
+  const infinite = breadth && metric.status === "zero_declining_volume";
+  const date = snapshotDate(metric.date);
+  const start = snapshotDate(metric.history_start, true);
+  const available = date && (Number.isFinite(metric.value) || infinite);
+  const ranked = available && hasPercentile(metric) && start && metric.history_start < metric.date
+    && Number.isInteger(metric.observations) && metric.observations > 1;
+  const [band, label] = ranked ? snapshotBand(metric.quantile) : ["unavailable", "Unranked"];
+  const alertLabel = macroMetricAlert(metric);
+  const context = breadth && metric.interpretation ? metric.interpretation : description;
+  const card = snapshotElement("article", "macro-summary-card macro-focus");
+  card.dataset.band = band;
+  if (alertLabel && available) card.classList.add("macro-summary-card--elevated");
+  const heading = snapshotElement("div", "macro-focus-row");
+  heading.append(snapshotElement("h4", "macro-focus-title", title),
+    snapshotElement("span", "macro-band", (available && alertLabel) || label));
+  const reading = snapshotElement("div", "macro-focus-row");
+  reading.append(snapshotElement("strong", "macro-reading", available ? formatMetricValue(metric) : "n/a"),
+    snapshotElement("span", "macro-rank", ranked ? formatQuantile(metric) : "Rank unavailable"));
+  const scale = snapshotElement("div", "macro-scale");
+  scale.setAttribute("aria-hidden", "true");
+  if (ranked) {
+    const marker = document.createElement("span");
+    marker.style.left = `${metric.quantile}%`;
+    scale.appendChild(marker);
+  }
+  const footer = snapshotElement("div", "macro-focus-row");
+  const chart = snapshotElement("button", "macro-chart", "View chart ↗");
+  chart.type = "button";
+  chart.setAttribute("aria-label", `View chart for ${metric.label}`);
+  chart.addEventListener("click", () => {
+    document.dispatchEvent(new CustomEvent("chart-reader-opener", { detail: chart }));
+    openLightbox(`${MACRO_DIR}/${file}`, metric.label);
+  });
+  footer.append(snapshotElement("span", "", date || "Date unavailable"));
+  if (file) footer.appendChild(chart);
+  card.append(heading, snapshotElement("p", "macro-description", context), reading, scale,
+    snapshotElement("div", "macro-history", ranked
+      ? `${metric.observations.toLocaleString("en-GB")} observations since ${start}` : ""), footer);
+  return card;
 }
 
 // Quantiles are percentages (0–100); compare the unrounded source value.
 function isElevatedMacroMetric(metric) {
   return (
     (metric.id === "vix" || metric.id === "oil") &&
-    Number.isFinite(metric.value) &&
-    Number.isFinite(metric.quantile) &&
-    metric.quantile > 90 &&
-    metric.quantile <= 100
+    hasPercentile(metric) &&
+    metric.quantile > 90
   );
 }
 
@@ -191,7 +276,9 @@ function renderMacroSummary(summary) {
   const root = document.getElementById("macro-summary");
   if (!root) return;
 
-  if (!summary || !Array.isArray(summary.metrics)) {
+  const metrics = Array.isArray(summary?.metrics)
+    ? summary.metrics.filter(m => m && typeof m.id === "string" && typeof m.label === "string") : [];
+  if (!metrics.length) {
     root.innerHTML =
       '<div class="macro-summary-empty">Macro summary data is not available.</div>';
     return;
@@ -207,64 +294,26 @@ function renderMacroSummary(summary) {
 
   const meta = document.createElement("div");
   meta.className = "macro-summary-meta";
-  meta.textContent = summary.generated_at
-    ? `Generated ${summary.generated_at}`
-    : "Generated date unavailable";
+  const latest = snapshotDate(summary.as_of);
+  meta.textContent = latest ? `Latest data · ${latest}` : "";
 
   header.appendChild(title);
   header.appendChild(meta);
   root.appendChild(header);
 
-  const grid = document.createElement("div");
-  grid.className = "macro-summary-grid";
-
-  for (const metric of summary.metrics) {
-    const card = document.createElement("article");
-    card.className = "macro-summary-card";
-    const alertLabel = macroMetricAlert(metric);
-    if (alertLabel) card.classList.add("macro-summary-card--elevated");
-
-    const label = document.createElement("div");
-    label.className = "macro-summary-label";
-    label.textContent = metric.label;
-
-    const value = document.createElement("div");
-    value.className = "macro-summary-value";
-    value.textContent = formatMetricValue(metric);
-
-    const detail = document.createElement("div");
-    detail.className = "macro-summary-detail";
-    const parts = [];
-    if (metric.id === "nyse_volume_ratio" && metric.interpretation) parts.push(metric.interpretation);
-    const quantile = formatQuantile(metric);
-    if (quantile) parts.push(quantile);
-    if (metric.date) parts.push(`as of ${metric.date}`);
-    detail.textContent = parts.join(" · ");
-
-    card.appendChild(label);
-    card.appendChild(value);
-    card.appendChild(detail);
-    if (metric.id === "nyse_volume_ratio" && metric.note) {
-      const note = document.createElement("div");
-      note.className = "macro-summary-detail";
-      note.textContent = metric.note;
-      card.appendChild(note);
-    }
-    if (alertLabel) {
-      const signal = document.createElement("div");
-      signal.className = "macro-summary-signal";
-      const dot = document.createElement("span");
-      dot.className = "macro-summary-signal-dot";
-      dot.setAttribute("aria-hidden", "true");
-      const text = document.createElement("span");
-      text.textContent = alertLabel;
-      signal.append(dot, text);
-      card.appendChild(signal);
-    }
-    grid.appendChild(card);
+  const grid = snapshotElement("div", "macro-summary-grid");
+  const byId = new Map(metrics.map(metric => [metric.id, metric]));
+  for (const id of new Set([...snapshotCharts.keys(), ...byId.keys()])) {
+    if (byId.has(id)) grid.appendChild(renderSnapshotCard(byId.get(id)));
   }
-
-  root.appendChild(grid);
+  const guide = snapshotElement("details", "macro-guide");
+  guide.append(
+    snapshotElement("summary", "", "How to read the snapshot"),
+    snapshotElement("p", "", "The percentile shows the share of observations at or below the latest reading. Typical spans 20 to 80. Below 20 is low and above 80 is high. Below 10 is very low and above 90 is very high. Each card shows its own comparison period."),
+    snapshotElement("p", "", "A red ISM badge flags manufacturing contraction below 50, regardless of percentile. The NYSE ratio divides advancing volume by declining volume. Its participation labels are illustrative."),
+    snapshotElement("p", "", "The equity risk premium is a backward-looking proxy. It subtracts the US BBB corporate yield from the S&P 500 log return over 250 data rows. The high-yield spread uses the chart’s carried-forward values between quotes. Coal combines weekly and daily prices. Each observation has equal weight.")
+  );
+  root.append(grid, guide);
 }
 
 function getAllTags(tagsMap) {
@@ -328,6 +377,7 @@ function openLightbox(src, caption) {
   cap.textContent = caption || "";
   overlay.classList.add("open");
   overlay.setAttribute("aria-hidden", "false");
+  overlay.querySelector(".lightbox-close")?.focus({ preventScroll: true });
 }
 
 function closeLightbox() {
