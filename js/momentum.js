@@ -255,12 +255,30 @@
     // Keep the frame near the chart heading so browsers do not defer sizing it below the fold.
     panel.prepend(frame, status);
   }
+  let latestData = null;
+  window.addEventListener("bayesdemon:focus-ticker", (event) => {
+    const detail = event.detail || {};
+    if (detail.cardId && detail.cardId !== "chart-stock_momentum_dashboard") return;
+    if (!latestData) return;
+    const want = String(detail.ticker || "").trim().toUpperCase();
+    if (!want) return;
+    render(latestData, true, null);
+    const searchInput = panel.querySelector('input[type="search"]');
+    if (searchInput) {
+      searchInput.value = want;
+      searchInput.dispatchEvent(new Event("input"));
+    }
+  });
   async function load() {
-    if (offlineData) return render(JSON.parse(offlineData.textContent));
+    if (offlineData) {
+      latestData = JSON.parse(offlineData.textContent);
+      return render(latestData);
+    }
     try {
       const response = await fetch("data/momentum.json?v=20261212f", {cache: "no-cache"});
       if (!response.ok) throw Error("Missing snapshot");
-      render(await response.json());
+      latestData = await response.json();
+      render(latestData);
     } catch {
       panel.replaceChildren(node("p", "mom-note", "Interactive momentum data unavailable."));
     }

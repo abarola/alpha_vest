@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20",
+  "generated_at": "2026-12-21",
   "as_of": "2026-12-18",
   "metrics": [
     {
@@ -54,9 +54,9 @@
       "decimals": 2,
       "value": 20.38,
       "date": "2026-12-17",
-      "quantile": 64.7620035258737,
+      "quantile": 64.7468151161546,
       "history_start": "1990-01-02",
-      "observations": 9643
+      "observations": 9341
     },
     {
       "id": "oil",
@@ -65,9 +65,9 @@
       "decimals": 2,
       "value": 83.33,
       "date": "2026-12-15",
-      "quantile": 80.89104116222761,
+      "quantile": 79.18487762237763,
       "history_start": "1987-05-20",
-      "observations": 10325
+      "observations": 9152
     },
     {
       "id": "treasury_spread",
@@ -76,9 +76,9 @@
       "decimals": 2,
       "value": 0.56,
       "date": "2026-12-18",
-      "quantile": 25.012787723785166,
+      "quantile": 25.01111802899582,
       "history_start": "1982-01-04",
-      "observations": 11730
+      "observations": 11243
     },
     {
       "id": "nyse_volume_ratio",
@@ -124,11 +124,11 @@
       "label": "Coal price",
       "unit": "$/t",
       "decimals": 2,
-      "value": 160.55,
-      "date": "2026-12-17",
-      "quantile": 88.96103896103897,
+      "value": 161.05,
+      "date": "2026-12-18",
+      "quantile": 89.10505836575877,
       "history_start": "2021-09-06",
-      "observations": 770
+      "observations": 771
     }
   ]
 }

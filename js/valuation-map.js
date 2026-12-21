@@ -13,6 +13,49 @@
     return node;
   };
 
+  function buildMiniPreviewSvg(rows, reference, matches) {
+    const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
+    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
+    const pad = { l: 24, r: 16, t: 22, b: 22 };
+    const logVals = [...rows.map((r) => Math.log10(r.priceToBook)), Math.log10(reference.priceToBook)];
+    const xMin = Math.min(-0.2, Math.floor(Math.min(...logVals) * 2) / 2);
+    const xMax = Math.max(2.0, Math.ceil(Math.max(...logVals) * 2) / 2);
+    const yVals = [...rows.map((r) => r.fcfYield * 100), reference.fcfYield * 100];
+    const yMin = Math.min(-5, Math.floor(Math.min(...yVals) / 5) * 5);
+    const yMax = Math.max(15, Math.ceil(Math.max(...yVals) / 5) * 5);
+    const xPos = (v) => pad.l + ((Math.log10(v) - xMin) / Math.max(0.5, xMax - xMin)) * (320 - pad.l - pad.r);
+    const yPos = (v) => pad.t + ((yMax - v) / Math.max(1, yMax - yMin)) * (200 - pad.t - pad.b);
+
+    const rx = Math.max(pad.l, Math.min(320 - pad.r, xPos(reference.priceToBook)));
+    const ry = Math.max(pad.t, Math.min(200 - pad.b, yPos(reference.fcfYield * 100)));
+
+    // Shaded top-left sweet spot (higher FCF yield & lower P/TBV)
+    svg.append(svgNode("rect", {
+      x: pad.l,
+      y: pad.t,
+      width: Math.max(0, rx - pad.l),
+      height: Math.max(0, ry - pad.t),
+      fill: "rgba(108, 214, 196, 0.12)",
+    }));
+    svg.append(svgNode("line", { x1: rx, x2: rx, y1: pad.t, y2: 200 - pad.b, stroke: "#8aa0ab", "stroke-dasharray": "4 4", "stroke-opacity": "0.55" }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: ry, y2: ry, stroke: "#8aa0ab", "stroke-dasharray": "4 4", "stroke-opacity": "0.55" }));
+
+    rows.forEach((row) => {
+      const ok = matches(row);
+      svg.append(svgNode("circle", {
+        cx: Math.max(pad.l + 2, Math.min(320 - pad.r - 2, xPos(row.priceToBook))),
+        cy: Math.max(pad.t + 2, Math.min(200 - pad.b - 2, yPos(row.fcfYield * 100))),
+        r: ok ? 3.8 : 2.8,
+        fill: ok ? "#6cd6c4" : "#78909c",
+        "fill-opacity": ok ? "0.95" : "0.68",
+      }));
+    });
+
+    svg.append(svgNode("text", { x: pad.l + 5, y: pad.t + 11, fill: "#6cd6c4", "font-size": "9", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Both tests"));
+    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: 200 - pad.b + 13, "text-anchor": "end", fill: "#9eb3bd", "font-size": "8.5", "font-family": "system-ui, sans-serif" }, "FCF yield vs. P/TBV (log)"));
+    return svg;
+  }
+
   function mount(card, data) {
     const rows = data.companies;
     const reference = data.reference;
@@ -206,19 +249,40 @@
     card.querySelector(".chart-reader-caption h3").textContent = "Cash generation, in perspective";
     card.querySelector(".chart-reader-caption p").textContent = "Explore how each company’s cash-flow yield and valuation compare with the portfolio.";
     choose("");
+    window.addEventListener("bayesdemon:focus-ticker", (event) => {
+      const detail = event.detail || {};
+      if (detail.cardId && detail.cardId !== cardId) return;
+      const want = String(detail.ticker || "").trim().toUpperCase();
+      if (!want) return;
+      const match = rows.find((r) => r.ticker.toUpperCase() === want || r.ticker.toUpperCase().replace(/\./g, "-") === want.replace(/\./g, "-"));
+      if (match) choose(match.ticker);
+    });
     if (typeof ResizeObserver === "function") {
       new ResizeObserver(() => { if (Math.round(chart.clientWidth) !== lastWidth) draw(); }).observe(chart);
     } else {
       window.addEventListener("resize", draw);
       new MutationObserver(draw).observe(card, { attributes: true, attributeFilter: ["hidden"] });
     }
-    const preview = document.querySelector("#gallery-portfolio .chart-preview");
+    const previewOpen = document.querySelector('#gallery-portfolio .chart-preview-open[aria-label*="Free cash flow yield vs. valuation"]');
+    const preview = previewOpen?.closest(".chart-preview") || document.querySelector("#gallery-portfolio .chart-preview");
     if (preview) {
+      const thumb = preview.querySelector(".chart-preview-thumb");
+      if (thumb) {
+        thumb.dataset.surface = "dark";
+        delete thumb.dataset.crop;
+        thumb.replaceChildren(buildMiniPreviewSvg(rows, reference, matches));
+      }
+      preview.querySelector(".vm-preview-summary")?.remove();
       const summary = document.createElement("span");
       summary.className = "vm-preview-summary";
-      summary.textContent = `${matching} of ${rows.length} companies meet both portfolio comparisons. Select a company to understand why.`;
-      preview.querySelector(".chart-preview-prompt").before(summary);
-      preview.querySelector(".chart-preview-prompt").textContent = "Explore interactive chart →";
+      summary.textContent = `${matching} of ${rows.length} companies meet both portfolio comparisons.`;
+      const anchor = preview.querySelector(".chart-preview-footer") || preview.querySelector(".chart-preview-prompt");
+      anchor.before(summary);
+      const prompt = preview.querySelector(".chart-preview-prompt");
+      if (prompt) {
+        prompt.removeAttribute("aria-hidden");
+        prompt.textContent = "Interactive →";
+      }
     }
   }
 

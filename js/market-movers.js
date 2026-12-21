@@ -11,8 +11,8 @@
   const results = card.querySelector(".market-movers-results");
   const expand = card.querySelector(".market-movers-expand");
   const buttons = [...controls.querySelectorAll("button")];
-  const dateFormat = new Intl.DateTimeFormat("en-US", {
-    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+  const dateFormat = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
   });
   const returnFormat = new Intl.NumberFormat("en-US", {
     style: "percent", signDisplay: "always", minimumFractionDigits: 2, maximumFractionDigits: 2,

@@ -4,23 +4,23 @@
     nyse_advance_decline_volume_ratio: ["NYSE advance/decline volume ratio", "The last ten years of daily NYSE advancing volume divided by declining volume, or all available history if shorter, using the closing values of TradingView USI:UVOL and USI:DVOL. The current New York date is excluded to avoid partial sessions. Compare buying and selling participation using illustrative thresholds, not calibrated trading signals. Zero or infinite ratios are omitted from the log-scale line; the latest value remains stated above it.", "NYSE volume breadth", "Equity"],
     bank_prime_loan_rate: ["US bank prime loan rate", "In Winning on Wall Street, Martin Zweig followed changes in the prime rate to judge whether credit conditions favored stocks. For a business with a prime-linked loan, successive hikes raise interest costs and cuts ease them. Read the last five moves alongside the level to see when borrowing costs changed direction.", "Bank prime rate", "Rates"],
     mises_stationarity_index_quantiles: ["Mises Stationarity Index", "Explore the maximum available history and compare the latest reading with 1-year, 5-year, 10-year and full-history quantiles. Observation counts show how much evidence each comparison uses."],
-    portfolio_company_valuation_map_yahoo_ttm: ["Free cash flow yield vs. valuation", "Compare cash generation with price to tangible book value. Bubble size shows portfolio weight; dashed lines mark portfolio reference levels.", "Valuation map", "Valuation"],
-    portfolio_company_roic_roe_wacc_dashboard: ["Profitability and the cost of capital", "Compare each company’s ROIC, ROE and WACC side by side, then use the detailed notes to interpret the gaps.", "Profitability", "Valuation"],
+    portfolio_company_valuation_map_yahoo_ttm: ["Free cash flow yield vs. valuation", "Compare cash generation with price to tangible book value. Bubble size shows portfolio weight; dashed lines mark portfolio reference levels.", "Valuation map", "Valuation & quality"],
+    portfolio_company_roic_roe_wacc_dashboard: ["Profitability and the cost of capital", "Compare each company’s ROIC, ROE and WACC side by side, then use the detailed notes to interpret the gaps.", "Profitability", "Valuation & quality"],
     stock_momentum_dashboard: ["Price momentum across the portfolio", "Compare trend strength across tracked assets. Each asset counts once, including watchlist names.", "Price momentum", "Momentum & signals"],
-    Portfolio_time_under_water_analysis: ["Time below a previous high", "Explore how long your portfolio spent below a previous high, and how deep the drawdown became.", "Time underwater", "Drawdowns"],
-    return_required_for_all_time_high: ["The climb back to an all-time high", "Compare the percentage gain each stock would need to regain its previous high.", "Recovery to a high", "Drawdowns"],
-    inverse_quantile_dd: ["Current drawdown in historical context", "Compare today’s drawdown with each stock’s historical drawdown distribution. Open the reading notes for the indicator’s interpretation.", "Historical drawdowns", "Drawdowns"],
+    Portfolio_time_under_water_analysis: ["Time below a previous high", "Explore how long your portfolio spent below a previous high, and how deep the drawdown became.", "Time underwater", "Drawdowns & recovery"],
+    return_required_for_all_time_high: ["The climb back to an all-time high", "Compare the percentage gain each stock would need to regain its previous high.", "Recovery to a high", "Drawdowns & recovery"],
+    inverse_quantile_dd: ["Current drawdown in historical context", "Compare today’s drawdown with each stock’s historical drawdown distribution. Open the reading notes for the indicator’s interpretation.", "Historical drawdowns", "Drawdowns & recovery"],
     potential_buying_signals: ["Potential entry signals", "Review the highlighted signals alongside the underlying price history and moving averages.", "Entry signals", "Momentum & signals"],
     performance_oversold_strategy: ["Oversold strategy performance", "Follow the plotted performance history to assess how the oversold strategy behaved over time.", "Oversold strategy", "Return & risk"],
     bubble_chart_Average_CAGR_invquant_dd: ["Long-run return and drawdown context", "Compare average compound annual returns with the drawdown indicator across the plotted stocks.", "Average returns", "Return & risk"],
-    bubble_chart_CAGR_for_Year_2021_invquant_dd: ["2021 returns and drawdown context", "Compare the plotted 2021 annual-return measure with the drawdown indicator for each stock.", "2021 returns", "Return & risk"],
-    bubble_chart_CAGR_for_Year_2024_invquant_dd: ["2024 returns and drawdown context", "Compare the plotted 2024 annual-return measure with the drawdown indicator for each stock.", "2024 returns", "Return & risk"],
+    bubble_chart_CAGR_5Y_invquant_dd: ["5-year returns and drawdown context", "Compare the plotted 5-year annualized return measure with the drawdown indicator for each stock.", "5Y returns", "Return & risk"],
+    bubble_chart_CAGR_2Y_invquant_dd: ["2-year returns and drawdown context", "Compare the plotted 2-year annualized return measure with the drawdown indicator for each stock.", "2Y returns", "Return & risk"],
     distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd: ["Distance from VTI: average returns", "Compare each stock’s distance from VTI using the chart’s return and drawdown measures.", "VTI · average", "Return & risk"],
-    distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2020_vs_invquant_dd: ["Distance from VTI: 2020 returns", "Compare the plotted distances from VTI using the 2020 return measure and drawdown indicator.", "VTI · 2020", "Return & risk"],
-    distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2023_vs_invquant_dd: ["Distance from VTI: 2023 returns", "Compare the plotted distances from VTI using the 2023 return measure and drawdown indicator.", "VTI · 2023", "Return & risk"],
+    distance_chart_Euclidean_Distances_from_VTI_CAGR_5Y_vs_invquant_dd: ["Distance from VTI: 5-year returns", "Compare the plotted distances from VTI using the 5-year return measure and drawdown indicator.", "VTI · 5Y", "Return & risk"],
+    distance_chart_Euclidean_Distances_from_VTI_CAGR_2Y_vs_invquant_dd: ["Distance from VTI: 2-year returns", "Compare the plotted distances from VTI using the 2-year return measure and drawdown indicator.", "VTI · 2Y", "Return & risk"],
     composite_indicator_analysis: ["Combined portfolio signals", "Read the combined indicator alongside its component signals; the reading notes explain the calculation.", "Combined signals", "Momentum & signals"],
-    relative_pe_analysis: ["Valuation relative to earnings history", "Compare the plotted price-to-earnings measures with their historical reference levels.", "Relative P/E", "Valuation"],
-    implied_eps_growth_comparison: ["Earnings growth priced into valuations", "Compare earnings-growth demand gaps over one, three and five years, together with current and normalized P/E multiples.", "Earnings expectations", "Valuation"],
+    relative_pe_analysis: ["Valuation relative to earnings history", "Compare the plotted price-to-earnings measures with their historical reference levels.", "Relative P/E", "Valuation & quality"],
+    implied_eps_growth_comparison: ["Earnings growth priced into valuations", "Compare earnings-growth demand gaps over one, three and five years, together with current and normalized P/E multiples.", "Earnings expectations", "Valuation & quality"],
     CSSPX_Mi_CAGR: ["Index returns across holding periods", "Compare the annualized returns shown for different holding periods in the index’s history.", "Returns"],
     CSSPX_Mi_price_moving_averages: ["Index price and long-term trend", "Follow the index price against its moving averages to put short-term moves in context.", "Price trend"],
     sp500_real_price_bubble_indicator: ["Real S&P 500 price and trend bands", "Compare inflation-adjusted prices with the long-run trend and two-standard-deviation reference band.", "Valuation context"],
@@ -61,11 +61,212 @@
     ];
   }
 
-  const dimensions = {"CSSPX_Mi_CAGR":[1200,1000],"CSSPX_Mi_price_moving_averages":[2386,1493],"cumulative_return_BT_strategy_offset_1":[1280,960],"cumulative_return_BT_strategy_offset_2":[1280,960],"cumulative_return_BT_strategy_offset_3":[1280,960],"cumulative_return_BT_strategy_offset_4":[1280,960],"cumulative_return_BT_strategy_offset_5":[1280,960],"cumulative_return_BT_strategy_offset_6":[1280,960],"cumulative_return_BT_strategy_offset_7":[1280,960],"cumulative_return_BT_strategy_offset_8":[1280,960],"10Y_3M_treasury_spread_quantiles":[2384,1790],"M1_change_quantiles":[2384,1790],"bank_prime_loan_rate":[1920,960],"coal_price_history":[1200,600],"cobalt_price_history":[1200,600],"copper_gold_ratio_quantiles":[2383,1790],"equity_risk_premium_quantiles":[2384,1790],"gold_vol_quantiles":[2384,1790],"high_yield_quantiles":[2384,1790],"housing_price_index_and_debt_service":[2384,1776],"ism_manufacturing_actual":[1800,1200],"lithium_price_history":[1200,600],"macro_inflation_m1_treasuries":[2384,1790],"mises_stationarity_index_quantiles":[2880,1800],"nyse_advance_decline_volume_ratio":[2080,1120],"oil_price_quantiles":[2384,1790],"real_estate_cycle":[2384,1790],"short_term_debt_cycle":[2383,1790],"unemployment_rate_US_quantiles":[2383,1790],"usd_purchasing_power_depreciation":[2384,1790],"vix_quantiles":[2384,1790],"Portfolio_time_under_water_analysis":[1280,960],"bubble_chart_Average_CAGR_invquant_dd":[2386,1790],"bubble_chart_CAGR_for_Year_2021_invquant_dd":[2386,1790],"bubble_chart_CAGR_for_Year_2024_invquant_dd":[2386,1790],"composite_indicator_analysis":[2387,1790],"compounding_effect_analysis":[2386,1772],"distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd":[2387,1790],"distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2020_vs_invquant_dd":[2386,1788],"distance_chart_Euclidean_Distances_from_VTI_CAGR_for_Year_2023_vs_invquant_dd":[2386,1788],"implied_eps_growth_comparison":[3008,10396],"inverse_quantile_dd":[1280,960],"performance_oversold_strategy":[1200,1000],"portfolio_company_roic_roe_wacc_dashboard":[3440,3044],"portfolio_company_valuation_map_yahoo_ttm":[3260,2000],"potential_buying_signals":[1280,960],"relative_pe_analysis":[9230,2294],"return_required_for_all_time_high":[1280,960],"stock_momentum_dashboard":[1200,600],"box_by_offset":[1491,873],"clenow_12_1_ranking":[1640,1073],"clenow_backtest_diagnostics":[1783,1182],"current_vs_next_scatter":[1492,896],"heatmap_mean_return":[1343,1045],"offset1_ytd_bars":[1788,930],"return_histogram":[1491,896],"sp500_real_price_bubble_indicator":[2384,1788],"top_stocks_superinvestors_count":[1057,804],"top_stocks_superinvestors_weighted_portfolio_value":[1056,804],"top_stocks_superinvestors_weighted_top_position":[1057,804]};
+  const dimensions = {"CSSPX_Mi_CAGR":[1200,1000],"CSSPX_Mi_price_moving_averages":[2386,1493],"cumulative_return_BT_strategy_offset_1":[1280,960],"cumulative_return_BT_strategy_offset_2":[1280,960],"cumulative_return_BT_strategy_offset_3":[1280,960],"cumulative_return_BT_strategy_offset_4":[1280,960],"cumulative_return_BT_strategy_offset_5":[1280,960],"cumulative_return_BT_strategy_offset_6":[1280,960],"cumulative_return_BT_strategy_offset_7":[1280,960],"cumulative_return_BT_strategy_offset_8":[1280,960],"10Y_3M_treasury_spread_quantiles":[2384,1790],"M1_change_quantiles":[2384,1790],"bank_prime_loan_rate":[1920,960],"coal_price_history":[1200,600],"cobalt_price_history":[1200,600],"copper_gold_ratio_quantiles":[2383,1790],"equity_risk_premium_quantiles":[2384,1790],"gold_vol_quantiles":[2384,1790],"high_yield_quantiles":[2384,1790],"housing_price_index_and_debt_service":[2384,1776],"ism_manufacturing_actual":[1800,1200],"lithium_price_history":[1200,600],"macro_inflation_m1_treasuries":[2384,1790],"mises_stationarity_index_quantiles":[2880,1800],"nyse_advance_decline_volume_ratio":[2080,1120],"oil_price_quantiles":[2384,1790],"real_estate_cycle":[2384,1790],"short_term_debt_cycle":[2383,1790],"unemployment_rate_US_quantiles":[2383,1790],"usd_purchasing_power_depreciation":[2384,1790],"vix_quantiles":[2384,1790],"Portfolio_time_under_water_analysis":[1280,960],"bubble_chart_Average_CAGR_invquant_dd":[2386,1789],"bubble_chart_CAGR_2Y_invquant_dd":[2386,1789],"bubble_chart_CAGR_5Y_invquant_dd":[2386,1789],"composite_indicator_analysis":[2386,1789],"compounding_effect_analysis":[2386,1772],"distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_2Y_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_5Y_vs_invquant_dd":[2386,1789],"implied_eps_growth_comparison":[3008,10396],"inverse_quantile_dd":[1280,960],"performance_oversold_strategy":[1200,1000],"portfolio_company_roic_roe_wacc_dashboard":[3440,3044],"portfolio_company_valuation_map_yahoo_ttm":[3260,2000],"potential_buying_signals":[1280,960],"relative_pe_analysis":[9230,2294],"return_required_for_all_time_high":[1280,960],"stock_momentum_dashboard":[1200,600],"box_by_offset":[1491,873],"clenow_12_1_ranking":[1640,1073],"clenow_backtest_diagnostics":[1783,1182],"current_vs_next_scatter":[1492,896],"heatmap_mean_return":[1343,1045],"offset1_ytd_bars":[1788,930],"return_histogram":[1491,896],"sp500_real_price_bubble_indicator":[2384,1788],"top_stocks_superinvestors_count":[1057,804],"top_stocks_superinvestors_weighted_portfolio_value":[1056,804],"top_stocks_superinvestors_weighted_top_position":[1057,804]};
 
+  const darkSurfaceCharts = new Set(["stock_momentum_dashboard"]);
   const galleries = "#gallery-portfolio, #gallery-indext-stat, #gallery-strategy-return, #macro-gallery, #si-metrics, #pl-clenow, #pl-historical, #pl-ytd";
+  const CHART_DATES_URL = "data/chart_dates.json";
   let sequence = 0;
   const readers = new Map();
+  const freshnessBindings = [];
+  let manifestPromise = null;
+  let manifestData = undefined; // undefined = not loaded yet, null = unavailable, object = loaded
+
+  function resolveImageKey(src) {
+    if (!src) return "";
+    try {
+      const path = decodeURIComponent(new URL(src, document.baseURI).pathname);
+      const match = path.match(/(images\/.+)$/);
+      return match ? match[1] : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function parseIsoDateUtc(day) {
+    if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+    const ms = Date.parse(`${day}T00:00:00Z`);
+    if (!Number.isFinite(ms)) return null;
+    const date = new Date(ms);
+    if (!date.toISOString().startsWith(day)) return null;
+    return date;
+  }
+
+  function formatDisplayDate(date) {
+    return date.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  }
+
+  function formatFreshness(entry) {
+    if (!entry || typeof entry !== "object") {
+      return {
+        label: "Update date unavailable",
+        shortLabel: "",
+        title: "Last updated date could not be verified.",
+        stale: false,
+        state: "unavailable",
+      };
+    }
+    if (entry.kind === "static") {
+      return {
+        label: "Reference diagram",
+        shortLabel: "Reference",
+        title: "Conceptual reference diagram (not tied to a dated data snapshot).",
+        stale: false,
+        state: "static",
+      };
+    }
+    const parsed = parseIsoDateUtc(entry.date);
+    if (!parsed) {
+      return {
+        label: "Update date unavailable",
+        shortLabel: "",
+        title: "Last updated date could not be verified.",
+        stale: false,
+        state: "unavailable",
+      };
+    }
+    const display = formatDisplayDate(parsed);
+    const now = new Date();
+    const todayUtcMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    const ageDays = Math.floor((todayUtcMs - parsed.getTime()) / 86400000);
+    const cadence = Number(entry.cadence_days);
+    const stale = Number.isFinite(cadence) && cadence > 0 && ageDays > cadence;
+    const prefix = entry.kind === "data" ? "Data as of" : "Chart updated";
+    const ageText = ageDays <= 0 ? "today" : ageDays === 1 ? "1 day ago" : `${ageDays} days ago`;
+    const title = stale
+      ? `${prefix} ${display} (${ageText} — past ${cadence}-day expected update window)`
+      : `${prefix} ${display} (${ageText})`;
+    return {
+      label: `${prefix} ${display}`,
+      shortLabel: display,
+      title,
+      stale,
+      state: stale ? "stale" : "fresh",
+    };
+  }
+
+  function renderFreshnessElement(el, info, { compact = false } = {}) {
+    if (!el) return;
+    el.dataset.freshnessState = info.state;
+    el.title = info.title;
+    el.replaceChildren();
+    if (compact) {
+      if (!info.shortLabel) return;
+      const text = document.createElement("span");
+      text.textContent = ` · ${info.shortLabel}`;
+      el.append(text);
+      if (info.stale) {
+        const badge = document.createElement("span");
+        badge.className = "chart-stale-badge";
+        badge.textContent = "Out of date";
+        el.append(badge);
+      }
+      return;
+    }
+    const text = document.createElement("span");
+    text.className = "chart-freshness-text";
+    text.textContent = info.label;
+    el.append(text);
+    if (info.stale) {
+      const badge = document.createElement("span");
+      badge.className = "chart-stale-badge";
+      badge.textContent = "Out of date";
+      el.append(badge);
+    }
+  }
+
+  function applyFreshnessBinding(binding) {
+    if (!binding.el.isConnected) return;
+    if (manifestData === undefined) return;
+    const entry = manifestData && binding.key ? manifestData[binding.key] : null;
+    if (binding.surfaceTarget) {
+      if (entry?.surface === "dark") binding.surfaceTarget.dataset.surface = "dark";
+      return;
+    }
+    const info = formatFreshness(entry);
+    renderFreshnessElement(binding.el, info, { compact: binding.compact });
+  }
+
+  function registerFreshness(el, src, { compact = false, surfaceTarget = null } = {}) {
+    const binding = { el, key: resolveImageKey(src), compact, surfaceTarget };
+    freshnessBindings.push(binding);
+    if (manifestData !== undefined) applyFreshnessBinding(binding);
+    return binding;
+  }
+
+  function ensureManifestLoaded() {
+    if (manifestPromise) return manifestPromise;
+    manifestPromise = (async () => {
+      try {
+        const response = await fetch(CHART_DATES_URL, { cache: "no-cache" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json();
+        if (payload?.schema_version !== 1 || !payload.images || typeof payload.images !== "object") {
+          throw new Error("Invalid chart dates schema");
+        }
+        manifestData = payload.images;
+      } catch {
+        manifestData = null;
+      }
+      for (let i = freshnessBindings.length - 1; i >= 0; i--) {
+        if (!freshnessBindings[i].el.isConnected) {
+          freshnessBindings.splice(i, 1);
+          continue;
+        }
+        applyFreshnessBinding(freshnessBindings[i]);
+      }
+      return manifestData;
+    })();
+    return manifestPromise;
+  }
+
+  function decorateStandaloneImages() {
+    document.querySelectorAll(".image-card").forEach((card) => {
+      if (card.closest(".chart-reader") || card.dataset.freshnessReady) return;
+      const img = card.querySelector("img");
+      if (!img) return;
+      card.dataset.freshnessReady = "true";
+      const target = card.querySelector("figcaption") || img;
+      const badge = document.createElement("div");
+      badge.className = "chart-freshness chart-standalone-freshness";
+      badge.dataset.freshnessState = "loading";
+      target.after(badge);
+      registerFreshness(badge, img.getAttribute("src") || img.src);
+    });
+  }
+
+  function decorateLightboxCaption(backdrop) {
+    const cap = backdrop?.querySelector(".lightbox-caption");
+    const img = backdrop?.querySelector(".lightbox-image");
+    if (!cap || !img || !img.src) return;
+    const key = resolveImageKey(img.src);
+    if (!key) return;
+    const render = () => {
+      if (!backdrop.classList.contains("open")) return;
+      if (resolveImageKey(img.src) !== key) return;
+      cap.querySelector(".lightbox-freshness")?.remove();
+      const baseText = cap.textContent.trim();
+      const info = formatFreshness(manifestData ? manifestData[key] : null);
+      cap.replaceChildren();
+      if (baseText) {
+        const label = document.createElement("span");
+        label.className = "lightbox-caption-text";
+        label.textContent = baseText;
+        cap.append(label);
+      }
+      const badge = document.createElement("span");
+      badge.className = "chart-freshness lightbox-freshness";
+      renderFreshnessElement(badge, info);
+      cap.append(badge);
+    };
+    if (manifestData !== undefined) render();
+    else ensureManifestLoaded().then(render);
+  }
 
   function mount(root) {
     if (!root) return;
@@ -91,9 +292,13 @@
       const heading = document.createElement("h3");
       heading.id = `${id}-title-${index}`;
       heading.textContent = title;
+      const freshness = document.createElement("div");
+      freshness.className = "chart-freshness";
+      freshness.dataset.freshnessState = "loading";
+      registerFreshness(freshness, img.getAttribute("src") || img.src);
       const description = document.createElement("p");
       description.textContent = summary;
-      caption.append(heading, description);
+      caption.append(heading, freshness, description);
       figure.prepend(caption);
       img.alt = title;
       img.dataset.caption = title;
@@ -107,6 +312,8 @@
       const frame = document.createElement("div");
       frame.className = "chart-reader-frame";
       frame.classList.toggle("is-fitted", window.matchMedia("(min-width: 769px)").matches);
+      if (darkSurfaceCharts.has(key)) frame.dataset.surface = "dark";
+      registerFreshness(frame, img.getAttribute("src") || img.src, { surfaceTarget: frame });
       frame.setAttribute("role", "region");
       frame.setAttribute("aria-label", `${title} — scroll to read the full chart`);
       frame.tabIndex = 0;
@@ -145,7 +352,7 @@
         enlarge.disabled = true;
       });
       if (typeof ResizeObserver === "function") new ResizeObserver(refreshHint).observe(frame);
-      return { card, title, label, group, heading, img, refreshHint };
+      return { card, key, size, title, label, group, heading, img, refreshHint };
     });
 
     const controls = document.createElement("div");
@@ -191,6 +398,42 @@
       items[index].refreshHint();
       if (updateURL) history.replaceState(null, "", `#${items[index].card.id}`);
     };
+    const previewItems = items
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => items.length > 1 && item.card.dataset.preview !== "none" && item.card.dataset.preview !== "link");
+    const previewGroupOrder = [];
+    previewItems.forEach(({ item }) => {
+      if (!previewGroupOrder.includes(item.group)) previewGroupOrder.push(item.group);
+    });
+    const useGroupedOverview = previewGroupOrder.length > 1 && !previewGroupOrder.includes("Charts");
+    if (!useGroupedOverview && (previewItems.length === 2 || previewItems.length === 4)) {
+      overview.dataset.columns = "2";
+    }
+    const overviewGrids = new Map();
+    if (useGroupedOverview) {
+      overview.classList.add("chart-overview--grouped");
+      previewGroupOrder.forEach((groupName) => {
+        const count = previewItems.filter(({ item }) => item.group === groupName).length;
+        const section = document.createElement("section");
+        section.className = "chart-group";
+        section.setAttribute("aria-label", groupName);
+        const head = document.createElement("header");
+        head.className = "chart-group-head";
+        const heading = document.createElement("h3");
+        heading.textContent = groupName;
+        const badge = document.createElement("span");
+        badge.className = "chart-group-count";
+        badge.textContent = count === 1 ? "1 chart" : `${count} charts`;
+        head.append(heading, badge);
+        const grid = document.createElement("div");
+        grid.className = "chart-group-grid";
+        if (count === 2 || count === 4) grid.dataset.columns = "2";
+        section.append(head, grid);
+        overview.append(section);
+        overviewGrids.set(groupName, grid);
+      });
+    }
+
     items.forEach((item, index) => {
       // Keep every chart in the reader and its selector, even without a thumbnail.
       if (items.length === 1 || item.card.dataset.preview === "none") return;
@@ -207,7 +450,15 @@
         root.scrollIntoView({ behavior: "instant", block: "start" });
       });
       if (item.card.dataset.preview === "link") {
-        open.textContent = `${item.title} →`;
+        const label = document.createElement("span");
+        label.textContent = item.title;
+        const shortcutDate = document.createElement("span");
+        shortcutDate.className = "chart-shortcut-date";
+        registerFreshness(shortcutDate, item.img.getAttribute("src") || item.img.src, { compact: true });
+        const arrow = document.createElement("span");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = " →";
+        open.append(label, shortcutDate, arrow);
         shortcuts.append(open);
         return;
       }
@@ -217,21 +468,39 @@
       const title = document.createElement("span");
       title.className = "chart-preview-title";
       title.textContent = item.title;
+      const thumb = document.createElement("div");
+      thumb.className = "chart-preview-thumb";
+      if (darkSurfaceCharts.has(item.key)) thumb.dataset.surface = "dark";
+      registerFreshness(thumb, item.img.getAttribute("src") || item.img.src, { surfaceTarget: thumb });
+      if (item.size) {
+        const [w, h] = item.size;
+        if (h / w > 1.35) thumb.dataset.crop = "top";
+        else if (w / h > 2.6) thumb.dataset.crop = "left";
+      }
       // Cloning a populated image can start its request before lazy loading applies.
       const thumbnail = document.createElement("img");
       thumbnail.loading = "lazy";
       thumbnail.decoding = "async";
       thumbnail.alt = "";
       thumbnail.src = item.img.src;
+      thumb.append(thumbnail);
+      const footer = document.createElement("span");
+      footer.className = "chart-preview-footer";
+      const previewDate = document.createElement("span");
+      previewDate.className = "chart-freshness chart-preview-date";
+      previewDate.dataset.freshnessState = "loading";
+      registerFreshness(previewDate, item.img.getAttribute("src") || item.img.src);
       const prompt = document.createElement("span");
       prompt.className = "chart-preview-prompt";
-      prompt.textContent = "Open chart →";
-      open.append(title, thumbnail, prompt);
+      prompt.setAttribute("aria-hidden", "true");
+      prompt.textContent = "→";
+      footer.append(previewDate, prompt);
+      open.append(title, thumb, footer);
       item.img.addEventListener("load", () => {
         if (thumbnail.src !== item.img.src) thumbnail.src = item.img.src;
       });
       preview.append(open);
-      overview.append(preview);
+      (useGroupedOverview ? overviewGrids.get(item.group) : overview).append(preview);
     });
     back.addEventListener("click", () => {
       overviewMode = true;
@@ -310,11 +579,20 @@
     readers.set(root, restoreHash);
     activate(0);
     restoreHash();
+    if (!window.onFirstSectionOpen) ensureManifestLoaded();
   }
 
-  window.ChartReader = { mount };
+  window.ChartReader = { mount, ensureManifestLoaded };
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(galleries).forEach(mount);
+    decorateStandaloneImages();
+    if (window.onFirstSectionOpen) {
+      ["portfolio", "stats", "compounding-insight"].forEach((sectionId) => {
+        window.onFirstSectionOpen(sectionId, ensureManifestLoaded);
+      });
+    } else {
+      ensureManifestLoaded();
+    }
     // Keep the existing lightboxes, with consistent focus handling for reader controls.
     const backdrop = document.querySelector(".lightbox-backdrop");
     if (!backdrop) return;
@@ -329,6 +607,9 @@
     new MutationObserver(() => {
       const open = backdrop.classList.contains("open");
       backdrop.setAttribute("aria-hidden", String(!open));
+      if (open) {
+        decorateLightboxCaption(backdrop);
+      }
       if (open && opener) {
         backdrop.setAttribute("role", "dialog");
         backdrop.setAttribute("aria-modal", "true");

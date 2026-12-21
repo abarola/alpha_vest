@@ -51,5 +51,5 @@
     }
   },
   "method": "Daily observed dates, latest excluded; strict worse-than comparisons; equal values counted as ties. Duration in calendar days. Monetary drawdown depth, not percentage loss. Reconstructed portfolio, not realized account performance.",
-  "image_sha256": "a8ba6e17c23be304c5cca4bde2fc5165fc48b51d03bc54e9c00271ce8e4d250c"
+  "image_sha256": "2672e95b2680f8b7dc84f3b77c17a77d2ebf5b8c4a9836d0dd8c6c589cd180e4"
 }

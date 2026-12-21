@@ -24,7 +24,7 @@
     if (!value) return;
     value.textContent = score == null ? "—" : score.toFixed(2);
     setText("brief-market-date", date
-      ? "Analysis date · " + date.toLocaleDateString(undefined, {
+      ? "Analysis date · " + date.toLocaleDateString("en-GB", {
           day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
         })
       : "Analysis date unavailable");

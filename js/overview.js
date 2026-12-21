@@ -39,7 +39,7 @@
       if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
       const date = new Date(day);
       if (!Number.isFinite(date.getTime()) || !date.toISOString().startsWith(day)) return null;
-      return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+      return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
     };
     try {
       const response = await fetch("data/macro_summary.json", { cache: "no-cache" });

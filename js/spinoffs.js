@@ -34,7 +34,7 @@
     return node;
   };
   const displaySourceText = (value) => String(value).replace(/\(\s+/g, "(").replace(/\s+\)/g, ")");
-  const displayDate = (iso) => iso ? new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)) : null;
+  const displayDate = (iso) => iso ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)) : null;
   const eventYear = (event) => event.date?.slice(0, 4) || event.timing.match(/\b(?:19|20)\d{2}\b/)?.[0] || "";
   const sortEvents = (rows, direction) => rows.sort((a, b) => {
     if (!a.date && b.date) return 1;

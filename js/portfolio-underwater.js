@@ -24,7 +24,7 @@
       return;
     }
     const deep = isDeepDrawdown(sample, data.at_high);
-    date.textContent = 'As of ' + new Date(data.as_of).toLocaleDateString(undefined, {
+    date.textContent = 'As of ' + new Date(data.as_of).toLocaleDateString('en-GB', {
       day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
     });
     brief.querySelector('#brief-days').textContent = data.at_high ? 'At high' : data.current_days;

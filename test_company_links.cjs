@@ -51,7 +51,7 @@ async function check(browser) {
   await home();
   const date = rows[0].ranking_generated_on;
   assert.ok(date && rows.every(r => r.ranking_generated_on === date));
-  const expected = new Date(date).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
+  const expected = new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   assert.equal(await page.textContent("#rankings-updated-at"), expected);
   assert.equal(await page.locator("#rank-table th").count(), 4);
   const ranked = await links("#rank-table tbody a");
@@ -252,7 +252,10 @@ async function check(browser) {
   assert.ok(await page.locator("#chart-stock_momentum_dashboard .chart-reader-toolbar button").last().isVisible());
   const tickerView = page.locator(".mom-views button").last();
   if (momentum.tracked) {
-    for (const row of momentum.tracked) assert.deepEqual(Object.keys(row).sort(), ["gaps", "ticker"]);
+    for (const row of momentum.tracked) {
+      const expectedKeys = row.day ? ["day", "gaps", "ticker"] : ["gaps", "ticker"];
+      assert.deepEqual(Object.keys(row).sort(), expectedKeys);
+    }
     await tickerView.click();
     assert.equal(await page.locator("#momentum tbody tr").count(), momentum.tracked.length);
     await page.fill("#momentum input", momentum.tracked[0].ticker);
