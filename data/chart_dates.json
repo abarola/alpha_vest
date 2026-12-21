@@ -6,15 +6,15 @@
       "kind": "updated",
       "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "9ff7dc0fd86b5fefa287ce203f14d08183dc6c4a3df66353094d6c41dd8789e8"
+      "surface": "dark",
+      "sha256": "1b00b80bf885636a04c51ee3edd6652a57f46e2790ce1d752f548ffaaeaf6253"
     },
     "images/CSSPX_Mi_price_moving_averages.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "4ce43838d50368f323663d0cefb16cf06406381235613a43f3c6f3161da5875b"
+      "surface": "dark",
+      "sha256": "30c7b65345eebae9e37b6c9ff6903a00cc3c97722c881aff557c1b564f7909c5"
     },
     "images/cumulative_return_BT_strategy_offset_1.png": {
       "kind": "data",
@@ -76,36 +76,36 @@
       "kind": "data",
       "date": "2026-12-18",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "d555e7f93e107cabf3607b2232993d5c057fca2cbdcc9f0a183bae6df28d3403"
+      "surface": "dark",
+      "sha256": "3fa98a81d76ea061e91885318493cf7592e97acb8f0d8444abf5bb9c2104c2a5"
     },
     "images/macro/M1_change_quantiles.png": {
       "kind": "data",
       "date": "2026-10-01",
       "cadence_days": 100,
-      "surface": "light",
-      "sha256": "cc3e5797bd2f15dcd270bbed89a8e9164534662cae90234f199671b8aea4b902"
+      "surface": "dark",
+      "sha256": "4e0d4cce15de6202038d1898a646d5fe1e38cc23a4b0944d691781548f4ce831"
     },
     "images/macro/asset_classes_levels.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "a19b7f25737d707f8fb54766129f2be6948480d6f6157e58175f59b8d8e48cea"
+      "surface": "dark",
+      "sha256": "6faebb20c4813505bdc20575e21bb2eeb5c07ac53b0a6971e1ef90f05496aa1d"
     },
     "images/macro/asset_classes_returns.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "64bdcaa21e89229041cfdbe78b5645e79f24f2c27a02fd7db802c5d5e53c0689"
+      "surface": "dark",
+      "sha256": "c82f2b3b362fa734e69443a18dc83b021d80430d36c41573323cb2bd458f9ee3"
     },
     "images/macro/bank_prime_loan_rate.png": {
       "kind": "data",
       "date": "2026-12-14",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "894575276debc00db3570c164faa8caa50f02ef254b980412aeb73953b735bba"
+      "surface": "dark",
+      "sha256": "bf0f35bd6479f6a22d48ea17830867fc9094ad2ec8ea00b4edfe882b752915c4"
     },
     "images/macro/coal_price_history.png": {
       "kind": "data",
@@ -125,43 +125,43 @@
       "kind": "data",
       "date": "2026-11-01",
       "cadence_days": 75,
-      "surface": "light",
-      "sha256": "54a40d5f67da2ed965b80b3ec49de1ecefbd8e0a1fc61b4890ae7bfb0dca9002"
+      "surface": "dark",
+      "sha256": "eac96774003b4ab9244c497750a929f554a011078a5c5cd1f75290aaab5bc50c"
     },
     "images/macro/equity_risk_premium_quantiles.png": {
       "kind": "data",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "9434152bef8c87e11c62627ac96d1119134690e248821749294456556f00b0ec"
+      "surface": "dark",
+      "sha256": "dae0d8a30415fc47d8fbbb79dae2795545928a1690df6062527d1259c1732cfd"
     },
     "images/macro/gold_vol_quantiles.png": {
       "kind": "data",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "2d0b56e5b9193fc0caf545dbd71ffc294e707b860f2696000cb0c8b4e8328897"
+      "surface": "dark",
+      "sha256": "93fa9d94a76ebdd5951fa9cada837acf1d68ae55c96e0c989c90acee4d2349e2"
     },
     "images/macro/high_yield_quantiles.png": {
       "kind": "data",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "2bccf6da09e88ca33cbacb36c28b959458a91e6ff17d9b5e400e08aba69e7d60"
+      "surface": "dark",
+      "sha256": "3a3ec656f82731676316b3791f74992fb1f2b0bc2e1d7396fd5839a25ca92f8a"
     },
     "images/macro/housing_price_index_and_debt_service.png": {
       "kind": "data",
       "date": "2026-09-01",
       "cadence_days": 140,
-      "surface": "light",
-      "sha256": "78a81a6ac40095beb7d426b08bc22bd92b0c52979855257e879ef673a782f4bb"
+      "surface": "dark",
+      "sha256": "56f9fa61f088ec8cc03945099824d796627aa9ac69670ba3dfb7cf3209ccaa3b"
     },
     "images/macro/ism_manufacturing_actual.png": {
       "kind": "data",
       "date": "2026-12-01",
       "cadence_days": 75,
       "surface": "dark",
-      "sha256": "400f7d2ed145a0353489e7f031aa1c8cef2f75989692dcafe8f0954dc0e9e51b"
+      "sha256": "37878447a302fd9e33733200a483d0fcfbebf5943c0f0a93490df9c592218e80"
     },
     "images/macro/lithium_price_history.png": {
       "kind": "data",
@@ -172,104 +172,104 @@
     },
     "images/macro/macro_environment_analysis.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "d95818ba036bbbcb04f3aef50d1b73a05467365bb285a3d1ffd547531f20e173"
+      "surface": "dark",
+      "sha256": "be2809855ccff734cc74b0f9047d944b0910cc4bc75dcbaccf128e9edef602a8"
     },
     "images/macro/macro_inflation_m1_treasuries.png": {
       "kind": "data",
       "date": "2026-12-17",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "65ee40292917a53956a963ce5654230b4031de64810c2c238f5b8725efcc6998"
+      "surface": "dark",
+      "sha256": "0f1bf236c142dd911385f898dd7f946036631191da2bc4b634cb4bd69fab9bb3"
     },
     "images/macro/mises_stationarity_index_quantiles.png": {
       "kind": "updated",
       "date": "2026-12-21",
       "cadence_days": 45,
-      "surface": "light",
-      "sha256": "5556b479b531ec8ee123ddd5b8b1a5eb4ff20d379cb04c3003892d009bfb48a6"
+      "surface": "dark",
+      "sha256": "f37a3acbf5833258db2f977d7997f3dd78ac6944c677ce205fd1548137a18fc1"
     },
     "images/macro/nyse_advance_decline_volume_ratio.png": {
       "kind": "data",
       "date": "2026-12-18",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "66e56421fae070749a6da27c320577dacc718efe3b04517fb84de7f3df5b4b20"
+      "surface": "dark",
+      "sha256": "d575c593bf25958a18eb94c16ffa54573f12f8b0bbf1cdb3fb6638f051ed4d15"
     },
     "images/macro/oil_price_quantiles.png": {
       "kind": "data",
       "date": "2026-12-15",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "005e2862abca68b2addbea0a1b91f36079a68fbbb4c2e218fee289b2402a081f"
+      "surface": "dark",
+      "sha256": "35bb20b97c09d0a3439249f969eed8859a27449bdf478a84a1411a42092ea0e6"
     },
     "images/macro/real_estate_cycle.png": {
       "kind": "static",
-      "surface": "light",
-      "sha256": "82a35eb399f76630f92dae563bdeea39fb97245b6057cf39572e6d3f90d78110"
+      "surface": "dark",
+      "sha256": "3c8066011a9554cf84e9125cf0749e8d89b959b0547490cdd7b7a70f06ceee6f"
     },
     "images/macro/short_term_debt_cycle.png": {
       "kind": "static",
-      "surface": "light",
-      "sha256": "00656bee1664357a3f33c9188006d68fcff24e7ff481d612fbe241e94c46ac05"
+      "surface": "dark",
+      "sha256": "4bf36983500cc9e0f2182fd6252495d0ecca68176e94f4af8405330ce32bce1c"
     },
     "images/macro/unemployment_rate_US_quantiles.png": {
       "kind": "data",
       "date": "2026-11-01",
       "cadence_days": 75,
-      "surface": "light",
-      "sha256": "145077b89d580e0c14f4ebf163306bfdd4e7cf8c0315e47dca1de200f8187886"
+      "surface": "dark",
+      "sha256": "4e7a85d38ad5de6f14ee9892fb2c2d87e025768edec95f154d9a6f80d363a694"
     },
     "images/macro/usd_purchasing_power_depreciation.png": {
       "kind": "data",
       "date": "2026-11-01",
       "cadence_days": 75,
-      "surface": "light",
-      "sha256": "0c20e42459fa8d48cd87925724bc3d6ca7fe80f48c151bc05c8429a69d82cf30"
+      "surface": "dark",
+      "sha256": "797ffef91df6907fe08eed4de16f3b631d9f3e55a5a3c79f2ab82ab690b72109"
     },
     "images/macro/vix_quantiles.png": {
       "kind": "data",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "47fe2d97e0f6c0e4bb73b6b971a4f3d5de75fb013c031c08aa95b20f1411985d"
+      "surface": "dark",
+      "sha256": "06ef1b9983774edad0236a61d1088074b0ac25f1eab6857fbfb303d0e8e0c099"
     },
     "images/portfolio_performance/Portfolio_time_under_water_analysis.png": {
       "kind": "data",
       "date": "2026-12-16",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "2672e95b2680f8b7dc84f3b77c17a77d2ebf5b8c4a9836d0dd8c6c589cd180e4"
+      "surface": "dark",
+      "sha256": "78ec6e90ce9649122727fa13ad6cdee2b0ea3de8e6fb4ad6b7e0b6f3981a7c33"
     },
     "images/portfolio_performance/bubble_chart_Average_CAGR_invquant_dd.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "12548bd1e030a5cadf4cc8f00354f5fcd688fadb94a8296fafa3d2c62d5aed7c"
+      "sha256": "62e3380766f80b077db5f8cca21745d6032a61f93a6dcdbbe61f4c2f9eaf1aa5"
     },
     "images/portfolio_performance/bubble_chart_CAGR_2Y_invquant_dd.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "949439aaca2be7771be21d63c97bf646251688a27d8a6f419b68aec5cd627ee4"
+      "sha256": "b5478e85e2a6637cad48d12ba029237c8d94cb385efc5c54711884426e55f992"
     },
     "images/portfolio_performance/bubble_chart_CAGR_5Y_invquant_dd.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "1be6095227f4d94fc982ecbb0db1fd78922741fd38789d648797a8fb8528e85d"
+      "sha256": "7188a5184ad91745c7fec5109cd15aa3d7baf801d28bb2f26ba9ae71304dd47c"
     },
     "images/portfolio_performance/composite_indicator_analysis.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "008372134250eacd357c90d26267e298e79134a08b06238eefe717667fdad01f"
+      "sha256": "06473634c63400d5d5eef0b6ebba8af0ddf247b10d205eaa2665af3403905572"
     },
     "images/portfolio_performance/compounding_effect_analysis.png": {
       "kind": "static",
@@ -281,77 +281,77 @@
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "cd1a65926d4d77a2b39e9f7c8adcbaedda787250cbffc121e6bfef45002ca227"
+      "sha256": "1d561693e7834c1434f4b170875a90f0782fad34b8efd3fd015580edeab080d6"
     },
     "images/portfolio_performance/distance_chart_Euclidean_Distances_from_VTI_CAGR_2Y_vs_invquant_dd.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "0620e95341a70fd65e401147639fdbd3e821d30033a8e30149bd94e78903ee19"
+      "sha256": "9931e3785656f6a54156f8614e08ab97a82d2daf283843d41f4533ab11971b09"
     },
     "images/portfolio_performance/distance_chart_Euclidean_Distances_from_VTI_CAGR_5Y_vs_invquant_dd.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "7ad6de7605ea53f01854725494108ed829bd6667c538fd3f0d612bf4c64f89b0"
+      "sha256": "5322aa6ba14785c0a5fa84084ca2d089da951abe0fbd8862962f00cb9d24dade"
     },
     "images/portfolio_performance/implied_eps_growth_comparison.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "4aab5b4648c636d257a085ec3aa6b06cfb163f767a6882201675267ae9e856f8"
+      "surface": "dark",
+      "sha256": "c4ebdcbb8f87bd64dab8261ee10b2b4e2b68c30a120a4dd634a9b28261f231ae"
     },
     "images/portfolio_performance/inverse_quantile_dd.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "2d1d74c2cd83432bbbc188797973ba8e3deb45f59ae121527213e4a43519d6f0"
+      "surface": "dark",
+      "sha256": "e34983da44204242d15e1a7887bed5dfd839101d53012637b274ec159ed7b210"
     },
     "images/portfolio_performance/performance_oversold_strategy.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "c9a219149c85dfc73db58bf64814412aa441002c853da417850a8c7706fbe80c"
+      "surface": "dark",
+      "sha256": "ec516be826b746c4b8d31fa64338db1e1322af581212bd530362aabc2004a5a5"
     },
     "images/portfolio_performance/portfolio_company_roic_roe_wacc_dashboard.png": {
       "kind": "data",
-      "date": "2026-11-28",
+      "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "ef2bb198674e50b405cadd6f213f199da4dff9ef6ac1aa2c6317a9a99d889d79"
+      "surface": "dark",
+      "sha256": "3551a23a87eddbd8c0ad131f3f25989a4c7aa602a5c641b470f77770e0468c63"
     },
     "images/portfolio_performance/portfolio_company_valuation_map_yahoo_ttm.png": {
       "kind": "data",
       "date": "2026-12-20",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "64a1209245eed59b9c0b997c6a0182fd1b15f8f4fe904ac82cc77ec58b85ba3d"
+      "surface": "dark",
+      "sha256": "1bbba48dcdd3c1533142f1aca986329c81ae5144b016a3adeeb689370c34befd"
     },
     "images/portfolio_performance/potential_buying_signals.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "cc5d8d201547a1ba8891007560795dddff3228fca012927389fb86d7a3726839"
+      "surface": "dark",
+      "sha256": "8a4f3b299dac87627e5f79e20561064f86473cf142bc93efccd88763af46137e"
     },
     "images/portfolio_performance/relative_pe_analysis.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "74989f1f85e77cb4bd82d9f21b9b8fde3802b9d7afb6ff6b049132c3778a866c"
+      "surface": "dark",
+      "sha256": "47b8b9fd280aa245a176e9eb2ca4321876d9516d0ab34a43710aa12a89736309"
     },
     "images/portfolio_performance/return_required_for_all_time_high.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "61d3e6b6c66710b0c58d0e9af13545f54867ba1a4ef17995b83ad2511929915c"
+      "surface": "dark",
+      "sha256": "dc12e864b1464d09bb24ae4d252b2946f843474040e08a5de6dc15a221106aac"
     },
     "images/portfolio_performance/stock_momentum_dashboard.png": {
       "kind": "data",
@@ -362,17 +362,17 @@
     },
     "images/power_law/box_by_offset.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "d1d11655d0e22e9756431f58ef2f593cd7fd5c3b4644113f87023051ec5dafc9"
+      "surface": "dark",
+      "sha256": "1f3bf32a855c1cefea4256998a54a8958e26f7a85bc405c5428b368279b4b910"
     },
     "images/power_law/clenow_12_1_ranking.png": {
       "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "5721ab24161f12e240786766947813ab956bff7ae7a14601414cbde43f04b9b2"
+      "sha256": "9054ab4e89ed358d1fd46326fac1ceb8b07363c1afe01e47eecb309039c27726"
     },
     "images/power_law/clenow_backtest_diagnostics.png": {
       "kind": "data",
@@ -383,55 +383,55 @@
     },
     "images/power_law/current_vs_next_scatter.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "2638bd4503b436c1a002882e74af1f25a2b57575d8e0c3326838794666893cd7"
+      "surface": "dark",
+      "sha256": "d0bbd74e754032a02605fd7fc065623447389ccf60171a13681f647c9d9537d9"
     },
     "images/power_law/heatmap_mean_return.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "9408ebd4b3e8ddbe5678eb9d4deae98ec22b3defbf248fdf9000504fe2408a2c"
+      "surface": "dark",
+      "sha256": "e9eb0b63c9ea9caaaddd9e54a7be34935ed491737869d184744626e3459c8daf"
     },
     "images/power_law/offset1_ytd_bars.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 14,
-      "surface": "light",
-      "sha256": "3735f0194a194a214b1ab0df31452579139459d40886b854810ebca45c44067b"
+      "surface": "dark",
+      "sha256": "d059babe8f87c7a3d0df50665e865a5cb621c0c449871a87b8841e0eb6f7c02b"
     },
     "images/power_law/return_histogram.png": {
       "kind": "updated",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "b9a8b050a249b001ebf6402a3be4cbea7061c606cc030af4cec69a8d50e47f14"
+      "surface": "dark",
+      "sha256": "5b0b922865fc942edb67682626d7ef7f40533296b37db27d9a6f7fbecf2466b6"
     },
     "images/sp500_real_price_bubble_indicator.png": {
       "kind": "data",
       "date": "2026-11-01",
       "cadence_days": 75,
-      "surface": "light",
-      "sha256": "738192832f2fb5c9a9d992e50a6b3c7d6bcaf541a318c3f1b9554e58118bc5ba"
+      "surface": "dark",
+      "sha256": "098cae2bcc1d2317981e53d0485cb72f729c2e5e7e8425e0588f7b5e2530f837"
     },
     "images/superinvestors/top_stocks_superinvestors_count.png": {
-      "kind": "updated",
+      "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 30,
       "surface": "dark",
       "sha256": "2648fe50e81b02b2c04031ae0bae1f56107374fa4518cc32001c260748c76391"
     },
     "images/superinvestors/top_stocks_superinvestors_weighted_portfolio_value.png": {
-      "kind": "updated",
+      "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 30,
       "surface": "dark",
       "sha256": "d0e5c2440ba6f96eafd455435e790ad9e640659cb30d6e26aa9cc0399a36fc0b"
     },
     "images/superinvestors/top_stocks_superinvestors_weighted_top_position.png": {
-      "kind": "updated",
+      "kind": "data",
       "date": "2026-12-21",
       "cadence_days": 30,
       "surface": "dark",

@@ -1,0 +1,3761 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-21",
+  "investorCount": 83,
+  "totalPortfolioValueUsd": 1245351000000,
+  "latestActivityPeriod": "Q3 2026",
+  "topLimit": 50,
+  "overlapTop15Count": 9,
+  "stocks": [
+    {
+      "ticker": "AMZN",
+      "company": "Amazon.com Inc.",
+      "count": 26,
+      "countRank": 1,
+      "topPositionScore": 183,
+      "topPositionRank": 1,
+      "portfolioValueScore": 2.535826,
+      "portfolioValueRank": 4,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 2,
+      "recentBuys": 6,
+      "recentSells": 7,
+      "holders": [
+        {
+          "firm": "Stephen Mandel - Lone Pine Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$15.3 B",
+          "portfolioValueUsd": 15300000000
+        },
+        {
+          "firm": "Seth Klarman - Baupost Group",
+          "slot": 1,
+          "portfolioValueLabel": "$5.05 B",
+          "portfolioValueUsd": 5050000000
+        },
+        {
+          "firm": "Chase Coleman - Tiger Global Management",
+          "slot": 2,
+          "portfolioValueLabel": "$20.2 B",
+          "portfolioValueUsd": 20200000000
+        },
+        {
+          "firm": "John Armitage - Egerton Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$9.82 B",
+          "portfolioValueUsd": 9820000000
+        },
+        {
+          "firm": "David Tepper - Appaloosa Management",
+          "slot": 2,
+          "portfolioValueLabel": "$7.56 B",
+          "portfolioValueUsd": 7560000000
+        },
+        {
+          "firm": "ValueAct Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$6.18 B",
+          "portfolioValueUsd": 6180000000
+        },
+        {
+          "firm": "AltaRock Partners",
+          "slot": 2,
+          "portfolioValueLabel": "$4.21 B",
+          "portfolioValueUsd": 4210000000
+        },
+        {
+          "firm": "Josh Tarasoff - Greenlea Lane Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$348 M",
+          "portfolioValueUsd": 348000000
+        },
+        {
+          "firm": "Dennis Hong - ShawSpring Partners",
+          "slot": 2,
+          "portfolioValueLabel": "$234 M",
+          "portfolioValueUsd": 234000000
+        },
+        {
+          "firm": "Bill Ackman - Pershing Square Capital Management",
+          "slot": 3,
+          "portfolioValueLabel": "$30.8 B",
+          "portfolioValueUsd": 30800000000
+        },
+        {
+          "firm": "Mairs & Power Funds",
+          "slot": 3,
+          "portfolioValueLabel": "$10.9 B",
+          "portfolioValueUsd": 10900000000
+        },
+        {
+          "firm": "Jensen Investment Management",
+          "slot": 3,
+          "portfolioValueLabel": "$3.19 B",
+          "portfolioValueUsd": 3190000000
+        },
+        {
+          "firm": "Samantha McLemore - Patient Capital Management",
+          "slot": 4,
+          "portfolioValueLabel": "$2.98 B",
+          "portfolioValueUsd": 2980000000
+        },
+        {
+          "firm": "Triple Frond Partners",
+          "slot": 4,
+          "portfolioValueLabel": "$1.14 B",
+          "portfolioValueUsd": 1140000000
+        },
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 5,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        },
+        {
+          "firm": "Sanders Capital",
+          "slot": 5,
+          "portfolioValueLabel": "$103.2 B",
+          "portfolioValueUsd": 103200000000
+        },
+        {
+          "firm": "Thomas Gayner - Markel Group",
+          "slot": 5,
+          "portfolioValueLabel": "$12.8 B",
+          "portfolioValueUsd": 12800000000
+        },
+        {
+          "firm": "Polen Capital Management",
+          "slot": 5,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        },
+        {
+          "firm": "Vulcan Value Partners",
+          "slot": 5,
+          "portfolioValueLabel": "$3.13 B",
+          "portfolioValueUsd": 3130000000
+        },
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 5,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        },
+        {
+          "firm": "Christopher Davis - Davis Advisors",
+          "slot": 6,
+          "portfolioValueLabel": "$23.2 B",
+          "portfolioValueUsd": 23200000000
+        },
+        {
+          "firm": "Lee Ainslie - Maverick Capital",
+          "slot": 6,
+          "portfolioValueLabel": "$12.5 B",
+          "portfolioValueUsd": 12500000000
+        },
+        {
+          "firm": "AKO Capital",
+          "slot": 6,
+          "portfolioValueLabel": "$3.16 B",
+          "portfolioValueUsd": 3160000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 6,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        },
+        {
+          "firm": "First Pacific Advisors",
+          "slot": 8,
+          "portfolioValueLabel": "$8.18 B",
+          "portfolioValueUsd": 8180000000
+        },
+        {
+          "firm": "Steven Check - Check Capital Management",
+          "slot": 8,
+          "portfolioValueLabel": "$1.6 B",
+          "portfolioValueUsd": 1600000000
+        }
+      ],
+      "detailsUrl": "stocks/AMZN-US.html",
+      "signalsUrl": "index.html?ticker=AMZN#portfolio"
+    },
+    {
+      "ticker": "GOOG",
+      "company": "Alphabet Inc. CL C",
+      "count": 26,
+      "countRank": 2,
+      "topPositionScore": 173,
+      "topPositionRank": 2,
+      "portfolioValueScore": 2.360475,
+      "portfolioValueRank": 5,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 2,
+      "recentBuys": 2,
+      "recentSells": 9,
+      "holders": [
+        {
+          "firm": "First Eagle Investment Management",
+          "slot": 1,
+          "portfolioValueLabel": "$63.6 B",
+          "portfolioValueUsd": 63600000000
+        },
+        {
+          "firm": "Thomas Gayner - Markel Group",
+          "slot": 1,
+          "portfolioValueLabel": "$12.8 B",
+          "portfolioValueUsd": 12800000000
+        },
+        {
+          "firm": "Sanders Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$103.2 B",
+          "portfolioValueUsd": 103200000000
+        },
+        {
+          "firm": "Thomas Russo - Gardner Russo & Quinn",
+          "slot": 2,
+          "portfolioValueLabel": "$8.42 B",
+          "portfolioValueUsd": 8420000000
+        },
+        {
+          "firm": "Francois Rochon - Giverny Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$2.92 B",
+          "portfolioValueUsd": 2920000000
+        },
+        {
+          "firm": "Steven Check - Check Capital Management",
+          "slot": 2,
+          "portfolioValueLabel": "$1.6 B",
+          "portfolioValueUsd": 1600000000
+        },
+        {
+          "firm": "Bryan Lawrence - Oakcliff Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$262 M",
+          "portfolioValueUsd": 262000000
+        },
+        {
+          "firm": "Francis Chou - Chou Associates",
+          "slot": 2,
+          "portfolioValueLabel": "$212 M",
+          "portfolioValueUsd": 212000000
+        },
+        {
+          "firm": "Polen Capital Management",
+          "slot": 3,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        },
+        {
+          "firm": "Li Lu - Himalaya Capital Management",
+          "slot": 3,
+          "portfolioValueLabel": "$3.78 B",
+          "portfolioValueUsd": 3780000000
+        },
+        {
+          "firm": "Lee Ainslie - Maverick Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$12.5 B",
+          "portfolioValueUsd": 12500000000
+        },
+        {
+          "firm": "Mairs & Power Funds",
+          "slot": 4,
+          "portfolioValueLabel": "$10.9 B",
+          "portfolioValueUsd": 10900000000
+        },
+        {
+          "firm": "First Pacific Advisors",
+          "slot": 4,
+          "portfolioValueLabel": "$8.18 B",
+          "portfolioValueUsd": 8180000000
+        },
+        {
+          "firm": "Wallace Weitz - Weitz Investment Management",
+          "slot": 4,
+          "portfolioValueLabel": "$1.46 B",
+          "portfolioValueUsd": 1460000000
+        },
+        {
+          "firm": "Kahn Brothers Group",
+          "slot": 4,
+          "portfolioValueLabel": "$602 M",
+          "portfolioValueUsd": 602000000
+        },
+        {
+          "firm": "Yacktman Asset Management",
+          "slot": 5,
+          "portfolioValueLabel": "$8.38 B",
+          "portfolioValueUsd": 8380000000
+        },
+        {
+          "firm": "David Katz - Matrix Asset Advisors",
+          "slot": 5,
+          "portfolioValueLabel": "$1.21 B",
+          "portfolioValueUsd": 1210000000
+        },
+        {
+          "firm": "Triple Frond Partners",
+          "slot": 5,
+          "portfolioValueLabel": "$1.14 B",
+          "portfolioValueUsd": 1140000000
+        },
+        {
+          "firm": "Chris Hohn - TCI Fund Management",
+          "slot": 6,
+          "portfolioValueLabel": "$49.6 B",
+          "portfolioValueUsd": 49600000000
+        },
+        {
+          "firm": "John Armitage - Egerton Capital",
+          "slot": 6,
+          "portfolioValueLabel": "$9.82 B",
+          "portfolioValueUsd": 9820000000
+        },
+        {
+          "firm": "Seth Klarman - Baupost Group",
+          "slot": 6,
+          "portfolioValueLabel": "$5.05 B",
+          "portfolioValueUsd": 5050000000
+        },
+        {
+          "firm": "Arnold Van Den Berg - Century Management",
+          "slot": 6,
+          "portfolioValueLabel": "$488 M",
+          "portfolioValueUsd": 488000000
+        },
+        {
+          "firm": "Duan Yongping - H&H International Investment",
+          "slot": 7,
+          "portfolioValueLabel": "$17.2 B",
+          "portfolioValueUsd": 17200000000
+        },
+        {
+          "firm": "Vulcan Value Partners",
+          "slot": 8,
+          "portfolioValueLabel": "$3.13 B",
+          "portfolioValueUsd": 3130000000
+        },
+        {
+          "firm": "David Tepper - Appaloosa Management",
+          "slot": 9,
+          "portfolioValueLabel": "$7.56 B",
+          "portfolioValueUsd": 7560000000
+        },
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 10,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=GOOG:US",
+      "signalsUrl": "index.html?ticker=GOOG#portfolio"
+    },
+    {
+      "ticker": "MSFT",
+      "company": "Microsoft Corp.",
+      "count": 23,
+      "countRank": 3,
+      "topPositionScore": 160,
+      "topPositionRank": 3,
+      "portfolioValueScore": 2.619433,
+      "portfolioValueRank": 2,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 5,
+      "recentBuys": 4,
+      "recentSells": 11,
+      "holders": [
+        {
+          "firm": "Polen Capital Management",
+          "slot": 1,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        },
+        {
+          "firm": "AltaRock Partners",
+          "slot": 1,
+          "portfolioValueLabel": "$4.21 B",
+          "portfolioValueUsd": 4210000000
+        },
+        {
+          "firm": "Jensen Investment Management",
+          "slot": 1,
+          "portfolioValueLabel": "$3.19 B",
+          "portfolioValueUsd": 3190000000
+        },
+        {
+          "firm": "Vulcan Value Partners",
+          "slot": 1,
+          "portfolioValueLabel": "$3.13 B",
+          "portfolioValueUsd": 3130000000
+        },
+        {
+          "firm": "David Katz - Matrix Asset Advisors",
+          "slot": 1,
+          "portfolioValueLabel": "$1.21 B",
+          "portfolioValueUsd": 1210000000
+        },
+        {
+          "firm": "Lee Ainslie - Maverick Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$12.5 B",
+          "portfolioValueUsd": 12500000000
+        },
+        {
+          "firm": "Mairs & Power Funds",
+          "slot": 2,
+          "portfolioValueLabel": "$10.9 B",
+          "portfolioValueUsd": 10900000000
+        },
+        {
+          "firm": "Triple Frond Partners",
+          "slot": 2,
+          "portfolioValueLabel": "$1.14 B",
+          "portfolioValueUsd": 1140000000
+        },
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 3,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        },
+        {
+          "firm": "Sanders Capital",
+          "slot": 3,
+          "portfolioValueLabel": "$103.2 B",
+          "portfolioValueUsd": 103200000000
+        },
+        {
+          "firm": "Yacktman Asset Management",
+          "slot": 3,
+          "portfolioValueLabel": "$8.38 B",
+          "portfolioValueUsd": 8380000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 3,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        },
+        {
+          "firm": "Bill Ackman - Pershing Square Capital Management",
+          "slot": 4,
+          "portfolioValueLabel": "$30.8 B",
+          "portfolioValueUsd": 30800000000
+        },
+        {
+          "firm": "AKO Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$3.16 B",
+          "portfolioValueUsd": 3160000000
+        },
+        {
+          "firm": "Chase Coleman - Tiger Global Management",
+          "slot": 5,
+          "portfolioValueLabel": "$20.2 B",
+          "portfolioValueUsd": 20200000000
+        },
+        {
+          "firm": "Dennis Hong - ShawSpring Partners",
+          "slot": 5,
+          "portfolioValueLabel": "$234 M",
+          "portfolioValueUsd": 234000000
+        },
+        {
+          "firm": "Daniel Loeb - Third Point",
+          "slot": 6,
+          "portfolioValueLabel": "$4.46 B",
+          "portfolioValueUsd": 4460000000
+        },
+        {
+          "firm": "Hillman Capital Management",
+          "slot": 6,
+          "portfolioValueLabel": "$134 M",
+          "portfolioValueUsd": 134000000
+        },
+        {
+          "firm": "Wallace Weitz - Weitz Investment Management",
+          "slot": 7,
+          "portfolioValueLabel": "$1.46 B",
+          "portfolioValueUsd": 1460000000
+        },
+        {
+          "firm": "Robert Vinall - RV Capital GmbH",
+          "slot": 7,
+          "portfolioValueLabel": "$404 M",
+          "portfolioValueUsd": 404000000
+        },
+        {
+          "firm": "Duan Yongping - H&H International Investment",
+          "slot": 8,
+          "portfolioValueLabel": "$17.2 B",
+          "portfolioValueUsd": 17200000000
+        },
+        {
+          "firm": "Arnold Van Den Berg - Century Management",
+          "slot": 8,
+          "portfolioValueLabel": "$488 M",
+          "portfolioValueUsd": 488000000
+        },
+        {
+          "firm": "Muhlenkamp",
+          "slot": 10,
+          "portfolioValueLabel": "$411 M",
+          "portfolioValueUsd": 411000000
+        }
+      ],
+      "detailsUrl": "stocks/MSFT-US.html",
+      "signalsUrl": "index.html?ticker=MSFT#portfolio"
+    },
+    {
+      "ticker": "META",
+      "company": "Meta Platforms Inc.",
+      "count": 22,
+      "countRank": 4,
+      "topPositionScore": 151,
+      "topPositionRank": 4,
+      "portfolioValueScore": 2.587099,
+      "portfolioValueRank": 3,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 3,
+      "recentBuys": 5,
+      "recentSells": 11,
+      "holders": [
+        {
+          "firm": "Daniel Loeb - Third Point",
+          "slot": 1,
+          "portfolioValueLabel": "$4.46 B",
+          "portfolioValueUsd": 4460000000
+        },
+        {
+          "firm": "Francois Rochon - Giverny Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$2.92 B",
+          "portfolioValueUsd": 2920000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 1,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        },
+        {
+          "firm": "First Pacific Advisors",
+          "slot": 2,
+          "portfolioValueLabel": "$8.18 B",
+          "portfolioValueUsd": 8180000000
+        },
+        {
+          "firm": "Robert Vinall - RV Capital GmbH",
+          "slot": 2,
+          "portfolioValueLabel": "$404 M",
+          "portfolioValueUsd": 404000000
+        },
+        {
+          "firm": "First Eagle Investment Management",
+          "slot": 3,
+          "portfolioValueLabel": "$63.6 B",
+          "portfolioValueUsd": 63600000000
+        },
+        {
+          "firm": "Christopher Davis - Davis Advisors",
+          "slot": 3,
+          "portfolioValueLabel": "$23.2 B",
+          "portfolioValueUsd": 23200000000
+        },
+        {
+          "firm": "Chase Coleman - Tiger Global Management",
+          "slot": 3,
+          "portfolioValueLabel": "$20.2 B",
+          "portfolioValueUsd": 20200000000
+        },
+        {
+          "firm": "Stephen Mandel - Lone Pine Capital",
+          "slot": 3,
+          "portfolioValueLabel": "$15.3 B",
+          "portfolioValueUsd": 15300000000
+        },
+        {
+          "firm": "Lee Ainslie - Maverick Capital",
+          "slot": 3,
+          "portfolioValueLabel": "$12.5 B",
+          "portfolioValueUsd": 12500000000
+        },
+        {
+          "firm": "Clifford Sosin - CAS Investment Partners",
+          "slot": 3,
+          "portfolioValueLabel": "$1.72 B",
+          "portfolioValueUsd": 1720000000
+        },
+        {
+          "firm": "Pat Dorsey - Dorsey Asset Management",
+          "slot": 3,
+          "portfolioValueLabel": "$1.71 B",
+          "portfolioValueUsd": 1710000000
+        },
+        {
+          "firm": "Sanders Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$103.2 B",
+          "portfolioValueUsd": 103200000000
+        },
+        {
+          "firm": "ValueAct Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$6.18 B",
+          "portfolioValueUsd": 6180000000
+        },
+        {
+          "firm": "Bill Ackman - Pershing Square Capital Management",
+          "slot": 5,
+          "portfolioValueLabel": "$30.8 B",
+          "portfolioValueUsd": 30800000000
+        },
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 6,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        },
+        {
+          "firm": "David Abrams - Abrams Capital Management",
+          "slot": 6,
+          "portfolioValueLabel": "$4.81 B",
+          "portfolioValueUsd": 4810000000
+        },
+        {
+          "firm": "Wallace Weitz - Weitz Investment Management",
+          "slot": 6,
+          "portfolioValueLabel": "$1.46 B",
+          "portfolioValueUsd": 1460000000
+        },
+        {
+          "firm": "Triple Frond Partners",
+          "slot": 6,
+          "portfolioValueLabel": "$1.14 B",
+          "portfolioValueUsd": 1140000000
+        },
+        {
+          "firm": "David Tepper - Appaloosa Management",
+          "slot": 8,
+          "portfolioValueLabel": "$7.56 B",
+          "portfolioValueUsd": 7560000000
+        },
+        {
+          "firm": "Samantha McLemore - Patient Capital Management",
+          "slot": 8,
+          "portfolioValueLabel": "$2.98 B",
+          "portfolioValueUsd": 2980000000
+        },
+        {
+          "firm": "Polen Capital Management",
+          "slot": 10,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        }
+      ],
+      "detailsUrl": "stocks/META-US.html",
+      "signalsUrl": "index.html?ticker=META#portfolio"
+    },
+    {
+      "ticker": "V",
+      "company": "Visa Inc.",
+      "count": 18,
+      "countRank": 5,
+      "topPositionScore": 101,
+      "topPositionRank": 7,
+      "portfolioValueScore": 1.069164,
+      "portfolioValueRank": 15,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 2,
+      "recentBuys": 1,
+      "recentSells": 9,
+      "holders": [
+        {
+          "firm": "John Armitage - Egerton Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$9.82 B",
+          "portfolioValueUsd": 9820000000
+        },
+        {
+          "firm": "ValueAct Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$6.18 B",
+          "portfolioValueUsd": 6180000000
+        },
+        {
+          "firm": "Chris Hohn - TCI Fund Management",
+          "slot": 2,
+          "portfolioValueLabel": "$49.6 B",
+          "portfolioValueUsd": 49600000000
+        },
+        {
+          "firm": "Viking Global Investors",
+          "slot": 2,
+          "portfolioValueLabel": "$32.7 B",
+          "portfolioValueUsd": 32700000000
+        },
+        {
+          "firm": "Terry Smith - Fundsmith",
+          "slot": 2,
+          "portfolioValueLabel": "$12.9 B",
+          "portfolioValueUsd": 12900000000
+        },
+        {
+          "firm": "Wallace Weitz - Weitz Investment Management",
+          "slot": 3,
+          "portfolioValueLabel": "$1.46 B",
+          "portfolioValueUsd": 1460000000
+        },
+        {
+          "firm": "Stephen Mandel - Lone Pine Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$15.3 B",
+          "portfolioValueUsd": 15300000000
+        },
+        {
+          "firm": "AltaRock Partners",
+          "slot": 5,
+          "portfolioValueLabel": "$4.21 B",
+          "portfolioValueUsd": 4210000000
+        },
+        {
+          "firm": "AKO Capital",
+          "slot": 5,
+          "portfolioValueLabel": "$3.16 B",
+          "portfolioValueUsd": 3160000000
+        },
+        {
+          "firm": "Chuck Akre - Akre Capital Management",
+          "slot": 6,
+          "portfolioValueLabel": "$4.4 B",
+          "portfolioValueUsd": 4400000000
+        },
+        {
+          "firm": "Polen Capital Management",
+          "slot": 7,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 7,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        },
+        {
+          "firm": "Mairs & Power Funds",
+          "slot": 8,
+          "portfolioValueLabel": "$10.9 B",
+          "portfolioValueUsd": 10900000000
+        },
+        {
+          "firm": "Seth Klarman - Baupost Group",
+          "slot": 8,
+          "portfolioValueLabel": "$5.05 B",
+          "portfolioValueUsd": 5050000000
+        },
+        {
+          "firm": "Francois Rochon - Giverny Capital",
+          "slot": 8,
+          "portfolioValueLabel": "$2.92 B",
+          "portfolioValueUsd": 2920000000
+        },
+        {
+          "firm": "Thomas Gayner - Markel Group",
+          "slot": 9,
+          "portfolioValueLabel": "$12.8 B",
+          "portfolioValueUsd": 12800000000
+        },
+        {
+          "firm": "Vulcan Value Partners",
+          "slot": 9,
+          "portfolioValueLabel": "$3.13 B",
+          "portfolioValueUsd": 3130000000
+        },
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 10,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        }
+      ],
+      "detailsUrl": "stocks/V-US.html",
+      "signalsUrl": "index.html?ticker=V#portfolio"
+    },
+    {
+      "ticker": "GOOGL",
+      "company": "Alphabet Inc.",
+      "count": 17,
+      "countRank": 6,
+      "topPositionScore": 102,
+      "topPositionRank": 6,
+      "portfolioValueScore": 2.151255,
+      "portfolioValueRank": 7,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 1,
+      "recentBuys": 1,
+      "recentSells": 14,
+      "holders": [
+        {
+          "firm": "Lindsell Train",
+          "slot": 1,
+          "portfolioValueLabel": "$2.36 B",
+          "portfolioValueUsd": 2360000000
+        },
+        {
+          "firm": "Li Lu - Himalaya Capital Management",
+          "slot": 2,
+          "portfolioValueLabel": "$3.78 B",
+          "portfolioValueUsd": 3780000000
+        },
+        {
+          "firm": "Jensen Investment Management",
+          "slot": 2,
+          "portfolioValueLabel": "$3.19 B",
+          "portfolioValueUsd": 3190000000
+        },
+        {
+          "firm": "Ruane Cunniff LP",
+          "slot": 3,
+          "portfolioValueLabel": "$6.15 B",
+          "portfolioValueUsd": 6150000000
+        },
+        {
+          "firm": "David Abrams - Abrams Capital Management",
+          "slot": 3,
+          "portfolioValueLabel": "$4.81 B",
+          "portfolioValueUsd": 4810000000
+        },
+        {
+          "firm": "Samantha McLemore - Patient Capital Management",
+          "slot": 3,
+          "portfolioValueLabel": "$2.98 B",
+          "portfolioValueUsd": 2980000000
+        },
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 4,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 4,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        },
+        {
+          "firm": "Josh Tarasoff - Greenlea Lane Capital",
+          "slot": 5,
+          "portfolioValueLabel": "$348 M",
+          "portfolioValueUsd": 348000000
+        },
+        {
+          "firm": "Chase Coleman - Tiger Global Management",
+          "slot": 6,
+          "portfolioValueLabel": "$20.2 B",
+          "portfolioValueUsd": 20200000000
+        },
+        {
+          "firm": "First Pacific Advisors",
+          "slot": 6,
+          "portfolioValueLabel": "$8.18 B",
+          "portfolioValueUsd": 8180000000
+        },
+        {
+          "firm": "Tweedy Browne",
+          "slot": 6,
+          "portfolioValueLabel": "$1.23 B",
+          "portfolioValueUsd": 1230000000
+        },
+        {
+          "firm": "Stephen Mandel - Lone Pine Capital",
+          "slot": 7,
+          "portfolioValueLabel": "$15.3 B",
+          "portfolioValueUsd": 15300000000
+        },
+        {
+          "firm": "AltaRock Partners",
+          "slot": 7,
+          "portfolioValueLabel": "$4.21 B",
+          "portfolioValueUsd": 4210000000
+        },
+        {
+          "firm": "Christopher Davis - Davis Advisors",
+          "slot": 8,
+          "portfolioValueLabel": "$23.2 B",
+          "portfolioValueUsd": 23200000000
+        },
+        {
+          "firm": "Robert Vinall - RV Capital GmbH",
+          "slot": 8,
+          "portfolioValueLabel": "$404 M",
+          "portfolioValueUsd": 404000000
+        },
+        {
+          "firm": "Chris Hohn - TCI Fund Management",
+          "slot": 10,
+          "portfolioValueLabel": "$49.6 B",
+          "portfolioValueUsd": 49600000000
+        }
+      ],
+      "detailsUrl": "stocks/GOOGL-US.html",
+      "signalsUrl": "index.html?ticker=GOOGL#portfolio"
+    },
+    {
+      "ticker": "BRK.B",
+      "company": "Berkshire Hathaway CL B",
+      "count": 14,
+      "countRank": 7,
+      "topPositionScore": 109,
+      "topPositionRank": 5,
+      "portfolioValueScore": 0.621233,
+      "portfolioValueRank": 21,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 5,
+      "recentBuys": 1,
+      "recentSells": 5,
+      "holders": [
+        {
+          "firm": "Bill & Melinda Gates Foundation Trust",
+          "slot": 1,
+          "portfolioValueLabel": "$29.9 B",
+          "portfolioValueUsd": 29900000000
+        },
+        {
+          "firm": "Steven Check - Check Capital Management",
+          "slot": 1,
+          "portfolioValueLabel": "$1.6 B",
+          "portfolioValueUsd": 1600000000
+        },
+        {
+          "firm": "Wallace Weitz - Weitz Investment Management",
+          "slot": 1,
+          "portfolioValueLabel": "$1.46 B",
+          "portfolioValueUsd": 1460000000
+        },
+        {
+          "firm": "Christopher Bloomstran - Semper Augustus",
+          "slot": 1,
+          "portfolioValueLabel": "$890 M",
+          "portfolioValueUsd": 890000000
+        },
+        {
+          "firm": "Guy Spier - Aquamarine Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$144 M",
+          "portfolioValueUsd": 144000000
+        },
+        {
+          "firm": "Duan Yongping - H&H International Investment",
+          "slot": 2,
+          "portfolioValueLabel": "$17.2 B",
+          "portfolioValueUsd": 17200000000
+        },
+        {
+          "firm": "Yacktman Asset Management",
+          "slot": 2,
+          "portfolioValueLabel": "$8.38 B",
+          "portfolioValueUsd": 8380000000
+        },
+        {
+          "firm": "Thomas Gayner - Markel Group",
+          "slot": 3,
+          "portfolioValueLabel": "$12.8 B",
+          "portfolioValueUsd": 12800000000
+        },
+        {
+          "firm": "Bruce Berkowitz - Fairholme Capital",
+          "slot": 3,
+          "portfolioValueLabel": "$1.55 B",
+          "portfolioValueUsd": 1550000000
+        },
+        {
+          "firm": "Li Lu - Himalaya Capital Management",
+          "slot": 4,
+          "portfolioValueLabel": "$3.78 B",
+          "portfolioValueUsd": 3780000000
+        },
+        {
+          "firm": "Harry Burn - Sound Shore",
+          "slot": 4,
+          "portfolioValueLabel": "$3.2 B",
+          "portfolioValueUsd": 3200000000
+        },
+        {
+          "firm": "Thomas Russo - Gardner Russo & Quinn",
+          "slot": 7,
+          "portfolioValueLabel": "$8.42 B",
+          "portfolioValueUsd": 8420000000
+        },
+        {
+          "firm": "Tweedy Browne",
+          "slot": 7,
+          "portfolioValueLabel": "$1.23 B",
+          "portfolioValueUsd": 1230000000
+        },
+        {
+          "firm": "Muhlenkamp",
+          "slot": 8,
+          "portfolioValueLabel": "$411 M",
+          "portfolioValueUsd": 411000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=BRK.B:US",
+      "signalsUrl": "index.html?ticker=BRK.B#portfolio"
+    },
+    {
+      "ticker": "MA",
+      "company": "Mastercard Inc.",
+      "count": 13,
+      "countRank": 8,
+      "topPositionScore": 69,
+      "topPositionRank": 11,
+      "portfolioValueScore": 0.308453,
+      "portfolioValueRank": 38,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 2,
+      "recentSells": 7,
+      "holders": [
+        {
+          "firm": "Chuck Akre - Akre Capital Management",
+          "slot": 1,
+          "portfolioValueLabel": "$4.4 B",
+          "portfolioValueUsd": 4400000000
+        },
+        {
+          "firm": "Terry Smith - Fundsmith",
+          "slot": 3,
+          "portfolioValueLabel": "$12.9 B",
+          "portfolioValueUsd": 12900000000
+        },
+        {
+          "firm": "Guy Spier - Aquamarine Capital",
+          "slot": 3,
+          "portfolioValueLabel": "$144 M",
+          "portfolioValueUsd": 144000000
+        },
+        {
+          "firm": "Thomas Russo - Gardner Russo & Quinn",
+          "slot": 4,
+          "portfolioValueLabel": "$8.42 B",
+          "portfolioValueUsd": 8420000000
+        },
+        {
+          "firm": "AltaRock Partners",
+          "slot": 4,
+          "portfolioValueLabel": "$4.21 B",
+          "portfolioValueUsd": 4210000000
+        },
+        {
+          "firm": "Vulcan Value Partners",
+          "slot": 4,
+          "portfolioValueLabel": "$3.13 B",
+          "portfolioValueUsd": 3130000000
+        },
+        {
+          "firm": "Wallace Weitz - Weitz Investment Management",
+          "slot": 5,
+          "portfolioValueLabel": "$1.46 B",
+          "portfolioValueUsd": 1460000000
+        },
+        {
+          "firm": "Jensen Investment Management",
+          "slot": 6,
+          "portfolioValueLabel": "$3.19 B",
+          "portfolioValueUsd": 3190000000
+        },
+        {
+          "firm": "Triple Frond Partners",
+          "slot": 7,
+          "portfolioValueLabel": "$1.14 B",
+          "portfolioValueUsd": 1140000000
+        },
+        {
+          "firm": "Polen Capital Management",
+          "slot": 8,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        },
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 9,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        },
+        {
+          "firm": "Viking Global Investors",
+          "slot": 10,
+          "portfolioValueLabel": "$32.7 B",
+          "portfolioValueUsd": 32700000000
+        },
+        {
+          "firm": "Bill Ackman - Pershing Square Capital Management",
+          "slot": 10,
+          "portfolioValueLabel": "$30.8 B",
+          "portfolioValueUsd": 30800000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=MA:US",
+      "signalsUrl": "index.html?ticker=MA#portfolio"
+    },
+    {
+      "ticker": "NVDA",
+      "company": "NVIDIA Corp.",
+      "count": 12,
+      "countRank": 9,
+      "topPositionScore": 85,
+      "topPositionRank": 8,
+      "portfolioValueScore": 1.052113,
+      "portfolioValueRank": 17,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 3,
+      "recentBuys": 5,
+      "recentSells": 4,
+      "holders": [
+        {
+          "firm": "Chase Coleman - Tiger Global Management",
+          "slot": 1,
+          "portfolioValueLabel": "$20.2 B",
+          "portfolioValueUsd": 20200000000
+        },
+        {
+          "firm": "Lee Ainslie - Maverick Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$12.5 B",
+          "portfolioValueUsd": 12500000000
+        },
+        {
+          "firm": "Mairs & Power Funds",
+          "slot": 1,
+          "portfolioValueLabel": "$10.9 B",
+          "portfolioValueUsd": 10900000000
+        },
+        {
+          "firm": "Polen Capital Management",
+          "slot": 2,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        },
+        {
+          "firm": "Daniel Loeb - Third Point",
+          "slot": 3,
+          "portfolioValueLabel": "$4.46 B",
+          "portfolioValueUsd": 4460000000
+        },
+        {
+          "firm": "John Armitage - Egerton Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$9.82 B",
+          "portfolioValueUsd": 9820000000
+        },
+        {
+          "firm": "Jensen Investment Management",
+          "slot": 5,
+          "portfolioValueLabel": "$3.19 B",
+          "portfolioValueUsd": 3190000000
+        },
+        {
+          "firm": "Samantha McLemore - Patient Capital Management",
+          "slot": 5,
+          "portfolioValueLabel": "$2.98 B",
+          "portfolioValueUsd": 2980000000
+        },
+        {
+          "firm": "Sanders Capital",
+          "slot": 6,
+          "portfolioValueLabel": "$103.2 B",
+          "portfolioValueUsd": 103200000000
+        },
+        {
+          "firm": "Duan Yongping - H&H International Investment",
+          "slot": 6,
+          "portfolioValueLabel": "$17.2 B",
+          "portfolioValueUsd": 17200000000
+        },
+        {
+          "firm": "David Tepper - Appaloosa Management",
+          "slot": 6,
+          "portfolioValueLabel": "$7.56 B",
+          "portfolioValueUsd": 7560000000
+        },
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 7,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        }
+      ],
+      "detailsUrl": "stocks/NVDA-US.html",
+      "signalsUrl": "index.html?ticker=NVDA#portfolio"
+    },
+    {
+      "ticker": "AAPL",
+      "company": "Apple Inc.",
+      "count": 11,
+      "countRank": 10,
+      "topPositionScore": 66,
+      "topPositionRank": 12,
+      "portfolioValueScore": 2.945228,
+      "portfolioValueRank": 1,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 2,
+      "recentBuys": 0,
+      "recentSells": 4,
+      "holders": [
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 1,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        },
+        {
+          "firm": "Duan Yongping - H&H International Investment",
+          "slot": 1,
+          "portfolioValueLabel": "$17.2 B",
+          "portfolioValueUsd": 17200000000
+        },
+        {
+          "firm": "David Katz - Matrix Asset Advisors",
+          "slot": 3,
+          "portfolioValueLabel": "$1.21 B",
+          "portfolioValueUsd": 1210000000
+        },
+        {
+          "firm": "Jensen Investment Management",
+          "slot": 4,
+          "portfolioValueLabel": "$3.19 B",
+          "portfolioValueUsd": 3190000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 5,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        },
+        {
+          "firm": "Francis Chou - Chou Associates",
+          "slot": 5,
+          "portfolioValueLabel": "$212 M",
+          "portfolioValueUsd": 212000000
+        },
+        {
+          "firm": "Muhlenkamp",
+          "slot": 6,
+          "portfolioValueLabel": "$411 M",
+          "portfolioValueUsd": 411000000
+        },
+        {
+          "firm": "Thomas Gayner - Markel Group",
+          "slot": 7,
+          "portfolioValueLabel": "$12.8 B",
+          "portfolioValueUsd": 12800000000
+        },
+        {
+          "firm": "Mairs & Power Funds",
+          "slot": 7,
+          "portfolioValueLabel": "$10.9 B",
+          "portfolioValueUsd": 10900000000
+        },
+        {
+          "firm": "Sanders Capital",
+          "slot": 8,
+          "portfolioValueLabel": "$103.2 B",
+          "portfolioValueUsd": 103200000000
+        },
+        {
+          "firm": "Li Lu - Himalaya Capital Management",
+          "slot": 8,
+          "portfolioValueLabel": "$3.78 B",
+          "portfolioValueUsd": 3780000000
+        }
+      ],
+      "detailsUrl": "stocks/AAPL-US.html",
+      "signalsUrl": "index.html?ticker=AAPL#portfolio"
+    },
+    {
+      "ticker": "TSM",
+      "company": "Taiwan Semiconductor S.A.",
+      "count": 11,
+      "countRank": 11,
+      "topPositionScore": 74,
+      "topPositionRank": 10,
+      "portfolioValueScore": 1.730837,
+      "portfolioValueRank": 10,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 3,
+      "recentBuys": 3,
+      "recentSells": 4,
+      "holders": [
+        {
+          "firm": "Sanders Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$103.2 B",
+          "portfolioValueUsd": 103200000000
+        },
+        {
+          "firm": "Viking Global Investors",
+          "slot": 1,
+          "portfolioValueLabel": "$32.7 B",
+          "portfolioValueUsd": 32700000000
+        },
+        {
+          "firm": "Ruane Cunniff LP",
+          "slot": 1,
+          "portfolioValueLabel": "$6.15 B",
+          "portfolioValueUsd": 6150000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 2,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        },
+        {
+          "firm": "David Tepper - Appaloosa Management",
+          "slot": 3,
+          "portfolioValueLabel": "$7.56 B",
+          "portfolioValueUsd": 7560000000
+        },
+        {
+          "firm": "Chase Coleman - Tiger Global Management",
+          "slot": 4,
+          "portfolioValueLabel": "$20.2 B",
+          "portfolioValueUsd": 20200000000
+        },
+        {
+          "firm": "First Eagle Investment Management",
+          "slot": 5,
+          "portfolioValueLabel": "$63.6 B",
+          "portfolioValueUsd": 63600000000
+        },
+        {
+          "firm": "Stephen Mandel - Lone Pine Capital",
+          "slot": 5,
+          "portfolioValueLabel": "$15.3 B",
+          "portfolioValueUsd": 15300000000
+        },
+        {
+          "firm": "Sarah Ketterer - Causeway Capital Management",
+          "slot": 7,
+          "portfolioValueLabel": "$8.87 B",
+          "portfolioValueUsd": 8870000000
+        },
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 8,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        },
+        {
+          "firm": "Lee Ainslie - Maverick Capital",
+          "slot": 10,
+          "portfolioValueLabel": "$12.5 B",
+          "portfolioValueUsd": 12500000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=TSM:US",
+      "signalsUrl": "index.html?ticker=TSM#portfolio"
+    },
+    {
+      "ticker": "BRK.A",
+      "company": "Berkshire Hathaway CL A",
+      "count": 9,
+      "countRank": 12,
+      "topPositionScore": 77,
+      "topPositionRank": 9,
+      "portfolioValueScore": 0.18721,
+      "portfolioValueRank": 50,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 3,
+      "recentBuys": 1,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Thomas Russo - Gardner Russo & Quinn",
+          "slot": 1,
+          "portfolioValueLabel": "$8.42 B",
+          "portfolioValueUsd": 8420000000
+        },
+        {
+          "firm": "Norbert Lou - Punch Card Management",
+          "slot": 1,
+          "portfolioValueLabel": "$229 M",
+          "portfolioValueUsd": 229000000
+        },
+        {
+          "firm": "Francis Chou - Chou Associates",
+          "slot": 1,
+          "portfolioValueLabel": "$212 M",
+          "portfolioValueUsd": 212000000
+        },
+        {
+          "firm": "Thomas Gayner - Markel Group",
+          "slot": 2,
+          "portfolioValueLabel": "$12.8 B",
+          "portfolioValueUsd": 12800000000
+        },
+        {
+          "firm": "Christopher Bloomstran - Semper Augustus",
+          "slot": 2,
+          "portfolioValueLabel": "$890 M",
+          "portfolioValueUsd": 890000000
+        },
+        {
+          "firm": "Guy Spier - Aquamarine Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$144 M",
+          "portfolioValueUsd": 144000000
+        },
+        {
+          "firm": "Tweedy Browne",
+          "slot": 3,
+          "portfolioValueLabel": "$1.23 B",
+          "portfolioValueUsd": 1230000000
+        },
+        {
+          "firm": "Josh Tarasoff - Greenlea Lane Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$348 M",
+          "portfolioValueUsd": 348000000
+        },
+        {
+          "firm": "Bruce Berkowitz - Fairholme Capital",
+          "slot": 6,
+          "portfolioValueLabel": "$1.55 B",
+          "portfolioValueUsd": 1550000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=BRK.A:US",
+      "signalsUrl": "index.html?ticker=BRK.A#portfolio"
+    },
+    {
+      "ticker": "MCO",
+      "company": "Moody's Corp.",
+      "count": 9,
+      "countRank": 13,
+      "topPositionScore": 52,
+      "topPositionRank": 13,
+      "portfolioValueScore": 1.172338,
+      "portfolioValueRank": 14,
+      "inAllThreeTop15": true,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 4,
+      "holders": [
+        {
+          "firm": "Chuck Akre - Akre Capital Management",
+          "slot": 2,
+          "portfolioValueLabel": "$4.4 B",
+          "portfolioValueUsd": 4400000000
+        },
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 2,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        },
+        {
+          "firm": "Chris Hohn - TCI Fund Management",
+          "slot": 3,
+          "portfolioValueLabel": "$49.6 B",
+          "portfolioValueUsd": 49600000000
+        },
+        {
+          "firm": "John Armitage - Egerton Capital",
+          "slot": 5,
+          "portfolioValueLabel": "$9.82 B",
+          "portfolioValueUsd": 9820000000
+        },
+        {
+          "firm": "Guy Spier - Aquamarine Capital",
+          "slot": 5,
+          "portfolioValueLabel": "$144 M",
+          "portfolioValueUsd": 144000000
+        },
+        {
+          "firm": "AltaRock Partners",
+          "slot": 6,
+          "portfolioValueLabel": "$4.21 B",
+          "portfolioValueUsd": 4210000000
+        },
+        {
+          "firm": "Bryan Lawrence - Oakcliff Capital",
+          "slot": 7,
+          "portfolioValueLabel": "$262 M",
+          "portfolioValueUsd": 262000000
+        },
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 8,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        },
+        {
+          "firm": "AKO Capital",
+          "slot": 9,
+          "portfolioValueLabel": "$3.16 B",
+          "portfolioValueUsd": 3160000000
+        }
+      ],
+      "detailsUrl": "stocks/MCO-US.html",
+      "signalsUrl": "index.html?ticker=MCO#portfolio"
+    },
+    {
+      "ticker": "COF",
+      "company": "Capital One Financial",
+      "count": 6,
+      "countRank": 14,
+      "topPositionScore": 23,
+      "topPositionRank": 28,
+      "portfolioValueScore": 0.467651,
+      "portfolioValueRank": 28,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 1,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Christopher Davis - Davis Advisors",
+          "slot": 1,
+          "portfolioValueLabel": "$23.2 B",
+          "portfolioValueUsd": 23200000000
+        },
+        {
+          "firm": "Bill Nygren - Oakmark Funds",
+          "slot": 7,
+          "portfolioValueLabel": "$76.8 B",
+          "portfolioValueUsd": 76800000000
+        },
+        {
+          "firm": "Ruane Cunniff LP",
+          "slot": 7,
+          "portfolioValueLabel": "$6.15 B",
+          "portfolioValueUsd": 6150000000
+        },
+        {
+          "firm": "Daniel Loeb - Third Point",
+          "slot": 8,
+          "portfolioValueLabel": "$4.46 B",
+          "portfolioValueUsd": 4460000000
+        },
+        {
+          "firm": "Leon Cooperman",
+          "slot": 10,
+          "portfolioValueLabel": "$3.23 B",
+          "portfolioValueUsd": 3230000000
+        },
+        {
+          "firm": "Abrams Bison Investments",
+          "slot": 10,
+          "portfolioValueLabel": "$1.98 B",
+          "portfolioValueUsd": 1980000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=COF:US",
+      "signalsUrl": "index.html?ticker=COF#portfolio"
+    },
+    {
+      "ticker": "ELV",
+      "company": "Elevance Health Inc.",
+      "count": 6,
+      "countRank": 15,
+      "topPositionScore": 31,
+      "topPositionRank": 16,
+      "portfolioValueScore": 0.355113,
+      "portfolioValueRank": 33,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 3,
+      "holders": [
+        {
+          "firm": "High Ground Investment Management",
+          "slot": 1,
+          "portfolioValueLabel": "$1.3 B",
+          "portfolioValueUsd": 1300000000
+        },
+        {
+          "firm": "Seth Klarman - Baupost Group",
+          "slot": 2,
+          "portfolioValueLabel": "$5.05 B",
+          "portfolioValueUsd": 5050000000
+        },
+        {
+          "firm": "Ruane Cunniff LP",
+          "slot": 6,
+          "portfolioValueLabel": "$6.15 B",
+          "portfolioValueUsd": 6150000000
+        },
+        {
+          "firm": "First Eagle Investment Management",
+          "slot": 8,
+          "portfolioValueLabel": "$63.6 B",
+          "portfolioValueUsd": 63600000000
+        },
+        {
+          "firm": "Bill Nygren - Oakmark Funds",
+          "slot": 9,
+          "portfolioValueLabel": "$76.8 B",
+          "portfolioValueUsd": 76800000000
+        },
+        {
+          "firm": "Glenn Greenberg - Brave Warrior Advisors",
+          "slot": 9,
+          "portfolioValueLabel": "$4.32 B",
+          "portfolioValueUsd": 4320000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=ELV:US",
+      "signalsUrl": "index.html?ticker=ELV#portfolio"
+    },
+    {
+      "ticker": "SUNB",
+      "company": "Sunbelt Rentals Holdings Inc",
+      "count": 6,
+      "countRank": 16,
+      "topPositionScore": 31,
+      "topPositionRank": 17,
+      "portfolioValueScore": 0.670092,
+      "portfolioValueRank": 20,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 3,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "AKO Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$3.16 B",
+          "portfolioValueUsd": 3160000000
+        },
+        {
+          "firm": "Turtle Creek Asset Management",
+          "slot": 3,
+          "portfolioValueLabel": "$2.43 B",
+          "portfolioValueUsd": 2430000000
+        },
+        {
+          "firm": "Abrams Bison Investments",
+          "slot": 5,
+          "portfolioValueLabel": "$1.98 B",
+          "portfolioValueUsd": 1980000000
+        },
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 7,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        },
+        {
+          "firm": "Thomas Russo - Gardner Russo & Quinn",
+          "slot": 9,
+          "portfolioValueLabel": "$8.42 B",
+          "portfolioValueUsd": 8420000000
+        },
+        {
+          "firm": "Ruane Cunniff LP",
+          "slot": 9,
+          "portfolioValueLabel": "$6.15 B",
+          "portfolioValueUsd": 6150000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=SUNB:US",
+      "signalsUrl": "index.html?ticker=SUNB#portfolio"
+    },
+    {
+      "ticker": "BN",
+      "company": "Brookfield Corp.",
+      "count": 5,
+      "countRank": 17,
+      "topPositionScore": 32,
+      "topPositionRank": 15,
+      "portfolioValueScore": 0.187565,
+      "portfolioValueRank": 49,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 3,
+      "holders": [
+        {
+          "firm": "Steven Check - Check Capital Management",
+          "slot": 3,
+          "portfolioValueLabel": "$1.6 B",
+          "portfolioValueUsd": 1600000000
+        },
+        {
+          "firm": "Josh Tarasoff - Greenlea Lane Capital",
+          "slot": 3,
+          "portfolioValueLabel": "$348 M",
+          "portfolioValueUsd": 348000000
+        },
+        {
+          "firm": "Chuck Akre - Akre Capital Management",
+          "slot": 4,
+          "portfolioValueLabel": "$4.4 B",
+          "portfolioValueUsd": 4400000000
+        },
+        {
+          "firm": "Thomas Gayner - Markel Group",
+          "slot": 6,
+          "portfolioValueLabel": "$12.8 B",
+          "portfolioValueUsd": 12800000000
+        },
+        {
+          "firm": "Bill Ackman - Pershing Square Capital Management",
+          "slot": 7,
+          "portfolioValueLabel": "$30.8 B",
+          "portfolioValueUsd": 30800000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=BN:US",
+      "signalsUrl": "index.html?ticker=BN#portfolio"
+    },
+    {
+      "ticker": "SCHW",
+      "company": "Charles Schwab Corp.",
+      "count": 5,
+      "countRank": 18,
+      "topPositionScore": 36,
+      "topPositionRank": 14,
+      "portfolioValueScore": 1.755866,
+      "portfolioValueRank": 9,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 2,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        },
+        {
+          "firm": "Francois Rochon - Giverny Capital",
+          "slot": 3,
+          "portfolioValueLabel": "$2.92 B",
+          "portfolioValueUsd": 2920000000
+        },
+        {
+          "firm": "Yacktman Asset Management",
+          "slot": 4,
+          "portfolioValueLabel": "$8.38 B",
+          "portfolioValueUsd": 8380000000
+        },
+        {
+          "firm": "Ruane Cunniff LP",
+          "slot": 4,
+          "portfolioValueLabel": "$6.15 B",
+          "portfolioValueUsd": 6150000000
+        },
+        {
+          "firm": "Bill Nygren - Oakmark Funds",
+          "slot": 6,
+          "portfolioValueLabel": "$76.8 B",
+          "portfolioValueUsd": 76800000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=SCHW:US",
+      "signalsUrl": "index.html?ticker=SCHW#portfolio"
+    },
+    {
+      "ticker": "SPGI",
+      "company": "S&P Global Inc.",
+      "count": 5,
+      "countRank": 19,
+      "topPositionScore": 27,
+      "topPositionRank": 19,
+      "portfolioValueScore": 0.32541,
+      "portfolioValueRank": 36,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 2,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 1,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        },
+        {
+          "firm": "Chris Hohn - TCI Fund Management",
+          "slot": 4,
+          "portfolioValueLabel": "$49.6 B",
+          "portfolioValueUsd": 49600000000
+        },
+        {
+          "firm": "Pat Dorsey - Dorsey Asset Management",
+          "slot": 4,
+          "portfolioValueLabel": "$1.71 B",
+          "portfolioValueUsd": 1710000000
+        },
+        {
+          "firm": "John Armitage - Egerton Capital",
+          "slot": 9,
+          "portfolioValueLabel": "$9.82 B",
+          "portfolioValueUsd": 9820000000
+        },
+        {
+          "firm": "Triple Frond Partners",
+          "slot": 10,
+          "portfolioValueLabel": "$1.14 B",
+          "portfolioValueUsd": 1140000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=SPGI:US",
+      "signalsUrl": "index.html?ticker=SPGI#portfolio"
+    },
+    {
+      "ticker": "ASML",
+      "company": "ASML Holding NV",
+      "count": 4,
+      "countRank": 20,
+      "topPositionScore": 25,
+      "topPositionRank": 21,
+      "portfolioValueScore": 0.088923,
+      "portfolioValueRank": 77,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 1,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Triple Frond Partners",
+          "slot": 1,
+          "portfolioValueLabel": "$1.14 B",
+          "portfolioValueUsd": 1140000000
+        },
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 4,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        },
+        {
+          "firm": "Stephen Mandel - Lone Pine Capital",
+          "slot": 6,
+          "portfolioValueLabel": "$15.3 B",
+          "portfolioValueUsd": 15300000000
+        },
+        {
+          "firm": "Pat Dorsey - Dorsey Asset Management",
+          "slot": 8,
+          "portfolioValueLabel": "$1.71 B",
+          "portfolioValueUsd": 1710000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=ASML:US",
+      "signalsUrl": "index.html?ticker=ASML#portfolio"
+    },
+    {
+      "ticker": "AVGO",
+      "company": "Broadcom Inc.",
+      "count": 4,
+      "countRank": 21,
+      "topPositionScore": 21,
+      "topPositionRank": 32,
+      "portfolioValueScore": 0.055133,
+      "portfolioValueRank": 114,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 3,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Torray Funds",
+          "slot": 1,
+          "portfolioValueLabel": "$677 M",
+          "portfolioValueUsd": 677000000
+        },
+        {
+          "firm": "Polen Capital Management",
+          "slot": 6,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        },
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 6,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        },
+        {
+          "firm": "Jensen Investment Management",
+          "slot": 10,
+          "portfolioValueLabel": "$3.19 B",
+          "portfolioValueUsd": 3190000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=AVGO:US",
+      "signalsUrl": "index.html?ticker=AVGO#portfolio"
+    },
+    {
+      "ticker": "CRM",
+      "company": "Salesforce.com",
+      "count": 4,
+      "countRank": 22,
+      "topPositionScore": 24,
+      "topPositionRank": 25,
+      "portfolioValueScore": 0.912067,
+      "portfolioValueRank": 19,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Bill Nygren - Oakmark Funds",
+          "slot": 1,
+          "portfolioValueLabel": "$76.8 B",
+          "portfolioValueUsd": 76800000000
+        },
+        {
+          "firm": "ValueAct Capital",
+          "slot": 3,
+          "portfolioValueLabel": "$6.18 B",
+          "portfolioValueUsd": 6180000000
+        },
+        {
+          "firm": "First Eagle Investment Management",
+          "slot": 6,
+          "portfolioValueLabel": "$63.6 B",
+          "portfolioValueUsd": 63600000000
+        },
+        {
+          "firm": "Robert Vinall - RV Capital GmbH",
+          "slot": 10,
+          "portfolioValueLabel": "$404 M",
+          "portfolioValueUsd": 404000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CRM:US",
+      "signalsUrl": "index.html?ticker=CRM#portfolio"
+    },
+    {
+      "ticker": "DIS",
+      "company": "Walt Disney Co.",
+      "count": 4,
+      "countRank": 23,
+      "topPositionScore": 21,
+      "topPositionRank": 34,
+      "portfolioValueScore": 0.059206,
+      "portfolioValueRank": 109,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Lindsell Train",
+          "slot": 4,
+          "portfolioValueLabel": "$2.36 B",
+          "portfolioValueUsd": 2360000000
+        },
+        {
+          "firm": "Harry Burn - Sound Shore",
+          "slot": 5,
+          "portfolioValueLabel": "$3.2 B",
+          "portfolioValueUsd": 3200000000
+        },
+        {
+          "firm": "Kahn Brothers Group",
+          "slot": 5,
+          "portfolioValueLabel": "$602 M",
+          "portfolioValueUsd": 602000000
+        },
+        {
+          "firm": "Duan Yongping - H&H International Investment",
+          "slot": 9,
+          "portfolioValueLabel": "$17.2 B",
+          "portfolioValueUsd": 17200000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=DIS:US",
+      "signalsUrl": "index.html?ticker=DIS#portfolio"
+    },
+    {
+      "ticker": "TDG",
+      "company": "TransDigm Group Inc.",
+      "count": 4,
+      "countRank": 24,
+      "topPositionScore": 28,
+      "topPositionRank": 18,
+      "portfolioValueScore": 0.048407,
+      "portfolioValueRank": 123,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 3,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "AltaRock Partners",
+          "slot": 3,
+          "portfolioValueLabel": "$4.21 B",
+          "portfolioValueUsd": 4210000000
+        },
+        {
+          "firm": "Triple Frond Partners",
+          "slot": 3,
+          "portfolioValueLabel": "$1.14 B",
+          "portfolioValueUsd": 1140000000
+        },
+        {
+          "firm": "Bryan Lawrence - Oakcliff Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$262 M",
+          "portfolioValueUsd": 262000000
+        },
+        {
+          "firm": "Vulcan Value Partners",
+          "slot": 6,
+          "portfolioValueLabel": "$3.13 B",
+          "portfolioValueUsd": 3130000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=TDG:US",
+      "signalsUrl": "index.html?ticker=TDG#portfolio"
+    },
+    {
+      "ticker": "UBER",
+      "company": "Uber Technologies Inc.",
+      "count": 4,
+      "countRank": 25,
+      "topPositionScore": 24,
+      "topPositionRank": 27,
+      "portfolioValueScore": 0.316296,
+      "portfolioValueRank": 37,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 4,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Bill Ackman - Pershing Square Capital Management",
+          "slot": 2,
+          "portfolioValueLabel": "$30.8 B",
+          "portfolioValueUsd": 30800000000
+        },
+        {
+          "firm": "David Tepper - Appaloosa Management",
+          "slot": 5,
+          "portfolioValueLabel": "$7.56 B",
+          "portfolioValueUsd": 7560000000
+        },
+        {
+          "firm": "Terry Smith - Fundsmith",
+          "slot": 6,
+          "portfolioValueLabel": "$12.9 B",
+          "portfolioValueUsd": 12900000000
+        },
+        {
+          "firm": "Pat Dorsey - Dorsey Asset Management",
+          "slot": 7,
+          "portfolioValueLabel": "$1.71 B",
+          "portfolioValueUsd": 1710000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=UBER:US",
+      "signalsUrl": "index.html?ticker=UBER#portfolio"
+    },
+    {
+      "ticker": "AER",
+      "company": "AerCap Holdings N.V.",
+      "count": 3,
+      "countRank": 26,
+      "topPositionScore": 24,
+      "topPositionRank": 24,
+      "portfolioValueScore": 0.06191,
+      "portfolioValueRank": 105,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 1,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Donald Smith & Co.",
+          "slot": 1,
+          "portfolioValueLabel": "$5.71 B",
+          "portfolioValueUsd": 5710000000
+        },
+        {
+          "firm": "High Ground Investment Management",
+          "slot": 3,
+          "portfolioValueLabel": "$1.3 B",
+          "portfolioValueUsd": 1300000000
+        },
+        {
+          "firm": "Steven Check - Check Capital Management",
+          "slot": 5,
+          "portfolioValueLabel": "$1.6 B",
+          "portfolioValueUsd": 1600000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=AER:US",
+      "signalsUrl": "index.html?ticker=AER#portfolio"
+    },
+    {
+      "ticker": "BDX",
+      "company": "Becton Dickinson",
+      "count": 3,
+      "countRank": 27,
+      "topPositionScore": 22,
+      "topPositionRank": 30,
+      "portfolioValueScore": 0.543429,
+      "portfolioValueRank": 23,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "First Eagle Investment Management",
+          "slot": 2,
+          "portfolioValueLabel": "$63.6 B",
+          "portfolioValueUsd": 63600000000
+        },
+        {
+          "firm": "Greenhaven Associates",
+          "slot": 2,
+          "portfolioValueLabel": "$7.96 B",
+          "portfolioValueUsd": 7960000000
+        },
+        {
+          "firm": "First Pacific Advisors",
+          "slot": 7,
+          "portfolioValueLabel": "$8.18 B",
+          "portfolioValueUsd": 8180000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=BDX:US",
+      "signalsUrl": "index.html?ticker=BDX#portfolio"
+    },
+    {
+      "ticker": "C",
+      "company": "Citigroup Inc.",
+      "count": 3,
+      "countRank": 28,
+      "topPositionScore": 25,
+      "topPositionRank": 22,
+      "portfolioValueScore": 0.065781,
+      "portfolioValueRank": 97,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Kahn Brothers Group",
+          "slot": 1,
+          "portfolioValueLabel": "$602 M",
+          "portfolioValueUsd": 602000000
+        },
+        {
+          "firm": "Samantha McLemore - Patient Capital Management",
+          "slot": 2,
+          "portfolioValueLabel": "$2.98 B",
+          "portfolioValueUsd": 2980000000
+        },
+        {
+          "firm": "First Pacific Advisors",
+          "slot": 5,
+          "portfolioValueLabel": "$8.18 B",
+          "portfolioValueUsd": 8180000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=C:US",
+      "signalsUrl": "index.html?ticker=C#portfolio"
+    },
+    {
+      "ticker": "CRH",
+      "company": "CRH plc",
+      "count": 3,
+      "countRank": 29,
+      "topPositionScore": 14,
+      "topPositionRank": 49,
+      "portfolioValueScore": 0.039218,
+      "portfolioValueRank": 139,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Daniel Loeb - Third Point",
+          "slot": 4,
+          "portfolioValueLabel": "$4.46 B",
+          "portfolioValueUsd": 4460000000
+        },
+        {
+          "firm": "High Ground Investment Management",
+          "slot": 5,
+          "portfolioValueLabel": "$1.3 B",
+          "portfolioValueUsd": 1300000000
+        },
+        {
+          "firm": "John Armitage - Egerton Capital",
+          "slot": 10,
+          "portfolioValueLabel": "$9.82 B",
+          "portfolioValueUsd": 9820000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CRH:US",
+      "signalsUrl": "index.html?ticker=CRH#portfolio"
+    },
+    {
+      "ticker": "CVNA",
+      "company": "Carvana Co.",
+      "count": 3,
+      "countRank": 30,
+      "topPositionScore": 22,
+      "topPositionRank": 31,
+      "portfolioValueScore": 0.032714,
+      "portfolioValueRank": 152,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 2,
+      "recentBuys": 1,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Clifford Sosin - CAS Investment Partners",
+          "slot": 1,
+          "portfolioValueLabel": "$1.72 B",
+          "portfolioValueUsd": 1720000000
+        },
+        {
+          "firm": "Robert Vinall - RV Capital GmbH",
+          "slot": 1,
+          "portfolioValueLabel": "$404 M",
+          "portfolioValueUsd": 404000000
+        },
+        {
+          "firm": "Henry Ellenbogen - Durable Capital Partners",
+          "slot": 9,
+          "portfolioValueLabel": "$9.75 B",
+          "portfolioValueUsd": 9750000000
+        }
+      ],
+      "detailsUrl": "stocks/CVNA-US.html",
+      "signalsUrl": "index.html?ticker=CVNA#portfolio"
+    },
+    {
+      "ticker": "CVS",
+      "company": "CVS Health Corp.",
+      "count": 3,
+      "countRank": 31,
+      "topPositionScore": 14,
+      "topPositionRank": 50,
+      "portfolioValueScore": 0.538443,
+      "portfolioValueRank": 24,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Prem Watsa - Fairfax Financial Holdings",
+          "slot": 4,
+          "portfolioValueLabel": "$2.65 B",
+          "portfolioValueUsd": 2650000000
+        },
+        {
+          "firm": "Christopher Davis - Davis Advisors",
+          "slot": 7,
+          "portfolioValueLabel": "$23.2 B",
+          "portfolioValueUsd": 23200000000
+        },
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 8,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CVS:US",
+      "signalsUrl": "index.html?ticker=CVS#portfolio"
+    },
+    {
+      "ticker": "DHR",
+      "company": "Danaher Corp.",
+      "count": 3,
+      "countRank": 32,
+      "topPositionScore": 21,
+      "topPositionRank": 33,
+      "portfolioValueScore": 0.151234,
+      "portfolioValueRank": 59,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 3,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Stephen Mandel - Lone Pine Capital",
+          "slot": 2,
+          "portfolioValueLabel": "$15.3 B",
+          "portfolioValueUsd": 15300000000
+        },
+        {
+          "firm": "Wallace Weitz - Weitz Investment Management",
+          "slot": 2,
+          "portfolioValueLabel": "$1.46 B",
+          "portfolioValueUsd": 1460000000
+        },
+        {
+          "firm": "Lee Ainslie - Maverick Capital",
+          "slot": 8,
+          "portfolioValueLabel": "$12.5 B",
+          "portfolioValueUsd": 12500000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=DHR:US",
+      "signalsUrl": "index.html?ticker=DHR#portfolio"
+    },
+    {
+      "ticker": "FERG",
+      "company": "Ferguson Enterprises Inc.",
+      "count": 3,
+      "countRank": 33,
+      "topPositionScore": 16,
+      "topPositionRank": 43,
+      "portfolioValueScore": 0.068174,
+      "portfolioValueRank": 94,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Seth Klarman - Baupost Group",
+          "slot": 5,
+          "portfolioValueLabel": "$5.05 B",
+          "portfolioValueUsd": 5050000000
+        },
+        {
+          "firm": "Nelson Peltz - Trian Fund Management",
+          "slot": 5,
+          "portfolioValueLabel": "$2.6 B",
+          "portfolioValueUsd": 2600000000
+        },
+        {
+          "firm": "Henry Ellenbogen - Durable Capital Partners",
+          "slot": 7,
+          "portfolioValueLabel": "$9.75 B",
+          "portfolioValueUsd": 9750000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=FERG:US",
+      "signalsUrl": "index.html?ticker=FERG#portfolio"
+    },
+    {
+      "ticker": "FICO",
+      "company": "Fair Isaac Corp.",
+      "count": 3,
+      "countRank": 34,
+      "topPositionScore": 14,
+      "topPositionRank": 51,
+      "portfolioValueScore": 0.032537,
+      "portfolioValueRank": 153,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Valley Forge Capital Management",
+          "slot": 3,
+          "portfolioValueLabel": "$2.53 B",
+          "portfolioValueUsd": 2530000000
+        },
+        {
+          "firm": "Chuck Akre - Akre Capital Management",
+          "slot": 8,
+          "portfolioValueLabel": "$4.4 B",
+          "portfolioValueUsd": 4400000000
+        },
+        {
+          "firm": "Lindsell Train",
+          "slot": 8,
+          "portfolioValueLabel": "$2.36 B",
+          "portfolioValueUsd": 2360000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=FICO:US",
+      "signalsUrl": "index.html?ticker=FICO#portfolio"
+    },
+    {
+      "ticker": "GE",
+      "company": "GE Aerospace",
+      "count": 3,
+      "countRank": 35,
+      "topPositionScore": 24,
+      "topPositionRank": 26,
+      "portfolioValueScore": 0.429309,
+      "portfolioValueRank": 30,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 2,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Chris Hohn - TCI Fund Management",
+          "slot": 1,
+          "portfolioValueLabel": "$49.6 B",
+          "portfolioValueUsd": 49600000000
+        },
+        {
+          "firm": "Nelson Peltz - Trian Fund Management",
+          "slot": 1,
+          "portfolioValueLabel": "$2.6 B",
+          "portfolioValueUsd": 2600000000
+        },
+        {
+          "firm": "AKO Capital",
+          "slot": 7,
+          "portfolioValueLabel": "$3.16 B",
+          "portfolioValueUsd": 3160000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=GE:US",
+      "signalsUrl": "index.html?ticker=GE#portfolio"
+    },
+    {
+      "ticker": "HUM",
+      "company": "Humana Inc.",
+      "count": 3,
+      "countRank": 36,
+      "topPositionScore": 14,
+      "topPositionRank": 53,
+      "portfolioValueScore": 0.496246,
+      "portfolioValueRank": 26,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Richard Pzena - Pzena Investment Management",
+          "slot": 4,
+          "portfolioValueLabel": "$34.1 B",
+          "portfolioValueUsd": 34100000000
+        },
+        {
+          "firm": "High Ground Investment Management",
+          "slot": 6,
+          "portfolioValueLabel": "$1.3 B",
+          "portfolioValueUsd": 1300000000
+        },
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 9,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=HUM:US",
+      "signalsUrl": "index.html?ticker=HUM#portfolio"
+    },
+    {
+      "ticker": "ICE",
+      "company": "Intercontinental Exchange Inc.",
+      "count": 3,
+      "countRank": 37,
+      "topPositionScore": 17,
+      "topPositionRank": 40,
+      "portfolioValueScore": 0.530597,
+      "portfolioValueRank": 25,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 2,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Bill Nygren - Oakmark Funds",
+          "slot": 3,
+          "portfolioValueLabel": "$76.8 B",
+          "portfolioValueUsd": 76800000000
+        },
+        {
+          "firm": "Ruane Cunniff LP",
+          "slot": 5,
+          "portfolioValueLabel": "$6.15 B",
+          "portfolioValueUsd": 6150000000
+        },
+        {
+          "firm": "AKO Capital",
+          "slot": 8,
+          "portfolioValueLabel": "$3.16 B",
+          "portfolioValueUsd": 3160000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=ICE:US",
+      "signalsUrl": "index.html?ticker=ICE#portfolio"
+    },
+    {
+      "ticker": "ICLR",
+      "company": "ICON plc",
+      "count": 3,
+      "countRank": 38,
+      "topPositionScore": 18,
+      "topPositionRank": 36,
+      "portfolioValueScore": 0.081463,
+      "portfolioValueRank": 81,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Glenn Greenberg - Brave Warrior Advisors",
+          "slot": 1,
+          "portfolioValueLabel": "$4.32 B",
+          "portfolioValueUsd": 4320000000
+        },
+        {
+          "firm": "Greenhaven Associates",
+          "slot": 6,
+          "portfolioValueLabel": "$7.96 B",
+          "portfolioValueUsd": 7960000000
+        },
+        {
+          "firm": "Ruane Cunniff LP",
+          "slot": 8,
+          "portfolioValueLabel": "$6.15 B",
+          "portfolioValueUsd": 6150000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=ICLR:US",
+      "signalsUrl": "index.html?ticker=ICLR#portfolio"
+    },
+    {
+      "ticker": "IFF",
+      "company": "International Flavors & Fragrances Inc.",
+      "count": 3,
+      "countRank": 39,
+      "topPositionScore": 23,
+      "topPositionRank": 29,
+      "portfolioValueScore": 0.098949,
+      "portfolioValueRank": 74,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Hillman Capital Management",
+          "slot": 2,
+          "portfolioValueLabel": "$134 M",
+          "portfolioValueUsd": 134000000
+        },
+        {
+          "firm": "First Pacific Advisors",
+          "slot": 3,
+          "portfolioValueLabel": "$8.18 B",
+          "portfolioValueUsd": 8180000000
+        },
+        {
+          "firm": "Carl Icahn - Icahn Capital Management",
+          "slot": 5,
+          "portfolioValueLabel": "$9.43 B",
+          "portfolioValueUsd": 9430000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=IFF:US",
+      "signalsUrl": "index.html?ticker=IFF#portfolio"
+    },
+    {
+      "ticker": "INTC",
+      "company": "Intel Corp.",
+      "count": 3,
+      "countRank": 40,
+      "topPositionScore": 15,
+      "topPositionRank": 48,
+      "portfolioValueScore": 0.099432,
+      "portfolioValueRank": 73,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Lee Ainslie - Maverick Capital",
+          "slot": 5,
+          "portfolioValueLabel": "$12.5 B",
+          "portfolioValueUsd": 12500000000
+        },
+        {
+          "firm": "Arnold Van Den Berg - Century Management",
+          "slot": 5,
+          "portfolioValueLabel": "$488 M",
+          "portfolioValueUsd": 488000000
+        },
+        {
+          "firm": "Stephen Mandel - Lone Pine Capital",
+          "slot": 8,
+          "portfolioValueLabel": "$15.3 B",
+          "portfolioValueUsd": 15300000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=INTC:US",
+      "signalsUrl": "index.html?ticker=INTC#portfolio"
+    },
+    {
+      "ticker": "JPM",
+      "company": null,
+      "count": 3,
+      "countRank": 41,
+      "topPositionScore": 13,
+      "topPositionRank": 59,
+      "portfolioValueScore": 0.197414,
+      "portfolioValueRank": 47,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Viking Global Investors",
+          "slot": 4,
+          "portfolioValueLabel": "$32.7 B",
+          "portfolioValueUsd": 32700000000
+        },
+        {
+          "firm": "David Katz - Matrix Asset Advisors",
+          "slot": 6,
+          "portfolioValueLabel": "$1.21 B",
+          "portfolioValueUsd": 1210000000
+        },
+        {
+          "firm": "Mairs & Power Funds",
+          "slot": 10,
+          "portfolioValueLabel": "$10.9 B",
+          "portfolioValueUsd": 10900000000
+        }
+      ],
+      "detailsUrl": "stocks/JPM-US.html",
+      "signalsUrl": "index.html?ticker=JPM#portfolio"
+    },
+    {
+      "ticker": "KHC",
+      "company": "Kraft Heinz Co.",
+      "count": 3,
+      "countRank": 42,
+      "topPositionScore": 12,
+      "topPositionRank": 68,
+      "portfolioValueScore": 0.022435,
+      "portfolioValueRank": 188,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Prem Watsa - Fairfax Financial Holdings",
+          "slot": 3,
+          "portfolioValueLabel": "$2.65 B",
+          "portfolioValueUsd": 2650000000
+        },
+        {
+          "firm": "Mason Hawkins - Southeastern Asset Management",
+          "slot": 9,
+          "portfolioValueLabel": "$1.82 B",
+          "portfolioValueUsd": 1820000000
+        },
+        {
+          "firm": "Bruce Berkowitz - Fairholme Capital",
+          "slot": 9,
+          "portfolioValueLabel": "$1.55 B",
+          "portfolioValueUsd": 1550000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=KHC:US",
+      "signalsUrl": "index.html?ticker=KHC#portfolio"
+    },
+    {
+      "ticker": "LLY",
+      "company": "Eli Lilly & Co.",
+      "count": 3,
+      "countRank": 43,
+      "topPositionScore": 12,
+      "topPositionRank": 70,
+      "portfolioValueScore": 0.077552,
+      "portfolioValueRank": 85,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Mairs & Power Funds",
+          "slot": 5,
+          "portfolioValueLabel": "$10.9 B",
+          "portfolioValueUsd": 10900000000
+        },
+        {
+          "firm": "Jensen Investment Management",
+          "slot": 7,
+          "portfolioValueLabel": "$3.19 B",
+          "portfolioValueUsd": 3190000000
+        },
+        {
+          "firm": "Polen Capital Management",
+          "slot": 9,
+          "portfolioValueLabel": "$9.21 B",
+          "portfolioValueUsd": 9210000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=LLY:US",
+      "signalsUrl": "index.html?ticker=LLY#portfolio"
+    },
+    {
+      "ticker": "MKL",
+      "company": "Markel Group Inc.",
+      "count": 3,
+      "countRank": 44,
+      "topPositionScore": 13,
+      "topPositionRank": 60,
+      "portfolioValueScore": 0.02902,
+      "portfolioValueRank": 164,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Steven Check - Check Capital Management",
+          "slot": 4,
+          "portfolioValueLabel": "$1.6 B",
+          "portfolioValueUsd": 1600000000
+        },
+        {
+          "firm": "Josh Tarasoff - Greenlea Lane Capital",
+          "slot": 6,
+          "portfolioValueLabel": "$348 M",
+          "portfolioValueUsd": 348000000
+        },
+        {
+          "firm": "Christopher Davis - Davis Advisors",
+          "slot": 10,
+          "portfolioValueLabel": "$23.2 B",
+          "portfolioValueUsd": 23200000000
+        }
+      ],
+      "detailsUrl": "stocks/MKL-US.html",
+      "signalsUrl": "index.html?ticker=MKL#portfolio"
+    },
+    {
+      "ticker": "OXY",
+      "company": "Occidental Petroleum",
+      "count": 3,
+      "countRank": 45,
+      "topPositionScore": 18,
+      "topPositionRank": 37,
+      "portfolioValueScore": 1.061304,
+      "portfolioValueRank": 16,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Francis Chou - Chou Associates",
+          "slot": 3,
+          "portfolioValueLabel": "$212 M",
+          "portfolioValueUsd": 212000000
+        },
+        {
+          "firm": "Duan Yongping - H&H International Investment",
+          "slot": 5,
+          "portfolioValueLabel": "$17.2 B",
+          "portfolioValueUsd": 17200000000
+        },
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 7,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        }
+      ],
+      "detailsUrl": "stocks/OXY-US.html",
+      "signalsUrl": "index.html?ticker=OXY#portfolio"
+    },
+    {
+      "ticker": "PDD",
+      "company": "Pinduoduo Inc.",
+      "count": 3,
+      "countRank": 46,
+      "topPositionScore": 26,
+      "topPositionRank": 20,
+      "portfolioValueScore": 0.142315,
+      "portfolioValueRank": 63,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 2,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Li Lu - Himalaya Capital Management",
+          "slot": 1,
+          "portfolioValueLabel": "$3.78 B",
+          "portfolioValueUsd": 3780000000
+        },
+        {
+          "firm": "Duan Yongping - H&H International Investment",
+          "slot": 3,
+          "portfolioValueLabel": "$17.2 B",
+          "portfolioValueUsd": 17200000000
+        },
+        {
+          "firm": "Norbert Lou - Punch Card Management",
+          "slot": 3,
+          "portfolioValueLabel": "$229 M",
+          "portfolioValueUsd": 229000000
+        }
+      ],
+      "detailsUrl": "stocks/PDD-US.html",
+      "signalsUrl": "index.html?ticker=PDD#portfolio"
+    },
+    {
+      "ticker": "PFE",
+      "company": "Pfizer Inc.",
+      "count": 3,
+      "countRank": 47,
+      "topPositionScore": 14,
+      "topPositionRank": 54,
+      "portfolioValueScore": 0.006662,
+      "portfolioValueRank": 292,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Hillman Capital Management",
+          "slot": 4,
+          "portfolioValueLabel": "$134 M",
+          "portfolioValueUsd": 134000000
+        },
+        {
+          "firm": "Torray Funds",
+          "slot": 7,
+          "portfolioValueLabel": "$677 M",
+          "portfolioValueUsd": 677000000
+        },
+        {
+          "firm": "Bruce Berkowitz - Fairholme Capital",
+          "slot": 8,
+          "portfolioValueLabel": "$1.55 B",
+          "portfolioValueUsd": 1550000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=PFE:US",
+      "signalsUrl": "index.html?ticker=PFE#portfolio"
+    },
+    {
+      "ticker": "PGR",
+      "company": null,
+      "count": 3,
+      "countRank": 48,
+      "topPositionScore": 6,
+      "topPositionRank": 236,
+      "portfolioValueScore": 0.007693,
+      "portfolioValueRank": 280,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Bruce Berkowitz - Fairholme Capital",
+          "slot": 7,
+          "portfolioValueLabel": "$1.55 B",
+          "portfolioValueUsd": 1550000000
+        },
+        {
+          "firm": "Francois Rochon - Giverny Capital",
+          "slot": 10,
+          "portfolioValueLabel": "$2.92 B",
+          "portfolioValueUsd": 2920000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 10,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        }
+      ],
+      "detailsUrl": "stocks/PGR-US.html",
+      "signalsUrl": "index.html?ticker=PGR#portfolio"
+    },
+    {
+      "ticker": "PYPL",
+      "company": "PayPal Holdings Inc.",
+      "count": 3,
+      "countRank": 49,
+      "topPositionScore": 16,
+      "topPositionRank": 44,
+      "portfolioValueScore": 0.011443,
+      "portfolioValueRank": 247,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 3,
+      "holders": [
+        {
+          "firm": "Norbert Lou - Punch Card Management",
+          "slot": 4,
+          "portfolioValueLabel": "$229 M",
+          "portfolioValueUsd": 229000000
+        },
+        {
+          "firm": "Lindsell Train",
+          "slot": 6,
+          "portfolioValueLabel": "$2.36 B",
+          "portfolioValueUsd": 2360000000
+        },
+        {
+          "firm": "Francis Chou - Chou Associates",
+          "slot": 7,
+          "portfolioValueLabel": "$212 M",
+          "portfolioValueUsd": 212000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=PYPL:US",
+      "signalsUrl": "index.html?ticker=PYPL#portfolio"
+    },
+    {
+      "ticker": "RPRX",
+      "company": "Royalty Pharma plc",
+      "count": 3,
+      "countRank": 50,
+      "topPositionScore": 25,
+      "topPositionRank": 23,
+      "portfolioValueScore": 0.03706,
+      "portfolioValueRank": 146,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Samantha McLemore - Patient Capital Management",
+          "slot": 1,
+          "portfolioValueLabel": "$2.98 B",
+          "portfolioValueUsd": 2980000000
+        },
+        {
+          "firm": "Torray Funds",
+          "slot": 2,
+          "portfolioValueLabel": "$677 M",
+          "portfolioValueUsd": 677000000
+        },
+        {
+          "firm": "Pat Dorsey - Dorsey Asset Management",
+          "slot": 5,
+          "portfolioValueLabel": "$1.71 B",
+          "portfolioValueUsd": 1710000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=RPRX:US",
+      "signalsUrl": "index.html?ticker=RPRX#portfolio"
+    },
+    {
+      "ticker": "APD",
+      "company": null,
+      "count": 2,
+      "countRank": 60,
+      "topPositionScore": 9,
+      "topPositionRank": 118,
+      "portfolioValueScore": 0.212599,
+      "portfolioValueRank": 45,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Viking Global Investors",
+          "slot": 3,
+          "portfolioValueLabel": "$32.7 B",
+          "portfolioValueUsd": 32700000000
+        },
+        {
+          "firm": "AKO Capital",
+          "slot": 10,
+          "portfolioValueLabel": "$3.16 B",
+          "portfolioValueUsd": 3160000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=APD:US",
+      "signalsUrl": "index.html?ticker=APD#portfolio"
+    },
+    {
+      "ticker": "AXP",
+      "company": "American Express",
+      "count": 2,
+      "countRank": 61,
+      "topPositionScore": 16,
+      "topPositionRank": 42,
+      "portfolioValueScore": 2.199226,
+      "portfolioValueRank": 6,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 2,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        },
+        {
+          "firm": "Guy Spier - Aquamarine Capital",
+          "slot": 4,
+          "portfolioValueLabel": "$144 M",
+          "portfolioValueUsd": 144000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=AXP:US",
+      "signalsUrl": "index.html?ticker=AXP#portfolio"
+    },
+    {
+      "ticker": "BAX",
+      "company": "Baxter International Inc.",
+      "count": 2,
+      "countRank": 63,
+      "topPositionScore": 12,
+      "topPositionRank": 64,
+      "portfolioValueScore": 0.246759,
+      "portfolioValueRank": 42,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Richard Pzena - Pzena Investment Management",
+          "slot": 2,
+          "portfolioValueLabel": "$34.1 B",
+          "portfolioValueUsd": 34100000000
+        },
+        {
+          "firm": "Hillman Capital Management",
+          "slot": 8,
+          "portfolioValueLabel": "$134 M",
+          "portfolioValueUsd": 134000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=BAX:US",
+      "signalsUrl": "index.html?ticker=BAX#portfolio"
+    },
+    {
+      "ticker": "CB",
+      "company": null,
+      "count": 2,
+      "countRank": 65,
+      "topPositionScore": 4,
+      "topPositionRank": 289,
+      "portfolioValueScore": 0.489277,
+      "portfolioValueRank": 27,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 9,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        },
+        {
+          "firm": "David Rolfe - Wedgewood Partners",
+          "slot": 9,
+          "portfolioValueLabel": "$461 M",
+          "portfolioValueUsd": 461000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CB:US",
+      "signalsUrl": "index.html?ticker=CB#portfolio"
+    },
+    {
+      "ticker": "CNI",
+      "company": "Canadian Natl Railway Co.",
+      "count": 2,
+      "countRank": 66,
+      "topPositionScore": 12,
+      "topPositionRank": 65,
+      "portfolioValueScore": 0.335568,
+      "portfolioValueRank": 34,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Bill & Melinda Gates Foundation Trust",
+          "slot": 2,
+          "portfolioValueLabel": "$29.9 B",
+          "portfolioValueUsd": 29900000000
+        },
+        {
+          "firm": "Chris Hohn - TCI Fund Management",
+          "slot": 8,
+          "portfolioValueLabel": "$49.6 B",
+          "portfolioValueUsd": 49600000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CNI:US",
+      "signalsUrl": "index.html?ticker=CNI#portfolio"
+    },
+    {
+      "ticker": "CP",
+      "company": "Canadian Pacific Kansas City",
+      "count": 2,
+      "countRank": 67,
+      "topPositionScore": 12,
+      "topPositionRank": 66,
+      "portfolioValueScore": 0.281704,
+      "portfolioValueRank": 39,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Chris Hohn - TCI Fund Management",
+          "slot": 5,
+          "portfolioValueLabel": "$49.6 B",
+          "portfolioValueUsd": 49600000000
+        },
+        {
+          "firm": "Sarah Ketterer - Causeway Capital Management",
+          "slot": 5,
+          "portfolioValueLabel": "$8.87 B",
+          "portfolioValueUsd": 8870000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CP:US",
+      "signalsUrl": "index.html?ticker=CP#portfolio"
+    },
+    {
+      "ticker": "CVX",
+      "company": "Chevron Corp.",
+      "count": 2,
+      "countRank": 70,
+      "topPositionScore": 8,
+      "topPositionRank": 163,
+      "portfolioValueScore": 1.222973,
+      "portfolioValueRank": 13,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 6,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        },
+        {
+          "firm": "Torray Funds",
+          "slot": 8,
+          "portfolioValueLabel": "$677 M",
+          "portfolioValueUsd": 677000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CVX:US",
+      "signalsUrl": "index.html?ticker=CVX#portfolio"
+    },
+    {
+      "ticker": "DE",
+      "company": "Deere & Co.",
+      "count": 2,
+      "countRank": 73,
+      "topPositionScore": 13,
+      "topPositionRank": 57,
+      "portfolioValueScore": 0.216003,
+      "portfolioValueRank": 44,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Thomas Gayner - Markel Group",
+          "slot": 4,
+          "portfolioValueLabel": "$12.8 B",
+          "portfolioValueUsd": 12800000000
+        },
+        {
+          "firm": "Bill & Melinda Gates Foundation Trust",
+          "slot": 5,
+          "portfolioValueLabel": "$29.9 B",
+          "portfolioValueUsd": 29900000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=DE:US",
+      "signalsUrl": "index.html?ticker=DE#portfolio"
+    },
+    {
+      "ticker": "EGO",
+      "company": "Eldorado Gold Corp.",
+      "count": 2,
+      "countRank": 76,
+      "topPositionScore": 17,
+      "topPositionRank": 38,
+      "portfolioValueScore": 0.055832,
+      "portfolioValueRank": 113,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Prem Watsa - Fairfax Financial Holdings",
+          "slot": 2,
+          "portfolioValueLabel": "$2.65 B",
+          "portfolioValueUsd": 2650000000
+        },
+        {
+          "firm": "Donald Smith & Co.",
+          "slot": 3,
+          "portfolioValueLabel": "$5.71 B",
+          "portfolioValueUsd": 5710000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=EGO:US",
+      "signalsUrl": "index.html?ticker=EGO#portfolio"
+    },
+    {
+      "ticker": "HCC",
+      "company": "Warrior Met Coal Inc.",
+      "count": 2,
+      "countRank": 79,
+      "topPositionScore": 15,
+      "topPositionRank": 47,
+      "portfolioValueScore": 0.005312,
+      "portfolioValueRank": 304,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 1,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Mohnish Pabrai - Pabrai Investments",
+          "slot": 1,
+          "portfolioValueLabel": "$362 M",
+          "portfolioValueUsd": 362000000
+        },
+        {
+          "firm": "Third Avenue Management",
+          "slot": 6,
+          "portfolioValueLabel": "$599 M",
+          "portfolioValueUsd": 599000000
+        }
+      ],
+      "detailsUrl": "stocks/HCC-US.html",
+      "signalsUrl": "index.html?ticker=HCC#portfolio"
+    },
+    {
+      "ticker": "IBKR",
+      "company": "Interactive Brokers Group Inc.",
+      "count": 2,
+      "countRank": 81,
+      "topPositionScore": 17,
+      "topPositionRank": 39,
+      "portfolioValueScore": 0.004375,
+      "portfolioValueRank": 320,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Bryan Lawrence - Oakcliff Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$262 M",
+          "portfolioValueUsd": 262000000
+        },
+        {
+          "firm": "Robert Vinall - RV Capital GmbH",
+          "slot": 4,
+          "portfolioValueLabel": "$404 M",
+          "portfolioValueUsd": 404000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=IBKR:US",
+      "signalsUrl": "index.html?ticker=IBKR#portfolio"
+    },
+    {
+      "ticker": "IQV",
+      "company": "IQVIA Holdings Inc.",
+      "count": 2,
+      "countRank": 83,
+      "topPositionScore": 10,
+      "topPositionRank": 93,
+      "portfolioValueScore": 0.557594,
+      "portfolioValueRank": 22,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 3,
+      "holders": [
+        {
+          "firm": "Bill Nygren - Oakmark Funds",
+          "slot": 2,
+          "portfolioValueLabel": "$76.8 B",
+          "portfolioValueUsd": 76800000000
+        },
+        {
+          "firm": "Harry Burn - Sound Shore",
+          "slot": 10,
+          "portfolioValueLabel": "$3.2 B",
+          "portfolioValueUsd": 3200000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=IQV:US",
+      "signalsUrl": "index.html?ticker=IQV#portfolio"
+    },
+    {
+      "ticker": "QCOM",
+      "company": "QUALCOMM Inc.",
+      "count": 2,
+      "countRank": 99,
+      "topPositionScore": 16,
+      "topPositionRank": 45,
+      "portfolioValueScore": 0.029927,
+      "portfolioValueRank": 162,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Harry Burn - Sound Shore",
+          "slot": 2,
+          "portfolioValueLabel": "$3.2 B",
+          "portfolioValueUsd": 3200000000
+        },
+        {
+          "firm": "David Katz - Matrix Asset Advisors",
+          "slot": 4,
+          "portfolioValueLabel": "$1.21 B",
+          "portfolioValueUsd": 1210000000
+        }
+      ],
+      "detailsUrl": "stocks/QCOM-US.html",
+      "signalsUrl": "index.html?ticker=QCOM#portfolio"
+    },
+    {
+      "ticker": "SGOV",
+      "company": "Ishares 0 3 Month Treasury B",
+      "count": 2,
+      "countRank": 105,
+      "topPositionScore": 16,
+      "topPositionRank": 46,
+      "portfolioValueScore": 0.003898,
+      "portfolioValueRank": 330,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 1,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Josh Tarasoff - Greenlea Lane Capital",
+          "slot": 1,
+          "portfolioValueLabel": "$348 M",
+          "portfolioValueUsd": 348000000
+        },
+        {
+          "firm": "Norbert Lou - Punch Card Management",
+          "slot": 5,
+          "portfolioValueLabel": "$229 M",
+          "portfolioValueUsd": 229000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=SGOV:US",
+      "signalsUrl": "index.html?ticker=SGOV#portfolio"
+    },
+    {
+      "ticker": "SNX",
+      "company": "SYNNEX Corp.",
+      "count": 2,
+      "countRank": 107,
+      "topPositionScore": 19,
+      "topPositionRank": 35,
+      "portfolioValueScore": 0.047119,
+      "portfolioValueRank": 124,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 1,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Abrams Bison Investments",
+          "slot": 1,
+          "portfolioValueLabel": "$1.98 B",
+          "portfolioValueUsd": 1980000000
+        },
+        {
+          "firm": "Glenn Greenberg - Brave Warrior Advisors",
+          "slot": 2,
+          "portfolioValueLabel": "$4.32 B",
+          "portfolioValueUsd": 4320000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=SNX:US",
+      "signalsUrl": "index.html?ticker=SNX#portfolio"
+    },
+    {
+      "ticker": "VEEV",
+      "company": "Veeva Systems Inc.",
+      "count": 2,
+      "countRank": 112,
+      "topPositionScore": 17,
+      "topPositionRank": 41,
+      "portfolioValueScore": 0.086241,
+      "portfolioValueRank": 78,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 3,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Pat Dorsey - Dorsey Asset Management",
+          "slot": 1,
+          "portfolioValueLabel": "$1.71 B",
+          "portfolioValueUsd": 1710000000
+        },
+        {
+          "firm": "Terry Smith - Fundsmith",
+          "slot": 4,
+          "portfolioValueLabel": "$12.9 B",
+          "portfolioValueUsd": 12900000000
+        }
+      ],
+      "detailsUrl": "stocks/VEEV-US.html",
+      "signalsUrl": "index.html?ticker=VEEV#portfolio"
+    },
+    {
+      "ticker": "ABNB",
+      "company": "Airbnb Inc.",
+      "count": 1,
+      "countRank": 117,
+      "topPositionScore": 7,
+      "topPositionRank": 182,
+      "portfolioValueScore": 0.431686,
+      "portfolioValueRank": 29,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 2,
+      "holders": [
+        {
+          "firm": "Bill Nygren - Oakmark Funds",
+          "slot": 4,
+          "portfolioValueLabel": "$76.8 B",
+          "portfolioValueUsd": 76800000000
+        }
+      ],
+      "detailsUrl": "stocks/ABNB-US.html",
+      "signalsUrl": "index.html?ticker=ABNB#portfolio"
+    },
+    {
+      "ticker": "BAC",
+      "company": "Bank of America Corp.",
+      "count": 1,
+      "countRank": 148,
+      "topPositionScore": 6,
+      "topPositionRank": 222,
+      "portfolioValueScore": 1.465611,
+      "portfolioValueRank": 12,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 5,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=BAC:US",
+      "signalsUrl": "index.html?ticker=BAC#portfolio"
+    },
+    {
+      "ticker": "CAT",
+      "company": "Caterpillar Inc.",
+      "count": 1,
+      "countRank": 166,
+      "topPositionScore": 8,
+      "topPositionRank": 158,
+      "portfolioValueScore": 0.192074,
+      "portfolioValueRank": 48,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Bill & Melinda Gates Foundation Trust",
+          "slot": 3,
+          "portfolioValueLabel": "$29.9 B",
+          "portfolioValueUsd": 29900000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CAT:US",
+      "signalsUrl": "index.html?ticker=CAT#portfolio"
+    },
+    {
+      "ticker": "CTSH",
+      "company": "Cognizant Technology Solutions",
+      "count": 1,
+      "countRank": 202,
+      "topPositionScore": 8,
+      "topPositionRank": 162,
+      "portfolioValueScore": 0.219055,
+      "portfolioValueRank": 43,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Richard Pzena - Pzena Investment Management",
+          "slot": 3,
+          "portfolioValueLabel": "$34.1 B",
+          "portfolioValueUsd": 34100000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=CTSH:US",
+      "signalsUrl": "index.html?ticker=CTSH#portfolio"
+    },
+    {
+      "ticker": "HCA",
+      "company": "HCA Healthcare Inc.",
+      "count": 1,
+      "countRank": 260,
+      "topPositionScore": 4,
+      "topPositionRank": 306,
+      "portfolioValueScore": 0.331473,
+      "portfolioValueRank": 35,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 1,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Sanders Capital",
+          "slot": 7,
+          "portfolioValueLabel": "$103.2 B",
+          "portfolioValueUsd": 103200000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=HCA:US",
+      "signalsUrl": "index.html?ticker=HCA#portfolio"
+    },
+    {
+      "ticker": "JCI",
+      "company": "Johnson Controls Intl. plc",
+      "count": 1,
+      "countRank": 273,
+      "topPositionScore": 10,
+      "topPositionRank": 94,
+      "portfolioValueScore": 1.496767,
+      "portfolioValueRank": 11,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 1,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        }
+      ],
+      "detailsUrl": "stocks/JCI-US.html",
+      "signalsUrl": "index.html?ticker=JCI#portfolio"
+    },
+    {
+      "ticker": "KDP",
+      "company": null,
+      "count": 1,
+      "countRank": 278,
+      "topPositionScore": 6,
+      "topPositionRank": 234,
+      "portfolioValueScore": 0.370016,
+      "portfolioValueRank": 31,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Bill Nygren - Oakmark Funds",
+          "slot": 5,
+          "portfolioValueLabel": "$76.8 B",
+          "portfolioValueUsd": 76800000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=KDP:US",
+      "signalsUrl": "index.html?ticker=KDP#portfolio"
+    },
+    {
+      "ticker": "KO",
+      "company": "Coca Cola Co.",
+      "count": 1,
+      "countRank": 284,
+      "topPositionScore": 8,
+      "topPositionRank": 169,
+      "portfolioValueScore": 1.954148,
+      "portfolioValueRank": 8,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Warren Buffett - Berkshire Hathaway",
+          "slot": 3,
+          "portfolioValueLabel": "$304.2 B",
+          "portfolioValueUsd": 304200000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=KO:US",
+      "signalsUrl": "index.html?ticker=KO#portfolio"
+    },
+    {
+      "ticker": "MGA",
+      "company": "Magna International Inc.",
+      "count": 1,
+      "countRank": 299,
+      "topPositionScore": 10,
+      "topPositionRank": 97,
+      "portfolioValueScore": 0.273818,
+      "portfolioValueRank": 40,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 1,
+      "holders": [
+        {
+          "firm": "Richard Pzena - Pzena Investment Management",
+          "slot": 1,
+          "portfolioValueLabel": "$34.1 B",
+          "portfolioValueUsd": 34100000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=MGA:US",
+      "signalsUrl": "index.html?ticker=MGA#portfolio"
+    },
+    {
+      "ticker": "PS",
+      "company": "Pershing Square Inc.",
+      "count": 1,
+      "countRank": 342,
+      "topPositionScore": 10,
+      "topPositionRank": 102,
+      "portfolioValueScore": 0.24732,
+      "portfolioValueRank": 41,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 1,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Bill Ackman - Pershing Square Capital Management",
+          "slot": 1,
+          "portfolioValueLabel": "$30.8 B",
+          "portfolioValueUsd": 30800000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=PS:US",
+      "signalsUrl": "index.html?ticker=PS#portfolio"
+    },
+    {
+      "ticker": "RTX",
+      "company": null,
+      "count": 1,
+      "countRank": 357,
+      "topPositionScore": 7,
+      "topPositionRank": 203,
+      "portfolioValueScore": 1.047737,
+      "portfolioValueRank": 18,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "Dodge & Cox Funds",
+          "slot": 4,
+          "portfolioValueLabel": "$186.4 B",
+          "portfolioValueUsd": 186400000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=RTX:US",
+      "signalsUrl": "index.html?ticker=RTX#portfolio"
+    },
+    {
+      "ticker": "WDAY",
+      "company": null,
+      "count": 1,
+      "countRank": 416,
+      "topPositionScore": 4,
+      "topPositionRank": 323,
+      "portfolioValueScore": 0.20428,
+      "portfolioValueRank": 46,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "First Eagle Investment Management",
+          "slot": 7,
+          "portfolioValueLabel": "$63.6 B",
+          "portfolioValueUsd": 63600000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=WDAY:US",
+      "signalsUrl": "index.html?ticker=WDAY#portfolio"
+    },
+    {
+      "ticker": "WPM",
+      "company": null,
+      "count": 1,
+      "countRank": 420,
+      "topPositionScore": 7,
+      "topPositionRank": 216,
+      "portfolioValueScore": 0.35749,
+      "portfolioValueRank": 32,
+      "inAllThreeTop15": false,
+      "numFirstPositions": 0,
+      "recentBuys": 0,
+      "recentSells": 0,
+      "holders": [
+        {
+          "firm": "First Eagle Investment Management",
+          "slot": 4,
+          "portfolioValueLabel": "$63.6 B",
+          "portfolioValueUsd": 63600000000
+        }
+      ],
+      "detailsUrl": "stock-details.html?symbol=WPM:US",
+      "signalsUrl": "index.html?ticker=WPM#portfolio"
+    }
+  ]
+}

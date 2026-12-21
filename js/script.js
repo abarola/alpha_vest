@@ -7,6 +7,96 @@
  * - Scroll-to-top button
  * - Optional image refresh via manifest (cache busting only when files change)
  */
+(function () {
+  function parseFiniteNumber(value) {
+    if (typeof value === "number") {
+      return Number.isFinite(value) ? value : null;
+    }
+    if (typeof value === "string") {
+      if (value.trim() === "") return null;
+      const number = Number(value);
+      return Number.isFinite(number) ? number : null;
+    }
+    return null;
+  }
+
+  function formatPercent(value) {
+    const number = parseFiniteNumber(value);
+    return number === null ? "--" : `${(number * 100).toFixed(2)}%`;
+  }
+
+  function extractPolicyMetrics(payload) {
+    if (!payload || typeof payload !== "object") return {};
+    const source =
+      payload.metrics && typeof payload.metrics === "object"
+        ? payload.metrics
+        : payload;
+    return {
+      cagr: source.cagr,
+      annualized_volatility: source.annualized_volatility,
+      max_drawdown: source.max_drawdown,
+    };
+  }
+
+  function hasPolicyMetrics(metrics) {
+    return Boolean(
+      metrics &&
+        ["cagr", "annualized_volatility", "max_drawdown"].some(
+          (key) => parseFiniteNumber(metrics[key]) !== null
+        )
+    );
+  }
+
+  function matchesPolicyIdentity(expected, candidate) {
+    if (!expected || !candidate || typeof candidate !== "object") return true;
+    const expectedSig =
+      typeof expected.policy_signature === "string"
+        ? expected.policy_signature.trim()
+        : "";
+    const candidateSig =
+      typeof candidate.policy_signature === "string"
+        ? candidate.policy_signature.trim()
+        : "";
+    if (expectedSig && candidateSig) {
+      return expectedSig === candidateSig;
+    }
+    const expectedName =
+      typeof expected.policy_name === "string"
+        ? expected.policy_name.trim()
+        : "";
+    const candidateName =
+      typeof candidate.policy_name === "string"
+        ? candidate.policy_name.trim()
+        : "";
+    if (expectedName && candidateName) {
+      return expectedName === candidateName;
+    }
+    return true;
+  }
+
+  function formatCurrency(value) {
+    const number = parseFiniteNumber(value);
+    if (number === null) return "--";
+    return number.toLocaleString(undefined, {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 2,
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      parseFiniteNumber,
+      formatPercent,
+      extractPolicyMetrics,
+      hasPolicyMetrics,
+      matchesPolicyIdentity,
+      formatCurrency,
+    };
+  }
+
+  if (typeof document === "undefined") return;
+
 document.addEventListener("DOMContentLoaded", () => {
   initDecisionPath();
 
@@ -336,40 +426,15 @@ document.addEventListener("DOMContentLoaded", () => {
       : `stock-details.html?symbol=${encodeURIComponent(normalized)}`;
   }
 
-  function formatPercent(value) {
-    const number = Number(value);
-    return Number.isFinite(number) ? `${(number * 100).toFixed(2)}%` : "--";
-  }
-
-  function extractPolicyMetrics(payload) {
-    if (!payload || typeof payload !== "object") return {};
-    const source =
-      payload.metrics && typeof payload.metrics === "object"
-        ? payload.metrics
-        : payload;
-    return {
-      cagr: source.cagr,
-      annualized_volatility: source.annualized_volatility,
-      max_drawdown: source.max_drawdown,
-    };
-  }
-
-  function hasPolicyMetrics(metrics) {
-    return (
-      metrics &&
-      ["cagr", "annualized_volatility", "max_drawdown"].some((key) =>
-        Number.isFinite(Number(metrics[key]))
-      )
-    );
-  }
-
-  async function loadPolicyMetricsFallback() {
+  async function loadPolicyMetricsFallback(expectedPolicy) {
     try {
       const resp = await fetch("rank_companies/current_policy_metrics.json", {
         cache: "no-store",
       });
       if (!resp.ok) return {};
-      return extractPolicyMetrics(await resp.json());
+      const payload = await resp.json();
+      if (!matchesPolicyIdentity(expectedPolicy, payload)) return {};
+      return extractPolicyMetrics(payload);
     } catch (_err) {
       return {};
     }
@@ -384,16 +449,6 @@ document.addEventListener("DOMContentLoaded", () => {
     fields.forEach(([elementId, metricKey]) => {
       const element = document.getElementById(elementId);
       if (element) element.textContent = formatPercent(metrics?.[metricKey]);
-    });
-  }
-
-  function formatCurrency(value) {
-    const number = Number(value);
-    if (!Number.isFinite(number)) return "--";
-    return number.toLocaleString(undefined, {
-      style: "currency",
-      currency: "USD",
-      maximumFractionDigits: 2,
     });
   }
 
@@ -446,7 +501,10 @@ document.addEventListener("DOMContentLoaded", () => {
         data.policy_signature || "--";
       let policyMetrics = extractPolicyMetrics(data.policy_metrics);
       if (!hasPolicyMetrics(policyMetrics)) {
-        policyMetrics = await loadPolicyMetricsFallback();
+        policyMetrics = await loadPolicyMetricsFallback({
+          policy_signature: data.policy_signature,
+          policy_name: data.policy_name,
+        });
       }
       updatePolicyMetricCards(policyMetrics);
 
@@ -456,10 +514,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const symbol = normalizeSymbol(row.symbol || `${row.symbol_yf}:US`);
         const href = stockDetailsHref(symbol, prerenderedSafeSymbols);
 
-        const weightPercent = Math.max(
-          0,
-          Math.min(100, Number(row.target_weight || 0) * 100)
-        );
+        const parsedWeight = parseFiniteNumber(row.target_weight);
+        const weightPercent =
+          parsedWeight === null
+            ? 0
+            : Math.max(0, Math.min(100, parsedWeight * 100));
         const cells = [
           row.rank ?? "--",
           "symbol",
@@ -597,6 +656,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const theadTr = table.querySelector("thead tr");
       const tbody = table.querySelector("tbody");
 
+      const colHints = {
+        Elo_Rank: "Pairwise financial strength rank (#1 is strongest)",
+        TOPSIS_Rank: "Multi-factor distance-to-ideal rank (#1 is strongest)",
+        Ensemble_Rank: "Combined Elo + TOPSIS consensus rank (#1 is strongest)",
+      };
       const cols = Object.keys(rows[0]).filter((key) => key !== "ranking_generated_on");
       cols.forEach((col) => {
         const th = document.createElement("th");
@@ -604,9 +668,14 @@ document.addEventListener("DOMContentLoaded", () => {
         button.type = "button";
         button.textContent = col === "symbol" ? "Symbol" : col.replace(/_Rank$/, "").replace(/_/g, " ");
         button.setAttribute("aria-label", col.replace(/_/g, " "));
+        if (colHints[col]) button.title = colHints[col];
         th.appendChild(button);
         theadTr.appendChild(th);
       });
+      const sigTh = document.createElement("th");
+      sigTh.textContent = "Risk signals";
+      sigTh.dataset.sortDisabled = "true";
+      theadTr.appendChild(sigTh);
 
       const entries = rows.map((row) => {
         const tr = document.createElement("tr");
@@ -624,6 +693,30 @@ document.addEventListener("DOMContentLoaded", () => {
           }
           tr.appendChild(td);
         });
+
+        const baseSym = normalizeSymbol(row.symbol).split(":")[0];
+        const sigTd = document.createElement("td");
+        if (baseSym) {
+          const sigLink = document.createElement("a");
+          sigLink.className = "rank-signals-link";
+          sigLink.href = `?ticker=${encodeURIComponent(baseSym)}#portfolio`;
+          sigLink.textContent = "Signals →";
+          sigLink.setAttribute("aria-label", `View risk signals for ${baseSym}`);
+          sigLink.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            const nextUrl = new URL(location.href);
+            nextUrl.searchParams.set("ticker", baseSym);
+            history.replaceState({}, "", nextUrl.toString());
+            window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker: baseSym } }));
+            if (location.hash === "#portfolio") {
+              window.dispatchEvent(new HashChangeEvent("hashchange"));
+            } else {
+              location.hash = "#portfolio";
+            }
+          });
+          sigTd.appendChild(sigLink);
+        }
+        tr.appendChild(sigTd);
 
         tbody.appendChild(tr);
         return {
@@ -818,3 +911,4 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 });
+})();

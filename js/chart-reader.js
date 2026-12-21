@@ -268,6 +268,27 @@
     else ensureManifestLoaded().then(render);
   }
 
+  const imgSource = (img) => img?.dataset?.lazySrc || img?.getAttribute("src") || img?.src || "";
+  function hydrateImg(img) {
+    if (img && img.dataset?.lazySrc && !img.getAttribute("src")) {
+      img.src = img.dataset.lazySrc;
+    }
+  }
+  const thumbObserver =
+    typeof IntersectionObserver === "function"
+      ? new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const el = entry.target;
+              hydrateImg(el);
+              obs.unobserve(el);
+            }
+          },
+          { rootMargin: "120px 0px" }
+        )
+      : null;
+
   function mount(root) {
     if (!root) return;
     const cards = Array.from(root.children).filter((el) => el.classList.contains("image-card") && el.querySelector("img"));
@@ -277,7 +298,8 @@
     const id = root.id || `chart-reader-${++sequence}`;
     const items = cards.map((card, index) => {
       const img = card.querySelector("img");
-      const filename = new URL(img.src).pathname.split("/").pop();
+      const rawSrc = imgSource(img);
+      const filename = new URL(rawSrc, document.baseURI).pathname.split("/").pop();
       const key = filename.replace(/\.[^.]+$/, "");
       const original = card.querySelector("figcaption");
       const fallback = original?.textContent.trim() || img.alt;
@@ -295,7 +317,7 @@
       const freshness = document.createElement("div");
       freshness.className = "chart-freshness";
       freshness.dataset.freshnessState = "loading";
-      registerFreshness(freshness, img.getAttribute("src") || img.src);
+      registerFreshness(freshness, rawSrc);
       const description = document.createElement("p");
       description.textContent = summary;
       caption.append(heading, freshness, description);
@@ -313,7 +335,7 @@
       frame.className = "chart-reader-frame";
       frame.classList.toggle("is-fitted", window.matchMedia("(min-width: 769px)").matches);
       if (darkSurfaceCharts.has(key)) frame.dataset.surface = "dark";
-      registerFreshness(frame, img.getAttribute("src") || img.src, { surfaceTarget: frame });
+      registerFreshness(frame, rawSrc, { surfaceTarget: frame });
       frame.setAttribute("role", "region");
       frame.setAttribute("aria-label", `${title} — scroll to read the full chart`);
       frame.tabIndex = 0;
@@ -394,7 +416,10 @@
       });
       if (select) select.value = String(index);
       counter.textContent = `Chart ${index + 1} of ${items.length}`;
-      if (!overviewMode) items[index].img.loading = "eager";
+      if (!overviewMode) {
+        hydrateImg(items[index].img);
+        items[index].img.loading = "eager";
+      }
       items[index].refreshHint();
       if (updateURL) history.replaceState(null, "", `#${items[index].card.id}`);
     };
@@ -454,7 +479,7 @@
         label.textContent = item.title;
         const shortcutDate = document.createElement("span");
         shortcutDate.className = "chart-shortcut-date";
-        registerFreshness(shortcutDate, item.img.getAttribute("src") || item.img.src, { compact: true });
+        registerFreshness(shortcutDate, imgSource(item.img), { compact: true });
         const arrow = document.createElement("span");
         arrow.setAttribute("aria-hidden", "true");
         arrow.textContent = " →";
@@ -471,7 +496,7 @@
       const thumb = document.createElement("div");
       thumb.className = "chart-preview-thumb";
       if (darkSurfaceCharts.has(item.key)) thumb.dataset.surface = "dark";
-      registerFreshness(thumb, item.img.getAttribute("src") || item.img.src, { surfaceTarget: thumb });
+      registerFreshness(thumb, imgSource(item.img), { surfaceTarget: thumb });
       if (item.size) {
         const [w, h] = item.size;
         if (h / w > 1.35) thumb.dataset.crop = "top";
@@ -482,14 +507,20 @@
       thumbnail.loading = "lazy";
       thumbnail.decoding = "async";
       thumbnail.alt = "";
-      thumbnail.src = item.img.src;
+      const thumbSrc = imgSource(item.img);
+      if (item.img.dataset.lazySrc && thumbObserver) {
+        thumbnail.dataset.lazySrc = thumbSrc;
+        thumbObserver.observe(thumbnail);
+      } else {
+        thumbnail.src = thumbSrc;
+      }
       thumb.append(thumbnail);
       const footer = document.createElement("span");
       footer.className = "chart-preview-footer";
       const previewDate = document.createElement("span");
       previewDate.className = "chart-freshness chart-preview-date";
       previewDate.dataset.freshnessState = "loading";
-      registerFreshness(previewDate, item.img.getAttribute("src") || item.img.src);
+      registerFreshness(previewDate, thumbSrc);
       const prompt = document.createElement("span");
       prompt.className = "chart-preview-prompt";
       prompt.setAttribute("aria-hidden", "true");

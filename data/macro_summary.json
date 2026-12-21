@@ -52,11 +52,11 @@
       "label": "VIX",
       "unit": "",
       "decimals": 2,
-      "value": 20.38,
-      "date": "2026-12-17",
-      "quantile": 64.7468151161546,
+      "value": 17.39,
+      "date": "2026-12-18",
+      "quantile": 48.87604367373154,
       "history_start": "1990-01-02",
-      "observations": 9341
+      "observations": 9342
     },
     {
       "id": "oil",
@@ -102,22 +102,22 @@
       "label": "Equity risk premium",
       "unit": "%",
       "decimals": 2,
-      "value": -1.2182809824,
-      "date": "2026-12-17",
-      "quantile": 2.7096774193548385,
-      "history_start": "2023-12-19",
-      "observations": 775
+      "value": 0.0672138548,
+      "date": "2026-12-18",
+      "quantile": 4.010349288486417,
+      "history_start": "2023-12-22",
+      "observations": 773
     },
     {
       "id": "hy_spread",
       "label": "High-yield spread",
       "unit": " bp",
       "decimals": 0,
-      "value": 371.0,
-      "date": "2026-12-17",
-      "quantile": 96.09571788413098,
-      "history_start": "2023-12-19",
-      "observations": 794
+      "value": 365.0,
+      "date": "2026-12-18",
+      "quantile": 94.94949494949495,
+      "history_start": "2023-12-22",
+      "observations": 792
     },
     {
       "id": "coal",

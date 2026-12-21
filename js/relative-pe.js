@@ -92,6 +92,7 @@
     const belowSpyCount = rows.filter(isBelowSpy).length;
 
     let selected = null;
+    let hovered = null;
     let view = "chart";
     let filter = "all";
     let yMode = "focused";
@@ -143,6 +144,7 @@
       <div class="vm-layout">
         <div class="vm-plot">
           <div id="rpe-chart-panel">
+            <div class="chart-readout" aria-live="polite"></div>
             <div class="vm-chart rpe-chart"></div>
             <div class="vm-legend">
               <span><i class="vm-swatch" aria-hidden="true"></i>GARP sweet spot (&lt;1× S&amp;P P/E &amp; ≥10% growth)</span>
@@ -200,6 +202,7 @@
 
     const searchInput = explorer.querySelector("#rpe-search");
     const detail = explorer.querySelector(".rpe-detail");
+    const readoutEl = explorer.querySelector(".chart-readout");
     const chartEl = explorer.querySelector(".rpe-chart");
     const tbody = explorer.querySelector("tbody");
     const yModeGroup = explorer.querySelector(".rpe-ymode");
@@ -207,6 +210,22 @@
     function visibleRows() {
       const term = searchTerm.trim().toUpperCase();
       return rows.filter((row) => matchesFilter(row) && (!term || row.ticker.includes(term)));
+    }
+
+    function updateReadout() {
+      const target = hovered || selected;
+      readoutEl.replaceChildren();
+      if (!target) {
+        const span = document.createElement("span");
+        span.textContent = `Benchmark: SPY ${fmtPe(spyPe)} (1.00×) · GARP sweet spot: <1.0× P/E & ≥10% growth · Hover or click any dot.`;
+        readoutEl.append(span);
+        return;
+      }
+      const strong = document.createElement("strong");
+      strong.textContent = target.ticker;
+      const meta = document.createElement("span");
+      meta.textContent = `P/E ${fmtPe(target.pe)} (${fmtMultiple(target.relativePe)} SPY) · 5Y EPS ${fmtPct(target.epsGrowth5y)} · PEG ${fmtPeg(target.peg)}${isGarp(target) ? " · GARP sweet spot" : ""}`;
+      readoutEl.append(strong, meta);
     }
 
     function showDetails() {
@@ -258,20 +277,34 @@
       });
       detail.append(eyebrow, heading, desc, dl);
 
-      if (selected?.detailsUrl && /^stocks\/[A-Z0-9._-]+\.html$/.test(selected.detailsUrl)) {
-        const link = document.createElement("a");
-        link.href = selected.detailsUrl;
-        link.textContent = "Explore fundamentals →";
-        detail.append(link);
+      if (selected) {
+        const actions = document.createElement("div");
+        actions.className = "vm-detail-actions";
+        if (selected.detailsUrl && /^stocks\/[A-Z0-9._-]+\.html$/.test(selected.detailsUrl)) {
+          const link = document.createElement("a");
+          link.href = selected.detailsUrl;
+          link.textContent = "Explore fundamentals →";
+          actions.append(link);
+        }
+        const dossierBtn = document.createElement("button");
+        dossierBtn.type = "button";
+        dossierBtn.className = "vm-dossier-link";
+        dossierBtn.textContent = "All 9 signals ↑";
+        dossierBtn.addEventListener("click", () => {
+          window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker: selected.ticker } }));
+        });
+        actions.append(dossierBtn);
+        detail.append(actions);
       }
+      updateReadout();
     }
 
     function drawChart() {
       const width = Math.round(chartEl.clientWidth);
       if (width < 120 || view !== "chart") return;
       lastWidth = width;
-      const height = width < 460 ? 370 : 440;
-      const box = { left: 56, right: width - 22, top: 36, bottom: height - 58 };
+      const height = width < 460 ? 380 : 445;
+      const box = { left: 56, right: width - 68, top: 44, bottom: height - 58 };
 
       const active = visibleRows();
       const plotRows = active.filter((r) => isFiniteNum(r.epsGrowth5y));
@@ -334,15 +367,23 @@
           x2: box.right,
           y1: py,
           y2: py,
-          class: tick === 0 ? "rpe-zero-line" : tick === GARP_GROWTH_MIN ? "vm-reference" : "vm-grid",
+          class: tick === 0 ? "chart-zero-line" : tick === GARP_GROWTH_MIN ? "chart-hurdle-10" : "vm-grid",
         }));
+        svg.append(svgNode("line", { x1: box.left - 4, x2: box.left, y1: py, y2: py, class: "chart-axis-spine" }));
         if (tick !== GARP_GROWTH_MIN || yMode === "focused") {
           svg.append(svgNode("text", {
             x: box.left - 8,
             y: py + 4,
             "text-anchor": "end",
-            class: "vm-axis",
+            class: tick === GARP_GROWTH_MIN ? "chart-axis-10" : "vm-axis-label",
           }, `${tick}%`));
+        }
+        if (tick === GARP_GROWTH_MIN) {
+          svg.append(svgNode("text", {
+            x: box.right + 6,
+            y: py + 4,
+            class: "chart-hurdle-label-10",
+          }, "10% min"));
         }
       });
 
@@ -360,24 +401,75 @@
           y2: box.bottom,
           class: tick === 1 ? "rpe-bench-line" : "vm-grid",
         }));
+        svg.append(svgNode("line", { x1: px, x2: px, y1: box.bottom, y2: box.bottom + 5, class: "chart-axis-spine" }));
         svg.append(svgNode("text", {
           x: px,
           y: box.bottom + 20,
           "text-anchor": "middle",
-          class: tick === 1 ? "rpe-bench-label" : "vm-axis",
-        }, tick === 1 ? "1× S&P" : `${tick}×`));
+          class: tick === 1 ? "rpe-bench-label" : "vm-axis-label",
+        }, tick === 1 ? "1× SPY" : `${tick}×`));
       });
 
+      // Axis spines & inline benchmark callout
+      svg.append(svgNode("line", { x1: box.left, x2: box.left, y1: box.top, y2: box.bottom, class: "chart-axis-spine" }));
+      svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: box.bottom, y2: box.bottom, class: "chart-axis-spine" }));
+      if (xBench >= box.left && xBench <= box.right) {
+        svg.append(svgNode("text", { x: xBench, y: box.top - 7, "text-anchor": "middle", class: "chart-ref-text" }, `1× SPY (${fmtPe(spyPe)})`));
+      }
+
       // Axis titles & quadrant caption
-      svg.append(svgNode("text", { x: box.left, y: 20, class: "vm-axis-title" }, "5Y avg EPS growth ↑"));
+      svg.append(svgNode("text", { x: box.left, y: 18, class: "vm-axis-title" }, "5Y avg EPS growth (%) ↑"));
       svg.append(svgNode("text", { x: box.left + 8, y: box.top + 16, class: "rpe-zone-label" }, "GARP sweet spot"));
-      svg.append(svgNode("text", { x: box.left, y: height - 14, class: "vm-axis-title" }, "← Cheaper than S&P 500 · Relative P/E (log scale) · Richer →"));
+      svg.append(svgNode("text", { x: (box.left + box.right) / 2, y: height - 12, "text-anchor": "middle", class: "vm-axis-title" }, width < 430 ? "← Cheaper · Relative P/E (log) · Richer →" : "← Cheaper than S&P 500 · Relative P/E (log scale) · Richer →"));
 
       // Plot points (paint GARP above normal, selected last)
       const ordered = [...plotRows].sort((a, b) => {
         const sA = a === selected ? 2 : isGarp(a) ? 1 : 0;
         const sB = b === selected ? 2 : isGarp(b) ? 1 : 0;
         return sA - sB;
+      });
+
+      // Collision-avoided direct labels for standout GARP stocks + selected ticker
+      const placedBoxes = [
+        { x1: box.left + 4, y1: box.top + 2, x2: box.left + 116, y2: box.top + 22 },
+      ];
+      const labelCandidates = [...plotRows]
+        .filter((r) => r === selected || isGarp(r) || plotRows.length <= 16)
+        .sort((a, b) => (b === selected) - (a === selected) || (a.peg ?? 999) - (b.peg ?? 999));
+      const labeled = new Map();
+      const maxAutoLabels = plotRows.length <= 18 ? 16 : 10;
+      let autoCount = 0;
+
+      labelCandidates.forEach((row) => {
+        const isSel = row === selected;
+        if (!isSel && autoCount >= maxAutoLabels) return;
+        const clippedHigh = yMode === "focused" && row.epsGrowth5y > yMax;
+        const clippedLow = yMode === "focused" && row.epsGrowth5y < yMin;
+        const cx = x(row.relativePe);
+        const cy = clippedHigh ? box.top + 5 : clippedLow ? box.bottom - 5 : y(row.epsGrowth5y);
+        const labelW = row.ticker.length * 7.0 + 8;
+        const labelH = 14;
+        const offsets = clippedHigh
+          ? [{ dx: 9, dy: 13, anchor: "start" }, { dx: -9, dy: 13, anchor: "end" }]
+          : clippedLow
+            ? [{ dx: 9, dy: -8, anchor: "start" }, { dx: -9, dy: -8, anchor: "end" }]
+            : [{ dx: 9, dy: -6, anchor: "start" }, { dx: -9, dy: -6, anchor: "end" }, { dx: 9, dy: 12, anchor: "start" }, { dx: -9, dy: 12, anchor: "end" }];
+        for (const o of offsets) {
+          const lx = cx + o.dx;
+          const ly = cy + o.dy;
+          const bx1 = o.anchor === "start" ? lx : lx - labelW;
+          const bx2 = bx1 + labelW;
+          const by1 = ly - labelH + 3;
+          const by2 = ly + 3;
+          if (bx1 < box.left + 2 || bx2 > box.right - 2 || by1 < box.top + 2 || by2 > box.bottom - 2) continue;
+          const collides = !isSel && placedBoxes.some((b) => !(bx2 < b.x1 || bx1 > b.x2 || by2 < b.y1 || by1 > b.y2));
+          if (!collides) {
+            placedBoxes.push({ x1: bx1 - 2, y1: by1 - 1, x2: bx2 + 2, y2: by2 + 1 });
+            labeled.set(row.ticker, { x: lx, y: ly, anchor: o.anchor });
+            if (!isSel) autoCount += 1;
+            break;
+          }
+        }
       });
 
       ordered.forEach((row) => {
@@ -422,17 +514,19 @@
             opacity,
           }));
         }
-        // Label selected ticker or key GARP tickers when filtered/zoomed
-        if (isSel || (plotRows.length <= 18 && garp)) {
-          const anchor = cx > width - 85 ? "end" : "start";
-          const dx = anchor === "end" ? -10 : 10;
-          const dy = clippedHigh ? 14 : clippedLow ? -10 : -8;
+        if (labeled.has(row.ticker)) {
+          const pos = labeled.get(row.ticker);
           g.append(svgNode("text", {
-            x: cx + dx,
-            y: cy + dy,
-            "text-anchor": anchor,
+            x: pos.x,
+            y: pos.y,
+            "text-anchor": pos.anchor,
+            class: isSel ? "vm-point-label vm-point-label--active" : "vm-point-label",
           }, row.ticker));
         }
+        g.addEventListener("mouseenter", () => { hovered = row; updateReadout(); });
+        g.addEventListener("mouseleave", () => { hovered = null; updateReadout(); });
+        g.addEventListener("focus", () => { hovered = row; updateReadout(); });
+        g.addEventListener("blur", () => { hovered = null; updateReadout(); });
         g.addEventListener("click", () => selectTicker(row.ticker, true));
         g.addEventListener("keydown", (ev) => {
           if (ev.key === "Enter" || ev.key === " ") {

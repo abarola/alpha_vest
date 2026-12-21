@@ -225,6 +225,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   document.title = `${symbol} financial analysis`;
   document.getElementById("stock-symbol-header").textContent = symbol;
+  const signalsLink = document.getElementById("stock-signals-link");
+  if (signalsLink) {
+    const baseSym = symbol.split(":")[0];
+    signalsLink.href = `index.html?ticker=${encodeURIComponent(baseSym)}#portfolio`;
+  }
 
   const rows = await getDashboardRows();
   // Never substitute a different listing when an exchange was specified.

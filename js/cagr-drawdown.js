@@ -152,6 +152,23 @@
     return a;
   }
 
+  function appendDetailActions(container, ticker, detailsUrl) {
+    if (!ticker || ticker === "VTI") return;
+    const actions = document.createElement("div");
+    actions.className = "vm-detail-actions";
+    const link = makeDetailsLink(detailsUrl);
+    if (link) actions.append(link);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vm-dossier-link";
+    btn.textContent = "All 9 signals ↑";
+    btn.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker } }));
+    });
+    actions.append(btn);
+    container.append(actions);
+  }
+
   function appendDl(container, pairs) {
     const dl = document.createElement("dl");
     pairs.forEach(([k, v]) => {
@@ -172,38 +189,56 @@
     const h = HORIZONS[horizonKey];
     const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
     svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
-    const pad = { l: 26, r: 16, t: 18, b: 22 };
+    const pad = { l: 32, r: 16, t: 20, b: 26 };
     const xMin = -10;
     const xMax = 65;
     const xPos = (v) => pad.l + (Math.max(0, Math.min(1, (v - xMin) / (xMax - xMin))) * (320 - pad.l - pad.r));
     const yPos = (v) => pad.t + ((1 - Math.max(0, Math.min(100, v)) / 100) * (200 - pad.t - pad.b));
-    const vx = isNum(benchmark?.[h.vtiKey]) ? xPos(benchmark[h.vtiKey]) : xPos(15);
-    const vy = isNum(benchmark?.invquantDd) ? yPos(benchmark.invquantDd) : yPos(65);
+    const vtiCagr = benchmark?.[h.vtiKey];
+    const vtiDd = benchmark?.invquantDd;
+    const vx = isNum(vtiCagr) ? xPos(vtiCagr) : xPos(15);
+    const vy = isNum(vtiDd) ? yPos(vtiDd) : yPos(65);
     // Shaded bottom-right opportunity zone
     svg.append(svgNode("rect", {
-      x: vx,
-      y: vy,
-      width: Math.max(0, 320 - pad.r - vx),
-      height: Math.max(0, 200 - pad.b - vy),
-      fill: "rgba(108, 214, 196, 0.11)",
+      x: vx.toFixed(1),
+      y: vy.toFixed(1),
+      width: Math.max(0, 320 - pad.r - vx).toFixed(1),
+      height: Math.max(0, 200 - pad.b - vy).toFixed(1),
+      fill: "rgba(108, 214, 196, 0.12)",
     }));
-    svg.append(svgNode("line", { x1: vx, x2: vx, y1: pad.t, y2: 200 - pad.b, stroke: "#8aa0ab", "stroke-dasharray": "4 4", "stroke-opacity": "0.55" }));
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: vy, y2: vy, stroke: "#8aa0ab", "stroke-dasharray": "4 4", "stroke-opacity": "0.55" }));
+    // Axis spines
+    svg.append(svgNode("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: 200 - pad.b, stroke: "#3a505b", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: 200 - pad.b, y2: 200 - pad.b, stroke: "#3a505b", "stroke-width": 1 }));
+    // VTI dashed crosshairs
+    svg.append(svgNode("line", { x1: vx.toFixed(1), x2: vx.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "#f0c869", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: vy.toFixed(1), y2: vy.toFixed(1), stroke: "#f0c869", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
+    // Exact VTI X and Y axis values
+    if (isNum(vtiDd)) {
+      svg.append(svgNode("line", { x1: pad.l - 3, x2: pad.l, y1: vy.toFixed(1), y2: vy.toFixed(1), stroke: "#f0c869", "stroke-width": 1.2 }));
+      svg.append(svgNode("text", { x: pad.l - 5, y: (vy + 3).toFixed(1), "text-anchor": "end", fill: "#f0c869", "font-size": "7.8", "font-family": "ui-monospace, monospace", "font-weight": "700" }, vtiDd.toFixed(1)));
+    }
+    if (isNum(vtiCagr)) {
+      svg.append(svgNode("line", { x1: vx.toFixed(1), x2: vx.toFixed(1), y1: 200 - pad.b, y2: 200 - pad.b + 3, stroke: "#f0c869", "stroke-width": 1.2 }));
+      svg.append(svgNode("text", { x: vx.toFixed(1), y: 200 - pad.b + 12, "text-anchor": "middle", fill: "#f0c869", "font-size": "7.8", "font-family": "ui-monospace, monospace", "font-weight": "700" }, `${vtiCagr.toFixed(1)}%`));
+    }
+    svg.append(svgNode("text", { x: pad.l - 5, y: 200 - pad.b + 3, "text-anchor": "end", fill: "#6f8794", "font-size": "7", "font-family": "ui-monospace, monospace" }, "0"));
+    svg.append(svgNode("text", { x: pad.l - 5, y: pad.t + 4, "text-anchor": "end", fill: "#6f8794", "font-size": "7", "font-family": "ui-monospace, monospace" }, "100"));
     companies.forEach((c) => {
       const cagr = c[h.cagrKey];
       if (!isNum(cagr) || !isNum(c.invquantDd)) return;
       const opp = isOpportunity(c, horizonKey, benchmark);
       const isVti = c.ticker === "VTI";
       svg.append(svgNode("circle", {
-        cx: xPos(cagr),
-        cy: yPos(c.invquantDd),
+        cx: xPos(cagr).toFixed(1),
+        cy: yPos(c.invquantDd).toFixed(1),
         r: isVti ? 4.4 : opp ? 3.4 : 2.5,
         fill: isVti ? "#f0c869" : opp ? "#6cd6c4" : "#78909c",
         "fill-opacity": isVti ? "1" : opp ? "0.95" : "0.62",
       }));
     });
-    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: 200 - pad.b - 6, "text-anchor": "end", fill: "#6cd6c4", "font-size": "9", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Opportunity zone"));
-    svg.append(svgNode("text", { x: pad.l + 4, y: pad.t + 10, fill: "#9eb3bd", "font-size": "8.5", "font-family": "system-ui, sans-serif" }, `${h.short} CAGR vs. drawdown`));
+    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: 200 - pad.b - 6, "text-anchor": "end", fill: "#6cd6c4", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Opportunity zone"));
+    svg.append(svgNode("text", { x: pad.l, y: 13, fill: "#9eb3bd", "font-size": "8", "font-family": "system-ui, sans-serif" }, `${h.short} CAGR vs. drawdown (VTI)`));
+    svg.append(svgNode("text", { x: 320 - pad.r, y: 196, "text-anchor": "end", fill: "#9eb3bd", "font-size": "7.5", "font-family": "system-ui, sans-serif" }, "CAGR (%) →"));
     return svg;
   }
 
@@ -266,6 +301,9 @@
     let filter = "all"; // "all" | "opportunity" | "outperform"
     let xMode = "focused"; // "focused" | "full"
     let selected = null;
+    let hovered = null;
+    let sortKey = "dist";
+    let sortDir = "desc";
     let lastWidth = 0;
 
     const explorer = document.createElement("div");
@@ -309,6 +347,7 @@
       <div class="vm-body">
         <div class="vm-stage">
           <div class="cd-chart-panel">
+            <div class="chart-readout" aria-live="polite"></div>
             <div class="vm-chart" role="group" aria-label="Return versus drawdown scatter plot"></div>
             <div class="vm-legend" aria-hidden="true">
               <span><i class="vm-swatch vm-swatch-match"></i> Opportunity zone (CAGR &gt; VTI &amp; deeper drawdown)</span>
@@ -321,11 +360,11 @@
             <table class="vm-table">
               <thead>
                 <tr>
-                  <th scope="col">Ticker</th>
-                  <th scope="col" class="cd-col-cagr">CAGR</th>
-                  <th scope="col">Drawdown qtl</th>
-                  <th scope="col">VTI dist.</th>
-                  <th scope="col">Composite</th>
+                  <th scope="col"><button type="button" data-sort="ticker">Ticker</button></th>
+                  <th scope="col"><button type="button" data-sort="cagr" class="cd-col-cagr">CAGR</button></th>
+                  <th scope="col"><button type="button" data-sort="invquantDd">Drawdown qtl</button></th>
+                  <th scope="col"><button type="button" data-sort="dist" aria-sort="descending">VTI dist.</button></th>
+                  <th scope="col"><button type="button" data-sort="compositeRank">Composite</button></th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -341,6 +380,7 @@
     const picker = explorer.querySelector(`#${idPrefix}-picker`);
     const chartPanel = explorer.querySelector(".cd-chart-panel");
     const tablePanel = explorer.querySelector(".cd-table-panel");
+    const readoutEl = explorer.querySelector(".chart-readout");
     const chartEl = explorer.querySelector(".vm-chart");
     const tbody = explorer.querySelector("tbody");
     const detailEl = explorer.querySelector(".vm-detail");
@@ -385,6 +425,24 @@
       explorer.querySelectorAll("[data-xmode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.xmode === xMode)));
     }
 
+    function updateReadout() {
+      const h = HORIZONS[horizon];
+      const target = hovered || selected;
+      readoutEl.replaceChildren();
+      if (!target) {
+        const span = document.createElement("span");
+        span.textContent = `VTI benchmark: ${fmtPct(benchmark?.[h.vtiKey], false)} ${h.short} CAGR · ${fmtNum(benchmark?.invquantDd, 1)} drawdown qtl · Hover or click any dot.`;
+        readoutEl.append(span);
+        return;
+      }
+      const strong = document.createElement("strong");
+      strong.textContent = target.ticker;
+      const meta = document.createElement("span");
+      const opp = isOpportunity(target, horizon, benchmark);
+      meta.textContent = `${h.short} CAGR ${fmtPct(target[h.cagrKey], false)} · Drawdown qtl ${fmtNum(target.invquantDd, 1)}/100 · VTI dist ${isNum(target[h.distKey]) ? fmtNum(target[h.distKey], 1) : "Outside"}${opp ? " · Opportunity zone" : ""}`;
+      readoutEl.append(strong, meta);
+    }
+
     function renderDetail() {
       detailEl.replaceChildren();
       const h = HORIZONS[horizon];
@@ -403,6 +461,7 @@
           ["VTI drawdown qtl", fmtNum(benchmark?.invquantDd, 1)],
           ["Covered stocks", String(plottableRows().length)],
         ]);
+        updateReadout();
         return;
       }
 
@@ -434,16 +493,16 @@
         [`${h.short} VTI distance`, isNum(selected[h.distKey]) ? fmtNum(selected[h.distKey], 1) : "Outside zone"],
         ["Composite rank", isNum(selected.compositeRank) ? `#${selected.compositeRank} (${selected.presenceCount}/3)` : "Not ranked"],
       ]);
-      const link = makeDetailsLink(selected.detailsUrl);
-      if (link) detailEl.append(link);
+      appendDetailActions(detailEl, selected.ticker, selected.detailsUrl);
+      updateReadout();
     }
 
     function drawChart() {
       if (view !== "chart") return;
       const width = Math.max(300, Math.round(chartEl.clientWidth || 640));
       lastWidth = width;
-      const height = width < 480 ? 330 : 380;
-      const box = { left: 54, right: width - 22, top: 28, bottom: height - 46 };
+      const height = width < 480 ? 345 : 405;
+      const box = { left: 56, right: width - 66, top: 42, bottom: height - 54 };
       const h = HORIZONS[horizon];
       const rows = visibleRows();
 
@@ -471,15 +530,18 @@
       // Shaded opportunity quadrant (CAGR > VTI, invquantDd < VTI)
       const vtiCagr = benchmark?.[h.vtiKey];
       const vtiDd = benchmark?.invquantDd;
+      const hasVtiX = isNum(vtiCagr) && vtiCagr >= xMin && vtiCagr <= xMax;
+      const vx = hasVtiX ? xScale(vtiCagr) : null;
+      const vy = isNum(vtiDd) ? yScale(vtiDd) : null;
       if (isNum(vtiCagr) && isNum(vtiDd)) {
-        const vx = Math.max(box.left, Math.min(box.right, xScale(vtiCagr)));
-        const vy = yScale(vtiDd);
+        const clampedVx = Math.max(box.left, Math.min(box.right, xScale(vtiCagr)));
         svg.append(svgNode("rect", {
-          x: vx,
+          x: clampedVx,
           y: vy,
-          width: Math.max(0, box.right - vx),
+          width: Math.max(0, box.right - clampedVx),
           height: Math.max(0, box.bottom - vy),
           class: "rpe-sweet-spot",
+          "pointer-events": "none",
         }));
         svg.append(svgNode("text", {
           x: box.right - 8,
@@ -492,36 +554,104 @@
       // Horizontal grid lines (0, 25, 50, 75, 100)
       [0, 25, 50, 75, 100].forEach((tick) => {
         const py = yScale(tick);
-        svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: py, y2: py, class: "vm-grid" }));
-        svg.append(svgNode("text", { x: box.left - 8, y: py + 4, "text-anchor": "end", class: "vm-axis-label" }, String(tick)));
+        svg.append(svgNode("line", {
+          x1: box.left,
+          x2: box.right,
+          y1: py,
+          y2: py,
+          class: tick === 25 ? "chart-hurdle-10" : "vm-grid",
+        }));
+        svg.append(svgNode("line", { x1: box.left - 4, x2: box.left, y1: py, y2: py, class: "chart-axis-spine" }));
+        if (vy === null || Math.abs(py - vy) >= 15) {
+          svg.append(svgNode("text", { x: box.left - 8, y: py + 4, "text-anchor": "end", class: tick === 25 ? "chart-axis-10" : "vm-axis-label" }, String(tick)));
+        }
+        if (tick === 25) {
+          svg.append(svgNode("text", { x: box.right + 6, y: py + 4, class: "chart-hurdle-label-10" }, "Deep <25"));
+        }
       });
 
       // Vertical grid lines
-      const step = xMax - xMin > 140 ? 50 : xMax - xMin > 80 ? 20 : 10;
+      const step = xMax - xMin > 140 ? 50 : xMax - xMin > 80 || width < 440 ? 20 : 10;
       for (let t = Math.ceil(xMin / step) * step; t <= xMax; t += step) {
         const px = xScale(t);
-        svg.append(svgNode("line", { x1: px, x2: px, y1: box.top, y2: box.bottom, class: "vm-grid" }));
-        svg.append(svgNode("text", { x: px, y: box.bottom + 18, "text-anchor": "middle", class: "vm-axis-label" }, `${t}%`));
+        svg.append(svgNode("line", { x1: px, x2: px, y1: box.top, y2: box.bottom, class: t === 0 ? "chart-zero-line" : "vm-grid" }));
+        svg.append(svgNode("line", { x1: px, x2: px, y1: box.bottom, y2: box.bottom + 5, class: "chart-axis-spine" }));
+        if (vx === null || Math.abs(px - vx) >= 36) {
+          svg.append(svgNode("text", { x: px, y: box.bottom + 19, "text-anchor": "middle", class: "vm-axis-label" }, `${t}%`));
+        }
       }
 
-      // VTI crosshairs
-      if (isNum(vtiCagr) && vtiCagr >= xMin && vtiCagr <= xMax) {
-        const vx = xScale(vtiCagr);
+      // Axis spines
+      svg.append(svgNode("line", { x1: box.left, x2: box.left, y1: box.top, y2: box.bottom, class: "chart-axis-spine" }));
+      svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: box.bottom, y2: box.bottom, class: "chart-axis-spine" }));
+
+      // VTI crosshairs + highlighted index values directly on BOTH X and Y axes
+      if (vx !== null) {
         svg.append(svgNode("line", { x1: vx, x2: vx, y1: box.top, y2: box.bottom, class: "vm-ref-line" }));
+        svg.append(svgNode("line", { x1: vx, x2: vx, y1: box.bottom, y2: box.bottom + 6, class: "cd-vti-axis-tick" }));
+        svg.append(svgNode("text", { x: vx, y: box.bottom + 19, "text-anchor": "middle", class: "cd-vti-axis-label" }, `${vtiCagr.toFixed(1)}%`));
+        svg.append(svgNode("text", { x: vx, y: box.top - 7, "text-anchor": "middle", class: "cd-vti-axis-label" }, `VTI ${vtiCagr.toFixed(1)}%`));
       }
-      if (isNum(vtiDd)) {
-        const vy = yScale(vtiDd);
+      if (vy !== null) {
         svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: vy, y2: vy, class: "vm-ref-line" }));
+        svg.append(svgNode("line", { x1: box.left - 6, x2: box.left, y1: vy, y2: vy, class: "cd-vti-axis-tick" }));
+        svg.append(svgNode("text", { x: box.left - 8, y: vy + 4, "text-anchor": "end", class: "cd-vti-axis-label" }, vtiDd.toFixed(1)));
+        svg.append(svgNode("text", { x: box.right + 6, y: vy + 4, class: "cd-vti-axis-label" }, `VTI ${vtiDd.toFixed(1)}`));
       }
 
-      svg.append(svgNode("text", { x: box.left, y: 17, class: "vm-axis-title" }, "Drawdown quantile (0 = deepest, 100 = near high) ↑"));
-      svg.append(svgNode("text", { x: box.left, y: height - 10, class: "vm-axis-title" }, `${h.short} CAGR (%) →`));
+      svg.append(svgNode("text", { x: box.left, y: 17, class: "vm-axis-title" }, "Drawdown quantile (0 = deepest, 100 = ATH) ↑"));
+      svg.append(svgNode("text", { x: (box.left + box.right) / 2, y: height - 11, "text-anchor": "middle", class: "vm-axis-title" }, width < 430 ? `← Lower · ${h.short} CAGR (%) · Higher →` : `← Lower return · ${h.short} CAGR (%) · Higher return →`));
 
       let clippedCount = 0;
       const ordered = [...rows].sort((a, b) => {
         const rA = a === selected ? 3 : a.ticker === "VTI" ? 2 : isOpportunity(a, horizon, benchmark) ? 1 : 0;
         const rB = b === selected ? 3 : b.ticker === "VTI" ? 2 : isOpportunity(b, horizon, benchmark) ? 1 : 0;
         return rA - rB;
+      });
+
+      // Collision-free direct labels for VTI, selected, and top opportunity-zone tickers
+      const placedBoxes = [
+        { x1: box.right - 122, y1: box.bottom - 22, x2: box.right - 2, y2: box.bottom - 2 },
+      ];
+      const labelPriority = [...rows]
+        .filter((r) => r === selected || r.ticker === "VTI" || isOpportunity(r, horizon, benchmark))
+        .sort((a, b) => (b === selected) - (a === selected) || (b.ticker === "VTI") - (a.ticker === "VTI") || (b[h.distKey] ?? -1) - (a[h.distKey] ?? -1));
+      const labeled = new Map();
+      const maxAuto = rows.length <= 24 ? 14 : 9;
+      let autoCount = 0;
+
+      labelPriority.forEach((row) => {
+        const mustLabel = row === selected || row.ticker === "VTI";
+        if (!mustLabel && autoCount >= maxAuto) return;
+        const rawX = row[h.cagrKey];
+        const clippedRight = xMode === "focused" && rawX > xMax;
+        const clippedLeft = xMode === "focused" && rawX < xMin;
+        const cx = clippedRight ? box.right - 5 : clippedLeft ? box.left + 5 : xScale(rawX);
+        const cy = yScale(row.invquantDd);
+        const labelW = row.ticker.length * 7.0 + 8;
+        const labelH = 14;
+        const offsets = [
+          { dx: 9, dy: -6, anchor: "start" },
+          { dx: -9, dy: -6, anchor: "end" },
+          { dx: 9, dy: 12, anchor: "start" },
+          { dx: -9, dy: 12, anchor: "end" },
+        ];
+        for (const o of offsets) {
+          const lx = cx + o.dx;
+          const ly = cy + o.dy;
+          const bx1 = o.anchor === "start" ? lx : lx - labelW;
+          const bx2 = bx1 + labelW;
+          const by1 = ly - labelH + 3;
+          const by2 = ly + 3;
+          if (bx1 < box.left + 2 || bx2 > box.right - 2 || by1 < box.top + 2 || by2 > box.bottom - 2) continue;
+          const collides = !mustLabel && placedBoxes.some((b) => !(bx2 < b.x1 || bx1 > b.x2 || by2 < b.y1 || by1 > b.y2));
+          if (!collides) {
+            placedBoxes.push({ x1: bx1 - 2, y1: by1 - 1, x2: bx2 + 2, y2: by2 + 1 });
+            labeled.set(row.ticker, { x: lx, y: ly, anchor: o.anchor });
+            if (!mustLabel) autoCount += 1;
+            break;
+          }
+        }
       });
 
       ordered.forEach((row) => {
@@ -570,11 +700,19 @@
             opacity,
           }));
         }
-        if (isSel || isVti || (rows.length <= 24 && opp)) {
-          const anchor = cx > width - 85 ? "end" : "start";
-          const dx = anchor === "end" ? -10 : 10;
-          g.append(svgNode("text", { x: cx + dx, y: cy - 7, "text-anchor": anchor }, row.ticker));
+        if (labeled.has(row.ticker)) {
+          const pos = labeled.get(row.ticker);
+          g.append(svgNode("text", {
+            x: pos.x,
+            y: pos.y,
+            "text-anchor": pos.anchor,
+            class: isSel ? "vm-point-label vm-point-label--active" : "vm-point-label",
+          }, row.ticker));
         }
+        g.addEventListener("mouseenter", () => { hovered = row; updateReadout(); });
+        g.addEventListener("mouseleave", () => { hovered = null; updateReadout(); });
+        g.addEventListener("focus", () => { hovered = row; updateReadout(); });
+        g.addEventListener("blur", () => { hovered = null; updateReadout(); });
         g.addEventListener("click", () => selectTicker(row.ticker, true));
         g.addEventListener("keydown", (ev) => {
           if (ev.key === "Enter" || ev.key === " ") {
@@ -592,12 +730,17 @@
     function renderTable() {
       const h = HORIZONS[horizon];
       const rows = [...visibleRows()].sort((a, b) => {
-        const da = a[h.distKey];
-        const db = b[h.distKey];
-        if (isNum(da) && isNum(db)) return db - da;
-        if (isNum(da)) return -1;
-        if (isNum(db)) return 1;
-        return (b[h.cagrKey] ?? -999) - (a[h.cagrKey] ?? -999);
+        if (sortKey === "ticker") {
+          return sortDir === "asc" ? a.ticker.localeCompare(b.ticker) : b.ticker.localeCompare(a.ticker);
+        }
+        const av = sortKey === "cagr" ? a[h.cagrKey] : sortKey === "dist" ? a[h.distKey] : a[sortKey];
+        const bv = sortKey === "cagr" ? b[h.cagrKey] : sortKey === "dist" ? b[h.distKey] : b[sortKey];
+        const aOk = isNum(av);
+        const bOk = isNum(bv);
+        if (!aOk && !bOk) return a.ticker.localeCompare(b.ticker);
+        if (!aOk) return 1;
+        if (!bOk) return -1;
+        return sortDir === "asc" ? av - bv : bv - av;
       });
       tbody.replaceChildren();
       rows.forEach((row) => {
@@ -641,6 +784,22 @@
         chartEl.querySelector(`.vm-point[data-ticker="${CSS.escape(selected.ticker)}"]`)?.focus({ preventScroll: true });
       }
     }
+
+    explorer.querySelectorAll("thead button[data-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sort;
+        if (sortKey === key) sortDir = sortDir === "asc" ? "desc" : "asc";
+        else {
+          sortKey = key;
+          sortDir = key === "ticker" || key === "invquantDd" || key === "compositeRank" ? "asc" : "desc";
+        }
+        explorer.querySelectorAll("thead button[data-sort]").forEach((b) => {
+          if (b === btn) b.setAttribute("aria-sort", sortDir === "asc" ? "ascending" : "descending");
+          else b.removeAttribute("aria-sort");
+        });
+        renderTable();
+      });
+    });
 
     picker.addEventListener("change", () => selectTicker(picker.value));
     explorer.querySelectorAll("[data-horizon]").forEach((btn) => {
@@ -857,7 +1016,7 @@
       } else {
         const deep = all.filter((c) => c.invquantDd < 25).length;
         summaryEl.textContent = `${deep} of ${all.length} stocks currently sit in their deepest historical drawdown quartile (<25).`;
-        refEl.textContent = `VTI sits at ${fmtNum(benchmark?.invquantDd, 1)} / 100 · Lower values indicate deeper relative drawdowns${asOfText ? ` · Data as of ${asOfText}` : ""}.`;
+        refEl.textContent = `Scale 0 (deepest) → 100 (ATH) · Dotted tick = 25 (deep) · Gold tick = VTI ${fmtNum(benchmark?.invquantDd, 1)}${asOfText ? ` · Data as of ${asOfText}` : ""}.`;
         explorer.querySelectorAll("[data-dd]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dd === ddFilter)));
       }
     }
@@ -926,8 +1085,7 @@
         ]);
       }
 
-      const link = makeDetailsLink(target.detailsUrl);
-      if (link) detailEl.append(link);
+      appendDetailActions(detailEl, target.ticker, target.detailsUrl);
     }
 
     function renderTable() {
@@ -1004,6 +1162,11 @@
           fill.style.width = `${Math.max(2, Math.min(100, v)).toFixed(1)}%`;
           fill.dataset.tone = drawdownBand(v).tone;
           valSpan.textContent = fmtNum(v, 1);
+          const deepMark = document.createElement("span");
+          deepMark.className = "cd-bar-ref";
+          deepMark.style.left = "25%";
+          deepMark.title = "Deep drawdown threshold (25)";
+          track.append(deepMark);
           if (isNum(benchmark?.invquantDd)) {
             const vtiMark = document.createElement("span");
             vtiMark.className = "cd-bar-vti";

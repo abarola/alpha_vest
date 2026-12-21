@@ -65,6 +65,28 @@
     return a;
   }
 
+  function makeDossierButton(ticker) {
+    if (!ticker) return null;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vm-dossier-link";
+    btn.textContent = "All 9 signals ↑";
+    btn.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker } }));
+    });
+    return btn;
+  }
+
+  function appendDetailActions(container, ticker, detailsUrl) {
+    const actions = document.createElement("div");
+    actions.className = "vm-detail-actions";
+    const link = makeDetailsLink(detailsUrl);
+    const dossierBtn = makeDossierButton(ticker);
+    if (link) actions.append(link);
+    if (dossierBtn) actions.append(dossierBtn);
+    if (actions.childElementCount) container.append(actions);
+  }
+
   function appendDl(container, pairs) {
     const dl = document.createElement("dl");
     pairs.forEach(([k, v]) => {
@@ -130,23 +152,74 @@
     return svg;
   }
 
+  function cagrTierColor(cagr) {
+    if (!isNum(cagr)) return "#8098a5";
+    if (cagr >= 0.2) return "#6cd6c4";
+    if (cagr >= 0.1) return "#7ab8d9";
+    if (cagr >= 0) return "#8098a5";
+    return "#e07b7b";
+  }
+
   function buildMiniYearlyBars(yearly) {
     const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
     svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
-    svg.append(svgNode("text", { x: 14, y: 18, fill: "#9eb3bd", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Oversold yearly CAGR (2000–2026)"));
     const rows = yearly.filter((r) => isNum(r.cagr));
     if (!rows.length) return svg;
-    const pad = { l: 16, r: 16, t: 30, b: 24 };
-    const maxAbs = Math.max(0.25, ...rows.map((r) => Math.abs(r.cagr)));
-    const zeroY = pad.t + ((maxAbs) / (maxAbs * 1.35)) * (200 - pad.t - pad.b);
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: zeroY, y2: zeroY, stroke: "#48606d", "stroke-width": 1 }));
+    const ge20 = rows.filter((r) => r.cagr >= 0.2).length;
+    svg.append(svgNode("text", { x: 14, y: 17, fill: "#9eb3bd", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, `Yearly CAGR (${rows[0].year}–${rows[rows.length - 1].year})`));
+    svg.append(svgNode("text", { x: 306, y: 17, "text-anchor": "end", fill: "#6cd6c4", "font-size": "8.5", "font-family": "ui-monospace, monospace", "font-weight": "600" }, `${ge20}/${rows.length} ≥ 20%`));
+
+    const pad = { l: 14, r: 34, t: 28, b: 24 };
+    const vals = rows.map((r) => r.cagr * 100);
+    const yMax = Math.max(35, Math.ceil(Math.max(...vals, 25) / 5) * 5);
+    const yMin = Math.min(0, Math.floor(Math.min(...vals, 0) / 5) * 5);
+    const yPos = (v) => pad.t + ((yMax - v) / Math.max(1, yMax - yMin)) * (200 - pad.t - pad.b);
+    const zeroY = yPos(0);
+
+    // 10% and 20% dotted hurdle lines in preview
+    [
+      { val: 10, color: "#e8b85a", label: "10%" },
+      { val: 20, color: "#6cd6c4", label: "20%" },
+    ].forEach(({ val, color, label }) => {
+      const py = yPos(val);
+      svg.append(svgNode("line", {
+        x1: pad.l,
+        x2: 320 - pad.r,
+        y1: py.toFixed(1),
+        y2: py.toFixed(1),
+        stroke: color,
+        "stroke-width": 1,
+        "stroke-dasharray": "2.5 3",
+        "stroke-opacity": 0.85,
+      }));
+      svg.append(svgNode("text", {
+        x: 320 - pad.r + 4,
+        y: (py + 3).toFixed(1),
+        fill: color,
+        "font-size": "7.5",
+        "font-family": "ui-monospace, monospace",
+        "font-weight": "700",
+      }, label));
+    });
+
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: zeroY.toFixed(1), y2: zeroY.toFixed(1), stroke: "#48606d", "stroke-width": 1 }));
     const step = (320 - pad.l - pad.r) / rows.length;
     const bw = Math.max(3, step * 0.68);
     rows.forEach((r, i) => {
-      const h = (Math.abs(r.cagr) / (maxAbs * 1.35)) * (200 - pad.t - pad.b);
+      const pct = r.cagr * 100;
+      const py = yPos(pct);
       const x = pad.l + i * step + (step - bw) / 2;
-      const y = r.cagr >= 0 ? zeroY - h : zeroY;
-      svg.append(svgNode("rect", { x, y, width: bw, height: Math.max(2, h), rx: 1.5, fill: r.cagr >= 0 ? "#6cd6c4" : "#e07b7b" }));
+      const y = pct >= 0 ? py : zeroY;
+      const h = Math.max(2, Math.abs(py - zeroY));
+      svg.append(svgNode("rect", {
+        x: x.toFixed(1),
+        y: y.toFixed(1),
+        width: bw.toFixed(1),
+        height: h.toFixed(1),
+        rx: 1.5,
+        fill: cagrTierColor(r.cagr),
+        "fill-opacity": 0.92,
+      }));
     });
     svg.append(svgNode("text", { x: pad.l, y: 190, fill: "#8098a5", "font-size": "8", "font-family": "ui-monospace, monospace" }, String(rows[0].year)));
     svg.append(svgNode("text", { x: 320 - pad.r, y: 190, "text-anchor": "end", fill: "#8098a5", "font-size": "8", "font-family": "ui-monospace, monospace" }, String(rows[rows.length - 1].year)));
@@ -211,8 +284,10 @@
         <div class="rpe-filters" role="group" aria-label="Filter by value creation">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="above" aria-pressed="false">ROIC &gt; WACC</button>
+          <button type="button" data-filter="roic20" aria-pressed="false">ROIC ≥ 20%</button>
           <button type="button" data-filter="below" aria-pressed="false">ROIC ≤ WACC</button>
         </div>
+        <span class="cd-scale-note">Ticks mark 0% and +20% spread hurdle</span>
       </div>
       <div class="vm-body">
         <div class="vm-stage">
@@ -253,6 +328,7 @@
       const list = companies.filter((c) => {
         if (q && !normTicker(c.ticker).includes(q)) return false;
         if (filter === "above") return c.aboveWacc === true;
+        if (filter === "roic20") return isNum(c.roic) && c.roic >= 0.2;
         if (filter === "below") return c.aboveWacc === false;
         return true;
       });
@@ -308,8 +384,7 @@
         ["Beta", fmtNum(target.beta, 2)],
         ["Fiscal year", target.roicFiscalYear ? `FY${target.roicFiscalYear}` : "Not available"],
       ]);
-      const link = makeDetailsLink(target.detailsUrl);
-      if (link) detailEl.append(link);
+      appendDetailActions(detailEl, target.ticker, target.detailsUrl);
     }
 
     function renderTable() {
@@ -370,6 +445,11 @@
             fill.style.width = `${Math.max(2, mag).toFixed(1)}%`;
           }
           track.append(fill);
+          const ref20 = document.createElement("span");
+          ref20.className = "cd-bar-ref";
+          ref20.style.left = `${(50 + (0.2 / cap) * 50).toFixed(1)}%`;
+          ref20.title = "+20% hurdle";
+          track.append(ref20);
           const lbl = document.createElement("span");
           lbl.className = `ieg-gap-val ${rawVal >= 0 ? "rpe-pos" : "rpe-neg"}`;
           lbl.textContent = fmtRatioPct(rawVal);
@@ -490,6 +570,7 @@
           <button type="button" data-filter="moderate" aria-pressed="false">5–25% climb</button>
           <button type="button" data-filter="near" aria-pressed="false">Near ATH (&lt;5%)</button>
         </div>
+        <span class="cd-scale-note ath-scale-note">Dashed tick marks +25% climb threshold</span>
       </div>
       <div class="vm-body">
         <div class="vm-stage">
@@ -522,6 +603,7 @@
     const countEl = explorer.querySelector(".cd-count");
     const expandBtn = explorer.querySelector(".ieg-expand-btn");
     const colBarEl = explorer.querySelector(".ath-col-bar");
+    const scaleNoteEl = explorer.querySelector(".ath-scale-note");
     const tbody = explorer.querySelector("tbody");
     const detailEl = explorer.querySelector(".vm-detail");
 
@@ -555,6 +637,13 @@
         : metric === "maxTuwYears"
           ? "1.25× max time underwater (yrs)"
           : "Implied annual return to ATH";
+      if (scaleNoteEl) {
+        scaleNoteEl.textContent = metric === "returnToAth"
+          ? "Dashed tick marks +25% climb threshold (scale 0–300%)"
+          : metric === "maxTuwYears"
+            ? "Dashed tick marks 5-year recovery horizon (scale 0–15y)"
+            : "Dashed tick marks 15%/yr return hurdle (scale 0–40%)";
+      }
       explorer.querySelectorAll("[data-metric]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.metric === metric)));
       explorer.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
     }
@@ -589,8 +678,7 @@
         ["Deepest historical DD", fmtRatioPct(target.maxHistoricalDrawdown, false)],
         ["Drawdown quantile", isNum(target.invquantDd) ? `${target.invquantDd.toFixed(1)} / 100` : "Not available"],
       ]);
-      const link = makeDetailsLink(target.detailsUrl);
-      if (link) detailEl.append(link);
+      appendDetailActions(detailEl, target.ticker, target.detailsUrl);
     }
 
     function renderTable() {
@@ -612,7 +700,7 @@
         return;
       }
 
-      const cap = metric === "returnToAth" ? 1.5 : metric === "maxTuwYears" ? 15 : 0.4;
+      const cap = metric === "returnToAth" ? 3.0 : metric === "maxTuwYears" ? 15 : 0.4;
       visible.forEach((row) => {
         const tr = document.createElement("tr");
         tr.dataset.ticker = row.ticker;
@@ -648,6 +736,12 @@
               ? (v > 0.25 ? "pos" : v >= 0.05 ? "accent" : "muted")
               : "accent";
           track.append(fill);
+          const refVal = metric === "returnToAth" ? 0.25 : metric === "maxTuwYears" ? 5 : 0.15;
+          const refMark = document.createElement("span");
+          refMark.className = "cd-bar-ref";
+          refMark.style.left = `${((refVal / cap) * 100).toFixed(1)}%`;
+          refMark.title = metric === "returnToAth" ? "+25% climb" : metric === "maxTuwYears" ? "5y horizon" : "15%/yr hurdle";
+          track.append(refMark);
           const lbl = document.createElement("span");
           lbl.className = "cd-bar-val";
           lbl.textContent = metric === "maxTuwYears" ? `${v.toFixed(1)}y` : fmtRatioPct(v, metric !== "returnToAth");
@@ -708,11 +802,11 @@
     upgradePreview(
       "The climb back to an all-time high",
       buildMiniHorizontalBars(valid, {
-        valueFn: (r) => Math.min(2.0, r.returnToAth),
+        valueFn: (r) => Math.log10(1 + Math.max(0, r.returnToAth) * 10),
         labelFn: (r) => `+${(r.returnToAth * 100).toFixed(0)}%`,
-        maxVal: Math.max(0.5, ...valid.slice(0, 8).map((r) => Math.min(2.0, r.returnToAth))),
+        maxVal: Math.max(1.5, ...valid.slice(0, 8).map((r) => Math.log10(1 + Math.max(0, r.returnToAth) * 10))),
         colorFn: (r) => (r.returnToAth > 0.25 ? "#6cd6c4" : "#7ab8d9"),
-        title: "Largest climbs to all-time high",
+        title: "Largest climbs to all-time high (log bars)",
         subtitle: `${deep} need >25%`,
       }),
       `${deep} of ${valid.length} stocks require >25% upside to reclaim their previous peak.`
@@ -769,6 +863,7 @@
         <div class="rpe-filters" role="group" aria-label="Filter signals">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="30d" aria-pressed="false">Last 30 days</button>
+          <button type="button" data-filter="cagr15" aria-pressed="false">Compounders (5Y ≥15%)</button>
           <button type="button" data-filter="elo100" aria-pressed="false">Elo rank ≤ 100</button>
         </div>
       </div>
@@ -816,6 +911,7 @@
           const age = daysSinceIso(dt, data.asOf);
           return age !== null && age <= 30;
         }
+        if (filter === "cagr15") return isNum(row.cagr5yEur) && row.cagr5yEur >= 0.15;
         if (filter === "elo100") return isNum(row.eloRank) && row.eloRank <= 100;
         return true;
       });
@@ -864,8 +960,7 @@
         ["Avg log cum. return", isNum(summary?.avgCumReturn ?? recentRow?.avgCumReturn) ? fmtNum(summary?.avgCumReturn ?? recentRow?.avgCumReturn, 2) : "Not available"],
         ["Elo rank", isNum(summary?.eloRank ?? recentRow?.eloRank) ? `#${summary?.eloRank ?? recentRow?.eloRank}` : "Not ranked"],
       ]);
-      const link = makeDetailsLink(summary?.detailsUrl || recentRow?.detailsUrl);
-      if (link) detailEl.append(link);
+      appendDetailActions(detailEl, target.ticker, summary?.detailsUrl || recentRow?.detailsUrl);
     }
 
     function renderTable() {
@@ -908,8 +1003,15 @@
         tr.append(tdT);
 
         const dt = mode === "recent" ? row.date : row.latestDate;
+        const age = daysSinceIso(dt, data.asOf);
         const tdDate = document.createElement("td");
         tdDate.textContent = fmtIsoDate(dt);
+        if (age !== null && age <= 30) {
+          const pill = document.createElement("span");
+          pill.className = "os-recency-pill";
+          pill.textContent = age === 0 ? "Today" : `${age}d`;
+          tdDate.append(" ", pill);
+        }
         tr.append(tdDate);
 
         const td3 = document.createElement("td");
@@ -999,8 +1101,11 @@
   function mountOversoldPerformanceExplorer(card, data) {
     const yearly = data.yearly || [];
     if (!yearly.length) return;
-    let view = "cagr"; // "cagr" | "capital" | "table"
+    let view = "cagr"; // "cagr" | "multiple" | "table"
     let selectedYear = yearly[yearly.length - 1];
+    let hoveredYear = null;
+    let sortKey = "year";
+    let sortDir = "desc";
     let lastWidth = 0;
     const asOfText = fmtIsoDate(data.asOf);
 
@@ -1015,7 +1120,7 @@
         <div class="vm-controls rpe-controls">
           <div class="vm-segmented" role="group" aria-label="Performance view">
             <button type="button" data-view="cagr" aria-pressed="true">Yearly CAGR</button>
-            <button type="button" data-view="capital" aria-pressed="false">Capital multiple</button>
+            <button type="button" data-view="multiple" aria-pressed="false">Return multiple (×)</button>
             <button type="button" data-view="table" aria-pressed="false">Data table</button>
           </div>
         </div>
@@ -1023,22 +1128,20 @@
       <div class="vm-body">
         <div class="vm-stage">
           <div class="os-chart-panel">
+            <div class="chart-readout" aria-live="polite"></div>
             <div class="vm-chart" role="group" aria-label="Oversold strategy yearly performance chart"></div>
-            <div class="vm-legend" aria-hidden="true">
-              <span><i class="vm-swatch vm-swatch-match"></i> Positive cohort CAGR / Final capital</span>
-              <span><i class="vm-swatch vm-swatch-other"></i> Signal count (invested units)</span>
-              <span><i class="vm-swatch rpe-swatch-neg"></i> Negative cohort CAGR</span>
-            </div>
+            <div class="vm-legend os-legend" aria-hidden="true"></div>
+            <p class="vm-hint os-partial-note"></p>
           </div>
           <div class="os-table-panel vm-table-wrap" hidden>
             <table class="vm-table">
               <thead>
                 <tr>
-                  <th scope="col">Cohort year</th>
-                  <th scope="col">Signals</th>
-                  <th scope="col">Final cap</th>
-                  <th scope="col">Multiple</th>
-                  <th scope="col">Annualized CAGR</th>
+                  <th scope="col"><button type="button" data-sort="year" aria-sort="descending">Cohort year</button></th>
+                  <th scope="col"><button type="button" data-sort="investment">Signals</button></th>
+                  <th scope="col"><button type="button" data-sort="finalCap">Final cap</button></th>
+                  <th scope="col"><button type="button" data-sort="multiple">Multiple</button></th>
+                  <th scope="col"><button type="button" data-sort="cagr">Annualized CAGR</button></th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -1053,47 +1156,105 @@
     const refEl = explorer.querySelector(".vm-reference");
     const chartPanel = explorer.querySelector(".os-chart-panel");
     const tablePanel = explorer.querySelector(".os-table-panel");
+    const readoutEl = explorer.querySelector(".chart-readout");
     const chartEl = explorer.querySelector(".vm-chart");
+    const legendEl = explorer.querySelector(".os-legend");
+    const partialNoteEl = explorer.querySelector(".os-partial-note");
     const tbody = explorer.querySelector("tbody");
     const detailEl = explorer.querySelector(".vm-detail");
 
     const cagrs = yearly.map((y) => y.cagr).filter(isNum).sort((a, b) => a - b);
     const medCagr = cagrs.length ? cagrs[Math.floor(cagrs.length / 2)] : null;
-    const posYears = cagrs.filter((v) => v > 0).length;
-    summaryEl.textContent = `${posYears} of ${cagrs.length} annual cohorts are positive · Median cohort CAGR ${fmtRatioPct(medCagr)}.`;
-    refEl.textContent = `Equal-unit (1 unit per oversold trigger) hold-to-latest cohort summary across ${yearly[0].year}–${yearly[yearly.length - 1].year}${asOfText !== "Not available" ? ` · Updated ${asOfText}` : ""}.`;
+    const ge10 = cagrs.filter((v) => v >= 0.1).length;
+    const ge20 = cagrs.filter((v) => v >= 0.2).length;
+    const partialYears = yearly.filter((y) => isNum(y.yearsElapsed) && y.yearsElapsed < 1);
+    summaryEl.textContent = `${ge20} of ${cagrs.length} cohorts beat 20% CAGR · ${ge10} of ${cagrs.length} beat 10% · Median ${fmtRatioPct(medCagr)}.`;
+    refEl.textContent = `1 unit invested per oversold trigger held to latest close (${yearly[0].year}–${yearly[yearly.length - 1].year}) · Dotted lines mark 10% and 20% compounding hurdles${asOfText !== "Not available" ? ` · Updated ${asOfText}` : ""}.`;
+    partialNoteEl.textContent = partialYears.length
+      ? `† ${partialYears.map((y) => `${y.year} (${y.yearsElapsed.toFixed(1)}y)`).join(", ")}: sub-1-year partial cohort shown unannualized. Click any bar to lock details.`
+      : "Click any bar or use arrow keys to inspect exact cohort outcomes.";
+
+    function updateReadout() {
+      const y = hoveredYear || selectedYear;
+      if (!y) {
+        readoutEl.textContent = "Hover or click a cohort bar to inspect exact figures.";
+        return;
+      }
+      const isPartial = isNum(y.yearsElapsed) && y.yearsElapsed < 1;
+      const tier = isNum(y.cagr)
+        ? (y.cagr >= 0.2 ? "≥ 20% hurdle" : y.cagr >= 0.1 ? "10–20% band" : y.cagr >= 0 ? "< 10%" : "Negative")
+        : "N/A";
+      readoutEl.replaceChildren();
+      const strong = document.createElement("strong");
+      strong.textContent = `${y.year}${isPartial ? "†" : ""}`;
+      const meta = document.createElement("span");
+      meta.textContent = `CAGR ${fmtRatioPct(y.cagr)} (${tier}) · Multiple ${isNum(y.multiple) ? `${y.multiple.toFixed(2)}×` : "—"} · ${fmtNum(y.investment, 0)} signals → ${fmtNum(y.finalCap, 1)} units · ${fmtNum(y.yearsElapsed, 1)} yrs`;
+      readoutEl.append(strong, meta);
+    }
+
+    function updateLegend() {
+      legendEl.replaceChildren();
+      const items = view === "cagr"
+        ? [
+            ["vm-swatch vm-swatch-match", "≥ 20% CAGR"],
+            ["vm-swatch os-swatch-mid", "10–20% CAGR"],
+            ["vm-swatch vm-swatch-other", "0–10% CAGR"],
+            ["vm-swatch rpe-swatch-neg", "< 0% CAGR"],
+            ["chart-line-swatch chart-line-swatch--10", "10% hurdle"],
+            ["chart-line-swatch chart-line-swatch--20", "20% target"],
+          ]
+        : [
+            ["vm-swatch vm-swatch-match", "≥ 10× return"],
+            ["vm-swatch os-swatch-mid", "2×–10× return"],
+            ["vm-swatch vm-swatch-other", "1×–2× return"],
+            ["vm-swatch rpe-swatch-neg", "< 1× (below cost)"],
+            ["chart-line-swatch chart-line-swatch--10", "5× & 20× guides"],
+          ];
+      items.forEach(([cls, text]) => {
+        const span = document.createElement("span");
+        const icon = document.createElement("i");
+        icon.className = cls;
+        span.append(icon, text);
+        legendEl.append(span);
+      });
+    }
 
     function renderDetail() {
       detailEl.replaceChildren();
       const y = selectedYear;
       if (!y) return;
+      const isPartial = isNum(y.yearsElapsed) && y.yearsElapsed < 1;
       const eyebrow = document.createElement("span");
       eyebrow.className = "vm-eyebrow";
-      eyebrow.textContent = `Cohort ${y.year}`;
+      eyebrow.textContent = isNum(y.cagr)
+        ? `Cohort ${y.year} · ${y.cagr >= 0.2 ? "Beats 20% hurdle" : y.cagr >= 0.1 ? "Beats 10% hurdle" : y.cagr >= 0 ? "Below 10% hurdle" : "Negative return"}`
+        : `Cohort ${y.year}`;
       const h4 = document.createElement("h4");
       h4.textContent = isNum(y.cagr) ? `${fmtRatioPct(y.cagr)} CAGR` : String(y.year);
       const p = document.createElement("p");
-      p.textContent = `Investing 1 unit per oversold trigger in ${y.year} deployed ${fmtNum(y.investment, 0)} units and reached ${fmtNum(y.finalCap, 1)} units over ${fmtNum(y.yearsElapsed, 1)} elapsed years.`;
+      p.textContent = `Investing 1 unit per oversold trigger in ${y.year} deployed ${fmtNum(y.investment, 0)} units and reached ${fmtNum(y.finalCap, 1)} units (${isNum(y.multiple) ? `${y.multiple.toFixed(2)}×` : "—"}) over ${fmtNum(y.yearsElapsed, 1)} elapsed years${isPartial ? " (partial year, unannualized)" : ""}.`;
       detailEl.append(eyebrow, h4, p);
       appendDl(detailEl, [
+        ["Annualized CAGR", fmtRatioPct(y.cagr)],
+        ["vs. 10% / 20% hurdles", isNum(y.cagr) ? `${fmtRatioPct(y.cagr - 0.1)} / ${fmtRatioPct(y.cagr - 0.2)}` : "Not available"],
+        ["Return multiple", isNum(y.multiple) ? `${y.multiple.toFixed(2)}×` : "Not available"],
         ["Signals (invested)", fmtNum(y.investment, 0)],
         ["Final capital", fmtNum(y.finalCap, 1)],
-        ["Return multiple", isNum(y.multiple) ? `${y.multiple.toFixed(2)}×` : "Not available"],
         ["Elapsed years", isNum(y.yearsElapsed) ? `${y.yearsElapsed.toFixed(2)} yrs` : "Not available"],
-        ["Annualized CAGR", fmtRatioPct(y.cagr)],
       ]);
+      updateReadout();
     }
 
     function drawChart() {
       if (view === "table") return;
       const width = Math.max(300, Math.round(chartEl.clientWidth || 640));
       lastWidth = width;
-      const height = width < 480 ? 310 : 350;
-      const box = { left: 54, right: width - 18, top: 26, bottom: height - 42 };
+      const height = width < 480 ? 320 : 370;
+      const box = { left: 54, right: width - 78, top: 30, bottom: height - 50 };
       const svg = svgNode("svg", {
         viewBox: `0 0 ${width} ${height}`,
         role: "img",
-        "aria-label": view === "cagr" ? "Yearly CAGR of oversold strategy cohorts" : "Yearly signals invested versus final capital",
+        "aria-label": view === "cagr" ? "Yearly CAGR of oversold strategy cohorts with 10% and 20% dotted hurdle lines" : "Log-scale return multiple of oversold strategy cohorts",
       });
 
       const n = yearly.length;
@@ -1101,17 +1262,27 @@
 
       if (view === "cagr") {
         const vals = yearly.map((y) => (isNum(y.cagr) ? y.cagr * 100 : 0));
-        const yMax = Math.max(30, Math.ceil(Math.max(...vals, 0) / 10) * 10);
-        const yMin = Math.min(0, Math.floor(Math.min(...vals, 0) / 10) * 10);
+        const yMax = Math.max(35, Math.ceil((Math.max(...vals, 25) + 3) / 5) * 5);
+        const yMin = Math.min(0, Math.floor(Math.min(...vals, 0) / 5) * 5);
         const yScale = (v) => box.top + ((yMax - v) / Math.max(1, yMax - yMin)) * (box.bottom - box.top);
 
+        // Gridlines every 10%
         const step = yMax - yMin > 80 ? 20 : 10;
         for (let t = Math.ceil(yMin / step) * step; t <= yMax; t += step) {
           const py = yScale(t);
-          svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: py, y2: py, class: t === 0 ? "rpe-zero-line" : "vm-grid" }));
-          svg.append(svgNode("text", { x: box.left - 8, y: py + 4, "text-anchor": "end", class: "vm-axis-label" }, `${t}%`));
+          if (t === 10 || t === 20) {
+            svg.append(svgNode("text", { x: box.left - 8, y: py + 4, "text-anchor": "end", class: t === 20 ? "chart-axis-20" : "chart-axis-10" }, `${t}%`));
+          } else {
+            svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: py, y2: py, class: t === 0 ? "chart-zero-line" : "vm-grid" }));
+            svg.append(svgNode("text", { x: box.left - 8, y: py + 4, "text-anchor": "end", class: "vm-axis-label" }, `${t}%`));
+          }
         }
-        svg.append(svgNode("text", { x: box.left, y: 16, class: "vm-axis-title" }, "Cohort CAGR (%) ↑"));
+
+        // Axis spines
+        svg.append(svgNode("line", { x1: box.left, x2: box.left, y1: box.top, y2: box.bottom, class: "chart-axis-spine" }));
+        svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: box.bottom, y2: box.bottom, class: "chart-axis-spine" }));
+        svg.append(svgNode("text", { x: box.left, y: 16, class: "vm-axis-title" }, "Annualized CAGR (%) ↑"));
+        svg.append(svgNode("text", { x: (box.left + box.right) / 2, y: height - 10, "text-anchor": "middle", class: "vm-axis-title" }, "Entry cohort year →"));
 
         const zeroY = yScale(0);
         const bw = Math.max(4, slot * 0.68);
@@ -1122,27 +1293,51 @@
           const y = v >= 0 ? py : zeroY;
           const h = Math.max(2, Math.abs(py - zeroY));
           const isSel = row === selectedYear;
+          const isPartial = isNum(row.yearsElapsed) && row.yearsElapsed < 1;
           const g = svgNode("g", {
             class: "vm-point",
             tabindex: "0",
             role: "button",
             "aria-pressed": String(isSel),
-            "aria-label": `${row.year}: CAGR ${fmtRatioPct(row.cagr)}, ${row.investment} signals.`,
+            "aria-label": `${row.year}: CAGR ${fmtRatioPct(row.cagr)}, multiple ${isNum(row.multiple) ? `${row.multiple.toFixed(2)}×` : "unavailable"}, ${row.investment} signals.`,
           });
+          // Generous transparent hit column for smooth hover/click
+          g.append(svgNode("rect", { x: box.left + i * slot, y: box.top, width: slot, height: box.bottom - box.top, fill: "transparent" }));
           g.append(svgNode("rect", {
             x,
             y,
             width: bw,
             height: h,
             rx: 2,
-            fill: v >= 0 ? "#6cd6c4" : "#e07b7b",
-            opacity: selectedYear && !isSel ? 0.65 : 1,
+            fill: cagrTierColor(row.cagr),
+            opacity: selectedYear && !isSel ? 0.68 : 1,
             stroke: isSel ? "#f1f6f4" : "none",
             "stroke-width": isSel ? 1.8 : 0,
           }));
-          if (i % (width < 520 ? 5 : 3) === 0 || i === n - 1) {
+          if (isSel) {
+            g.append(svgNode("text", {
+              x: x + bw / 2,
+              y: Math.max(box.top + 11, y - 6),
+              "text-anchor": "middle",
+              class: "os-bar-val",
+            }, `${v.toFixed(1)}%${isPartial ? "†" : ""}`));
+          } else if (isPartial) {
+            svg.append(svgNode("text", {
+              x: x + bw / 2,
+              y: Math.max(box.top + 10, y - 4),
+              "text-anchor": "middle",
+              class: "vm-axis-label",
+            }, "†"));
+          }
+          const tickStep = width < 520 ? 5 : 3;
+          if ((i % tickStep === 0 && n - 1 - i >= 2) || i === n - 1) {
+            svg.append(svgNode("line", { x1: x + bw / 2, x2: x + bw / 2, y1: box.bottom, y2: box.bottom + 4, class: "chart-axis-spine" }));
             svg.append(svgNode("text", { x: x + bw / 2, y: box.bottom + 18, "text-anchor": "middle", class: "vm-axis-label" }, String(row.year)));
           }
+          g.addEventListener("mouseenter", () => { hoveredYear = row; updateReadout(); });
+          g.addEventListener("mouseleave", () => { hoveredYear = null; updateReadout(); });
+          g.addEventListener("focus", () => { hoveredYear = row; updateReadout(); });
+          g.addEventListener("blur", () => { hoveredYear = null; updateReadout(); });
           g.addEventListener("click", () => { selectedYear = row; renderDetail(); renderTable(); drawChart(); });
           g.addEventListener("keydown", (ev) => {
             if (ev.key === "Enter" || ev.key === " ") {
@@ -1155,55 +1350,110 @@
           });
           svg.append(g);
         });
+
+        // Draw 10% and 20% dotted hurdle lines ON TOP of bars so they stay unmistakable across every cohort
+        [
+          { val: 10, cls: "chart-hurdle-10", lblCls: "chart-hurdle-label-10", text: "10% hurdle" },
+          { val: 20, cls: "chart-hurdle-20", lblCls: "chart-hurdle-label-20", text: "20% target" },
+        ].forEach(({ val, cls, lblCls, text }) => {
+          if (val < yMin || val > yMax) return;
+          const py = yScale(val);
+          svg.append(svgNode("line", {
+            x1: box.left,
+            x2: box.right,
+            y1: py,
+            y2: py,
+            class: cls,
+            "pointer-events": "none",
+          }));
+          svg.append(svgNode("text", {
+            x: box.right + 6,
+            y: py + 4,
+            class: lblCls,
+          }, text));
+        });
       } else {
-        const vals = yearly.flatMap((y) => [y.investment || 0, y.finalCap || 0]);
-        const yMax = Math.max(100, Math.ceil(Math.max(...vals) / 200) * 200);
-        const yScale = (v) => box.top + ((yMax - v) / Math.max(1, yMax)) * (box.bottom - box.top);
+        // Log-scale Return Multiple (x) view so older 100x cohorts don't crush recent 1.1x–5x cohorts
+        const mults = yearly.map((y) => (isNum(y.multiple) && y.multiple > 0 ? y.multiple : 1));
+        const yMinLog = Math.log10(Math.min(0.5, ...mults));
+        const yMaxLog = Math.log10(Math.max(120, ...mults) * 1.15);
+        const yScale = (v) => {
+          const lv = Math.log10(Math.max(0.25, v));
+          return box.top + ((yMaxLog - lv) / Math.max(0.5, yMaxLog - yMinLog)) * (box.bottom - box.top);
+        };
 
-        const step = yMax > 2000 ? 500 : yMax > 800 ? 200 : 100;
-        for (let t = 0; t <= yMax; t += step) {
+        const ticks = [0.5, 1, 2, 5, 10, 20, 50, 100].filter((t) => Math.log10(t) >= yMinLog - 0.01 && Math.log10(t) <= yMaxLog + 0.01);
+        ticks.forEach((t) => {
           const py = yScale(t);
-          svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: py, y2: py, class: "vm-grid" }));
-          svg.append(svgNode("text", { x: box.left - 8, y: py + 4, "text-anchor": "end", class: "vm-axis-label" }, String(t)));
-        }
-        svg.append(svgNode("text", { x: box.left, y: 16, class: "vm-axis-title" }, "Units invested vs. final capital ↑"));
+          const isGuide = t === 5 || t === 20;
+          svg.append(svgNode("line", {
+            x1: box.left,
+            x2: box.right,
+            y1: py,
+            y2: py,
+            class: t === 1 ? "chart-zero-line" : isGuide ? "chart-hurdle-10" : "vm-grid",
+          }));
+          svg.append(svgNode("text", { x: box.left - 8, y: py + 4, "text-anchor": "end", class: "vm-axis-label" }, `${t}×`));
+          if (t === 1 || isGuide) {
+            svg.append(svgNode("text", {
+              x: box.right + 6,
+              y: py + 4,
+              class: t === 1 ? "vm-axis-label" : "chart-hurdle-label-10",
+            }, t === 1 ? "1× cost" : `${t}×`));
+          }
+        });
 
-        const bw = Math.max(2.5, slot * 0.34);
+        svg.append(svgNode("line", { x1: box.left, x2: box.left, y1: box.top, y2: box.bottom, class: "chart-axis-spine" }));
+        svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: box.bottom, y2: box.bottom, class: "chart-axis-spine" }));
+        svg.append(svgNode("text", { x: box.left, y: 16, class: "vm-axis-title" }, "Terminal Return Multiple (log scale) ↑"));
+        svg.append(svgNode("text", { x: (box.left + box.right) / 2, y: height - 10, "text-anchor": "middle", class: "vm-axis-title" }, "Entry cohort year →"));
+
+        const oneY = yScale(1);
+        const bw = Math.max(4, slot * 0.68);
         yearly.forEach((row, i) => {
-          const baseX = box.left + i * slot + slot * 0.14;
+          const m = isNum(row.multiple) && row.multiple > 0 ? row.multiple : 1;
+          const x = box.left + i * slot + (slot - bw) / 2;
+          const py = yScale(m);
+          const y = m >= 1 ? py : oneY;
+          const h = Math.max(2, Math.abs(py - oneY));
           const isSel = row === selectedYear;
+          const fill = m >= 10 ? "#6cd6c4" : m >= 2 ? "#7ab8d9" : m >= 1 ? "#8098a5" : "#e07b7b";
           const g = svgNode("g", {
             class: "vm-point",
             tabindex: "0",
             role: "button",
             "aria-pressed": String(isSel),
-            "aria-label": `${row.year}: ${row.investment} invested, ${row.finalCap} final capital.`,
+            "aria-label": `${row.year}: ${m.toFixed(2)}× return multiple (${row.investment} signals to ${fmtNum(row.finalCap, 1)} units).`,
           });
-          const invY = yScale(row.investment || 0);
-          const capY = yScale(row.finalCap || 0);
+          g.append(svgNode("rect", { x: box.left + i * slot, y: box.top, width: slot, height: box.bottom - box.top, fill: "transparent" }));
           g.append(svgNode("rect", {
-            x: baseX,
-            y: invY,
+            x,
+            y,
             width: bw,
-            height: Math.max(2, box.bottom - invY),
-            rx: 1.5,
-            fill: "#8098a5",
-            opacity: selectedYear && !isSel ? 0.55 : 0.9,
-          }));
-          g.append(svgNode("rect", {
-            x: baseX + bw + 1,
-            y: capY,
-            width: bw,
-            height: Math.max(2, box.bottom - capY),
-            rx: 1.5,
-            fill: "#6cd6c4",
-            opacity: selectedYear && !isSel ? 0.65 : 1,
+            height: h,
+            rx: 2,
+            fill,
+            opacity: selectedYear && !isSel ? 0.68 : 1,
             stroke: isSel ? "#f1f6f4" : "none",
-            "stroke-width": isSel ? 1.6 : 0,
+            "stroke-width": isSel ? 1.8 : 0,
           }));
-          if (i % (width < 520 ? 5 : 3) === 0 || i === n - 1) {
-            svg.append(svgNode("text", { x: baseX + bw, y: box.bottom + 18, "text-anchor": "middle", class: "vm-axis-label" }, String(row.year)));
+          if (isSel) {
+            g.append(svgNode("text", {
+              x: x + bw / 2,
+              y: Math.max(box.top + 11, y - 6),
+              "text-anchor": "middle",
+              class: "os-bar-val",
+            }, `${m >= 10 ? m.toFixed(0) : m.toFixed(1)}×`));
           }
+          const tickStep = width < 520 ? 5 : 3;
+          if ((i % tickStep === 0 && n - 1 - i >= 2) || i === n - 1) {
+            svg.append(svgNode("line", { x1: x + bw / 2, x2: x + bw / 2, y1: box.bottom, y2: box.bottom + 4, class: "chart-axis-spine" }));
+            svg.append(svgNode("text", { x: x + bw / 2, y: box.bottom + 18, "text-anchor": "middle", class: "vm-axis-label" }, String(row.year)));
+          }
+          g.addEventListener("mouseenter", () => { hoveredYear = row; updateReadout(); });
+          g.addEventListener("mouseleave", () => { hoveredYear = null; updateReadout(); });
+          g.addEventListener("focus", () => { hoveredYear = row; updateReadout(); });
+          g.addEventListener("blur", () => { hoveredYear = null; updateReadout(); });
           g.addEventListener("click", () => { selectedYear = row; renderDetail(); renderTable(); drawChart(); });
           g.addEventListener("keydown", (ev) => {
             if (ev.key === "Enter" || ev.key === " ") {
@@ -1223,14 +1473,24 @@
 
     function renderTable() {
       tbody.replaceChildren();
-      [...yearly].reverse().forEach((row) => {
+      const sorted = [...yearly].sort((a, b) => {
+        const av = a[sortKey];
+        const bv = b[sortKey];
+        const aOk = isNum(av);
+        const bOk = isNum(bv);
+        if (!aOk && !bOk) return b.year - a.year;
+        if (!aOk) return 1;
+        if (!bOk) return -1;
+        return sortDir === "asc" ? av - bv : bv - av;
+      });
+      sorted.forEach((row) => {
         const tr = document.createElement("tr");
         tr.dataset.selected = String(row === selectedYear);
         const tdY = document.createElement("td");
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "vm-table-company";
-        btn.textContent = String(row.year);
+        btn.textContent = isNum(row.yearsElapsed) && row.yearsElapsed < 1 ? `${row.year}†` : String(row.year);
         btn.setAttribute("aria-pressed", String(row === selectedYear));
         btn.addEventListener("click", () => { selectedYear = row; renderDetail(); renderTable(); });
         tdY.append(btn);
@@ -1242,7 +1502,9 @@
           fmtRatioPct(row.cagr),
         ].forEach((txt, idx) => {
           const td = document.createElement("td");
-          if (idx === 3 && isNum(row.cagr)) td.className = row.cagr >= 0 ? "rpe-pos" : "rpe-neg";
+          if (idx === 3 && isNum(row.cagr)) {
+            td.className = row.cagr >= 0.2 ? "rpe-pos" : row.cagr < 0 ? "rpe-neg" : "";
+          }
           td.textContent = txt;
           tr.append(td);
         });
@@ -1250,12 +1512,29 @@
       });
     }
 
+    explorer.querySelectorAll("thead button[data-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sort;
+        if (sortKey === key) sortDir = sortDir === "asc" ? "desc" : "asc";
+        else {
+          sortKey = key;
+          sortDir = "desc";
+        }
+        explorer.querySelectorAll("thead button[data-sort]").forEach((b) => {
+          if (b === btn) b.setAttribute("aria-sort", sortDir === "asc" ? "ascending" : "descending");
+          else b.removeAttribute("aria-sort");
+        });
+        renderTable();
+      });
+    });
+
     explorer.querySelectorAll("[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
         view = btn.dataset.view;
         chartPanel.hidden = view === "table";
         tablePanel.hidden = view !== "table";
         explorer.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        updateLegend();
         drawChart();
       });
     });
@@ -1265,8 +1544,9 @@
     const capH3 = card.querySelector(".chart-reader-caption h3");
     const capP = card.querySelector(".chart-reader-caption p");
     if (capH3) capH3.textContent = "Oversold strategy performance";
-    if (capP) capP.textContent = "Annual cohort outcomes from deploying 1 unit on each CUSUM oversold trigger through the latest close.";
+    if (capP) capP.textContent = "Annual cohort outcomes from deploying 1 unit on each CUSUM oversold trigger through the latest close, benchmarked against 10% and 20% compounding hurdles.";
 
+    updateLegend();
     renderDetail();
     renderTable();
     drawChart();
@@ -1282,7 +1562,7 @@
     upgradePreview(
       "Oversold strategy performance",
       buildMiniYearlyBars(yearly),
-      `${posYears} of ${cagrs.length} annual cohorts positive · Median CAGR ${fmtRatioPct(medCagr)}.`
+      `${ge20} of ${cagrs.length} cohorts beat 20% CAGR · ${ge10}/${cagrs.length} beat 10% · Median ${fmtRatioPct(medCagr)}.`
     );
   }
 

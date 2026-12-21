@@ -19,7 +19,15 @@
   const setText = (id, value) => { document.getElementById(id).textContent = value; };
   const marker = document.getElementById("index-score-marker");
 
-  function updateOverview(score, date) {
+  const BRIEF_HINTS = {
+    "very-cheap": "deep historical discount; strong value window.",
+    cheap: "deeper-than-usual pullback; worth a closer look.",
+    neutral: "middle of its historical drawdown range.",
+    expensive: "shallow pullback; smaller discount than usual.",
+    "very-expensive": "near record highs; little drawdown discount.",
+  };
+
+  function updateOverview(score, date, signal) {
     const value = document.getElementById("brief-score");
     if (!value) return;
     value.textContent = score == null ? "—" : score.toFixed(2);
@@ -31,10 +39,22 @@
     const pin = document.getElementById("brief-marker");
     pin.hidden = score == null;
     if (!pin.hidden) pin.style.left = score + "%";
+    const verdict = document.getElementById("brief-market-verdict");
+    if (verdict) {
+      if (signal && BRIEF_HINTS[signal.state]) {
+        verdict.dataset.state = signal.state;
+        verdict.textContent = `${signal.label} — ${BRIEF_HINTS[signal.state]}`;
+        verdict.hidden = false;
+      } else {
+        verdict.dataset.state = "";
+        verdict.textContent = "";
+        verdict.hidden = true;
+      }
+    }
   }
 
   function unavailable() {
-    updateOverview(null, null);
+    updateOverview(null, null, null);
     card.dataset.state = "unavailable";
     setText("index-signal", "Signal unavailable");
     setText("index-score", "—");
@@ -57,7 +77,7 @@
           !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== stamp) {
         throw new Error("Invalid index snapshot");
       }
-      updateOverview(data.invquant_dd, parsed);
+      updateOverview(data.invquant_dd, parsed, signal);
       card.dataset.state = signal.state;
       setText("index-score", data.invquant_dd.toLocaleString("en-GB", { maximumFractionDigits: 2, minimumFractionDigits: 2 }));
       setText("index-signal", signal.label);

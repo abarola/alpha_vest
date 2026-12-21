@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=f5993846" />
+    <link rel="stylesheet" href="styles.css?v=d083861c" />
   </head>
   <body class="power-law-page">
     <header class="main-header">
@@ -20,7 +20,6 @@
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
             <ul id="stocks-nav" class="dropdown">
               <li><a href="index.html#rankings">Stock rankings</a></li>
-              <li><a href="company_verdict_overview.html">Company verdicts</a></li>
             </ul>
           </li>
           <li class="has-dropdown">
@@ -60,15 +59,21 @@
       <section class="hero hero-compact">
         <h1>Power Law Analysis</h1>
         <p class="hero-description">
-          Right-tail return persistence and buffered trend-smoothness momentum across public US equities.
+          How a small group of steady winners drives most long-term stock returns—and how a smooth-trend strategy tries to stay on board.
         </p>
       </section>
 
       <section class="content-section" id="clenow_momentum">
         <h2>Clenow 12–1 Buffered Momentum</h2>
         <p class="section-lead">
-          Annualized log-price trend slope multiplied by R² over the 12–1 month window (skipping the last 21 sessions), tested with a Top-50 hold buffer, 16% soft cap, and staggered annual rebalancing in EUR.
+          Finds stocks rising smoothly and steadily over the past year—rewarding consistent uptrends over choppy spikes, while skipping the most recent month to avoid chasing short-term blow-offs. A wide hold buffer keeps trading turnover and taxes low.
         </p>
+        <details class="rankings-guide">
+          <summary>Exact scoring &amp; rebalancing rules</summary>
+          <p class="method-detail-copy">
+            Scores public US equities by annualized log-price trend slope multiplied by R² over the 12–1 month window (skipping the last 21 trading sessions). Targets 12 stocks, keeps existing holdings while inside the Top 50 without trimming below a 16% soft cap, and rebalances two staggered 50% annual tranches in EUR.
+          </p>
+        </details>
         <div id="pl-clenow" class="image-section">
           <figure class="image-card">
             <img
@@ -320,8 +325,9 @@
 
     <button type="button" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
-    <script src="js/chart-reader.js?v=a9b577b7" defer></script>
+    <script src="js/chart-reader.js?v=c3ebaf19" defer></script>
     <script src="js/nav.js?v=31bcd235" defer></script>
+    <script src="js/glossary.js?v=3024e632" defer></script>
     <script src="js/power_law.js?v=2dace375" defer></script>
   </body>
 </html>

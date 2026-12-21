@@ -19,6 +19,23 @@
   const TOTAL_TILES = 9;
   const PREFERRED_CHIPS = ["GOOGL", "MSFT", "NVDA", "LULU", "PDD", "AMAT", "META", "AAPL"];
   const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+  let pendingDeepLinkTicker = null;
+
+  function readRequestedTicker() {
+    const fromSearch = new URLSearchParams(location.search).get("ticker");
+    if (fromSearch && fromSearch.trim()) return fromSearch.trim();
+    const qIdx = location.hash.indexOf("?");
+    if (qIdx >= 0) {
+      const fromHash = new URLSearchParams(location.hash.slice(qIdx + 1)).get("ticker");
+      if (fromHash && fromHash.trim()) return fromHash.trim();
+    }
+    return null;
+  }
+
+  window.addEventListener("bayesdemon:open-dossier", (event) => {
+    const ticker = event.detail?.ticker;
+    if (ticker) pendingDeepLinkTicker = ticker;
+  });
 
   function normKey(raw) {
     return String(raw || "").trim().toUpperCase();
@@ -311,23 +328,29 @@
     if (!allTickers.length) return;
 
     const coverageMap = new Map();
+    const postureMap = new Map();
     allTickers.forEach((t) => {
-      let c = 0;
-      if (store.valuation.idx.get(t)) c += 1;
-      if (store.roicWacc.idx.get(t)) c += 1;
-      if (store.relativePe.idx.get(t)) c += 1;
-      if (store.impliedEps.idx.get(t)) c += 1;
-      if (store.momentum.idx.get(t)) c += 1;
-      if (store.oversold.idx.get(t)) c += 1;
-      if (store.athRecovery.idx.get(t)) c += 1;
-      if (store.cagrDd.idx.get(t)) c += 2;
-      coverageMap.set(t, c);
+      const { tiles, coveredCount } = buildSignalTiles(t, store);
+      const posCount = tiles.filter((tile) => tile.covered && tile.tone === "pos").length;
+      const negCount = tiles.filter((tile) => tile.covered && tile.tone === "neg").length;
+      coverageMap.set(t, coveredCount);
+      postureMap.set(t, { posCount, negCount, coveredCount });
     });
 
-    const chips = PREFERRED_CHIPS.filter((t) => tickerSet.has(t)).slice(0, 6);
+    // Live cross-signal convergence setups (most favorable signals simultaneously, excluding VTI)
+    const topSetups = allTickers
+      .filter((t) => t !== "VTI" && (postureMap.get(t)?.posCount || 0) >= 3)
+      .sort((a, b) => {
+        const pa = postureMap.get(a);
+        const pb = postureMap.get(b);
+        return (pb.posCount - pa.posCount) || (pb.coveredCount - pa.coveredCount) || (pa.negCount - pb.negCount) || a.localeCompare(b);
+      })
+      .slice(0, 6);
+
+    const chips = PREFERRED_CHIPS.filter((t) => tickerSet.has(t) && !topSetups.includes(t)).slice(0, 6);
     if (chips.length < 6) {
       allTickers
-        .filter((t) => !chips.includes(t) && t !== "VTI")
+        .filter((t) => !chips.includes(t) && !topSetups.includes(t) && t !== "VTI")
         .sort((a, b) => (coverageMap.get(b) || 0) - (coverageMap.get(a) || 0))
         .slice(0, 6 - chips.length)
         .forEach((t) => chips.push(t));
@@ -350,20 +373,54 @@
           <ul id="dossier-suggestions" class="dossier-suggestions" role="listbox" hidden></ul>
         </div>
       </div>
-      <div class="dossier-chips" role="group" aria-label="Quick ticker lookup"></div>
+      <div class="dossier-chips-rows">
+        <div class="dossier-chips dossier-setups" role="group" aria-label="Highest multi-signal convergence setups"></div>
+        <div class="dossier-chips dossier-quick" role="group" aria-label="Quick ticker lookup"></div>
+      </div>
       <div class="dossier-panel" aria-live="polite" hidden></div>
     `;
 
     const input = root.querySelector("#dossier-ticker-input");
     const clearBtn = root.querySelector(".dossier-clear-btn");
     const listEl = root.querySelector("#dossier-suggestions");
-    const chipsEl = root.querySelector(".dossier-chips");
+    const setupsEl = root.querySelector(".dossier-setups");
+    const chipsEl = root.querySelector(".dossier-quick");
     const panelEl = root.querySelector(".dossier-panel");
 
     let activeTicker = "";
     let suggestionIndex = -1;
     let currentSuggestions = [];
 
+    if (topSetups.length) {
+      const lbl = document.createElement("span");
+      lbl.className = "dossier-chips-label";
+      lbl.textContent = "Top setups";
+      setupsEl.append(lbl);
+      topSetups.forEach((sym) => {
+        const p = postureMap.get(sym);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dossier-chip dossier-chip--setup";
+        b.dataset.ticker = sym;
+        b.setAttribute("aria-pressed", "false");
+        const symSpan = document.createElement("span");
+        symSpan.textContent = sym;
+        const scoreSpan = document.createElement("span");
+        scoreSpan.className = "dossier-chip-score";
+        scoreSpan.textContent = `${p.posCount}/${p.coveredCount}`;
+        b.append(symSpan, scoreSpan);
+        b.title = `${sym}: ${p.posCount} favorable of ${p.coveredCount} covered signals`;
+        b.addEventListener("click", () => selectTicker(sym));
+        setupsEl.append(b);
+      });
+    } else {
+      setupsEl.hidden = true;
+    }
+
+    const quickLbl = document.createElement("span");
+    quickLbl.className = "dossier-chips-label";
+    quickLbl.textContent = "Quick lookup";
+    chipsEl.append(quickLbl);
     chips.forEach((sym) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -425,13 +482,17 @@
       clearBtn.hidden = true;
       panelEl.hidden = true;
       panelEl.replaceChildren();
-      chipsEl.querySelectorAll(".dossier-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      root.querySelectorAll(".dossier-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
       closeSuggestions();
     }
 
     function selectTicker(raw) {
-      const key = normKey(raw);
-      const resolved = allTickers.find((t) => t === key || altKey(t) === altKey(key));
+      const rawKey = normKey(raw);
+      const baseKey = rawKey.includes(":") ? rawKey.split(":")[0] : rawKey;
+      const key = baseKey || rawKey;
+      const resolved = allTickers.find(
+        (t) => t === rawKey || t === key || altKey(t) === altKey(key)
+      );
       closeSuggestions();
       if (!resolved) {
         activeTicker = key;
@@ -442,18 +503,21 @@
         empty.className = "dossier-not-found";
         empty.textContent = `“${key}” is not in the current public signal snapshots. Try one of the tracked tickers above.`;
         panelEl.append(empty);
-        chipsEl.querySelectorAll(".dossier-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        root.querySelectorAll(".dossier-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
         return;
       }
 
       activeTicker = resolved;
       input.value = resolved;
       clearBtn.hidden = false;
-      chipsEl.querySelectorAll(".dossier-chip").forEach((b) => {
+      root.querySelectorAll(".dossier-chip").forEach((b) => {
         b.setAttribute("aria-pressed", String(b.dataset.ticker === resolved));
       });
 
       const { tiles, detailsUrl, coveredCount } = buildSignalTiles(resolved, store);
+      const posCount = tiles.filter((t) => t.covered && t.tone === "pos").length;
+      const negCount = tiles.filter((t) => t.covered && t.tone === "neg").length;
+      const neutralCount = Math.max(0, coveredCount - posCount - negCount);
       panelEl.replaceChildren();
 
       const head = document.createElement("div");
@@ -465,7 +529,19 @@
       const cov = document.createElement("span");
       cov.className = "dossier-coverage";
       cov.textContent = `${coveredCount} of ${TOTAL_TILES} signals covered`;
-      titleWrap.append(h3, cov);
+      const posture = document.createElement("div");
+      posture.className = "dossier-posture";
+      const addPosturePill = (text, tone) => {
+        const s = document.createElement("span");
+        s.className = "dossier-pill";
+        s.dataset.tone = tone;
+        s.textContent = text;
+        posture.append(s);
+      };
+      addPosturePill(`${posCount} favorable`, posCount > 0 ? "pos" : "muted");
+      if (neutralCount > 0) addPosturePill(`${neutralCount} neutral`, "muted");
+      if (negCount > 0) addPosturePill(`${negCount} caution`, "neg");
+      titleWrap.append(h3, cov, posture);
 
       const actions = document.createElement("div");
       actions.className = "dossier-panel-actions";
@@ -555,7 +631,28 @@
       input.focus();
     });
 
+    window.addEventListener("bayesdemon:open-dossier", (event) => {
+      const ticker = event.detail?.ticker;
+      if (!ticker) return;
+      pendingDeepLinkTicker = null;
+      selectTicker(ticker);
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const requested = readRequestedTicker();
+      if (requested && location.hash.startsWith("#portfolio")) {
+        selectTicker(requested);
+      }
+    });
+
     root.classList.add("dossier-ready");
+
+    const initialTicker = pendingDeepLinkTicker || readRequestedTicker();
+    if (initialTicker) {
+      pendingDeepLinkTicker = null;
+      selectTicker(initialTicker);
+    }
   }
 
   async function load() {

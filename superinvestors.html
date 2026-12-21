@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=f5993846" />
+    <link rel="stylesheet" href="styles.css?v=d083861c" />
   </head>
   <!-- Reuse macro-page styles for controls/chips -->
   <body class="macro-page superinvestors-page">
@@ -21,7 +21,6 @@
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
             <ul id="stocks-nav" class="dropdown">
               <li><a href="index.html#rankings">Stock rankings</a></li>
-              <li><a href="company_verdict_overview.html">Company verdicts</a></li>
             </ul>
           </li>
           <li class="has-dropdown">
@@ -60,12 +59,28 @@
     <main>
       <section class="hero hero-compact">
         <h1>Superinvestor holdings</h1>
+        <p class="hero-description">
+          What tracked institutional managers hold in their Top 10 positions—ranked by breadth, conviction, and dollar weight.
+        </p>
       </section>
 
-      <section class="content-section">
-        <div class="metrics-container" id="si-metrics" data-folder="images/superinvestors">
-          <div class="loading">Loading charts...</div>
+      <section class="content-section si-screener-section" id="si-screener-section">
+        <div id="si-screener" class="si-screener" aria-live="polite">
+          <div class="loading">Loading superinvestor consensus data…</div>
         </div>
+
+        <details class="rankings-guide si-legacy-details" id="si-legacy-details" hidden>
+          <summary>Original static PNG charts (3)</summary>
+          <div class="metrics-container si-legacy-gallery" id="si-metrics" data-folder="images/superinvestors"></div>
+        </details>
+
+        <div id="si-fallback" class="si-fallback" hidden>
+          <p class="si-fallback-note">Interactive superinvestor data is temporarily unavailable. Showing the latest static charts below.</p>
+          <div class="metrics-container" id="si-fallback-metrics" data-folder="images/superinvestors"></div>
+        </div>
+        <noscript>
+          <p class="si-fallback-note">Enable JavaScript to search, filter, and inspect superinvestor holdings interactively.</p>
+        </noscript>
       </section>
     </main>
 
@@ -78,8 +93,9 @@
       <div id="lightbox-caption" class="lightbox-caption"></div>
     </div>
 
-    <script src="js/chart-reader.js?v=a9b577b7" defer></script>
+    <script src="js/chart-reader.js?v=c3ebaf19" defer></script>
     <script src="js/nav.js?v=31bcd235" defer></script>
-    <script src="js/superinvestor.js?v=7f63ef8b" defer></script>
+    <script src="js/glossary.js?v=3024e632" defer></script>
+    <script src="js/superinvestor.js?v=bbd0e88f" defer></script>
   </body>
 </html>

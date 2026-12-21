@@ -58,9 +58,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const updatedDate = new Date(data.generated_at);
     const displayDate = Number.isNaN(updatedDate.getTime())
       ? data.generated_at
-      : updatedDate.toLocaleString(undefined, {
-          dateStyle: "medium",
-          timeStyle: "short",
+      : updatedDate.toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
         });
     setText(elements.updatedAt, ` Dataset generated ${displayDate}.`);
     setText(elements.status, `Latest dataset · ${displayDate}`);

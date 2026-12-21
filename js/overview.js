@@ -12,8 +12,12 @@
     if (section.hidden) section.addEventListener("sectionopen", initialize, { once: true });
     else initialize();
   };
+  function hashTargetId() {
+    return location.hash.slice(1).split("?")[0];
+  }
   function showSection(event) {
-    const target = document.getElementById(location.hash.slice(1));
+    const id = hashTargetId();
+    const target = id ? document.getElementById(id) : null;
     const selected = target?.closest("main > [id]") || overview;
     for (const section of sections) section.hidden = section !== selected;
     selected.dispatchEvent(new Event("sectionopen"));
@@ -28,7 +32,7 @@
   }
   showSection();
   // Some chart fragments are assigned only when the gallery mounts.
-  if (location.hash && !document.getElementById(location.hash.slice(1))) {
+  if (hashTargetId() && !document.getElementById(hashTargetId())) {
     document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => showSection()));
   }
   window.addEventListener("hashchange", showSection);
@@ -68,6 +72,50 @@
         available++;
       }
       status.textContent = available ? "Snapshot · " + generated : "Macro data unavailable";
+      const verdictEl = document.getElementById("brief-macro-verdict");
+      if (verdictEl && available) {
+        const byId = new Map(data.metrics.filter(m => m && m.id).map(m => [m.id, m]));
+        const watch = [];
+        const calm = [];
+        const ism = byId.get("ism");
+        if (ism && Number.isFinite(ism.value)) {
+          if (ism.value < 50) watch.push("factory activity contracting");
+          else calm.push("industry expanding");
+        }
+        const vix = byId.get("vix");
+        if (vix && Number.isFinite(vix.quantile)) {
+          if (vix.quantile > 90) watch.push("elevated market fear (VIX)");
+          else if (vix.quantile > 80) watch.push("higher volatility");
+          else calm.push("calm volatility");
+        }
+        const oil = byId.get("oil");
+        if (oil && Number.isFinite(oil.quantile) && oil.quantile > 90) watch.push("high oil prices");
+        const hy = byId.get("hy_spread");
+        if (hy && Number.isFinite(hy.quantile) && hy.quantile > 80) watch.push("wider credit spreads");
+        const erp = byId.get("equity_rp");
+        if (erp && Number.isFinite(erp.quantile) && erp.quantile < 10) watch.push("thin equity cushion");
+        const ts = byId.get("treasury_spread");
+        if (ts && Number.isFinite(ts.value) && ts.value < 0) watch.push("inverted yield curve");
+
+        let state = "calm";
+        let text = "Broadly calm macro backdrop with no extreme stress signals.";
+        if (watch.length >= 2) {
+          state = watch.some(w => w.includes("contracting") || w.includes("fear") || w.includes("inverted")) ? "bad" : "warn";
+          const prefix = calm.length ? `${calm.join(" & ")} · watch ` : "Watch ";
+          text = prefix.charAt(0).toUpperCase() + prefix.slice(1) + watch.slice(0, 2).join(" & ") + ".";
+        } else if (watch.length === 1) {
+          state = "warn";
+          const prefix = calm.length ? `${calm.join(" & ")} · watch ` : "Watch ";
+          text = prefix.charAt(0).toUpperCase() + prefix.slice(1) + watch[0] + ".";
+        } else if (calm.length) {
+          state = "good";
+          const joined = calm.join(" & ");
+          text = joined.charAt(0).toUpperCase() + joined.slice(1) + "; no major stress alerts.";
+        }
+        verdictEl.dataset.state = state;
+        verdictEl.textContent = text;
+        verdictEl.hidden = false;
+      }
     } catch {
       status.textContent = "Macro data unavailable";
     }

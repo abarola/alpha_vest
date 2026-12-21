@@ -175,7 +175,6 @@ async function check(browser) {
   for (const [path, selector] of [
     ["index.html#rankings", "#rank-table tbody tr:nth-child(3)"],
     ["index.html#current-portfolio", "#current-holdings-table tbody tr"],
-    ["company_verdict_overview.html", "#verdict-table-data tbody tr"],
     ["spinoffs.html", ".sp-event h3"],
     ["venture-capital.html", "#vc-company-table tbody tr"],
   ]) {

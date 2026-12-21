@@ -89,7 +89,12 @@
       track.setAttribute("aria-hidden", "true");
       bar.style.width = `${Math.abs(return_pct) / scale * 100}%`;
       track.append(bar);
-      row.append(rank, element("strong", "market-movers-symbol", symbol), track,
+      const symWrap = element("strong", "market-movers-symbol");
+      const symLink = document.createElement("a");
+      symLink.href = `stock-details.html?symbol=${encodeURIComponent(`${symbol}:US`)}`;
+      symLink.textContent = symbol;
+      symWrap.append(symLink);
+      row.append(rank, symWrap, track,
         element("span", "market-movers-return", returnFormat.format(return_pct / 100)));
       row.hidden = !expanded && index >= preview;
       return row;

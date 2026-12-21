@@ -35,6 +35,12 @@
   };
   const displaySourceText = (value) => String(value).replace(/\(\s+/g, "(").replace(/\s+\)/g, ")");
   const displayDate = (iso) => iso ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)) : null;
+  const displayTimestamp = (iso) => {
+    if (!iso) return "unknown";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d);
+  };
   const eventYear = (event) => event.date?.slice(0, 4) || event.timing.match(/\b(?:19|20)\d{2}\b/)?.[0] || "";
   const sortEvents = (rows, direction) => rows.sort((a, b) => {
     if (!a.date && b.date) return 1;
@@ -121,7 +127,7 @@
     }
     const source = data.source || {};
     elements.provenance.replaceChildren(
-      document.createTextNode(`Source updated: ${source.source_updated_at ? displayDate(source.source_updated_at) : "not stated"} · Retrieved: ${data.fetched_at ? new Date(data.fetched_at).toLocaleString() : "unknown"} · `),
+      document.createTextNode(`Source updated: ${source.source_updated_at ? displayDate(source.source_updated_at) : "not stated"} · Retrieved: ${displayTimestamp(data.fetched_at)} · `),
       link(source.name || "Source", source.url) || document.createTextNode("Source")
     );
     loaded = true;

@@ -161,7 +161,7 @@
               <thead>
                 <tr>
                   <th scope="col">Ticker</th>
-                  <th scope="col" class="ieg-col-bar">Growth-demand gap</th>
+                  <th scope="col" class="ieg-col-bar">Growth-demand gap <span class="ieg-bar-scale">← Favorable · 0% · Demanding →</span></th>
                   <th scope="col">Required</th>
                   <th scope="col">Benchmark</th>
                   <th scope="col">Current → Norm. P/E</th>
@@ -335,12 +335,23 @@
         note.textContent = selected.growthStatus;
         detail.append(note);
       }
+      const actions = document.createElement("div");
+      actions.className = "vm-detail-actions";
       if (selected.detailsUrl && /^stocks\/[A-Z0-9._-]+\.html$/.test(selected.detailsUrl)) {
         const link = document.createElement("a");
         link.href = selected.detailsUrl;
         link.textContent = "Explore fundamentals →";
-        detail.append(link);
+        actions.append(link);
       }
+      const dossierBtn = document.createElement("button");
+      dossierBtn.type = "button";
+      dossierBtn.className = "vm-dossier-link";
+      dossierBtn.textContent = "All 9 signals ↑";
+      dossierBtn.addEventListener("click", () => {
+        window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker: selected.ticker } }));
+      });
+      actions.append(dossierBtn);
+      detail.append(actions);
     }
 
     function renderTable() {

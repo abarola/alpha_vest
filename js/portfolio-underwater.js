@@ -30,6 +30,24 @@
     brief.querySelector('#brief-days').textContent = data.at_high ? 'At high' : data.current_days;
     brief.querySelector('#brief-duration').textContent = data.at_high ? '' :
       (data.current_days === 1 ? 'day below high' : 'days below high');
+    const verdict = brief.querySelector('#brief-risk-verdict');
+    if (verdict) {
+      let state = 'calm';
+      let summary = 'Normal pullback range — well within historical swings.';
+      if (data.at_high) {
+        state = 'good';
+        summary = 'At a new high — no active drawdown.';
+      } else if (deep) {
+        state = 'bad';
+        summary = 'Unusually deep drawdown — top 10% of history.';
+      } else if (sample.percentages.deeper < 25) {
+        state = 'warn';
+        summary = 'Deeper than usual — worth checking risk and sizing.';
+      }
+      verdict.dataset.state = state;
+      verdict.textContent = summary;
+      verdict.hidden = false;
+    }
     const depth = brief.querySelector('#brief-depth');
     depth.classList.toggle('brief-alert', deep);
     depth.textContent = (deep ? 'Top 10% by depth. ' : '') +

@@ -199,6 +199,131 @@ function snapshotElement(tag, className, text) {
   return node;
 }
 
+function plainMacroMeaning(metric, band, available) {
+  if (!available) return "";
+  const v = metric.value;
+  switch (metric.id) {
+    case "equity_rp":
+      if (band === "very-low" || band === "low") return "Thin reward for holding stocks over corporate bonds.";
+      if (band === "high" || band === "very-high") return "Generous extra return cushion for owning stocks.";
+      return "Normal stock-over-bond return cushion.";
+    case "hy_spread":
+      if (band === "very-high" || band === "high") return "Higher borrowing stress for riskier companies.";
+      if (band === "low" || band === "very-low") return "Tight credit spreads; low perceived default risk.";
+      return "Orderly corporate credit conditions.";
+    case "vix":
+      if (band === "very-high" || band === "high") return "Elevated fear; market expects large stock swings.";
+      if (band === "low" || band === "very-low") return "Unusually quiet market with low priced-in fear.";
+      return "Calm expected stock market swings.";
+    case "ism":
+      if (!Number.isFinite(v)) return "";
+      if (v < 50) return "Below 50 signals shrinking US factory activity.";
+      if (v >= 55) return "Above 55 signals brisk US factory expansion.";
+      return "Above 50 signals modest US factory expansion.";
+    case "treasury_spread":
+      if (!Number.isFinite(v)) return "";
+      if (v < 0) return "Inverted curve — historically a recession warning.";
+      if (v < 0.75) return "Positive but flat curve; mild growth signal.";
+      return "Healthy upward-sloping yield curve.";
+    case "oil":
+      if (band === "very-high" || band === "high") return "High energy costs can squeeze margins & inflation.";
+      if (band === "low" || band === "very-low") return "Low oil acts as a tailwind for consumers.";
+      return "Energy prices are in their typical range.";
+    case "coal":
+      if (band === "very-high" || band === "high") return "Elevated thermal & industrial energy cost.";
+      if (band === "low" || band === "very-low") return "Soft coal pricing vs. recent history.";
+      return "Near its typical multi-year range.";
+    case "nyse_volume_ratio":
+      if (metric.status === "zero_declining_volume" || (Number.isFinite(v) && v >= 2)) {
+        return "Broad buying across the stock market.";
+      }
+      if (Number.isFinite(v) && v <= 0.5) return "Broad selling pressure across the stock market.";
+      return "Balanced buying and selling volume.";
+    case "fed_rate":
+      if (band === "very-high" || band === "high") return "Restrictive rates; cash yields more, credit costs more.";
+      if (band === "low" || band === "very-low") return "Accommodative low-rate backdrop.";
+      return "Mid-range policy rate vs. long-term history.";
+    case "prime_rate":
+      if (band === "very-high" || band === "high") return "High bank borrowing cost for businesses.";
+      if (band === "low" || band === "very-low") return "Low bank borrowing cost vs. history.";
+      return "Typical bank lending rate.";
+    case "inflation":
+      if (band === "very-high" || band === "high") return "Elevated inflation erodes purchasing power.";
+      if (band === "low" || band === "very-low") return "Cool inflation backdrop.";
+      return "Moderate inflation near long-term norms.";
+    default:
+      return "";
+  }
+}
+
+function buildMacroWeather(metrics) {
+  const byId = new Map(metrics.map(m => [m.id, m]));
+  const alerts = [];
+  const watches = [];
+  const positives = [];
+
+  const ism = byId.get("ism");
+  if (ism && Number.isFinite(ism.value)) {
+    if (ism.value < 50) alerts.push(`ISM manufacturing contracting (${ism.value.toFixed(1)})`);
+    else if (ism.value >= 52) positives.push(`manufacturing expanding (ISM ${ism.value.toFixed(1)})`);
+  }
+  const vix = byId.get("vix");
+  if (vix && hasPercentile(vix)) {
+    if (vix.quantile > 90) alerts.push(`VIX in top 10% of history (${vix.value.toFixed(1)})`);
+    else if (vix.quantile > 80) watches.push(`elevated VIX (${vix.value.toFixed(1)})`);
+    else if (vix.quantile <= 60) positives.push(`calm volatility (VIX ${vix.value.toFixed(1)})`);
+  }
+  const oil = byId.get("oil");
+  if (oil && hasPercentile(oil)) {
+    if (oil.quantile > 90) alerts.push(`Brent oil in top 10% ($${oil.value.toFixed(0)})`);
+    else if (oil.quantile > 80) watches.push(`high Brent oil ($${oil.value.toFixed(0)})`);
+  }
+  const hy = byId.get("hy_spread");
+  if (hy && hasPercentile(hy)) {
+    if (hy.quantile > 90) watches.push(`wide high-yield spreads (${Math.round(hy.value)} bp)`);
+    else if (hy.quantile > 80) watches.push(`elevated credit spreads (${Math.round(hy.value)} bp)`);
+    else if (hy.quantile <= 50) positives.push(`orderly credit (${Math.round(hy.value)} bp)`);
+  }
+  const erp = byId.get("equity_rp");
+  if (erp && hasPercentile(erp)) {
+    if (erp.quantile < 10) watches.push(`very thin equity risk premium (${erp.value.toFixed(2)}%)`);
+    else if (erp.quantile > 75) positives.push(`generous equity risk premium (${erp.value.toFixed(2)}%)`);
+  }
+  const ts = byId.get("treasury_spread");
+  if (ts && Number.isFinite(ts.value)) {
+    if (ts.value < 0) alerts.push(`inverted yield curve (${ts.value.toFixed(2)}%)`);
+    else if (ts.value >= 0.5) positives.push(`positive yield curve (+${ts.value.toFixed(2)}%)`);
+  }
+  const nyse = byId.get("nyse_volume_ratio");
+  if (nyse && Number.isFinite(nyse.value)) {
+    if (nyse.value >= 2) positives.push(`strong buying breadth (${nyse.value.toFixed(1)}×)`);
+    else if (nyse.value <= 0.5) watches.push(`weak selling breadth (${nyse.value.toFixed(2)}×)`);
+  }
+
+  let tone = "good";
+  let badge = "Calm backdrop";
+  if (alerts.length > 0) {
+    tone = "bad";
+    badge = `${alerts.length} stress ${alerts.length === 1 ? "alert" : "alerts"}`;
+  } else if (watches.length > 0) {
+    tone = "warn";
+    badge = `Mixed · ${watches.length} watch ${watches.length === 1 ? "item" : "items"}`;
+  }
+
+  const parts = [];
+  if (alerts.length) parts.push(`Active stress: ${alerts.join("; ")}.`);
+  if (watches.length) parts.push(`Keep an eye on: ${watches.join("; ")}.`);
+  if (positives.length) parts.push(`Supportive signals: ${positives.slice(0, 3).join(", ")}.`);
+  if (!parts.length) parts.push("Most tracked macro indicators sit near their historical middle.");
+
+  const banner = snapshotElement("div", "macro-weather-banner");
+  banner.dataset.tone = tone;
+  const pill = snapshotElement("span", "macro-weather-badge", badge);
+  const copy = snapshotElement("p", "macro-weather-text", parts.join(" "));
+  banner.append(pill, copy);
+  return banner;
+}
+
 function renderSnapshotCard(metric) {
   const [file, title, description] = snapshotCharts.get(metric.id) || [null, metric.label, ""];
   const breadth = metric.id === "nyse_volume_ratio";
@@ -211,6 +336,7 @@ function renderSnapshotCard(metric) {
   const [band, label] = ranked ? snapshotBand(metric.quantile) : ["unavailable", "Unranked"];
   const alertLabel = macroMetricAlert(metric);
   const context = breadth && metric.interpretation ? metric.interpretation : description;
+  const plainText = plainMacroMeaning(metric, band, available);
   const card = snapshotElement("article", "macro-summary-card macro-focus");
   card.dataset.band = band;
   if (alertLabel && available) card.classList.add("macro-summary-card--elevated");
@@ -240,8 +366,9 @@ function renderSnapshotCard(metric) {
     chart.dataset.chartFile = file;
     footer.appendChild(chart);
   }
-  card.append(heading, snapshotElement("p", "macro-description", context), reading, scale,
-    snapshotElement("div", "macro-history", ranked
+  card.append(heading, snapshotElement("p", "macro-description", context), reading, scale);
+  if (plainText) card.append(snapshotElement("p", "macro-plain", plainText));
+  card.append(snapshotElement("div", "macro-history", ranked
       ? `${metric.observations.toLocaleString("en-GB")} observations since ${start}` : ""), footer);
   return card;
 }
@@ -290,6 +417,7 @@ function renderMacroSummary(summary) {
   header.appendChild(title);
   header.appendChild(meta);
   root.appendChild(header);
+  root.appendChild(buildMacroWeather(metrics));
 
   const grid = snapshotElement("div", "macro-summary-grid");
   const byId = new Map(metrics.map(metric => [metric.id, metric]));
@@ -347,8 +475,10 @@ function renderGallery(images, tagsMap, activeTag = "all") {
     img.alt = fileToCaption(file);
     img.loading = "lazy";
     img.decoding = "async";
-    img.src = `${MACRO_DIR}/${file}`;
-    img.addEventListener("click", () => openLightbox(img.src, img.alt));
+    const imgUrl = `${MACRO_DIR}/${file}`;
+    if (window.ChartReader) img.dataset.lazySrc = imgUrl;
+    else img.src = imgUrl;
+    img.addEventListener("click", () => openLightbox(img.dataset.lazySrc || img.src, img.alt));
 
     const cap = document.createElement("figcaption");
     cap.textContent = fileToCaption(file);

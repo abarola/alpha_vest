@@ -198,6 +198,10 @@ def render_html(
     soup.find(id="stock-symbol-header").string = symbol
     soup.body["data-stock-symbol"] = symbol
     soup.body["data-prerendered"] = "1"
+    signals_link = soup.find(id="stock-signals-link")
+    if signals_link is not None:
+        base_sym = symbol.split(":", 1)[0]
+        signals_link["href"] = f"index.html?ticker={base_sym}#portfolio"
 
     fiscal_year = numeric(stock_data.get("fiscal_year_number"))
     period = "Annual company data" if fiscal_year is None else f"Fiscal year {fiscal_year:g}"
