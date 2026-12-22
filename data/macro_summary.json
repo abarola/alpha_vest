@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-22",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "metrics": [
     {
       "id": "fed_rate",
@@ -8,10 +8,10 @@
       "unit": "%",
       "decimals": 2,
       "value": 4.14,
-      "date": "2026-12-17",
-      "quantile": 49.4370560677044,
+      "date": "2026-12-18",
+      "quantile": 49.438966337980276,
       "history_start": "1954-07-01",
-      "observations": 26468
+      "observations": 26469
     },
     {
       "id": "prime_rate",
@@ -63,11 +63,11 @@
       "label": "VIX",
       "unit": "",
       "decimals": 2,
-      "value": 17.39,
-      "date": "2026-12-18",
-      "quantile": 48.87604367373154,
+      "value": 17.0,
+      "date": "2026-12-21",
+      "quantile": 46.39837311356095,
       "history_start": "1990-01-02",
-      "observations": 9342
+      "observations": 9343
     },
     {
       "id": "oil",
@@ -85,28 +85,28 @@
       "label": "10Y-3M Treasury Spread",
       "unit": "%",
       "decimals": 2,
-      "value": 0.56,
-      "date": "2026-12-18",
-      "quantile": 25.01111802899582,
+      "value": 0.57,
+      "date": "2026-12-21",
+      "quantile": 25.364638918534325,
       "history_start": "1982-01-04",
-      "observations": 11243
+      "observations": 11244
     },
     {
       "id": "nyse_volume_ratio",
       "label": "NYSE Advance/Decline Volume Ratio",
       "unit": "\u00d7",
       "decimals": 2,
-      "value": 3.1070489533794077,
-      "date": "2026-12-18",
-      "quantile": 87.11217183770883,
-      "history_start": "2016-12-19",
-      "observations": 2514,
+      "value": 2.113223437364994,
+      "date": "2026-12-21",
+      "quantile": 76.36291285316355,
+      "history_start": "2016-12-21",
+      "observations": 2513,
       "source": "https://www.tradingview.com/symbols/USI-UVOL/",
-      "interpretation": "Strong bullish participation",
+      "interpretation": "Positive participation",
       "note": "Illustrative thresholds; not calibrated trading signals.",
       "status": "ok",
-      "uvol": 2983987500.0,
-      "dvol": 960392818.0
+      "uvol": 939071467.0,
+      "dvol": 444378692.0
     },
     {
       "id": "equity_rp",
@@ -135,22 +135,22 @@
       "label": "Coal price",
       "unit": "$/t",
       "decimals": 2,
-      "value": 161.05,
-      "date": "2026-12-18",
-      "quantile": 89.10505836575877,
+      "value": 160.7,
+      "date": "2026-12-21",
+      "quantile": 88.98963730569949,
       "history_start": "2021-09-06",
-      "observations": 771
+      "observations": 772
     },
     {
       "id": "lithium",
       "label": "Lithium price",
       "unit": "CNY/t",
       "decimals": 0,
-      "value": 91150.0,
-      "date": "2026-12-21",
-      "quantile": 25.384615384615383,
+      "value": 92550.0,
+      "date": "2026-12-22",
+      "quantile": 28.21497120921305,
       "history_start": "2021-09-06",
-      "observations": 520
+      "observations": 521
     }
   ]
 }
