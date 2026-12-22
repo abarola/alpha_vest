@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21",
-  "as_of": "2026-12-18",
+  "generated_at": "2026-12-22",
+  "as_of": "2026-12-21",
   "metrics": [
     {
       "id": "fed_rate",
@@ -34,6 +34,17 @@
       "quantile": 67.3015873015873,
       "history_start": "1948-01-01",
       "observations": 945
+    },
+    {
+      "id": "unemployment",
+      "label": "US Unemployment Rate",
+      "unit": "%",
+      "decimals": 1,
+      "value": 4.0,
+      "date": "2026-11-01",
+      "quantile": 18.39323467230444,
+      "history_start": "1948-01-01",
+      "observations": 946
     },
     {
       "id": "ism",
@@ -129,6 +140,17 @@
       "quantile": 89.10505836575877,
       "history_start": "2021-09-06",
       "observations": 771
+    },
+    {
+      "id": "lithium",
+      "label": "Lithium price",
+      "unit": "CNY/t",
+      "decimals": 0,
+      "value": 91150.0,
+      "date": "2026-12-21",
+      "quantile": 25.384615384615383,
+      "history_start": "2021-09-06",
+      "observations": 520
     }
   ]
 }

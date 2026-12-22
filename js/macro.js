@@ -147,6 +147,7 @@ function formatMetricValue(metric) {
     maximumFractionDigits: decimals,
   });
   if (metric.unit === "$/t") return `$${value}/t`;
+  if (metric.unit === "CNY/t") return `¥${value}/t`;
   if (metric.unit === "$") return `$${value}`;
   return `${value}${metric.unit || ""}`;
 }
@@ -154,17 +155,73 @@ function formatMetricValue(metric) {
 // Keep the order stable as readings cross thresholds.
 const snapshotCharts = new Map([
   ["equity_rp", ["equity_risk_premium_quantiles.png", "Equity risk premium", "Trailing proxy · S&P 500 less BBB yield"]],
-  ["hy_spread", ["high_yield_quantiles.png", "High-yield spread", "US option-adjusted credit spread"]],
-  ["coal", ["coal_price_history.png", "Coal price", "US dollars per metric ton"]],
-  ["oil", ["oil_price_quantiles.png", "Brent oil", "US dollars per barrel"]],
   ["vix", ["vix_quantiles.png", "VIX", "S&P 500 implied volatility"]],
   ["nyse_volume_ratio", ["nyse_advance_decline_volume_ratio.png", "NYSE volume ratio", "Advancing vs. declining volume"]],
+  ["hy_spread", ["high_yield_quantiles.png", "High-yield spread", "US option-adjusted credit spread"]],
   ["treasury_spread", ["10Y_3M_treasury_spread_quantiles.png", "Treasury spread", "10-year minus 3-month yield"]],
-  ["ism", ["ism_manufacturing_actual.png", "ISM manufacturing", "Purchasing Managers’ Index"]],
   ["fed_rate", ["macro_inflation_m1_treasuries.png", "Fed funds rate", "Effective overnight rate"]],
   ["prime_rate", ["bank_prime_loan_rate.png", "Bank prime rate", "US prime lending rate"]],
+  ["oil", ["oil_price_quantiles.png", "Brent oil", "US dollars per barrel"]],
+  ["coal", ["coal_price_history.png", "Coal price", "US dollars per metric ton"]],
+  ["lithium", ["lithium_price_history.png", "Lithium price", "Chinese yuan per metric ton"]],
+  ["ism", ["ism_manufacturing_actual.png", "ISM manufacturing", "Purchasing Managers’ Index"]],
+  ["unemployment", ["unemployment_rate_US_quantiles.png", "US unemployment", "Seasonally adjusted US civilian rate"]],
   ["inflation", ["macro_inflation_m1_treasuries.png", "US inflation", "Year-over-year CPI change"]],
 ]);
+
+const SNAPSHOT_GROUPS = [
+  {
+    id: "equities",
+    label: "Equities",
+    subtitle: "Valuation, implied volatility & market breadth",
+    ids: ["equity_rp", "vix", "nyse_volume_ratio"],
+  },
+  {
+    id: "fixed_income",
+    label: "Fixed Income & Rates",
+    subtitle: "Credit spreads, yield curve & borrowing costs",
+    ids: ["hy_spread", "treasury_spread", "fed_rate", "prime_rate"],
+  },
+  {
+    id: "commodities",
+    label: "Commodities",
+    subtitle: "Energy & battery-metal prices",
+    ids: ["oil", "coal", "lithium"],
+  },
+  {
+    id: "macro_economy",
+    label: "Macro Economy",
+    subtitle: "Manufacturing, labor market & inflation",
+    ids: ["ism", "unemployment", "inflation"],
+  },
+];
+
+function groupSnapshotMetrics(metrics) {
+  const byId = new Map(metrics.map(metric => [metric.id, metric]));
+  const assigned = new Set();
+  const groups = [];
+  for (const spec of SNAPSHOT_GROUPS) {
+    const items = [];
+    for (const id of spec.ids) {
+      if (byId.has(id)) {
+        items.push(byId.get(id));
+        assigned.add(id);
+      }
+    }
+    if (items.length) groups.push({ ...spec, metrics: items });
+  }
+  const remainder = metrics.filter(metric => !assigned.has(metric.id));
+  if (remainder.length) {
+    groups.push({
+      id: "other",
+      label: "Other indicators",
+      subtitle: "Additional tracked series",
+      ids: remainder.map(metric => metric.id),
+      metrics: remainder,
+    });
+  }
+  return groups;
+}
 
 function hasPercentile(metric) {
   return Number.isFinite(metric.value) && Number.isFinite(metric.quantile)
@@ -233,6 +290,14 @@ function plainMacroMeaning(metric, band, available) {
       if (band === "very-high" || band === "high") return "Elevated thermal & industrial energy cost.";
       if (band === "low" || band === "very-low") return "Soft coal pricing vs. recent history.";
       return "Near its typical multi-year range.";
+    case "lithium":
+      if (band === "very-high" || band === "high") return "Elevated battery-metal pricing vs. recent history.";
+      if (band === "low" || band === "very-low") return "Depressed lithium pricing; supply overhang pressure.";
+      return "Mid-range lithium pricing vs. recent years.";
+    case "unemployment":
+      if (band === "very-high" || band === "high") return "Elevated joblessness signals labor-market slack.";
+      if (band === "low" || band === "very-low") return "Tight US labor market near historical lows.";
+      return "Moderate unemployment near long-term norms.";
     case "nyse_volume_ratio":
       if (metric.status === "zero_declining_volume" || (Number.isFinite(v) && v >= 2)) {
         return "Broad buying across the stock market.";
@@ -299,6 +364,11 @@ function buildMacroWeather(metrics) {
     if (nyse.value >= 2) positives.push(`strong buying breadth (${nyse.value.toFixed(1)}×)`);
     else if (nyse.value <= 0.5) watches.push(`weak selling breadth (${nyse.value.toFixed(2)}×)`);
   }
+  const unemp = byId.get("unemployment");
+  if (unemp && hasPercentile(unemp)) {
+    if (unemp.quantile > 80) watches.push(`elevated US unemployment (${unemp.value.toFixed(1)}%)`);
+    else if (unemp.quantile <= 25) positives.push(`tight US labor market (${unemp.value.toFixed(1)}% unemployment)`);
+  }
 
   let tone = "good";
   let badge = "Calm backdrop";
@@ -341,7 +411,7 @@ function renderSnapshotCard(metric) {
   card.dataset.band = band;
   if (alertLabel && available) card.classList.add("macro-summary-card--elevated");
   const heading = snapshotElement("div", "macro-focus-row");
-  heading.append(snapshotElement("h4", "macro-focus-title", title),
+  heading.append(snapshotElement("h5", "macro-focus-title", title),
     snapshotElement("span", "macro-band", (available && alertLabel) || label));
   const reading = snapshotElement("div", "macro-focus-row");
   reading.append(snapshotElement("strong", "macro-reading", available ? formatMetricValue(metric) : "n/a"),
@@ -419,19 +489,80 @@ function renderMacroSummary(summary) {
   root.appendChild(header);
   root.appendChild(buildMacroWeather(metrics));
 
-  const grid = snapshotElement("div", "macro-summary-grid");
-  const byId = new Map(metrics.map(metric => [metric.id, metric]));
-  for (const id of new Set([...snapshotCharts.keys(), ...byId.keys()])) {
-    if (byId.has(id)) grid.appendChild(renderSnapshotCard(byId.get(id)));
+  const groups = groupSnapshotMetrics(metrics);
+  const groupSections = [];
+
+  if (groups.length > 1) {
+    const nav = snapshotElement("div", "macro-category-tabs");
+    nav.setAttribute("role", "group");
+    nav.setAttribute("aria-label", "Filter macro snapshot by category");
+    const buttons = [];
+    const applyCategory = (selected) => {
+      for (const btn of buttons) {
+        const active = btn.dataset.category === selected;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      }
+      for (const section of groupSections) {
+        section.hidden = selected !== "all" && section.dataset.category !== selected;
+      }
+    };
+    const makeTab = (id, label, count, active) => {
+      const btn = snapshotElement("button", `chip macro-cat-chip${active ? " active" : ""}`);
+      btn.type = "button";
+      btn.dataset.category = id;
+      btn.setAttribute("aria-pressed", String(active));
+      const text = document.createElement("span");
+      text.textContent = label;
+      const badge = snapshotElement("span", "macro-cat-count", String(count));
+      btn.append(text, badge);
+      btn.addEventListener("click", () => applyCategory(id));
+      buttons.push(btn);
+      return btn;
+    };
+    nav.appendChild(makeTab("all", "All", metrics.length, true));
+    for (const group of groups) {
+      nav.appendChild(makeTab(group.id, group.label, group.metrics.length, false));
+    }
+    root.appendChild(nav);
   }
+
+  const stack = snapshotElement("div", "macro-groups");
+  for (const group of groups) {
+    const section = snapshotElement("section", "macro-group");
+    section.dataset.category = group.id;
+    section.setAttribute("aria-label", group.label);
+
+    const head = snapshotElement("header", "macro-group-head");
+    const left = snapshotElement("div", "macro-group-heading");
+    left.append(
+      snapshotElement("h4", "macro-group-title", group.label),
+      snapshotElement("span", "macro-group-subtitle", group.subtitle)
+    );
+    const countLabel = group.metrics.length === 1 ? "1 indicator" : `${group.metrics.length} indicators`;
+    head.append(left, snapshotElement("span", "macro-group-count", countLabel));
+
+    const grid = snapshotElement("div", "macro-summary-grid");
+    if (group.metrics.length === 2 || group.metrics.length === 3 || group.metrics.length === 4) {
+      grid.dataset.columns = String(group.metrics.length);
+    }
+    for (const metric of group.metrics) {
+      grid.appendChild(renderSnapshotCard(metric));
+    }
+
+    section.append(head, grid);
+    groupSections.push(section);
+    stack.appendChild(section);
+  }
+
   const guide = snapshotElement("details", "macro-guide");
   guide.append(
     snapshotElement("summary", "", "How to read the snapshot"),
     snapshotElement("p", "", "The percentile shows the share of observations at or below the latest reading. Typical spans 20 to 80. Below 20 is low and above 80 is high. Below 10 is very low and above 90 is very high. Each card shows its own comparison period."),
     snapshotElement("p", "", "A red ISM badge flags manufacturing contraction below 50, regardless of percentile. The NYSE ratio divides advancing volume by declining volume. Its participation labels are illustrative."),
-    snapshotElement("p", "", "The equity risk premium is a backward-looking proxy. It subtracts the US BBB corporate yield from the S&P 500 log return over 250 data rows. The high-yield spread uses the chart’s carried-forward values between quotes. Coal combines weekly and daily prices. Each observation has equal weight.")
+    snapshotElement("p", "", "The equity risk premium is a backward-looking proxy. It subtracts the US BBB corporate yield from the S&P 500 log return over 250 data rows. The high-yield spread uses the chart’s carried-forward values between quotes. Coal and lithium combine weekly and daily prices. Each observation has equal weight.")
   );
-  root.append(grid, guide);
+  root.append(stack, guide);
 }
 
 function getAllTags(tagsMap) {
