@@ -157,7 +157,7 @@
         covered: true,
       });
     } else {
-      tiles.push({ label: "Valuation map", value: "Not covered", badge: "No data", tone: "muted", sub: "Not in the Yahoo TTM valuation map sleeve.", cardId: "chart-portfolio_company_valuation_map_yahoo_ttm", covered: false });
+      tiles.push({ label: "Valuation map", value: "Not covered", badge: "No data", tone: "muted", sub: "Not in the valuation map universe or non-positive P/TBV.", cardId: "chart-portfolio_company_valuation_map_yahoo_ttm", covered: false });
     }
 
     // 2. Profitability (ROIC vs. WACC)
@@ -175,7 +175,7 @@
         covered: true,
       });
     } else {
-      tiles.push({ label: "Profitability", value: "Not covered", badge: "No data", tone: "muted", sub: "Not in the ROIC/ROE/WACC sleeve.", cardId: "chart-portfolio_company_roic_roe_wacc_dashboard", covered: false });
+      tiles.push({ label: "Profitability", value: "Not covered", badge: "No data", tone: "muted", sub: "Not in the ROIC/ROE/WACC database coverage.", cardId: "chart-portfolio_company_roic_roe_wacc_dashboard", covered: false });
     }
 
     // 3. Relative P/E
@@ -235,7 +235,7 @@
         covered: true,
       });
     } else {
-      tiles.push({ label: "Price momentum", value: "Not covered", badge: "No data", tone: "muted", sub: "Not in the tracked momentum list.", cardId: "chart-stock_momentum_dashboard", covered: false });
+      tiles.push({ label: "Price momentum", value: "Not covered", badge: "No data", tone: "muted", sub: "Not in the tracked momentum universe.", cardId: "chart-stock_momentum_dashboard", covered: false });
     }
 
     // 6. Oversold Entry Signals
@@ -427,6 +427,186 @@
       null;
 
     return { tiles, detailsUrl, coveredCount: tiles.filter((t) => t.covered).length };
+  }
+
+  function computeTurnoverVerdict(ticker, store) {
+    const val = store.valuation.idx.get(ticker);
+    const valRef = store.valuation.raw?.reference;
+    const roic = store.roicWacc.idx.get(ticker);
+    const rpe = store.relativePe.idx.get(ticker);
+    const ieg = store.impliedEps.idx.get(ticker);
+    const mom = store.momentum.idx.get(ticker);
+    const ath = store.athRecovery.idx.get(ticker);
+    const cd = store.cagrDd.idx.get(ticker);
+    const cl = store.clenow.idx.get(ticker);
+    const si = store.superinvestors.idx.get(ticker);
+
+    // 1. Quality pillar
+    const qualPos =
+      roic?.aboveWacc === true ||
+      (isNum(cd?.presenceCount) && cd.presenceCount >= 2) ||
+      si?.inAllThreeTop15 === true ||
+      (isNum(si?.countRank) && si.countRank <= 15);
+    const qualBad = roic?.aboveWacc === false;
+    const hasQual = Boolean(roic || cd || si);
+
+    // 2. Valuation pillar
+    const valPassBoth =
+      Boolean(val) &&
+      isNum(val.fcfYield) &&
+      isNum(valRef?.fcfYield) &&
+      val.fcfYield >= valRef.fcfYield &&
+      isNum(val.priceToBook) &&
+      isNum(valRef?.priceToBook) &&
+      val.priceToBook <= valRef.priceToBook;
+    const relPe = rpe?.relativePe;
+    const rpeCheap = isNum(relPe) && relPe < 1.0;
+    const rpeStretched = isNum(relPe) && relPe >= 1.25;
+    const iegGap = ieg?.horizons?.["5"]?.normalizedGap;
+    const iegFav = isNum(iegGap) && iegGap <= -0.02;
+    const iegDem = isNum(iegGap) && iegGap > 0.03;
+    const valFav =
+      valPassBoth ||
+      rpeCheap ||
+      (iegFav && !(isNum(relPe) && relPe >= 1.35));
+    const valStretched = (rpeStretched || iegDem) && !valFav;
+    const hasVal = Boolean(val || rpe || ieg);
+
+    // 3. Trend / Buffer pillar
+    const momScore =
+      mom && Array.isArray(mom.gaps)
+        ? mom.gaps.filter((g) => isNum(g) && g > 0).length
+        : null;
+    const clBuy = cl?.zone === "BUY_TOP_N";
+    const clBuf = cl?.zone === "HOLD_BUFFER";
+    const clPos =
+      isNum(cl?.clenowScore) &&
+      cl.clenowScore > 0 &&
+      isNum(cl?.mom12_1Pct) &&
+      cl.mom12_1Pct > 0;
+    const clNeg =
+      (isNum(cl?.clenowScore) && cl.clenowScore <= 0) ||
+      (isNum(cl?.mom12_1Pct) && cl.mom12_1Pct < 0);
+    const trendStrong = (momScore !== null && momScore >= 2) || clBuy || clBuf;
+    const trendOk = trendStrong || clPos;
+    const trendBad =
+      (momScore !== null && momScore <= 1) || (momScore === null && clNeg);
+    const hasTrend = momScore !== null || Boolean(cl);
+
+    // 4. Volatility / Drawdown risk pillar
+    const beta = roic?.beta;
+    const annVol = cl?.annVolPct;
+    const curDd = ath?.currentDrawdown;
+    const highVol =
+      (isNum(beta) && beta >= 1.35) || (isNum(annVol) && annVol >= 45);
+    const extremeVol =
+      (isNum(annVol) && annVol >= 75) || (isNum(beta) && beta >= 1.8);
+    const deepActiveDd = isNum(curDd) && curDd <= -0.35;
+
+    // Precedence 1: Drawdown risk
+    const hazards = [];
+    if (qualBad) {
+      hazards.push("ROIC ≤ WACC");
+    }
+    if (highVol && trendBad) {
+      const volBits = [];
+      if (isNum(beta) && beta >= 1.35) volBits.push(`beta ${beta.toFixed(2)}`);
+      if (isNum(annVol) && annVol >= 45) volBits.push(`${annVol.toFixed(0)}% ann. vol`);
+      hazards.push(`${volBits.join(", ")} with deteriorating trend`);
+    } else if (extremeVol) {
+      hazards.push(
+        isNum(annVol) && annVol >= 75
+          ? `extreme volatility (${annVol.toFixed(0)}% ann.)`
+          : `high beta (${beta.toFixed(2)})`
+      );
+    }
+    if (deepActiveDd && trendBad) {
+      hazards.push(`deep active drawdown (${(curDd * 100).toFixed(0)}% from ATH) with weak trend`);
+    } else if (momScore === 0 && (clNeg || (isNum(curDd) && curDd <= -0.2))) {
+      hazards.push("deteriorating trend (0/3 MAs positive)");
+    }
+
+    if (hazards.length) {
+      return {
+        label: "Drawdown risk",
+        tone: "neg",
+        reason: `Risk flag: ${hazards.join(" · ")}. Treat sizing cautiously before adding.`,
+      };
+    }
+
+    // Precedence 2: Entry-grade setup
+    const pillarCount = Number(hasQual) + Number(hasVal) + Number(hasTrend);
+    if (qualPos && valFav && trendOk) {
+      const qualParts = [];
+      if (roic?.aboveWacc === true) qualParts.push("ROIC > WACC");
+      else if (si?.inAllThreeTop15 === true || (isNum(si?.countRank) && si.countRank <= 15)) qualParts.push(`13F #${si.countRank}`);
+      else if (isNum(cd?.presenceCount) && cd.presenceCount >= 2) qualParts.push(`${cd.presenceCount}/3 horizons vs VTI`);
+
+      const valParts = [];
+      if (rpeCheap) valParts.push(`${relPe.toFixed(2)}× SPY P/E`);
+      else if (iegFav) valParts.push(`favorable 5Y EPS gap (${(iegGap * 100).toFixed(1)}%)`);
+      else if (valPassBoth) valParts.push("passes FCF & P/TBV tests");
+
+      const trendParts = [];
+      if (momScore !== null && momScore >= 2) trendParts.push(`${momScore}/3 MAs positive`);
+      else if (clBuy) trendParts.push(`Clenow Buy #${cl.rank}`);
+      else if (clBuf) trendParts.push(`Clenow Hold buffer #${cl.rank}`);
+      else if (clPos) trendParts.push(`positive Clenow 12–1 (${cl.clenowScore.toFixed(2)})`);
+
+      return {
+        label: "Entry-grade setup",
+        tone: "pos",
+        reason: `Aligned for new capital: ${[...qualParts, ...valParts, ...trendParts].join(" · ")}.`,
+      };
+    }
+
+    // Precedence 3: Hold — don't churn
+    if (qualPos || clBuy || clBuf || (momScore !== null && momScore >= 2) || pillarCount >= 2) {
+      const bufferLabel = clBuy
+        ? `Clenow Buy zone (#${cl.rank})`
+        : clBuf
+          ? `Clenow Hold buffer (#${cl.rank})`
+          : qualPos
+            ? "quality intact"
+            : "constructive signals";
+
+      if (valStretched) {
+        const stretchNote = isNum(relPe) && relPe >= 1.25
+          ? `valuation stretched (${relPe.toFixed(2)}× SPY P/E)`
+          : `demanding 5Y EPS expectations (+${(iegGap * 100).toFixed(1)}%)`;
+        return {
+          label: "Hold — don't churn",
+          tone: "accent",
+          reason: `${bufferLabel.charAt(0).toUpperCase() + bufferLabel.slice(1)}, but ${stretchNote} — avoid triggering taxes by selling.`,
+        };
+      }
+      if (!hasVal) {
+        return {
+          label: "Hold — don't churn",
+          tone: "accent",
+          reason: `${bufferLabel.charAt(0).toUpperCase() + bufferLabel.slice(1)}, valuation not covered — keep buffer intact to limit turnover.`,
+        };
+      }
+      if (trendBad) {
+        return {
+          label: "Hold — don't churn",
+          tone: "accent",
+          reason: `${bufferLabel.charAt(0).toUpperCase() + bufferLabel.slice(1)} with softer short-term trend and contained volatility — avoid premature turnover.`,
+        };
+      }
+      return {
+        label: "Hold — don't churn",
+        tone: "accent",
+        reason: `Mixed signals with ${bufferLabel} — hold rather than churning into taxes and fees.`,
+      };
+    }
+
+    // Precedence 4: Limited coverage
+    return {
+      label: "Limited coverage",
+      tone: "muted",
+      reason: "Fewer than 2 signal pillars covered — verify fundamentals and drawdown before acting.",
+    };
   }
 
   function mount(root, store) {
@@ -752,6 +932,7 @@
       });
 
       const { tiles, detailsUrl, coveredCount } = buildSignalTiles(resolved, store);
+      const verdict = computeTurnoverVerdict(resolved, store);
       const posCount = tiles.filter((t) => t.covered && t.tone === "pos").length;
       const negCount = tiles.filter((t) => t.covered && t.tone === "neg").length;
       const neutralCount = Math.max(0, coveredCount - posCount - negCount);
@@ -763,6 +944,10 @@
       titleWrap.className = "dossier-panel-title";
       const h3 = document.createElement("h3");
       h3.textContent = resolved;
+      const verdictPill = document.createElement("span");
+      verdictPill.className = "dossier-verdict";
+      verdictPill.dataset.tone = verdict.tone;
+      verdictPill.textContent = verdict.label;
       const cov = document.createElement("span");
       cov.className = "dossier-coverage";
       cov.textContent = `${coveredCount} of ${TOTAL_TILES} signals covered`;
@@ -778,7 +963,12 @@
       addPosturePill(`${posCount} favorable`, posCount > 0 ? "pos" : "muted");
       if (neutralCount > 0) addPosturePill(`${neutralCount} neutral`, "muted");
       if (negCount > 0) addPosturePill(`${negCount} caution`, "neg");
-      titleWrap.append(h3, cov, posture);
+      titleWrap.append(h3, verdictPill, cov, posture);
+
+      const verdictNote = document.createElement("p");
+      verdictNote.className = "dossier-verdict-reason";
+      verdictNote.dataset.tone = verdict.tone;
+      verdictNote.textContent = verdict.reason;
 
       const actions = document.createElement("div");
       actions.className = "dossier-panel-actions";
@@ -835,7 +1025,7 @@
         grid.append(card);
       });
 
-      panelEl.append(head, grid);
+      panelEl.append(head, verdictNote, grid);
       panelEl.hidden = false;
     }
 

@@ -10,13 +10,71 @@
     return { state: "very-expensive", label: "Very expensive", detail: "Near the high end of its historical drawdown range. Little drawdown discount is available." };
   }
 
+  function parseIsoDate(stamp) {
+    if (typeof stamp !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(stamp)) return null;
+    const parsed = new Date(`${stamp}T00:00:00Z`);
+    if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== stamp) return null;
+    return parsed;
+  }
+
+  function formatUtcDate(d) {
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  function formatReturn(val, decimals = 1) {
+    if (typeof val !== "number" || !Number.isFinite(val)) return "—";
+    const clean = Math.abs(val) < 0.5 * Math.pow(10, -decimals) ? 0 : val;
+    return `${clean > 0 ? "+" : ""}${clean.toFixed(decimals)}%`;
+  }
+
+  function formatDrawdown(val, decimals = 1) {
+    if (typeof val !== "number" || !Number.isFinite(val) || val > 0) return "—";
+    const clean = Math.abs(val) < 0.5 * Math.pow(10, -decimals) ? 0 : val;
+    return `${clean.toFixed(decimals)}%`;
+  }
+
+  function returnTone(val) {
+    if (typeof val !== "number" || !Number.isFinite(val)) return "flat";
+    if (val > 0) return "pos";
+    if (val < 0) return "neg";
+    return "flat";
+  }
+
+  function drawdownTone(val) {
+    if (typeof val !== "number" || !Number.isFinite(val) || val > 0) return "flat";
+    if (val <= -15) return "neg";
+    if (val <= -5) return "warn";
+    return "flat";
+  }
+
+  function computeLagDays(analysisDate, priceDate) {
+    if (!(analysisDate instanceof Date) || !(priceDate instanceof Date)) return null;
+    if (!Number.isFinite(analysisDate.getTime()) || !Number.isFinite(priceDate.getTime())) return null;
+    return Math.round((analysisDate.getTime() - priceDate.getTime()) / 86400000);
+  }
+
   // Also available to the focused offline boundary checks.
-  if (typeof module !== "undefined" && module.exports) module.exports = { classify };
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { classify, formatReturn, formatDrawdown, parseIsoDate, computeLagDays };
+  }
   if (typeof document === "undefined") return;
 
   const card = document.getElementById("index-status-card");
   if (!card) return;
-  const setText = (id, value) => { document.getElementById(id).textContent = value; };
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+  const setStale = (id, stale) => {
+    const el = document.getElementById(id);
+    if (el && el.dataset) el.dataset.stale = stale ? "true" : "";
+  };
+  const setMetric = (id, text, tone) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    if (el.dataset) el.dataset.tone = tone;
+  };
   const marker = document.getElementById("index-score-marker");
 
   const BRIEF_HINTS = {
@@ -27,18 +85,67 @@
     "very-expensive": "near record highs; little drawdown discount.",
   };
 
-  function updateOverview(score, date, signal) {
+  function updateDates(analysisDate, priceDate) {
+    if (priceDate) {
+      const lagDays = computeLagDays(analysisDate, priceDate);
+      const stale = lagDays !== null && lagDays > 3;
+      setText(
+        "brief-market-date",
+        `Last price · ${formatUtcDate(priceDate)}${stale ? " · quote lag" : ""}`
+      );
+      setStale("brief-market-date", stale);
+      setText(
+        "index-snapshot-date",
+        `Last price · ${formatUtcDate(priceDate)}${
+          stale && analysisDate ? ` · checked ${formatUtcDate(analysisDate)} (quote lag)` : ""
+        }`
+      );
+      setStale("index-snapshot-date", stale);
+    } else if (analysisDate) {
+      setText("brief-market-date", `Analysis date · ${formatUtcDate(analysisDate)}`);
+      setStale("brief-market-date", false);
+      setText("index-snapshot-date", `Analysis date · ${formatUtcDate(analysisDate)}`);
+      setStale("index-snapshot-date", false);
+    } else {
+      setText("brief-market-date", "Price date unavailable");
+      setStale("brief-market-date", false);
+      setText("index-snapshot-date", "Price date unavailable");
+      setStale("index-snapshot-date", false);
+    }
+  }
+
+  function updatePerformance(perf) {
+    const valid = perf && typeof perf === "object" && perf.currency === "EUR";
+    const ytd = valid ? perf.ytd_pct : null;
+    const cagr1y = valid ? perf.cagr_1y_pct : null;
+    const cagr5y = valid ? perf.cagr_5y_pct : null;
+    const ddAth = valid ? perf.drawdown_ath_pct : null;
+
+    setMetric("brief-ytd", formatReturn(ytd, 1), returnTone(ytd));
+    setMetric("brief-1y", formatReturn(cagr1y, 1), returnTone(cagr1y));
+    setMetric("brief-5y", formatReturn(cagr5y, 1), returnTone(cagr5y));
+    setMetric("brief-ath-dd", formatDrawdown(ddAth, 1), drawdownTone(ddAth));
+
+    setMetric("index-ytd", formatReturn(ytd, 2), returnTone(ytd));
+    setMetric("index-1y", formatReturn(cagr1y, 2), returnTone(cagr1y));
+    setMetric("index-5y", formatReturn(cagr5y, 2), returnTone(cagr5y));
+    setMetric("index-ath-dd", formatDrawdown(ddAth, 2), drawdownTone(ddAth));
+
+    const athDate = valid ? parseIsoDate(perf.ath_date) : null;
+    setText("brief-hurdle-note", "CSSPX.MI EUR · 0 = deepest discount, 100 = near highs.");
+    setText("index-price-date", athDate ? `ATH ${formatUtcDate(athDate)}` : "");
+    return valid ? parseIsoDate(perf.price_date) : null;
+  }
+
+  function updateOverview(score, signal) {
     const value = document.getElementById("brief-score");
     if (!value) return;
     value.textContent = score == null ? "—" : score.toFixed(2);
-    setText("brief-market-date", date
-      ? "Analysis date · " + date.toLocaleDateString("en-GB", {
-          day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-        })
-      : "Analysis date unavailable");
     const pin = document.getElementById("brief-marker");
-    pin.hidden = score == null;
-    if (!pin.hidden) pin.style.left = score + "%";
+    if (pin) {
+      pin.hidden = score == null;
+      if (!pin.hidden) pin.style.left = score + "%";
+    }
     const verdict = document.getElementById("brief-market-verdict");
     if (verdict) {
       if (signal && BRIEF_HINTS[signal.state]) {
@@ -54,14 +161,16 @@
   }
 
   function unavailable() {
-    updateOverview(null, null, null);
+    updateOverview(null, null);
+    updatePerformance(null);
+    updateDates(null, null);
     card.dataset.state = "unavailable";
     setText("index-signal", "Signal unavailable");
     setText("index-score", "—");
     setText("index-signal-detail", "The index snapshot could not be loaded. View the source chart for context.");
-    setText("index-snapshot-date", "Analysis date unavailable");
-    marker.hidden = true;
-    document.getElementById("index-score-scale").setAttribute("aria-label", "Index drawdown score unavailable");
+    if (marker) marker.hidden = true;
+    const scale = document.getElementById("index-score-scale");
+    if (scale) scale.setAttribute("aria-label", "Index drawdown score unavailable");
   }
 
   async function load() {
@@ -70,22 +179,23 @@
       if (!response.ok) throw new Error("Snapshot fetch failed");
       const data = await response.json();
       const signal = classify(data.invquant_dd);
-      const stamp = data.analysis_date;
-      const parsed = new Date(`${stamp}T00:00:00Z`);
-      if (data.schema_version !== 1 || data.symbol !== "CSSPX.MI" || !signal ||
-          typeof stamp !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(stamp) ||
-          !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== stamp) {
+      const parsed = parseIsoDate(data.analysis_date);
+      if (data.schema_version !== 1 || data.symbol !== "CSSPX.MI" || !signal || !parsed) {
         throw new Error("Invalid index snapshot");
       }
-      updateOverview(data.invquant_dd, parsed, signal);
+      updateOverview(data.invquant_dd, signal);
+      const priceDate = updatePerformance(data.performance);
+      updateDates(parsed, priceDate);
       card.dataset.state = signal.state;
       setText("index-score", data.invquant_dd.toLocaleString("en-GB", { maximumFractionDigits: 2, minimumFractionDigits: 2 }));
       setText("index-signal", signal.label);
       setText("index-signal-detail", signal.detail);
-      setText("index-snapshot-date", `Analysis date · ${parsed.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`);
-      marker.style.left = `${data.invquant_dd}%`;
-      marker.hidden = false;
-      document.getElementById("index-score-scale").setAttribute("aria-label", `Drawdown score ${data.invquant_dd} out of 100: ${signal.label}. Lower scores indicate deeper historical drawdown context.`);
+      if (marker) {
+        marker.style.left = `${data.invquant_dd}%`;
+        marker.hidden = false;
+      }
+      const scale = document.getElementById("index-score-scale");
+      if (scale) scale.setAttribute("aria-label", `Drawdown score ${data.invquant_dd} out of 100: ${signal.label}. Lower scores indicate deeper historical drawdown context.`);
     } catch (error) {
       unavailable();
     }

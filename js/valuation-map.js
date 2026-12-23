@@ -110,6 +110,7 @@
     let view = "chart";
     let filter = "all"; // "all" | "both" | "fcf10" | "improving"
     let xMode = "focused"; // "focused" | "full"
+    let searchTerm = "";
     let sortKey = "fcfYield";
     let sortDir = "desc";
     let lastWidth = 0;
@@ -139,9 +140,12 @@
           </div>
         </div>
       </div>
-      <div class="vm-controls">
+      <div class="rpe-search-row">
         <label class="vm-picker" for="vm-company">Jump to a company
-          <select id="vm-company"><option value="">Portfolio overview</option></select>
+          <select id="vm-company"><option value="">Research overview</option></select>
+        </label>
+        <label class="vm-picker rpe-search-box" for="vm-search">Filter ticker
+          <input id="vm-search" type="search" placeholder="e.g. GOOGL, MSFT, UBER" autocomplete="off" />
         </label>
       </div>
       <div class="vm-layout">
@@ -180,13 +184,13 @@
         <p><strong>Cash-flow yield</strong> is the last 12 months of free cash flow divided by market value. A higher yield means more cash generated relative to the share price; it is not a forecast return.</p>
         <p><strong>Price / tangible book</strong> compares market value with book equity after subtracting intangible assets. The horizontal axis uses a logarithmic scale: 1× to 10× is the same distance as 10× to 100×. <em>Focused X</em> pins extreme asset-light multiples above 100× at the right edge so core valuations stay legible; switch to <em>Full range</em> to plot all unclipped values.</p>
         <p><strong>The shaded sweet spot</strong> combines a cash-flow yield above the portfolio reference (${percent(reference.fcfYield)}) with a price / tangible book multiple below it (${multiple(reference.priceToBook)}).</p>
-        <p>Cash flow can be cyclical, and tangible book is less informative for asset-light businesses. Compare businesses in context before drawing a valuation conclusion. Companies without positive price / tangible book or available cash-flow yield cannot be plotted.</p>
-        <p>Source: Yahoo Finance trailing-12-month cash flow and the existing portfolio analysis. The retrieval date refers to cash-flow data; reporting periods vary by company. Price-based ratios are from the source analysis snapshot.</p>
+        <p>Plotted companies span the tracked research universe (uniform markers, no personal weights exported). Cash flow can be cyclical, and tangible book is less informative for asset-light businesses. Compare businesses in context before drawing a valuation conclusion. Companies without positive price / tangible book or available cash-flow yield cannot be plotted.</p>
+        <p>Source: Yahoo Finance trailing-12-month cash flow, financials database, and portfolio-weighted reference thresholds. The retrieval date refers to cash-flow data; reporting periods vary by company.</p>
         <a href="images/portfolio_performance/portfolio_company_valuation_map_yahoo_ttm.png" target="_blank" rel="noopener">View original chart ↗</a>
       </details>`;
 
-    explorer.querySelector(".vm-insight strong").textContent = `${matchingCount} of ${rows.length} companies sit in the sweet spot: FCF yield above ${percent(reference.fcfYield)} and P/TBV below ${multiple(reference.priceToBook)}.`;
-    explorer.querySelector(".vm-insight p").textContent = `Higher on the vertical axis means stronger trailing free-cash-flow generation; further left on the log horizontal axis means a lower tangible-book multiple.`;
+    explorer.querySelector(".vm-insight strong").textContent = `${matchingCount} of ${rows.length} research companies improve both portfolio refs: FCF yield above ${percent(reference.fcfYield)} and P/TBV below ${multiple(reference.priceToBook)}.`;
+    explorer.querySelector(".vm-insight p").textContent = `Dashed lines mark portfolio-weighted FCF yield and P/TBV benchmarks. Top-left highlights candidates that lift cash-flow yield while lowering tangible-book valuation.`;
 
     const picker = explorer.querySelector("#vm-company");
     [...rows].sort((a, b) => a.ticker.localeCompare(b.ticker)).forEach((row) => {
@@ -201,6 +205,7 @@
       ? date(retrievedDates[0]) : `${date(retrievedDates[0])}–${date(retrievedDates.at(-1))}`) : "unavailable";
     explorer.querySelector(".vm-footnote").textContent = `Cash-flow data retrieved ${retrieval} · ${rows.length} companies shown${data.excludedCount ? ` · ${data.excludedCount} excluded: missing yield or non-positive valuation multiple` : ""}. These comparisons support research; they do not establish that a company is undervalued.`;
 
+    const searchInput = explorer.querySelector("#vm-search");
     const detail = explorer.querySelector(".vm-detail");
     const readoutEl = explorer.querySelector(".chart-readout");
     const chart = explorer.querySelector(".vm-chart");
@@ -209,7 +214,9 @@
     const xModeGroup = explorer.querySelector(".vm-xmode");
 
     function visibleRows() {
+      const term = searchTerm.trim().toUpperCase();
       return rows.filter((row) => {
+        if (term && !row.ticker.toUpperCase().includes(term)) return false;
         if (filter === "both") return matches(row);
         if (filter === "fcf10") return highFcf(row);
         if (filter === "improving") return improving(row);
@@ -240,17 +247,28 @@
       eyebrow.className = "vm-eyebrow";
       eyebrow.textContent = selected ? (matches(selected) ? "Sweet spot · Meets both tests" : "Company in focus") : "Start with the references";
       const heading = document.createElement("h4");
-      heading.textContent = selected?.ticker || "Portfolio overview";
+      heading.textContent = selected?.ticker || "Research overview";
       const description = document.createElement("p");
       description.textContent = selected
-        ? `Cash-flow yield is ${selected.fcfYield > reference.fcfYield ? "above" : selected.fcfYield < reference.fcfYield ? "below" : "at"} the ${percent(reference.fcfYield)} reference; P/TBV is ${selected.priceToBook < reference.priceToBook ? "below" : selected.priceToBook > reference.priceToBook ? "above" : "at"} ${multiple(reference.priceToBook)}.`
-        : "Top-left is the sweet spot: higher free cash flow yield at a lower tangible-book multiple than the portfolio reference. Select any dot or row to inspect.";
+        ? `Cash-flow yield is ${selected.fcfYield > reference.fcfYield ? "above" : selected.fcfYield < reference.fcfYield ? "below" : "at"} the ${percent(reference.fcfYield)} portfolio reference; P/TBV is ${selected.priceToBook < reference.priceToBook ? "below" : selected.priceToBook > reference.priceToBook ? "above" : "at"} ${multiple(reference.priceToBook)}.`
+        : "Top-left is the sweet spot: higher free cash flow yield at a lower tangible-book multiple than the portfolio-weighted reference. Select any dot or row to inspect.";
       const metrics = document.createElement("dl");
+      const impactText = selected
+        ? (matches(selected)
+            ? "Improves both FCF yield & P/TBV"
+            : selected.fcfYield > reference.fcfYield
+              ? "Improves FCF yield only"
+              : selected.priceToBook < reference.priceToBook
+                ? "Improves P/TBV only"
+                : "Below both portfolio refs")
+        : "";
       const values = selected ? [
         ["TTM FCF yield", percent(selected.fcfYield)],
         ["Price / tangible book", multiple(selected.priceToBook)],
         ["Yield vs. 5-year median", deltaPp(selected.changeVsMedian)],
-        ["Weight in covered companies", percent(selected.weight)],
+        isNum(selected.weight)
+          ? ["Weight in covered companies", percent(selected.weight)]
+          : ["Portfolio impact", impactText],
       ] : [
         ["Portfolio ref. FCF yield", percent(reference.fcfYield)],
         ["Portfolio ref. P / TBV", multiple(reference.priceToBook)],
@@ -399,9 +417,12 @@
         .sort((a, b) => (b === selected) - (a === selected) || (matches(b) - matches(a)) || (b.fcfYield - a.fcfYield));
       const labeledTickers = new Set();
       const labelCoords = new Map();
+      const maxAutoLabels = plotRows.length <= 20 ? 16 : 12;
+      let autoCount = 0;
 
       labelPriority.forEach((row) => {
         const isSel = row === selected;
+        if (!isSel && autoCount >= maxAutoLabels) return;
         const shouldTry = isSel || matches(row) || row.fcfYield < 0 || plotRows.length <= 16;
         if (!shouldTry) return;
         const clipped = xMode === "focused" && row.priceToBook > FOCUS_X_MAX;
@@ -429,6 +450,7 @@
             placedBoxes.push({ x1: bx1 - 2, y1: by1 - 1, x2: bx2 + 2, y2: by2 + 1 });
             labeledTickers.add(row.ticker);
             labelCoords.set(row.ticker, { x: lx, y: ly, anchor: c.anchor });
+            if (!isSel) autoCount += 1;
             break;
           }
         }
@@ -577,6 +599,15 @@
 
     picker.addEventListener("change", () => choose(picker.value));
 
+    searchInput.addEventListener("input", () => {
+      searchTerm = searchInput.value;
+      const matchesList = visibleRows();
+      if (matchesList.length === 1) selected = matchesList[0];
+      showDetails();
+      draw();
+      renderTable();
+    });
+
     explorer.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         filter = btn.dataset.filter;
@@ -631,7 +662,11 @@
       const want = String(evDetail.ticker || "").trim().toUpperCase();
       if (!want) return;
       const match = rows.find((r) => r.ticker.toUpperCase() === want || r.ticker.toUpperCase().replace(/\./g, "-") === want.replace(/\./g, "-"));
-      if (match) choose(match.ticker);
+      if (match) {
+        searchTerm = "";
+        searchInput.value = "";
+        choose(match.ticker);
+      }
     });
 
     if (typeof ResizeObserver === "function") {

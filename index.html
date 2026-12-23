@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=ba34d0c8" />
+    <link rel="stylesheet" href="styles.css?v=d99f97ad" />
   </head>
   <body class="homepage">
     <header class="main-header">
@@ -83,7 +83,13 @@
           <div class="brief-data">
             <div class="brief-score"><strong id="brief-score">—</strong> / 100 &middot; Drawdown score</div>
             <div class="score-rule" aria-hidden="true"><i id="brief-marker" hidden></i></div>
-            <p class="brief-hint">0 = deepest historical discount · 100 = near record highs.</p>
+            <dl class="brief-hurdle" id="brief-hurdle" aria-label="CSSPX.MI EUR benchmark hurdle">
+              <div><dt>YTD</dt><dd id="brief-ytd">—</dd></div>
+              <div><dt>1Y</dt><dd id="brief-1y">—</dd></div>
+              <div><dt>5Y CAGR</dt><dd id="brief-5y">—</dd></div>
+              <div><dt>vs ATH</dt><dd id="brief-ath-dd">—</dd></div>
+            </dl>
+            <p class="brief-hint" id="brief-hurdle-note">CSSPX.MI EUR · 0 = deepest discount, 100 = near highs.</p>
             <p class="brief-hint" id="brief-breadth">Loading market breadth…</p>
           </div>
           <a class="brief-action" href="#stats">See market context <span>→</span></a>
@@ -397,16 +403,17 @@
                 <div class="explainer-item">
                   <h5>What this shows</h5>
                   <p>
-                    Each company is positioned by its current price-to-tangible-
-                    book ratio and trailing-twelve-month free-cash-flow yield.
-                    Bubble size represents its weight in the covered company sleeve.
+                    Each tracked research company is positioned by its current
+                    price-to-tangible-book ratio and trailing-twelve-month
+                    free-cash-flow yield. Dashed crosshairs mark portfolio-weighted
+                    reference thresholds.
                   </p>
                 </div>
                 <div class="explainer-item">
                   <h5>How to read</h5>
                   <p>
                     The upper-left area combines higher FCF yield with lower
-                    P/TBV. Green companies pass both portfolio-relative tests;
+                    P/TBV. Green companies beat both portfolio reference lines;
                     red companies are in the bottom quartile for TTM FCF yield.
                   </p>
                 </div>
@@ -439,7 +446,7 @@
               tabindex="0"
             />
             <figcaption>
-              Portfolio profitability and cost of capital: ROIC, ROE and WACC
+              Research universe profitability and cost of capital: ROIC, ROE and WACC
             </figcaption>
             <details class="chart-explainer">
               <summary>How to read this</summary>
@@ -481,7 +488,7 @@
           <figure class="image-card" id="chart-stock_momentum_dashboard">
             <img src="images/portfolio_performance/stock_momentum_dashboard.png"
               alt="Share of tracked assets by positive momentum tests" loading="lazy" decoding="async" tabindex="0" />
-            <figcaption>Price momentum across the portfolio</figcaption>
+            <figcaption>Price momentum across tracked assets</figcaption>
             <div id="momentum"></div>
             <details class="chart-explainer">
               <summary>How to read this</summary>
@@ -871,6 +878,18 @@
             </ul>
             <p class="index-score-note">Lower = deeper drawdown · 50 = neutral</p>
           </div>
+          <div class="index-hurdle-band" id="index-hurdle-band">
+            <div class="index-hurdle-header">
+              <span class="index-hurdle-title">Benchmark hurdle · CSSPX.MI (EUR total return)</span>
+              <span id="index-price-date" class="index-hurdle-date"></span>
+            </div>
+            <dl class="index-hurdle" aria-label="CSSPX.MI EUR benchmark returns and drawdown">
+              <div><dt>YTD (EUR)</dt><dd id="index-ytd">—</dd></div>
+              <div><dt>1Y CAGR (EUR)</dt><dd id="index-1y">—</dd></div>
+              <div><dt>5Y CAGR (EUR)</dt><dd id="index-5y">—</dd></div>
+              <div><dt>Drawdown from ATH</dt><dd id="index-ath-dd">—</dd></div>
+            </dl>
+          </div>
           <p class="index-context-note">“Cheap” describes drawdown relative to the index’s own history; it does not measure fundamental value.</p>
         </article>
         <noscript><p class="index-context-note">Enable JavaScript to load the index snapshot, or explore the source chart below.</p></noscript>
@@ -1136,21 +1155,21 @@
     <footer><p>BayesDemon · Independent investment research</p></footer>
 
     <script src="js/overview.js?v=1f5c5547" defer></script>
-    <script src="js/index-snapshot.js?v=fbf3c8d9" defer></script>
+    <script src="js/index-snapshot.js?v=0c178932" defer></script>
     <script src="js/market-movers.js?v=444f294f" defer></script>
     <script src="js/compounding.js?v=3ff5681a" defer></script>
     <script src="js/break-even.js?v=a99448b6" defer></script>
-    <script src="js/chart-reader.js?v=c3ebaf19" defer></script>
-    <script src="js/momentum.js?v=15ae1c29" defer></script>
+    <script src="js/chart-reader.js?v=0f7d2030" defer></script>
+    <script src="js/momentum.js?v=07b5be37" defer></script>
     <script src="js/portfolio-underwater.js?v=dfab1651" defer></script>
-    <script src="js/valuation-map.js?v=9ab3ea4c" defer></script>
+    <script src="js/valuation-map.js?v=35e85936" defer></script>
     <script src="js/relative-pe.js?v=12b67ce6" defer></script>
     <script src="js/implied-eps.js?v=e4b9c824" defer></script>
     <script src="js/cagr-drawdown.js?v=b3a8f923" defer></script>
     <script src="js/portfolio-signals-extra.js?v=f35ee2a2" defer></script>
-    <script src="js/ticker-dossier.js?v=46175a59" defer></script>
+    <script src="js/ticker-dossier.js?v=873c161d" defer></script>
     <script src="js/nav.js?v=31bcd235" defer></script>
-    <script src="js/glossary.js?v=3024e632" defer></script>
+    <script src="js/glossary.js?v=fa0386ee" defer></script>
     <script src="js/script.js?v=27652ce2" defer></script>
   </body>
 </html>

@@ -17,60 +17,60 @@
       "sha256": "30c7b65345eebae9e37b6c9ff6903a00cc3c97722c881aff557c1b564f7909c5"
     },
     "images/cumulative_return_BT_strategy_offset_1.png": {
-      "kind": "data",
-      "date": "2026-11-27",
+      "kind": "updated",
+      "date": "2026-12-23",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "4daade7079d9aee99f7f6f598e6a18a3a413c6d55d306830ee758a5764fa40f0"
+      "sha256": "f108b5aecfe880d65014f07167ee67fcc389721fe7cd219321a3bcb137ca1024"
     },
     "images/cumulative_return_BT_strategy_offset_2.png": {
-      "kind": "data",
-      "date": "2026-11-27",
+      "kind": "updated",
+      "date": "2026-12-23",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "59e41c03294a44c050ac93071f03b1be15e84e5f0833f1f72f2bacfff497a2a7"
+      "sha256": "f4e7c87e426552beaa5c786ce1102c1227076fdfca2e54b99e31247b21441a50"
     },
     "images/cumulative_return_BT_strategy_offset_3.png": {
-      "kind": "data",
-      "date": "2026-11-27",
+      "kind": "updated",
+      "date": "2026-12-23",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "51b87c501ff338dfac3f7370dcd27cd42a9cd6ecc59d919ec446c2fe6aef7cd2"
+      "sha256": "54bad34db57a52e5c23119eda04fc04b4a080dfade0d1a7e96ac2d514cb05439"
     },
     "images/cumulative_return_BT_strategy_offset_4.png": {
-      "kind": "data",
-      "date": "2026-11-27",
+      "kind": "updated",
+      "date": "2026-12-23",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "8e3fce2276986b8303b54781b3c7367f453814e784a4cb568498c1281940c466"
+      "sha256": "4eaf35f40b801e0d2357ae4749d239a8385d8fc22163091d5fa52981aa9af2d6"
     },
     "images/cumulative_return_BT_strategy_offset_5.png": {
-      "kind": "data",
-      "date": "2026-11-27",
+      "kind": "updated",
+      "date": "2026-12-23",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "84e6b9c01ad0cb06912f20a435db6c7b8ff4196d5e85868f47d460b201ef008e"
+      "sha256": "24f7e054c76477c7105fda615463dac34999f8214878aef1850a9df2832cca7b"
     },
     "images/cumulative_return_BT_strategy_offset_6.png": {
-      "kind": "data",
-      "date": "2026-11-27",
+      "kind": "updated",
+      "date": "2026-12-23",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "e9aa02982957747c2e4971784f4ed33a129f98d0e166b2466571aa68c252dc3c"
+      "sha256": "bf30f3abacfa933905724b42a5cdfb1edcb6769dab4e53065867a8f852e39335"
     },
     "images/cumulative_return_BT_strategy_offset_7.png": {
-      "kind": "data",
-      "date": "2026-11-27",
+      "kind": "updated",
+      "date": "2026-12-23",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "3d85a2cb87bfc7f3ba8f33f5c9a71e9a81d763bfa77b3ede41bf7754d0452def"
+      "sha256": "d00d8f170d28c19c273fc2d48a57a91d183c31af50d1940b69ac5f3741f73fea"
     },
     "images/cumulative_return_BT_strategy_offset_8.png": {
-      "kind": "data",
-      "date": "2026-11-27",
+      "kind": "updated",
+      "date": "2026-12-23",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "195e27718a59b338c277ceeb14c3daa175477a8cf376e96e1de377607d252559"
+      "sha256": "93639d2521d694d1b13826b881a9e5fb2f7f94e2375e4845b8e79bbce69c89cd"
     },
     "images/macro/10Y_3M_treasury_spread_quantiles.png": {
       "kind": "data",
@@ -81,24 +81,10 @@
     },
     "images/macro/M1_change_quantiles.png": {
       "kind": "data",
-      "date": "2026-10-01",
+      "date": "2026-11-01",
       "cadence_days": 100,
       "surface": "dark",
       "sha256": "04145f6bb2342d91cbb0026ca8415709755944fa7cffffa0be2144c8de95404b"
-    },
-    "images/macro/asset_classes_levels.png": {
-      "kind": "updated",
-      "date": "2026-12-22",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "baa28a69f67966c27a9edf3656b226fdf51fa51a363b7a53a9704e40baeb516e"
-    },
-    "images/macro/asset_classes_returns.png": {
-      "kind": "updated",
-      "date": "2026-12-22",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "e80059611338856b959539a003704d309889ea32e09d8eae653bf6684f27ef40"
     },
     "images/macro/bank_prime_loan_rate.png": {
       "kind": "data",
@@ -116,7 +102,7 @@
     },
     "images/macro/cobalt_price_history.png": {
       "kind": "data",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "cadence_days": 14,
       "surface": "dark",
       "sha256": "78579d4026febe89e544f0aa9f29f22d28e7301be8f188253ae7e631090ad889"
@@ -169,13 +155,6 @@
       "cadence_days": 14,
       "surface": "dark",
       "sha256": "81103dc7b2e5589a21cf0d90d4ae26fd93bb5d77358f4efbd27b39baf0df9853"
-    },
-    "images/macro/macro_environment_analysis.png": {
-      "kind": "updated",
-      "date": "2026-12-22",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "0f69bd11703264b19f5cc0682fc6ba32add26c473fc6e16a2a2bdc20e92d017a"
     },
     "images/macro/macro_inflation_m1_treasuries.png": {
       "kind": "data",
@@ -323,14 +302,14 @@
       "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "9b177a1774c1c9a753b5a448da249a213996aead38d6ac76e8e67c4733952143"
+      "sha256": "29386d85c6bfdb84daf68c053de4ac74ad97e441ec8652ec098615f9980356e0"
     },
     "images/portfolio_performance/portfolio_company_valuation_map_yahoo_ttm.png": {
       "kind": "data",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "ebe4163f522b31e250222eef4e33e2f4a95aa8090fba11a95ddc3a35c3fc0a40"
+      "sha256": "b11d99b3198ddd5ec7cc4cb24716e4083c9cadfe2582f908003c722be7809a48"
     },
     "images/portfolio_performance/potential_buying_signals.png": {
       "kind": "data",
@@ -341,24 +320,24 @@
     },
     "images/portfolio_performance/relative_pe_analysis.png": {
       "kind": "data",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "9f3519ea04f3de356243e65ebb24bec0d66450484550d1c9b35c9e8508c4d4c9"
+      "sha256": "1438d9185f7c1b649557b35fc9f5b8531edc1f6a38cd1761a4a47d9e6c1492da"
     },
     "images/portfolio_performance/return_required_for_all_time_high.png": {
       "kind": "data",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "cadence_days": 14,
       "surface": "dark",
       "sha256": "19072db595145b424b714a8f5a40fc3df3e7e22e99b8cfdf1710432f027e5542"
     },
     "images/portfolio_performance/stock_momentum_dashboard.png": {
       "kind": "data",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "3d1a9bf0313d4873447bdbcc71cf009bd8647e776e36b09544b8ca4ad11ac265"
+      "sha256": "db69ac55cfe6d9dba19ea7d7ca355a7bbd349e50815c2846eb761642395bc914"
     },
     "images/power_law/box_by_offset.png": {
       "kind": "updated",

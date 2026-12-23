@@ -221,7 +221,7 @@
 
   function upgradePreviewCard(rows) {
     if (offlineData) return;
-    const open = document.querySelector('#gallery-portfolio .chart-preview-open[aria-label*="Price momentum across the portfolio"]');
+    const open = document.querySelector('#gallery-portfolio .chart-preview-open[aria-label*="Price momentum across tracked assets"]');
     const preview = open?.closest(".chart-preview");
     if (!preview) return;
     const thumb = preview.querySelector(".chart-preview-thumb");

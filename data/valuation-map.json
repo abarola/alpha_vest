@@ -1,310 +1,784 @@
 {
   "schemaVersion": 1,
-  "source": "Yahoo Finance TTM cash flow and portfolio valuation analysis",
+  "source": "Yahoo Finance TTM cash flow and research valuation analysis (portfolio-weighted reference thresholds)",
   "reference": {
-    "priceToBook": 5.2989213727775475,
-    "fcfYield": 0.04915518787645648
+    "priceToBook": 5.286194717641946,
+    "fcfYield": 0.051471007732698935
   },
-  "excludedCount": 5,
+  "excludedCount": 31,
   "companies": [
     {
       "ticker": "AAPL",
-      "priceToBook": 58.68582493185754,
+      "priceToBook": 58.188344494111014,
       "fcfYield": 0.02731790684318494,
-      "weight": 0.039692911916315965,
-      "changeVsMedian": 0.008668957825918765,
+      "changeVsMedian": 0.008509518897018474,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:51+00:00",
       "detailsUrl": "stocks/AAPL-US.html"
     },
     {
       "ticker": "ABNB",
-      "priceToBook": 15.420067845066098,
+      "priceToBook": 15.481495490644772,
       "fcfYield": 0.0463611474611799,
-      "weight": 0.017928836345270538,
-      "changeVsMedian": 0.022364084177125338,
+      "changeVsMedian": 0.02245929998487677,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:52+00:00",
       "detailsUrl": "stocks/ABNB-US.html"
     },
     {
       "ticker": "ACGL",
-      "priceToBook": 1.6758862560173586,
+      "priceToBook": 1.6770371588539137,
       "fcfYield": 0.16996313324298376,
-      "weight": 0.01807019515097819,
-      "changeVsMedian": 0.055497369220135775,
+      "changeVsMedian": 0.05557592381375753,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:53+00:00",
       "detailsUrl": "stocks/ACGL-US.html"
     },
     {
       "ticker": "ADP",
-      "priceToBook": 114.71254549314524,
+      "priceToBook": 115.23978403211935,
       "fcfYield": 0.038773575218633956,
-      "weight": 0.02480488548803844,
-      "changeVsMedian": 0.008554570547438932,
+      "changeVsMedian": 0.00869282682764553,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:54+00:00",
       "detailsUrl": "stocks/ADP-US.html"
     },
     {
+      "ticker": "AER",
+      "priceToBook": 1.659343147616538,
+      "fcfYield": -0.02840110692626853,
+      "changeVsMedian": -0.16932410706955092,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:36+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "AMAT",
+      "priceToBook": 10.95221361861992,
+      "fcfYield": 0.026243675400472725,
+      "changeVsMedian": 0.005010460677747127,
+      "periodEnd": "2026-10-31",
+      "retrievedAt": "2026-12-23T12:10:36+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "AMD",
+      "priceToBook": 36.75714499636334,
+      "fcfYield": 0.008963239409855757,
+      "changeVsMedian": 0.007091502955241495,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:37+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "AMR",
-      "priceToBook": 1.261686336718535,
+      "priceToBook": 1.2981377359289679,
       "fcfYield": -0.007621361285137798,
-      "weight": 0.02583330571544379,
-      "changeVsMedian": -0.18010763593822365,
+      "changeVsMedian": -0.17526426232563805,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:56+00:00",
       "detailsUrl": "stocks/AMR-US.html"
     },
     {
+      "ticker": "AMZN",
+      "priceToBook": 7.806410743178878,
+      "fcfYield": -0.015894792963171863,
+      "changeVsMedian": -0.023438560077942087,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:38+00:00",
+      "detailsUrl": "stocks/AMZN-US.html"
+    },
+    {
       "ticker": "APP",
-      "priceToBook": 866.314997382517,
+      "priceToBook": 859.4237242465842,
       "fcfYield": 0.029476984303434452,
-      "weight": 0.01778441890016138,
-      "changeVsMedian": 0.025125886460149054,
+      "changeVsMedian": 0.02509099726308211,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:57+00:00",
       "detailsUrl": "stocks/APP-US.html"
     },
     {
+      "ticker": "ASML",
+      "priceToBook": 33.797769090368625,
+      "fcfYield": 0.043123299760325036,
+      "changeVsMedian": 0.029894261604744544,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:38+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "ASML.AS",
-      "priceToBook": 33.43223213822983,
+      "priceToBook": 33.64623265563789,
       "fcfYield": 0.04373476928782148,
-      "weight": 0.02372725527070535,
-      "changeVsMedian": 0.030361089211021826,
+      "changeVsMedian": 0.03044614998098608,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:58+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "ASTS",
+      "priceToBook": 3.222888057032385,
+      "fcfYield": -0.20138334572044325,
+      "changeVsMedian": -0.1645615023202769,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:40+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "AXP",
+      "priceToBook": 7.418320545616547,
+      "fcfYield": 0.06908023180505474,
+      "changeVsMedian": 0.014618040008169922,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:41+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "BN",
+      "priceToBook": 1.1074561456447394,
+      "fcfYield": -0.11511952760643132,
+      "changeVsMedian": -0.1324115014203973,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:43+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "BRK-A",
+      "priceToBook": 1.990093434960471,
+      "fcfYield": 0.018310337321498536,
+      "changeVsMedian": -0.04618129180218522,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:44+00:00",
       "detailsUrl": null
     },
     {
       "ticker": "BRK-B",
-      "priceToBook": 1.979165868295738,
+      "priceToBook": 1.9859993448833049,
       "fcfYield": 0.01842904783482751,
-      "weight": 0.08256446025557976,
-      "changeVsMedian": -0.046398302840958715,
+      "changeVsMedian": -0.046175243259283495,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:58+00:00",
       "detailsUrl": null
     },
     {
+      "ticker": "C",
+      "priceToBook": 1.1963974206805796,
+      "fcfYield": -0.00943188563109474,
+      "changeVsMedian": -0.1405597302284275,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:45+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "CDNS",
+      "priceToBook": 37.79599910840757,
+      "fcfYield": 0.02305396195634046,
+      "changeVsMedian": 0.009553975974790579,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:46+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "CNI",
+      "priceToBook": 5.226062158928942,
+      "fcfYield": 0.0369471959967637,
+      "changeVsMedian": 0.002197655580372243,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:47+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "COF",
+      "priceToBook": 1.5088996573039823,
+      "fcfYield": 0.25691748409958426,
+      "changeVsMedian": 0.15893711648950076,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:48+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "COIN",
-      "priceToBook": 2.9179024331303696,
+      "priceToBook": 2.9800638293498807,
       "fcfYield": 0.055762485927761944,
-      "weight": 0.000842569606812607,
-      "changeVsMedian": -0.09457641328003635,
+      "changeVsMedian": -0.09144048183158149,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:10:59+00:00",
       "detailsUrl": "stocks/COIN-US.html"
     },
     {
+      "ticker": "CORT",
+      "priceToBook": 14.902773700532062,
+      "fcfYield": 0.022385369839037505,
+      "changeVsMedian": 0.011203379114821586,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:49+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "COST",
+      "priceToBook": 13.37616132651451,
+      "fcfYield": 0.02017889489981334,
+      "changeVsMedian": 0.009531177540424528,
+      "periodEnd": "2026-08-31",
+      "retrievedAt": "2026-12-23T12:10:50+00:00",
+      "detailsUrl": "stocks/COST-US.html"
+    },
+    {
+      "ticker": "CPRT",
+      "priceToBook": 3.767314421092597,
+      "fcfYield": 0.04326064264619946,
+      "changeVsMedian": 0.01198111061100126,
+      "periodEnd": "2026-07-31",
+      "retrievedAt": "2026-12-23T12:10:51+00:00",
+      "detailsUrl": "stocks/CPRT-US.html"
+    },
+    {
+      "ticker": "CRL",
+      "priceToBook": 286.1761358753621,
+      "fcfYield": 0.023939515831907492,
+      "changeVsMedian": 0.009430978898429351,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:51+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "CVNA",
+      "priceToBook": 3.98656888665072,
+      "fcfYield": 0.019008008215984258,
+      "changeVsMedian": 0.018785630314610568,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:53+00:00",
+      "detailsUrl": "stocks/CVNA-US.html"
+    },
+    {
+      "ticker": "DECK",
+      "priceToBook": 4.443691596388857,
+      "fcfYield": 0.10480826578354131,
+      "changeVsMedian": 0.03774199870112227,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:55+00:00",
+      "detailsUrl": "stocks/DECK-US.html"
+    },
+    {
+      "ticker": "DIS",
+      "priceToBook": 8.471723841638463,
+      "fcfYield": 0.04683759392404184,
+      "changeVsMedian": 0.031549620318388205,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:57+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "ELV",
+      "priceToBook": 19.723112393469776,
+      "fcfYield": 0.07914321054536969,
+      "changeVsMedian": 0.0005555860004096136,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:59+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "EOG",
-      "priceToBook": 2.6989639590160537,
+      "priceToBook": 2.6792875074758262,
       "fcfYield": 0.09672648695742024,
-      "weight": 0.02352679864600897,
-      "changeVsMedian": 0.03148953893447046,
+      "changeVsMedian": 0.03101044453238623,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:00+00:00",
       "detailsUrl": "stocks/EOG-US.html"
     },
     {
+      "ticker": "EXEL",
+      "priceToBook": 9.030234049298377,
+      "fcfYield": 0.06970288250182304,
+      "changeVsMedian": 0.045101457831347336,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:10:59+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "FERG",
+      "priceToBook": 17.90993297443412,
+      "fcfYield": 0.03970630433636184,
+      "changeVsMedian": 0.020947433187565576,
+      "periodEnd": "2025-12-31",
+      "retrievedAt": "2026-12-23T12:11:00+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "FIX",
+      "priceToBook": 44.27764657307771,
+      "fcfYield": 0.05948477976733736,
+      "changeVsMedian": 0.04491002387744567,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:01+00:00",
+      "detailsUrl": "stocks/FIX-US.html"
+    },
+    {
       "ticker": "FTNT",
-      "priceToBook": 170.134037796355,
+      "priceToBook": 170.6719144944523,
       "fcfYield": 0.023978434116230476,
-      "weight": 0.09908443067508309,
-      "changeVsMedian": 0.013847958694188844,
+      "changeVsMedian": 0.013879885134378515,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:01+00:00",
       "detailsUrl": "stocks/FTNT-US.html"
     },
     {
       "ticker": "GCT",
-      "priceToBook": 5.55710767451753,
+      "priceToBook": 5.654357058821587,
       "fcfYield": 0.056504787826590866,
-      "weight": 0.021699125673086257,
-      "changeVsMedian": 0.02442923936809517,
+      "changeVsMedian": 0.024980907277700748,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:02+00:00",
       "detailsUrl": null
     },
     {
+      "ticker": "GE",
+      "priceToBook": 68.99402882785671,
+      "fcfYield": 0.022302363442973434,
+      "changeVsMedian": 0.0015102359890341935,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:03+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "GMWKF",
+      "priceToBook": 18.403086828959776,
+      "fcfYield": 0.04425777334694585,
+      "changeVsMedian": 0.00876687284776606,
+      "periodEnd": "2026-05-31",
+      "retrievedAt": "2026-12-23T12:11:03+00:00",
+      "detailsUrl": "stocks/GMWKF-US.html"
+    },
+    {
+      "ticker": "GOOG",
+      "priceToBook": 9.157374980192525,
+      "fcfYield": 0.005615798481341574,
+      "changeVsMedian": -0.008562937717229902,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:04+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "GOOGL",
-      "priceToBook": 9.273915356610992,
+      "priceToBook": 9.28223954358932,
       "fcfYield": 0.005579902603245229,
-      "weight": 0.05135105246675438,
-      "changeVsMedian": -0.008420656936366155,
+      "changeVsMedian": -0.008408101423780892,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:03+00:00",
       "detailsUrl": "stocks/GOOGL-US.html"
     },
     {
+      "ticker": "GS",
+      "priceToBook": 2.298082120003741,
+      "fcfYield": -0.1708159817189615,
+      "changeVsMedian": -0.19576003787540291,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:05+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "HCC",
+      "priceToBook": 2.167096139492276,
+      "fcfYield": 0.02848852136039883,
+      "changeVsMedian": 0.03162413122369702,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:06+00:00",
+      "detailsUrl": "stocks/HCC-US.html"
+    },
+    {
+      "ticker": "IBKR",
+      "priceToBook": 30.302058790102464,
+      "fcfYield": 0.32792787476420726,
+      "changeVsMedian": 0.3004756672210331,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:07+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "INCY",
+      "priceToBook": 4.655913530954263,
+      "fcfYield": 0.02924285261131912,
+      "changeVsMedian": 0.011403695633676759,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:10+00:00",
+      "detailsUrl": "stocks/INCY-US.html"
+    },
+    {
+      "ticker": "INTC",
+      "priceToBook": 2.8890430037558366,
+      "fcfYield": 0.012465921766084985,
+      "changeVsMedian": 0.042399261991415825,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:11+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "INTU",
+      "priceToBook": 209.00455403095953,
+      "fcfYield": 0.12293557162974653,
+      "changeVsMedian": 0.07163142179748272,
+      "periodEnd": "2026-10-31",
+      "retrievedAt": "2026-12-23T12:11:12+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "KLAC",
-      "priceToBook": 42.37835993365522,
+      "priceToBook": 42.42869848465218,
       "fcfYield": 0.022586006369211296,
-      "weight": 0.04656067349073288,
-      "changeVsMedian": -0.007518205077679457,
+      "changeVsMedian": -0.007482488630150653,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:04+00:00",
       "detailsUrl": "stocks/KLAC-US.html"
     },
     {
       "ticker": "KNSL",
-      "priceToBook": 4.824014026933322,
+      "priceToBook": 4.796948779125828,
       "fcfYield": 0.10748442058954057,
-      "weight": 0.018010806366383896,
-      "changeVsMedian": 0.07017143936044185,
+      "changeVsMedian": 0.06996091280910643,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:05+00:00",
       "detailsUrl": "stocks/KNSL-US.html"
     },
     {
+      "ticker": "LEU",
+      "priceToBook": 2.0745164948418076,
+      "fcfYield": -0.18526142925530073,
+      "changeVsMedian": -0.29869214280235346,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:17+00:00",
+      "detailsUrl": "stocks/LEU-US.html"
+    },
+    {
       "ticker": "LULU",
-      "priceToBook": 2.2552350535429113,
+      "priceToBook": 2.2894356336571184,
       "fcfYield": 0.13992335345560672,
-      "weight": 0.0016015514165376153,
-      "changeVsMedian": 0.03531553464005498,
+      "changeVsMedian": 0.03687821150040367,
       "periodEnd": "2026-07-31",
       "retrievedAt": "2026-12-22T15:11:06+00:00",
       "detailsUrl": "stocks/LULU-US.html"
     },
     {
       "ticker": "META",
-      "priceToBook": 9.931294631755787,
+      "priceToBook": 9.967923720556685,
       "fcfYield": 0.015418280235146317,
-      "weight": 0.03878984504877856,
-      "changeVsMedian": 0.0003413262383627196,
+      "changeVsMedian": 0.00039672945996405834,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:06+00:00",
       "detailsUrl": "stocks/META-US.html"
     },
     {
       "ticker": "MKL",
-      "priceToBook": 1.6169846235192147,
+      "priceToBook": 1.6255318594310824,
       "fcfYield": 0.07979827029086359,
-      "weight": 0.03276709705767843,
-      "changeVsMedian": -0.013605929735581293,
+      "changeVsMedian": -0.013114799569073993,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:07+00:00",
       "detailsUrl": "stocks/MKL-US.html"
     },
     {
+      "ticker": "MLI",
+      "priceToBook": 2.2069104945500357,
+      "fcfYield": 0.0609209335154098,
+      "changeVsMedian": -0.053806672241363714,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:20+00:00",
+      "detailsUrl": "stocks/MLI-US.html"
+    },
+    {
+      "ticker": "MLM",
+      "priceToBook": 5.192189464882803,
+      "fcfYield": 0.022393046782810528,
+      "changeVsMedian": -0.004137862975413204,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:21+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "MOH",
+      "priceToBook": 6.17132246316122,
+      "fcfYield": 0.02086103117304208,
+      "changeVsMedian": -0.042270047276618594,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:21+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "MSFT",
-      "priceToBook": 11.315088299201726,
+      "priceToBook": 11.243425178821123,
       "fcfYield": 0.017551560686317188,
-      "weight": 0.02865600843083628,
-      "changeVsMedian": 0.0019150092203364562,
+      "changeVsMedian": 0.00181534527876865,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:08+00:00",
       "detailsUrl": "stocks/MSFT-US.html"
     },
     {
+      "ticker": "MTG",
+      "priceToBook": 1.2009385739597027,
+      "fcfYield": 0.13520194186825202,
+      "changeVsMedian": 0.07536256436098214,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-22T15:11:08+00:00",
+      "detailsUrl": "stocks/MTG-US.html"
+    },
+    {
       "ticker": "NVDA",
-      "priceToBook": 24.984688096321022,
+      "priceToBook": 24.830108704065154,
       "fcfYield": 0.045726029156611524,
-      "weight": 0.049342200081326434,
-      "changeVsMedian": 0.0290628206816404,
+      "changeVsMedian": 0.02895908417892134,
       "periodEnd": "2026-10-31",
       "retrievedAt": "2026-12-22T15:11:09+00:00",
       "detailsUrl": "stocks/NVDA-US.html"
     },
     {
+      "ticker": "NVO",
+      "priceToBook": 38.039903197822305,
+      "fcfYield": 0.037617040715613476,
+      "changeVsMedian": -0.0163197070793274,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-22T15:11:10+00:00",
+      "detailsUrl": "stocks/NVO-US.html"
+    },
+    {
+      "ticker": "NVR",
+      "priceToBook": 3.815565690728624,
+      "fcfYield": 0.0643644069422392,
+      "changeVsMedian": -0.0315781749172937,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:22+00:00",
+      "detailsUrl": "stocks/NVR-US.html"
+    },
+    {
+      "ticker": "OKTA",
+      "priceToBook": 28.524289420953952,
+      "fcfYield": 0.024258041833101828,
+      "changeVsMedian": 0.02920878190085956,
+      "periodEnd": "2026-07-31",
+      "retrievedAt": "2026-12-23T12:11:23+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "ON",
+      "priceToBook": 5.026541866689454,
+      "fcfYield": 0.06101597143433158,
+      "changeVsMedian": 0.03975790884948498,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:24+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "OXY",
+      "priceToBook": 2.178892560247533,
+      "fcfYield": 0.11200338715978456,
+      "changeVsMedian": 0.01866201032954473,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:25+00:00",
+      "detailsUrl": "stocks/OXY-US.html"
+    },
+    {
       "ticker": "PDD",
-      "priceToBook": 8.949777295461928,
+      "priceToBook": 8.959305209114003,
       "fcfYield": 0.1262120375557218,
-      "weight": 0.015819620038251207,
-      "changeVsMedian": 0.10628238126219423,
+      "changeVsMedian": 0.1063035757677779,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:11+00:00",
       "detailsUrl": "stocks/PDD-US.html"
     },
     {
+      "ticker": "PGR",
+      "priceToBook": 4.410441855790514,
+      "fcfYield": 0.11595232638075599,
+      "changeVsMedian": 0.08677198186878517,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:26+00:00",
+      "detailsUrl": "stocks/PGR-US.html"
+    },
+    {
+      "ticker": "PHM",
+      "priceToBook": 1.741682101658668,
+      "fcfYield": 0.06255253252218959,
+      "changeVsMedian": -0.03617040594672362,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:27+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "PLTR",
-      "priceToBook": 148.75020803858496,
+      "priceToBook": 71.84186934335096,
       "fcfYield": 0.008247905297415571,
-      "weight": 0.052866268666810975,
-      "changeVsMedian": 0.0080943483420643,
+      "changeVsMedian": 0.00792996216393296,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:12+00:00",
       "detailsUrl": "stocks/PLTR-US.html"
     },
     {
       "ticker": "PYPL",
-      "priceToBook": 5.8538306107767015,
+      "priceToBook": 5.857516709120419,
       "fcfYield": 0.13642425713615344,
-      "weight": 0.0019706494193503597,
-      "changeVsMedian": 0.05614966741413263,
+      "changeVsMedian": 0.05620018370745471,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:12+00:00",
       "detailsUrl": null
     },
     {
+      "ticker": "QCOM",
+      "priceToBook": 14.345739169812493,
+      "fcfYield": 0.04997247499210064,
+      "changeVsMedian": 0.007043965658727849,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:28+00:00",
+      "detailsUrl": "stocks/QCOM-US.html"
+    },
+    {
       "ticker": "RIG",
-      "priceToBook": 0.583631048006613,
+      "priceToBook": 0.5759439182873315,
       "fcfYield": 0.07370775934650052,
-      "weight": 0.02187197384702752,
-      "changeVsMedian": 0.15966905752867905,
+      "changeVsMedian": 0.1608163839071383,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:13+00:00",
       "detailsUrl": null
     },
     {
+      "ticker": "RPRX",
+      "priceToBook": 3.3007342077564266,
+      "fcfYield": 0.09923168318487903,
+      "changeVsMedian": 0.030428307763451193,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:29+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "SCCO",
-      "priceToBook": 10.791562371839138,
+      "priceToBook": 10.76511223400539,
       "fcfYield": 0.04622736766816977,
-      "weight": 0.0075946941478852795,
-      "changeVsMedian": 0.01931738037984961,
+      "changeVsMedian": 0.01925126189846192,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:14+00:00",
       "detailsUrl": null
     },
     {
+      "ticker": "SCHW",
+      "priceToBook": 5.964465389684941,
+      "fcfYield": 0.0715180082266102,
+      "changeVsMedian": 0.04049767002327434,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:30+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "SHOP",
-      "priceToBook": 17.804428913627344,
+      "priceToBook": 17.79634049781188,
       "fcfYield": 0.011399059137583612,
-      "weight": 0.003121731176723192,
-      "changeVsMedian": 0.005163232938785086,
+      "changeVsMedian": 0.005160398763115373,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:14+00:00",
       "detailsUrl": null
     },
     {
       "ticker": "SNDK",
-      "priceToBook": 1.2376985491667076,
+      "priceToBook": 1.2458512484294422,
       "fcfYield": 0.17828556937756537,
-      "weight": 0.02432996781332303,
-      "changeVsMedian": 0.1879329023449724,
+      "changeVsMedian": 0.18786977136968952,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:15+00:00",
       "detailsUrl": null
     },
     {
+      "ticker": "SNX",
+      "priceToBook": 34.41875638737267,
+      "fcfYield": -0.0428481828561533,
+      "changeVsMedian": -0.07484727663315154,
+      "periodEnd": "2026-08-31",
+      "retrievedAt": "2026-12-23T12:11:31+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "SUNB",
+      "priceToBook": 9.489149391791953,
+      "fcfYield": 0.03632048712519325,
+      "changeVsMedian": null,
+      "periodEnd": "2026-07-31",
+      "retrievedAt": "2026-12-23T12:11:33+00:00",
+      "detailsUrl": null
+    },
+    {
       "ticker": "THG",
-      "priceToBook": 2.431436535375607,
+      "priceToBook": 2.4411657606634694,
       "fcfYield": 0.15748900285740888,
-      "weight": 0.01993695795203544,
-      "changeVsMedian": 0.10481884092630694,
+      "changeVsMedian": 0.10502875697528372,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:16+00:00",
       "detailsUrl": "stocks/THG-US.html"
     },
     {
       "ticker": "TSLA",
-      "priceToBook": 16.828113952569584,
+      "priceToBook": 16.850672189876654,
       "fcfYield": 0.0021423569511179624,
-      "weight": 0.003471461313269878,
-      "changeVsMedian": 0.0007215565717814858,
+      "changeVsMedian": 0.0007234586176916961,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:17+00:00",
       "detailsUrl": "stocks/TSLA-US.html"
     },
     {
       "ticker": "TSM",
-      "priceToBook": 13.61598192190297,
+      "priceToBook": 13.72751420712893,
       "fcfYield": 0.024724629484243477,
-      "weight": 0.10070335211749584,
-      "changeVsMedian": 0.01582875136189843,
+      "changeVsMedian": 0.015901027930045157,
       "periodEnd": "2026-09-30",
       "retrievedAt": "2026-12-22T15:11:17+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "UBER",
+      "priceToBook": 7.588649578715904,
+      "fcfYield": 0.08377519407286928,
+      "changeVsMedian": 0.06776107250083183,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:34+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "VEEV",
+      "priceToBook": 6.763334170304041,
+      "fcfYield": 0.037248412461872216,
+      "changeVsMedian": 0.024166051877366354,
+      "periodEnd": "2026-07-31",
+      "retrievedAt": "2026-12-23T12:11:35+00:00",
+      "detailsUrl": "stocks/VEEV-US.html"
+    },
+    {
+      "ticker": "VICI",
+      "priceToBook": 0.9085635648465236,
+      "fcfYield": 0.10337702084420447,
+      "changeVsMedian": -0.008206587166108753,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:36+00:00",
+      "detailsUrl": null
+    },
+    {
+      "ticker": "VIRT",
+      "priceToBook": 16.75967881954837,
+      "fcfYield": 0.18455981479972458,
+      "changeVsMedian": 0.11372305739032282,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:36+00:00",
+      "detailsUrl": "stocks/VIRT-US.html"
+    },
+    {
+      "ticker": "VRT",
+      "priceToBook": 5548.549486803518,
+      "fcfYield": 0.044879664281417826,
+      "changeVsMedian": 0.03337282578027891,
+      "periodEnd": "2026-09-30",
+      "retrievedAt": "2026-12-23T12:11:37+00:00",
+      "detailsUrl": "stocks/VRT-US.html"
+    },
+    {
+      "ticker": "WMT",
+      "priceToBook": 13.909127102123913,
+      "fcfYield": 0.013264554612727218,
+      "changeVsMedian": 0.006841819692633243,
+      "periodEnd": "2026-10-31",
+      "retrievedAt": "2026-12-23T12:11:40+00:00",
       "detailsUrl": null
     }
   ]

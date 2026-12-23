@@ -175,6 +175,7 @@
       const scope = containerKey(textNode);
       const seen = seenSetFor(scope);
       let cursor = 0;
+      let emitFrom = 0;
       let frag = null;
 
       while (cursor < text.length) {
@@ -186,8 +187,8 @@
         }
         seen.add(hit.term.id);
         if (!frag) frag = document.createDocumentFragment();
-        if (hit.index > cursor) {
-          frag.append(document.createTextNode(text.slice(cursor, hit.index)));
+        if (hit.index > emitFrom) {
+          frag.append(document.createTextNode(text.slice(emitFrom, hit.index)));
         }
         const abbr = document.createElement("abbr");
         abbr.className = "glossary-term";
@@ -197,11 +198,12 @@
         abbr.textContent = hit.text;
         frag.append(abbr);
         cursor = hit.index + hit.text.length;
+        emitFrom = cursor;
       }
 
       if (frag) {
-        if (cursor < text.length) {
-          frag.append(document.createTextNode(text.slice(cursor)));
+        if (emitFrom < text.length) {
+          frag.append(document.createTextNode(text.slice(emitFrom)));
         }
         textNode.replaceWith(frag);
       }
