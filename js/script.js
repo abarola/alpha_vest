@@ -408,7 +408,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const resp = await fetch("sitemap.xml", { cache: "no-store" });
       if (!resp.ok) return safeSymbols;
       const xml = await resp.text();
-      const matches = xml.matchAll(/stocks\/([A-Za-z0-9._-]+)\.html/g);
+      const matches = xml.matchAll(/<loc>\s*https?:\/\/[^<\s]+\/stocks\/([A-Za-z0-9._-]+?)(?:\.html)?\s*<\/loc>/gi);
       for (const match of matches) {
         if (match && match[1]) safeSymbols.add(match[1].toUpperCase());
       }

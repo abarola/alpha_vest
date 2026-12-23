@@ -2,8 +2,9 @@
 (() => {
   const overview = document.getElementById("overview");
   const sections = [...document.querySelectorAll("main > [id]")];
+  const HOME_TITLE = "BayesDemon — Quantitative Stock Research, S&P 500 Drawdown & Macro Signals";
   const titles = new Map(sections.map(section => [
-    section, section === overview ? "Overview" : section.querySelector("h2").textContent,
+    section, section === overview ? HOME_TITLE : section.querySelector("h2").textContent + " | BayesDemon",
   ]));
   // Each report can initialize on its first visit, including a direct bookmark.
   window.onFirstSectionOpen = (id, initialize) => {
@@ -21,7 +22,7 @@
     const selected = target?.closest("main > [id]") || overview;
     for (const section of sections) section.hidden = section !== selected;
     selected.dispatchEvent(new Event("sectionopen"));
-    document.title = titles.get(selected) + " | BayesDemon";
+    document.title = titles.get(selected);
     if (event) {
       const heading = selected.querySelector("h1, h2");
       heading.tabIndex = -1;

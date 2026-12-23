@@ -1,359 +1,339 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bayesdemon.com/backtest.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/backtest</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/index.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/macro.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/macro</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/power_law.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/power_law</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/sector-monitor.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/sector-monitor</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/spinoffs.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/spinoffs</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stock-details.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/superinvestors</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/superinvestors.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/venture-capital</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/venture-capital.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/AAPL-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/AAPL-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/ABNB-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/ABNB-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/ACGL-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/ACGL-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/ADP-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/ADP-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/ALL-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/AMR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/AMZN-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/AMZN-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/APP-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/APH-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/AU-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/APP-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/BKNG-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/BKNG-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CACC-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/BRX-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CBSH-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/BYD-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CCSI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CBOE-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CF-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CCSI-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CINF-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CF-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CIVI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CIVI-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/COIN-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CMCSA-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CORT-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CNR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/COST-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/COIN-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CPRT-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/COST-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CRUS-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CPAY-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CVNA-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CPRT-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/CWEN-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CROX-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/DECK-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CVNA-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/DHI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/CWEN-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/EIX-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/DECK-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/EOG-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/EIX-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/EXEL-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/EOG-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/EXPD-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/EVR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/FIX-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/FI-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/FTNT-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/FIX-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/GMWKF-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/FTNT-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/GOOGL-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/G-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/HCC-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/GME-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/INCY-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/GMWKF-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/JCI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/GOOGL-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/KLAC-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/GPN-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/KNSL-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/HCC-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/LEU-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/HOLX-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/LSTR-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/INCY-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/LULU-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/INGR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/MCO-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/JCI-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/META-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/KLAC-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/MKL-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/KNSL-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/MLI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/LEU-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/MNST-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/LULU-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/MOH-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/MCO-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/MPWR-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/META-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/MSFT-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/MKL-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/MTG-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/MLI-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/NVDA-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/MPWR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/NVO-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/MSA-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/NVR-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/MSFT-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/OXY-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/MTG-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/PAYC-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/NBIX-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/PDD-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/NVDA-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/PGR-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/NVO-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/PHM-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/NVR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/PLTR-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/OXY-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/PRI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/PAYC-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/QCOM-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/PCTY-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/RJF-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/PDD-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/RLI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/PGR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/SMCI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/PLTR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/THG-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/QCOM-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/TPL-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/RJF-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/TROW-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/RMD-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/TSLA-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/RNR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/UTHR-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/SAM-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/V-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/SFM-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/VICI-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/THG-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/VIRT-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/TSLA-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/VRT-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/TW-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/VST-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/UI-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/WBS-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/UTHR-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/WTM-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://bayesdemon.com/stocks/V-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://bayesdemon.com/stocks/VEEV-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://bayesdemon.com/stocks/VIRT-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://bayesdemon.com/stocks/VRT-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://bayesdemon.com/stocks/VST-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://bayesdemon.com/stocks/ZM-US.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://bayesdemon.com/stocks/ZM-US</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

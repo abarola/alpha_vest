@@ -1,0 +1,16 @@
+{
+  "name": "BayesDemon",
+  "short_name": "BayesDemon",
+  "description": "Independent quantitative investment research, stock fundamentals, S&P 500 drawdown signals, and macroeconomic indicators.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#091318",
+  "theme_color": "#091318",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

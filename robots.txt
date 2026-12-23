@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /stock-details
+Disallow: /stock-details.html
+
+Sitemap: https://bayesdemon.com/sitemap.xml
