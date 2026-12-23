@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-23",
   "images": {
     "images/CSSPX_Mi_CAGR.png": {
       "kind": "updated",
@@ -18,59 +18,59 @@
     },
     "images/cumulative_return_BT_strategy_offset_1.png": {
       "kind": "data",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "f108b5aecfe880d65014f07167ee67fcc389721fe7cd219321a3bcb137ca1024"
+      "sha256": "4daade7079d9aee99f7f6f598e6a18a3a413c6d55d306830ee758a5764fa40f0"
     },
     "images/cumulative_return_BT_strategy_offset_2.png": {
       "kind": "data",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "f4e7c87e426552beaa5c786ce1102c1227076fdfca2e54b99e31247b21441a50"
+      "sha256": "59e41c03294a44c050ac93071f03b1be15e84e5f0833f1f72f2bacfff497a2a7"
     },
     "images/cumulative_return_BT_strategy_offset_3.png": {
       "kind": "data",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "54bad34db57a52e5c23119eda04fc04b4a080dfade0d1a7e96ac2d514cb05439"
+      "sha256": "51b87c501ff338dfac3f7370dcd27cd42a9cd6ecc59d919ec446c2fe6aef7cd2"
     },
     "images/cumulative_return_BT_strategy_offset_4.png": {
       "kind": "data",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "4eaf35f40b801e0d2357ae4749d239a8385d8fc22163091d5fa52981aa9af2d6"
+      "sha256": "8e3fce2276986b8303b54781b3c7367f453814e784a4cb568498c1281940c466"
     },
     "images/cumulative_return_BT_strategy_offset_5.png": {
       "kind": "data",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "24f7e054c76477c7105fda615463dac34999f8214878aef1850a9df2832cca7b"
+      "sha256": "84e6b9c01ad0cb06912f20a435db6c7b8ff4196d5e85868f47d460b201ef008e"
     },
     "images/cumulative_return_BT_strategy_offset_6.png": {
       "kind": "data",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "bf30f3abacfa933905724b42a5cdfb1edcb6769dab4e53065867a8f852e39335"
+      "sha256": "e9aa02982957747c2e4971784f4ed33a129f98d0e166b2466571aa68c252dc3c"
     },
     "images/cumulative_return_BT_strategy_offset_7.png": {
       "kind": "data",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "d00d8f170d28c19c273fc2d48a57a91d183c31af50d1940b69ac5f3741f73fea"
+      "sha256": "3d85a2cb87bfc7f3ba8f33f5c9a71e9a81d763bfa77b3ede41bf7754d0452def"
     },
     "images/cumulative_return_BT_strategy_offset_8.png": {
       "kind": "data",
-      "date": "2026-11-25",
+      "date": "2026-11-27",
       "cadence_days": 120,
       "surface": "light",
-      "sha256": "93639d2521d694d1b13826b881a9e5fb2f7f94e2375e4845b8e79bbce69c89cd"
+      "sha256": "195e27718a59b338c277ceeb14c3daa175477a8cf376e96e1de377607d252559"
     },
     "images/macro/10Y_3M_treasury_spread_quantiles.png": {
       "kind": "data",
@@ -369,17 +369,17 @@
     },
     "images/power_law/clenow_12_1_ranking.png": {
       "kind": "data",
-      "date": "2026-12-22",
+      "date": "2026-12-21",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "1f501679dd16fefbebb475cb27250e20f7f1dc1354d55a9e704a0f8bef729bc4"
+      "sha256": "828d2d0c29b2edd922138696521a57217d4ebd2a475ed31fc743b54051629084"
     },
     "images/power_law/clenow_backtest_diagnostics.png": {
       "kind": "data",
-      "date": "2026-10-01",
+      "date": "2026-12-21",
       "cadence_days": 200,
       "surface": "dark",
-      "sha256": "c4ec57e94f6bc8a10351129169f237aa1ba2c75069a7b64c9a8b6d168de41e59"
+      "sha256": "26c5ad4ba8545f298502ceb2c39a246d9658fb09bb4c2a56ccc3a419c8021913"
     },
     "images/power_law/current_vs_next_scatter.png": {
       "kind": "updated",

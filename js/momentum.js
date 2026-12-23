@@ -490,7 +490,7 @@
 
       if (!offlineData) {
         const actions = node("div", "vm-detail-actions");
-        const dossierBtn = node("button", "vm-dossier-link", "All 9 signals ↑");
+        const dossierBtn = node("button", "vm-dossier-link", "All 11 signals ↑");
         dossierBtn.type = "button";
         dossierBtn.addEventListener("click", () => {
           window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker: selected.name } }));

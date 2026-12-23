@@ -346,7 +346,7 @@
       const dossierBtn = document.createElement("button");
       dossierBtn.type = "button";
       dossierBtn.className = "vm-dossier-link";
-      dossierBtn.textContent = "All 9 signals ↑";
+      dossierBtn.textContent = "All 11 signals ↑";
       dossierBtn.addEventListener("click", () => {
         window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker: selected.ticker } }));
       });

@@ -1,8 +1,8 @@
 /* Top-of-page Single-Ticker Signal Dossier for #portfolio.
-   Aggregates all 8 public JSON snapshots across Valuation Map, Profitability (ROIC/WACC),
+   Aggregates 10 public JSON snapshots across Valuation Map, Profitability (ROIC/WACC),
    Relative P/E, Implied EPS Growth, Price Momentum, Oversold Entry Signals,
-   Historical Drawdown, Climb to ATH, and Return vs. VTI / Composite into a 9-tile dossier
-   with 1-click jumps into every interactive chart. */
+   Historical Drawdown, Climb to ATH, Return vs. VTI / Composite, Power Law (Clenow 12–1),
+   and Superinvestors (13F) into an 11-tile dossier with 1-click jumps into every chart and page. */
 (() => {
   const ROOT_ID = "ticker-dossier";
   const SOURCES = {
@@ -14,9 +14,11 @@
     oversold: "data/oversold_signals.json",
     athRecovery: "data/ath_recovery.json",
     cagrDd: "data/cagr_drawdown.json",
+    clenow: "data/clenow_momentum.json",
+    superinvestors: "data/superinvestors.json",
   };
 
-  const TOTAL_TILES = 9;
+  const TOTAL_TILES = 11;
   const PREFERRED_CHIPS = ["GOOGL", "MSFT", "NVDA", "LULU", "PDD", "AMAT", "META", "AAPL"];
   const isNum = (v) => typeof v === "number" && Number.isFinite(v);
   let pendingDeepLinkTicker = null;
@@ -132,6 +134,8 @@
     const os = store.oversold.idx.get(ticker);
     const ath = store.athRecovery.idx.get(ticker);
     const cd = store.cagrDd.idx.get(ticker);
+    const cl = store.clenow.idx.get(ticker);
+    const si = store.superinvestors.idx.get(ticker);
     const vti = store.cagrDd.raw?.benchmark;
 
     const tiles = [];
@@ -312,20 +316,149 @@
       tiles.push({ label: "Return vs. VTI", value: "Not covered", badge: "No data", tone: "muted", sub: "Not in the CAGR/VTI comparison.", cardId: "long-run-return-drawdown", covered: false });
     }
 
-    const detailsUrl = [val?.detailsUrl, roic?.detailsUrl, rpe?.detailsUrl, ieg?.detailsUrl, os?.detailsUrl, ath?.detailsUrl, cd?.detailsUrl].find(
-      (u) => typeof u === "string" && /^stocks\/[A-Z0-9._-]+\.html$/.test(u)
-    ) || null;
+    // 10. Power Law (Clenow 12–1 Buffered Momentum)
+    if (!store.clenow.ok) {
+      tiles.push({
+        label: "Power Law (Clenow)",
+        value: "Unavailable",
+        badge: "Data offline",
+        tone: "muted",
+        sub: "Clenow momentum JSON could not be loaded.",
+        href: "power_law.html#clenow_momentum",
+        jumpLabel: "View Power Law →",
+        covered: false,
+      });
+    } else if (cl) {
+      const clTotal = isNum(store.clenow.raw?.counts?.total)
+        ? store.clenow.raw.counts.total
+        : (store.clenow.raw?.stocks?.length || null);
+      const clTargetN = isNum(store.clenow.raw?.params?.targetN) ? store.clenow.raw.params.targetN : 12;
+      const isBuy = cl.zone === "BUY_TOP_N";
+      const isHold = cl.zone === "HOLD_BUFFER";
+      tiles.push({
+        label: "Power Law (Clenow)",
+        value: `#${cl.rank}${clTotal ? ` / ${clTotal}` : ""}`,
+        badge: isBuy ? `Buy Top ${clTargetN}` : isHold ? "Hold buffer" : "Below buffer",
+        tone: isBuy ? "pos" : isHold ? "accent" : "muted",
+        sub: `Score ${fmtNum(cl.clenowScore, 2)} · R² ${fmtNum(cl.rSquared, 2)} · 12–1M ${fmtPct(cl.mom12_1Pct)} · 1M ${fmtPct(cl.ret1mPct)}`,
+        href: `power_law.html?ticker=${encodeURIComponent(cl.ticker)}#clenow_momentum`,
+        jumpLabel: "Open in Power Law →",
+        covered: true,
+      });
+    } else {
+      tiles.push({
+        label: "Power Law (Clenow)",
+        value: "Not covered",
+        badge: "No data",
+        tone: "muted",
+        sub: "Not in the public Clenow 12–1 equity universe.",
+        href: "power_law.html#clenow_momentum",
+        jumpLabel: "View Power Law →",
+        covered: false,
+      });
+    }
+
+    // 11. Superinvestors (13F Top-10 Consensus)
+    if (!store.superinvestors.ok) {
+      tiles.push({
+        label: "Superinvestors (13F)",
+        value: "Unavailable",
+        badge: "Data offline",
+        tone: "muted",
+        sub: "Superinvestors JSON could not be loaded.",
+        href: "superinvestors.html",
+        jumpLabel: "View Superinvestors →",
+        covered: false,
+      });
+    } else if (si) {
+      const invCount = isNum(store.superinvestors.raw?.investorCount) ? store.superinvestors.raw.investorCount : null;
+      const period = store.superinvestors.raw?.latestActivityPeriod;
+      const hasAct = isNum(si.recentBuys) || isNum(si.recentSells);
+      const actSub = hasAct && period ? ` · ${period}: +${si.recentBuys || 0}/−${si.recentSells || 0}` : "";
+      let badge = `Breadth #${si.countRank}`;
+      let tone = "accent";
+      if (si.inAllThreeTop15) {
+        badge = "Top 15 in all 3";
+        tone = "pos";
+      } else if ((isNum(si.countRank) && si.countRank <= 15) || (isNum(si.topPositionRank) && si.topPositionRank <= 15)) {
+        badge = "Top 15 consensus";
+        tone = "pos";
+      } else if (isNum(si.numFirstPositions) && si.numFirstPositions > 0) {
+        badge = `#1 bet ×${si.numFirstPositions}`;
+        tone = "accent";
+      }
+      tiles.push({
+        label: "Superinvestors (13F)",
+        value: `${si.count}${invCount ? ` / ${invCount}` : ""} funds`,
+        badge,
+        tone,
+        sub: `Breadth #${si.countRank} · Conviction #${si.topPositionRank} · Value #${si.portfolioValueRank}${actSub}`,
+        href: `superinvestors.html?ticker=${encodeURIComponent(si.ticker)}`,
+        jumpLabel: "Open in Superinvestors →",
+        covered: true,
+      });
+    } else {
+      tiles.push({
+        label: "Superinvestors (13F)",
+        value: "Not covered",
+        badge: "Outside Top 50",
+        tone: "muted",
+        sub: "Not ranked in the tracked Top-10 superinvestor consensus.",
+        href: "superinvestors.html",
+        jumpLabel: "View Superinvestors →",
+        covered: false,
+      });
+    }
+
+    const candidateUrls = [
+      val?.detailsUrl,
+      roic?.detailsUrl,
+      rpe?.detailsUrl,
+      ieg?.detailsUrl,
+      os?.detailsUrl,
+      ath?.detailsUrl,
+      cd?.detailsUrl,
+      cl?.detailsUrl,
+      si?.detailsUrl,
+    ];
+    const detailsUrl =
+      candidateUrls.find((u) => typeof u === "string" && /^stocks\/[A-Z0-9._-]+\.html$/.test(u)) ||
+      candidateUrls.find((u) => typeof u === "string" && /^stock-details\.html\?symbol=[A-Z0-9._:-]+$/.test(u)) ||
+      null;
 
     return { tiles, detailsUrl, coveredCount: tiles.filter((t) => t.covered).length };
   }
 
   function mount(root, store) {
-    const tickerSet = new Set();
-    Object.values(store).forEach((s) => {
-      s.idx.keys().forEach((k) => tickerSet.add(k));
+    const tickerByAlt = new Map();
+    const coreOrder = [
+      store.valuation,
+      store.roicWacc,
+      store.relativePe,
+      store.impliedEps,
+      store.momentum,
+      store.oversold,
+      store.athRecovery,
+      store.cagrDd,
+      store.clenow,
+      store.superinvestors,
+    ];
+    coreOrder.forEach((s) => {
+      s.idx.keys().forEach((k) => {
+        const ak = altKey(k);
+        if (!tickerByAlt.has(ak)) tickerByAlt.set(ak, k);
+      });
     });
-    const allTickers = Array.from(tickerSet).sort((a, b) => a.localeCompare(b));
+    const allTickers = Array.from(tickerByAlt.values()).sort((a, b) => a.localeCompare(b));
+    const tickerSet = new Set(allTickers);
     if (!allTickers.length) return;
+
+    const clenowHoldBuffer = isNum(store.clenow.raw?.params?.holdBuffer) ? store.clenow.raw.params.holdBuffer : 50;
+    const isPowerLawTop = (sym) => {
+      const cl = store.clenow.idx.get(sym);
+      return Boolean(cl && (cl.zone === "BUY_TOP_N" || cl.zone === "HOLD_BUFFER" || (isNum(cl.rank) && cl.rank <= clenowHoldBuffer)));
+    };
+    const isSuperinvestor = (sym) => Boolean(store.superinvestors.idx.get(sym));
 
     const coverageMap = new Map();
     const postureMap = new Map();
@@ -356,17 +489,27 @@
         .forEach((t) => chips.push(t));
     }
 
+    const powerLawQuickChips = allTickers
+      .filter((t) => isPowerLawTop(t))
+      .sort((a, b) => (store.clenow.idx.get(a)?.rank || 9999) - (store.clenow.idx.get(b)?.rank || 9999))
+      .slice(0, 6);
+
+    const superQuickChips = allTickers
+      .filter((t) => isSuperinvestor(t))
+      .sort((a, b) => (store.superinvestors.idx.get(a)?.countRank || 9999) - (store.superinvestors.idx.get(b)?.countRank || 9999))
+      .slice(0, 6);
+
     root.innerHTML = `
       <div class="dossier-bar">
         <div class="dossier-intro">
           <span class="dossier-eyebrow">Single-ticker signal dossier</span>
-          <p class="dossier-lead">Query any of ${allTickers.length} tracked tickers to read valuation, profitability, earnings expectations, momentum, entry signals, and drawdown metrics together.</p>
+          <p class="dossier-lead">Query any of ${allTickers.length} tracked tickers to read valuation, profitability, earnings expectations, momentum, entry signals, drawdown, Power Law Clenow rank, and Superinvestor 13F consensus together.</p>
         </div>
         <div class="dossier-search-wrap">
           <div class="dossier-input-row">
             <label class="sr-only" for="dossier-ticker-input">Look up a ticker across all portfolio signals</label>
             <input id="dossier-ticker-input" type="search" autocomplete="off" spellcheck="false"
-              placeholder="Enter ticker (e.g. GOOGL, MSFT, NVDA)…"
+              placeholder="Enter ticker (e.g. GOOGL, MSFT, MRNA)…"
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dossier-suggestions" />
             <button type="button" class="dossier-clear-btn" hidden>Clear</button>
           </div>
@@ -374,6 +517,7 @@
         </div>
       </div>
       <div class="dossier-chips-rows">
+        <div class="dossier-chips dossier-scope" role="group" aria-label="Filter ticker source scope"></div>
         <div class="dossier-chips dossier-setups" role="group" aria-label="Highest multi-signal convergence setups"></div>
         <div class="dossier-chips dossier-quick" role="group" aria-label="Quick ticker lookup"></div>
       </div>
@@ -383,13 +527,101 @@
     const input = root.querySelector("#dossier-ticker-input");
     const clearBtn = root.querySelector(".dossier-clear-btn");
     const listEl = root.querySelector("#dossier-suggestions");
+    const scopeEl = root.querySelector(".dossier-scope");
     const setupsEl = root.querySelector(".dossier-setups");
     const chipsEl = root.querySelector(".dossier-quick");
     const panelEl = root.querySelector(".dossier-panel");
 
     let activeTicker = "";
+    let activeScope = "all"; // "all" | "powerLaw" | "superinvestors"
     let suggestionIndex = -1;
     let currentSuggestions = [];
+
+    function scopedUniverse() {
+      if (activeScope === "powerLaw") return allTickers.filter(isPowerLawTop);
+      if (activeScope === "superinvestors") return allTickers.filter(isSuperinvestor);
+      return allTickers;
+    }
+
+    function renderQuickChips() {
+      chipsEl.replaceChildren();
+      const quickLbl = document.createElement("span");
+      quickLbl.className = "dossier-chips-label";
+      const list = activeScope === "powerLaw"
+        ? powerLawQuickChips
+        : activeScope === "superinvestors"
+          ? superQuickChips
+          : chips;
+      quickLbl.textContent = activeScope === "powerLaw"
+        ? `Power Law Top ${clenowHoldBuffer}`
+        : activeScope === "superinvestors"
+          ? "13F Leaders"
+          : "Quick lookup";
+      chipsEl.append(quickLbl);
+      if (!list.length) {
+        const empty = document.createElement("span");
+        empty.className = "dossier-coverage";
+        empty.textContent = "Source currently offline";
+        chipsEl.append(empty);
+        return;
+      }
+      list.forEach((sym) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dossier-chip";
+        b.dataset.ticker = sym;
+        b.setAttribute("aria-pressed", String(sym === activeTicker));
+        const symSpan = document.createElement("span");
+        symSpan.textContent = sym;
+        b.append(symSpan);
+        if (activeScope === "powerLaw") {
+          const cl = store.clenow.idx.get(sym);
+          if (cl && isNum(cl.rank)) {
+            const sc = document.createElement("span");
+            sc.className = "dossier-chip-score";
+            sc.textContent = `#${cl.rank}`;
+            b.append(sc);
+          }
+        } else if (activeScope === "superinvestors") {
+          const si = store.superinvestors.idx.get(sym);
+          if (si && isNum(si.countRank)) {
+            const sc = document.createElement("span");
+            sc.className = "dossier-chip-score";
+            sc.textContent = `#${si.countRank}`;
+            b.append(sc);
+          }
+        }
+        b.addEventListener("click", () => selectTicker(sym));
+        chipsEl.append(b);
+      });
+    }
+
+    const scopeLbl = document.createElement("span");
+    scopeLbl.className = "dossier-chips-label";
+    scopeLbl.textContent = "Source";
+    scopeEl.append(scopeLbl);
+    const scopeDefs = [
+      { key: "all", label: `All sources (${allTickers.length})` },
+      { key: "powerLaw", label: `Power Law Top ${clenowHoldBuffer} (${allTickers.filter(isPowerLawTop).length})` },
+      { key: "superinvestors", label: `Superinvestors 13F (${allTickers.filter(isSuperinvestor).length})` },
+    ];
+    scopeDefs.forEach((def) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dossier-chip dossier-scope-btn";
+      b.dataset.scope = def.key;
+      b.textContent = def.label;
+      b.setAttribute("aria-pressed", String(def.key === activeScope));
+      b.addEventListener("click", () => {
+        activeScope = def.key;
+        scopeEl.querySelectorAll(".dossier-scope-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.scope === activeScope));
+        });
+        renderQuickChips();
+        if (input.value.trim()) renderSuggestions(input.value);
+      });
+      scopeEl.append(b);
+    });
 
     if (topSetups.length) {
       const lbl = document.createElement("span");
@@ -417,20 +649,7 @@
       setupsEl.hidden = true;
     }
 
-    const quickLbl = document.createElement("span");
-    quickLbl.className = "dossier-chips-label";
-    quickLbl.textContent = "Quick lookup";
-    chipsEl.append(quickLbl);
-    chips.forEach((sym) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "dossier-chip";
-      b.dataset.ticker = sym;
-      b.textContent = sym;
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", () => selectTicker(sym));
-      chipsEl.append(b);
-    });
+    renderQuickChips();
 
     function closeSuggestions() {
       listEl.hidden = true;
@@ -445,8 +664,9 @@
         return;
       }
       const qAlt = altKey(q);
-      const starts = allTickers.filter((t) => t.startsWith(q) || altKey(t).startsWith(qAlt));
-      const contains = allTickers.filter((t) => !starts.includes(t) && (t.includes(q) || altKey(t).includes(qAlt)));
+      const universe = scopedUniverse();
+      const starts = universe.filter((t) => t.startsWith(q) || altKey(t).startsWith(qAlt));
+      const contains = universe.filter((t) => !starts.includes(t) && (t.includes(q) || altKey(t).includes(qAlt)));
       currentSuggestions = [...starts, ...contains].slice(0, 8);
       if (!currentSuggestions.length) {
         closeSuggestions();
@@ -459,13 +679,30 @@
         li.id = `dossier-opt-${idx}`;
         li.dataset.ticker = sym;
         li.setAttribute("aria-selected", String(idx === suggestionIndex));
+        const left = document.createElement("span");
+        left.className = "dossier-opt-left";
         const nameSpan = document.createElement("span");
         nameSpan.className = "dossier-opt-sym";
         nameSpan.textContent = sym;
+        left.append(nameSpan);
+        const cl = store.clenow.idx.get(sym);
+        if (cl && isNum(cl.rank)) {
+          const tag = document.createElement("span");
+          tag.className = "dossier-opt-tag";
+          tag.textContent = `Power Law #${cl.rank}`;
+          left.append(tag);
+        }
+        const si = store.superinvestors.idx.get(sym);
+        if (si && isNum(si.countRank)) {
+          const tag = document.createElement("span");
+          tag.className = "dossier-opt-tag dossier-opt-tag--si";
+          tag.textContent = `13F #${si.countRank}`;
+          left.append(tag);
+        }
         const covSpan = document.createElement("span");
         covSpan.className = "dossier-opt-cov";
         covSpan.textContent = `${coverageMap.get(sym) || 0}/${TOTAL_TILES} signals`;
-        li.append(nameSpan, covSpan);
+        li.append(left, covSpan);
         li.addEventListener("mousedown", (ev) => {
           ev.preventDefault();
           selectTicker(sym);
@@ -482,7 +719,7 @@
       clearBtn.hidden = true;
       panelEl.hidden = true;
       panelEl.replaceChildren();
-      root.querySelectorAll(".dossier-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      root.querySelectorAll(".dossier-chip:not(.dossier-scope-btn)").forEach((b) => b.setAttribute("aria-pressed", "false"));
       closeSuggestions();
     }
 
@@ -503,14 +740,14 @@
         empty.className = "dossier-not-found";
         empty.textContent = `“${key}” is not in the current public signal snapshots. Try one of the tracked tickers above.`;
         panelEl.append(empty);
-        root.querySelectorAll(".dossier-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        root.querySelectorAll(".dossier-chip:not(.dossier-scope-btn)").forEach((b) => b.setAttribute("aria-pressed", "false"));
         return;
       }
 
       activeTicker = resolved;
       input.value = resolved;
       clearBtn.hidden = false;
-      root.querySelectorAll(".dossier-chip").forEach((b) => {
+      root.querySelectorAll(".dossier-chip:not(.dossier-scope-btn)").forEach((b) => {
         b.setAttribute("aria-pressed", String(b.dataset.ticker === resolved));
       });
 
@@ -545,7 +782,7 @@
 
       const actions = document.createElement("div");
       actions.className = "dossier-panel-actions";
-      if (detailsUrl) {
+      if (detailsUrl && (/^stocks\/[A-Z0-9._-]+\.html$/.test(detailsUrl) || /^stock-details\.html\?symbol=[A-Z0-9._:-]+$/.test(detailsUrl))) {
         const a = document.createElement("a");
         a.href = detailsUrl;
         a.className = "dossier-fundamentals-link";
@@ -580,11 +817,19 @@
         sub.className = "dossier-tile-sub";
         sub.textContent = tile.sub;
 
-        const jump = document.createElement("button");
-        jump.type = "button";
-        jump.className = "dossier-tile-jump";
-        jump.textContent = tile.covered ? "Open in interactive chart →" : "View chart →";
-        jump.addEventListener("click", () => openChartForTicker(tile.cardId, resolved));
+        let jump;
+        if (tile.href) {
+          jump = document.createElement("a");
+          jump.href = tile.href;
+          jump.className = "dossier-tile-jump";
+          jump.textContent = tile.jumpLabel || "Open page →";
+        } else {
+          jump = document.createElement("button");
+          jump.type = "button";
+          jump.className = "dossier-tile-jump";
+          jump.textContent = tile.covered ? "Open in interactive chart →" : "View chart →";
+          jump.addEventListener("click", () => openChartForTicker(tile.cardId, resolved));
+        }
 
         card.append(top, val, sub, jump);
         grid.append(card);
@@ -709,6 +954,16 @@
         ok: ok.cagrDd,
         raw: raw.cagrDd,
         idx: indexByTicker(raw.cagrDd?.companies, (c) => c?.ticker),
+      },
+      clenow: {
+        ok: ok.clenow && raw.clenow?.schemaVersion === 1 && Array.isArray(raw.clenow?.stocks),
+        raw: raw.clenow,
+        idx: indexByTicker(raw.clenow?.stocks, (c) => c?.ticker),
+      },
+      superinvestors: {
+        ok: ok.superinvestors && raw.superinvestors?.schemaVersion === 1 && Array.isArray(raw.superinvestors?.stocks),
+        raw: raw.superinvestors,
+        idx: indexByTicker(raw.superinvestors?.stocks, (c) => c?.ticker),
       },
     };
 

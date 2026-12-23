@@ -169,6 +169,17 @@
     return data;
   }
 
+  function readRequestedTicker() {
+    const fromSearch = new URLSearchParams(location.search).get("ticker");
+    if (fromSearch && fromSearch.trim()) return fromSearch.trim();
+    const qIdx = location.hash.indexOf("?");
+    if (qIdx >= 0) {
+      const fromHash = new URLSearchParams(location.hash.slice(qIdx + 1)).get("ticker");
+      if (fromHash && fromHash.trim()) return fromHash.trim();
+    }
+    return null;
+  }
+
   function buildTakeawayText(data) {
     const stocks = data.stocks;
     const byCount = [...stocks].sort((a, b) => a.countRank - b.countRank);
@@ -776,6 +787,25 @@
       renderDetail(selected);
       drawChart(currentFiltered);
       renderTable(currentFiltered);
+    }
+
+    const requested = readRequestedTicker();
+    if (requested) {
+      const reqKey = requested.trim().toUpperCase();
+      const reqAlt = reqKey.replace(/\./g, "-");
+      const match = stocks.find(
+        (s) => s.ticker.toUpperCase() === reqKey || s.ticker.toUpperCase().replace(/\./g, "-") === reqAlt
+      );
+      if (match) {
+        state.selectedTicker = match.ticker;
+        const rank = match[LENSES[state.lens].rankField];
+        if (rank > data.topLimit) {
+          state.query = match.ticker;
+          searchInput.value = match.ticker;
+        } else if (rank > state.limit) {
+          state.limit = rank <= 30 ? 30 : 50;
+        }
+      }
     }
 
     update();
