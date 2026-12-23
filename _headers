@@ -23,6 +23,9 @@
 /og-image.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/llms.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 

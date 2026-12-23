@@ -1,0 +1,39 @@
+# BayesDemon
+
+> Independent quantitative investment research built around evidence before conviction: SEC-backed stock fundamentals, S&P 500 drawdown context, 10Y/15Y sector P/E history, Clenow 12–1 momentum, 13F superinvestor consensus, macroeconomic regimes, and interactive compounding calculators.
+
+All published pages and JSON endpoints contain **public market research only** and are provided for educational purposes (not investment advice).
+
+## Core Dashboards & Calculators
+
+- [Home & Research Overview](https://bayesdemon.com/): Live snapshot of macro conditions, S&P 500 drawdown score, and risk indicators.
+- [Quantitative Stock Rankings](https://bayesdemon.com/stock-rankings): Multi-factor Elo, TOPSIS, and Ensemble company rankings with a full static directory of stock scorecards (`/stocks/<TICKER>-US`).
+- [S&P 500 Drawdown Tracker](https://bayesdemon.com/sp500-drawdown): CSSPX.MI EUR benchmark hurdle metrics (YTD, 1Y, 5Y CAGR, drawdown from ATH), 0–100 drawdown quantile, moving averages, and real-price bubble bands.
+- [S&P 500 Market Movers](https://bayesdemon.com/market-movers): Advancing/declining breadth and top 15 gainers and losers across 1D, 3M, 6M, and 1Y windows.
+- [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, and 10Y/15Y equal-weight median P/E valuation ranges.
+- [Macroeconomic Dashboard](https://bayesdemon.com/macro): 13 indicators across equities, fixed income & rates, commodities, and macro economy, plus daily EUR/USD vs US–Germany 10Y yield spread.
+- [Power Law & Clenow 12–1 Momentum](https://bayesdemon.com/power_law): Interactive Clenow 12–1 trend-smoothness ranking, buffered after-tax EUR backtest diagnostics, and return persistence charts.
+- [Elo Strategy Backtest](https://bayesdemon.com/backtest): Staggered-offset cumulative return backtests across historical rebalance calendars.
+- [Superinvestor 13F Holdings](https://bayesdemon.com/superinvestors): Institutional Top 10 consensus holdings ranked by manager breadth, conviction, and dollar weight.
+- [Corporate Spinoffs](https://bayesdemon.com/spinoffs): Searchable archive of 200+ public corporate separations and source documents.
+- [Venture Capital Portfolio Signals](https://bayesdemon.com/venture-capital): Public and exited companies across leading venture capital funds with co-investment overlap.
+- [Compound Return & CAGR Calculator](https://bayesdemon.com/compounding-calculator): Interactive multi-decade compounding calculator and growth reference table.
+- [Stock Loss Recovery & Break-Even Calculator](https://bayesdemon.com/break-even-calculator): Interactive drawdown recovery curve and loss-recovery lookup table.
+
+## Methodology & Reference
+
+- [About BayesDemon](https://bayesdemon.com/about): Research philosophy, public data provenance, methodology overview, and educational disclaimer.
+- [Quantitative Investing Glossary](https://bayesdemon.com/glossary): Definitions of ROIC, WACC, ROE, FCF yield, P/TBV, PEG, Elo, TOPSIS, CUSUM, drawdown score, VIX, ISM, high-yield spread, equity risk premium, CAGR, and 13F.
+- [Sitemap](https://bayesdemon.com/sitemap.xml): Complete XML index of canonical public URLs.
+
+## Public JSON Data Endpoints
+
+- [Index Snapshot](https://bayesdemon.com/data/index_snapshot.json): CSSPX.MI drawdown score and EUR performance metrics.
+- [Macro Summary](https://bayesdemon.com/data/macro_summary.json): Latest readings, dates, and historical quantiles for macro indicators.
+- [Market Movers](https://bayesdemon.com/data/market_movers.json): S&P 500 gainers, losers, and breadth across 1D/3M/6M/1Y.
+- [Clenow 12–1 Momentum](https://bayesdemon.com/data/clenow_momentum.json): Public US equity trend-smoothness scores and backtest diagnostics.
+- [Superinvestors](https://bayesdemon.com/data/superinvestors.json): Aggregated 13F consensus holdings.
+- [Spinoffs](https://bayesdemon.com/data/spinoffs.json): Public corporate spinoff events archive.
+- [Venture Capital](https://bayesdemon.com/data/venture_capital.json): Public and exited VC portfolio company overlap.
+- [Profitability (ROIC/ROE/WACC)](https://bayesdemon.com/data/roic_roe_wacc.json): Research perimeter profitability vs cost of capital (weight-free).
+- [Relative P/E](https://bayesdemon.com/data/relative_pe.json): Current vs historical P/E multiples across the public research perimeter.

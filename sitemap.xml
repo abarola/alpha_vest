@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://bayesdemon.com/about</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://bayesdemon.com/backtest</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://bayesdemon.com/break-even-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://bayesdemon.com/compounding-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://bayesdemon.com/glossary</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
@@ -13,6 +29,10 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
+    <loc>https://bayesdemon.com/market-movers</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://bayesdemon.com/power_law</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -21,7 +41,15 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
+    <loc>https://bayesdemon.com/sp500-drawdown</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://bayesdemon.com/spinoffs</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://bayesdemon.com/stock-rankings</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>

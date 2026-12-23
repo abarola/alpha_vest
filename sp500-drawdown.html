@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S&amp;P 500 Drawdown Tracker &amp; Historical Valuation Context | BayesDemon</title>
+    <meta name="description" content="Track CSSPX.MI EUR benchmark hurdles (YTD, 1Y, 5Y CAGR, drawdown from ATH), historical drawdown quantiles (0–100), moving averages, and bubble bands." />
+    <meta name="theme-color" content="#091318" />
+    <link rel="canonical" href="https://bayesdemon.com/sp500-drawdown" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta property="og:site_name" content="BayesDemon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="S&amp;P 500 Drawdown Tracker &amp; Historical Valuation Context | BayesDemon" />
+    <meta property="og:description" content="Track CSSPX.MI EUR benchmark hurdles (YTD, 1Y, 5Y CAGR, drawdown from ATH), historical drawdown quantiles (0–100), moving averages, and bubble bands." />
+    <meta property="og:url" content="https://bayesdemon.com/sp500-drawdown" />
+    <meta property="og:image" content="https://bayesdemon.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="S&amp;P 500 Drawdown Tracker &amp; Historical Valuation Context | BayesDemon" />
+    <meta name="twitter:description" content="Track CSSPX.MI EUR benchmark hurdles (YTD, 1Y, 5Y CAGR, drawdown from ATH), historical drawdown quantiles (0–100), moving averages, and bubble bands." />
+    <meta name="twitter:image" content="https://bayesdemon.com/og-image.png" />
+    <meta name="twitter:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
+    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"S&P 500 Drawdown Tracker & Historical Valuation Context | BayesDemon","url":"https://bayesdemon.com/sp500-drawdown","description":"Track CSSPX.MI EUR benchmark hurdles (YTD, 1Y, 5Y CAGR, drawdown from ATH), historical drawdown quantiles (0–100), moving averages, and bubble bands.","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"BayesDemon","url":"https://bayesdemon.com/"}},{"@type":"WebPage","name":"S&P 500 Drawdown Tracker & Historical Valuation Context | BayesDemon","url":"https://bayesdemon.com/sp500-drawdown","description":"Track CSSPX.MI EUR benchmark hurdles (YTD, 1Y, 5Y CAGR, drawdown from ATH), historical drawdown quantiles (0–100), moving averages, and bubble bands.","isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"S&P 500 Drawdown Tracker","item":"https://bayesdemon.com/sp500-drawdown"}]}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
+    <link rel="stylesheet" href="styles.css?v=15bc80d6" />
+  </head>
+  <body class="standalone-tool-page">
+    <header class="main-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="brand"><a href="index.html">BayesDemon</a></div>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html#overview">Overview</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+            <ul id="stocks-nav" class="dropdown">
+              <li><a href="stock-rankings.html">Stock rankings</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+            <ul id="markets-nav" class="dropdown">
+              <li><a href="sp500-drawdown.html">S&P 500 drawdown</a></li>
+              <li><a href="market-movers.html">Market movers</a></li>
+              <li><a href="sector-monitor.html">Sector monitor</a></li>
+              <li><a href="macro.html">Macro dashboard</a></li>
+              <li><a href="index.html#portfolio">Portfolio risk signals</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+            <ul id="strategy-nav" class="dropdown">
+              <li><a href="index.html#current-portfolio">Model portfolio targets</a></li>
+              <li><a href="backtest.html">Strategy backtest</a></li>
+              <li><a href="power_law.html">Power law</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
+            <ul id="research-nav" class="dropdown">
+              <li><a href="spinoffs.html">Spinoffs</a></li>
+              <li><a href="superinvestors.html">Superinvestors</a></li>
+              <li><a href="venture-capital.html">Venture capital</a></li>
+              <li><a href="compounding-calculator.html">Compounding calculator</a></li>
+              <li><a href="break-even-calculator.html">Break-even calculator</a></li>
+              <li><a href="glossary.html">Glossary</a></li>
+              <li><a href="about.html">About & methodology</a></li>
+              <li><a href="index.html#links">Resources</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero hero-compact">
+        <h1>S&amp;P 500 Drawdown Tracker</h1>
+        <p class="hero-description">
+          Track the CSSPX.MI EUR benchmark hurdle (YTD, 1Y, 5Y CAGR, drawdown from ATH), historical drawdown score (0–100), moving averages, and real-price bubble bands.
+        </p>
+      </section>
+
+      <section id="stats" class="content-section" data-no-reveal>
+        <section class="market-snapshot" aria-labelledby="market-snapshot-title" data-no-reveal>
+          <div class="market-snapshot-heading">
+            <div>
+              <p class="snapshot-eyebrow">Market snapshot</p>
+              <h2 id="market-snapshot-title">At a glance</h2>
+            </div>
+            <span id="index-snapshot-date" class="index-snapshot-date">Loading analysis date…</span>
+          </div>
+          <article id="index-status-card" class="index-status-card" data-state="loading" aria-live="polite">
+            <div class="index-status-copy">
+              <p class="index-card-kicker">Index status <span>CSSPX.MI · S&amp;P 500 tracker</span></p>
+              <h3 id="index-signal" class="index-signal">Loading signal…</h3>
+              <p id="index-signal-detail" class="index-signal-detail">Reading the latest saved drawdown context.</p>
+              <a class="index-source-link" href="index.html#long-run-return-drawdown">Explore return &amp; drawdown context <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="index-score-panel">
+              <div class="index-score-heading">
+                <span class="index-score-label">Drawdown score</span>
+                <div class="index-score-number"><strong id="index-score">—</strong><span> / 100</span></div>
+              </div>
+              <div id="index-score-scale" class="index-score-scale" role="img" aria-label="Index drawdown score loading">
+                <div class="index-score-track"><i id="index-score-marker" class="index-score-marker" hidden></i></div>
+                <div class="index-score-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>80</span><span>100</span></div>
+              </div>
+              <ul class="index-score-legend" aria-label="Signal thresholds">
+                <li><span class="index-legend-dot very-cheap"></span><span>Very cheap<small>&lt;25</small></span></li>
+                <li><span class="index-legend-dot cheap"></span><span>May be cheap<small>25–&lt;50</small></span></li>
+                <li><span class="index-legend-dot expensive"></span><span>Expensive<small>&gt;50–80</small></span></li>
+                <li><span class="index-legend-dot very-expensive"></span><span>Very expensive<small>&gt;80</small></span></li>
+              </ul>
+              <p class="index-score-note">Lower = deeper drawdown · 50 = neutral</p>
+            </div>
+            <div class="index-hurdle-band" id="index-hurdle-band">
+              <div class="index-hurdle-header">
+                <span class="index-hurdle-title">Benchmark hurdle · CSSPX.MI (EUR total return)</span>
+                <span id="index-price-date" class="index-hurdle-date"></span>
+              </div>
+              <dl class="index-hurdle" aria-label="CSSPX.MI EUR benchmark returns and drawdown">
+                <div><dt>YTD (EUR)</dt><dd id="index-ytd">—</dd></div>
+                <div><dt>1Y CAGR (EUR)</dt><dd id="index-1y">—</dd></div>
+                <div><dt>5Y CAGR (EUR)</dt><dd id="index-5y">—</dd></div>
+                <div><dt>Drawdown from ATH</dt><dd id="index-ath-dd">—</dd></div>
+              </dl>
+            </div>
+            <p class="index-context-note">“Cheap” describes drawdown relative to the index’s own history; it does not measure fundamental value.</p>
+          </article>
+          <noscript><p class="index-context-note">Enable JavaScript to load the index snapshot, or explore the source charts below.</p></noscript>
+        </section>
+
+        <div id="gallery-indext-stat" class="image-section">
+          <figure class="image-card">
+            <img
+              src="images/CSSPX_Mi_CAGR.png"
+              width="1200"
+              height="1000"
+              alt="CSSPX Mi CAGR"
+              loading="eager"
+              decoding="async"
+              tabindex="0"
+            />
+            <figcaption>CSSPX Mi CAGR</figcaption>
+            <details class="chart-explainer">
+              <summary>How to read this</summary>
+              <div class="explainer-grid">
+                <div class="explainer-item">
+                  <h5>What this shows</h5>
+                  <p>A benchmark CAGR snapshot for an S&amp;P 500 UCITS tracker (in EUR). Think of it as “what a simple index investment delivered”.</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>How to read</h5>
+                  <p>Higher CAGR is better, but also look for consistency across years (big swings usually mean higher uncertainty).</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>Why it matters</h5>
+                  <p>Use it to sanity-check your strategy: if a strategy can’t beat the index after costs, it’s often not worth the extra complexity.</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>Caveats</h5>
+                  <p>Past performance ≠ future returns. Also, results depend on currency (EUR vs USD) and the chosen time window.</p>
+                </div>
+              </div>
+            </details>
+          </figure>
+          <figure class="image-card">
+            <img
+              src="images/CSSPX_Mi_price_moving_averages.png"
+              width="2386"
+              height="1492"
+              alt="US stock market index price and moving averages"
+              loading="lazy"
+              decoding="async"
+              tabindex="0"
+            />
+            <figcaption>Index Price and Moving Averages</figcaption>
+            <details class="chart-explainer">
+              <summary>How to read this</summary>
+              <div class="explainer-grid">
+                <div class="explainer-item">
+                  <h5>What this shows</h5>
+                  <p>The benchmark index tracker price with 100- and 200-observation simple moving averages.</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>How to read</h5>
+                  <p>Price above both averages points to an upward trend; price below them points to weaker momentum.</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>Why it matters</h5>
+                  <p>Use it as a market-regime check before comparing stock rankings or strategy results with the index baseline.</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>Caveats</h5>
+                  <p>Moving averages are lagging indicators and do not predict turning points by themselves.</p>
+                </div>
+              </div>
+            </details>
+          </figure>
+          <figure class="image-card">
+            <img
+              src="images/sp500_real_price_bubble_indicator.png"
+              width="2383"
+              height="1787"
+              alt="S&amp;P 500 real price and Grantham two-sigma bubble indicator"
+              loading="lazy"
+              decoding="async"
+              tabindex="0"
+            />
+            <figcaption>Real Price Two-Sigma Bubble Indicator</figcaption>
+            <details class="chart-explainer">
+              <summary>How to read this</summary>
+              <div class="explainer-grid">
+                <div class="explainer-item">
+                  <h5>What this shows</h5>
+                  <p>The inflation-adjusted S&amp;P 500 price compared with its recursively estimated long-term trend and one-, two-, and three-standard-deviation bands.</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>How to read</h5>
+                  <p>Readings above the red two-sigma line meet Jeremy Grantham's statistical bubble threshold. The lower panel shows the distance from trend through time.</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>Why it matters</h5>
+                  <p>It puts current valuations in a long historical context and highlights periods of unusually large real-price deviations, including 1929, 2000, and 2021.</p>
+                </div>
+                <div class="explainer-item">
+                  <h5>Caveats</h5>
+                  <p>A two-sigma reading identifies an extreme valuation, not the date of a market peak or crash. Trend estimates also change as new observations become available.</p>
+                </div>
+              </div>
+            </details>
+          </figure>
+        </div>
+
+        <nav class="related-links" aria-label="Related research tools">
+          <a href="market-movers.html">S&amp;P 500 Market Movers →</a>
+          <a href="sector-monitor.html">S&amp;P 500 Sector Monitor →</a>
+          <a href="macro.html">Macroeconomic Dashboard →</a>
+          <a href="break-even-calculator.html">Break-Even Calculator →</a>
+        </nav>
+      </section>
+    </main>
+
+    <div class="lightbox-backdrop" aria-modal="true" role="dialog" aria-label="Image preview">
+      <button class="lightbox-close" aria-label="Close">×</button>
+      <img class="lightbox-image" alt="" />
+      <div class="lightbox-caption"></div>
+    </div>
+
+    <button class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
+    <footer class="site-footer">
+      <nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About &amp; methodology</a><a href="glossary.html">Glossary</a><a href="stock-rankings.html">Stock rankings</a><a href="sector-monitor.html">Sector monitor</a><a href="macro.html">Macro dashboard</a><a href="compounding-calculator.html">Compounding</a><a href="break-even-calculator.html">Break-even</a></nav>
+      <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
+    </footer>
+
+    <script src="js/index-snapshot.js?v=0c178932" defer></script>
+    <script src="js/chart-reader.js?v=0f7d2030" defer></script>
+    <script src="js/nav.js?v=31bcd235" defer></script>
+    <script src="js/glossary.js?v=fa0386ee" defer></script>
+  </body>
+</html>
