@@ -28,12 +28,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=7315f702" />
+    <link rel="stylesheet" href="styles.css?v=922573aa" />
   </head>
   <body class="power-law-page">
     <header class="main-header">
+      <a class="skip-link" href="#main-content">Skip to main content</a>
       <nav class="navbar" aria-label="Main navigation">
         <div class="brand"><a href="index.html">BayesDemon</a></div>
+        <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
         <ul id="primary-nav" class="nav-links">
           <li><a href="index.html#overview">Overview</a></li>
@@ -41,6 +43,8 @@
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
             <ul id="stocks-nav" class="dropdown">
               <li><a href="stock-rankings.html">Stock rankings</a></li>
+              <li><a href="superinvestors.html">Superinvestors 13F</a></li>
+              <li><a href="spinoffs.html">Spinoffs</a></li>
             </ul>
           </li>
           <li class="has-dropdown">
@@ -64,8 +68,6 @@
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
             <ul id="research-nav" class="dropdown">
-              <li><a href="spinoffs.html">Spinoffs</a></li>
-              <li><a href="superinvestors.html">Superinvestors</a></li>
               <li><a href="venture-capital.html">Venture capital</a></li>
               <li><a href="compounding-calculator.html">Compounding calculator</a></li>
               <li><a href="break-even-calculator.html">Break-even calculator</a></li>
@@ -78,7 +80,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero hero-compact">
         <h1>Power Law Analysis</h1>
         <p class="hero-description">
@@ -97,7 +99,7 @@
             Scores public US equities by annualized log-price trend slope multiplied by R² over the 12–1 month window (skipping the last 21 trading sessions). Targets 12 stocks, keeps existing holdings while inside the Top 50 without trimming below a 16% soft cap, and rebalances two staggered 50% annual tranches in EUR.
           </p>
         </details>
-        <div id="pl-clenow-app" class="pl-clenow-app" aria-live="polite"></div>
+        <div id="pl-clenow-app" class="pl-clenow-app" aria-live="polite"><div class="ssr-snapshot"><p class="ssr-meta">Top 15 Clenow 12–1 buffered momentum stocks · As of 23 Dec 2026</p><div class="table-container"><table class="reference-table"><thead><tr><th>Rank</th><th>Ticker</th><th>Zone</th><th>Score</th><th>12–1M</th><th>R²</th></tr></thead><tbody><tr><td>#1</td><td><strong><a href="stocks/MRNA-US.html">MRNA</a></strong></td><td>Buy Top 12</td><td>6.20</td><td>+548.5%</td><td>0.80</td></tr><tr><td>#2</td><td><strong><a href="stocks/DELL-US.html">DELL</a></strong></td><td>Buy Top 12</td><td>5.02</td><td>+185.3%</td><td>0.82</td></tr><tr><td>#3</td><td><strong><a href="stocks/AMD-US.html">AMD</a></strong></td><td>Buy Top 12</td><td>2.40</td><td>+125.1%</td><td>0.77</td></tr><tr><td>#4</td><td><strong><a href="stocks/OKTA-US.html">OKTA</a></strong></td><td>Buy Top 12</td><td>2.24</td><td>+142.1%</td><td>0.81</td></tr><tr><td>#5</td><td><strong><a href="stocks/MU-US.html">MU</a></strong></td><td>Buy Top 12</td><td>2.20</td><td>+173.3%</td><td>0.71</td></tr><tr><td>#6</td><td><strong><a href="stocks/CRWD-US.html">CRWD</a></strong></td><td>Buy Top 12</td><td>2.17</td><td>+84.6%</td><td>0.85</td></tr><tr><td>#7</td><td><strong><a href="stocks/MPC-US.html">MPC</a></strong></td><td>Buy Top 12</td><td>2.14</td><td>+135.0%</td><td>0.94</td></tr><tr><td>#8</td><td><strong><a href="stocks/PANW-US.html">PANW</a></strong></td><td>Buy Top 12</td><td>1.97</td><td>+99.0%</td><td>0.81</td></tr><tr><td>#9</td><td><strong>SNDK</strong></td><td>Buy Top 12</td><td>1.83</td><td>+210.6%</td><td>0.52</td></tr><tr><td>#10</td><td><strong><a href="stocks/VLO-US.html">VLO</a></strong></td><td>Buy Top 12</td><td>1.76</td><td>+118.1%</td><td>0.93</td></tr><tr><td>#11</td><td><strong><a href="stocks/NTAP-US.html">NTAP</a></strong></td><td>Buy Top 12</td><td>1.67</td><td>+67.7%</td><td>0.85</td></tr><tr><td>#12</td><td><strong><a href="stocks/FTNT-US.html">FTNT</a></strong></td><td>Buy Top 12</td><td>1.53</td><td>+71.2%</td><td>0.76</td></tr><tr><td>#13</td><td><strong><a href="stocks/HUM-US.html">HUM</a></strong></td><td>Hold buffer</td><td>1.37</td><td>+61.0%</td><td>0.70</td></tr><tr><td>#14</td><td><strong><a href="stocks/TWLO-US.html">TWLO</a></strong></td><td>Hold buffer</td><td>1.36</td><td>+38.6%</td><td>0.77</td></tr><tr><td>#15</td><td><strong><a href="stocks/PSX-US.html">PSX</a></strong></td><td>Hold buffer</td><td>1.35</td><td>+101.4%</td><td>0.91</td></tr></tbody></table></div></div></div>
         <div id="pl-clenow" class="image-section">
           <figure class="image-card">
             <img
@@ -105,7 +107,7 @@
               width="1784"
               height="1178"
               alt="Clenow 12-1 buffered backtest equity curve and drawdowns"
-              loading="eager"
+              loading="lazy"
               decoding="async"
               tabindex="0"
             />
@@ -114,25 +116,25 @@
               <summary>Analysis details</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     After-tax ongoing EUR wealth (log scale) and daily drawdowns for the buffered Clenow 12–1 strategy versus buy-and-hold CSSPX.MI, VTI, and SWDA.MI over the same span.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Strategy rules</h5>
+                  <h3>Strategy rules</h3>
                   <p>
                     Targets 12 public-universe stocks, keeps holdings while ranked inside the Top 50 without trimming below a 16% single-stock cap, and rebalances two 50% annual tranches offset by six months (1-session lag, 15 bps/side, 26% realized CGT with 4-year loss carryforward).
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Compare both cumulative growth and the lower drawdown panel together. Legend rates reflect fully liquidated after-tax EUR CAGR at the end date.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     Local price caches reflect current surviving index constituents and therefore carry survivorship bias. Treat absolute CAGRs as upper-bound research diagnostics, not expected live returns.
                   </p>
@@ -156,25 +158,25 @@
               <summary>Analysis details</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     Top-ranked public S&amp;P 500 equities ordered by Clenow 12–1 score (annualized log-price slope × R² in EUR). Blue bars mark the Top-12 buy zone; purple bars preview the Top-50 hold buffer.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Why 12–1 slope × R²</h5>
+                  <h3>Why 12–1 slope × R²</h3>
                   <p>
                     Multiplying slope by R² rewards steady compounders over jagged spikes, while skipping the most recent 21 trading sessions reduces short-term blow-off reversal.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Inspect R², the 12–1 return, and the skipped 1-month return together. A sharply negative 1-month return flags a recent pullback inside an otherwise strong 11-month trend.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     Pure trend rankings can cluster in a single hot sector. Check sector exposure and volatility before treating any ranking row as a portfolio candidate.
                   </p>
@@ -209,13 +211,13 @@
               <summary>Analysis details</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     Distribution of forward returns grouped by selection offset (offsets 2–8), showing interquartile ranges, medians, whiskers (1.5× IQR), and outliers.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Compare median lines and box heights across offsets to check whether forward returns remain consistent across different historical selection cohorts.
                   </p>
@@ -239,13 +241,13 @@
               <summary>Analysis details</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     Each pick’s forward return in the current holding period (x-axis) plotted against its return in the immediately following period (y-axis), zoomed to the main distribution.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Positive correlation suggests persistence (winners keep winning); negative correlation suggests mean reversion; near-zero correlation indicates largely independent periods.
                   </p>
@@ -269,13 +271,13 @@
               <summary>Analysis details</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     Average forward returns organized by fiscal year number and offset, using a symmetric color scale centered at zero (red positive, blue negative).
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Scan across rows and columns to see whether performance is broad-based or concentrated in specific market regimes and offsets.
                   </p>
@@ -299,13 +301,13 @@
               <summary>Analysis details</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     Aggregated distribution of forward returns across all selected picks (offsets 2–8), with vertical markers for the mean, median, and positive hit rate.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     A mean well above the median signals positive right-tail skewness where a small minority of big winners drives average portfolio returns.
                   </p>
@@ -337,13 +339,13 @@
               <summary>Analysis details</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     Backward-looking calendar year-to-date adjusted-close returns for the current offset-1 stock selections, ordered by return magnitude.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     Measures stock returns from January 1 rather than realized returns from portfolio entry, and is not a forward projection.
                   </p>
@@ -361,7 +363,7 @@
     </footer>
 
     <!-- Lightbox -->
-    <div id="lightbox" class="lightbox-backdrop" aria-hidden="true">
+    <div id="lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
       <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
       <img id="lightbox-img" class="lightbox-image" alt="" />
       <div id="lightbox-caption" class="lightbox-caption"></div>
@@ -370,7 +372,7 @@
     <button type="button" class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
     <script src="js/chart-reader.js?v=0f7d2030" defer></script>
-    <script src="js/nav.js?v=31bcd235" defer></script>
+    <script src="js/nav.js?v=09dc018f" defer></script>
     <script src="js/glossary.js?v=fa0386ee" defer></script>
     <script src="js/power_law.js?v=52ad61c9" defer></script>
   </body>

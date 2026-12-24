@@ -31,12 +31,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=7315f702" />
+    <link rel="stylesheet" href="styles.css?v=922573aa" />
   </head>
   <body class="homepage">
     <header class="main-header">
+      <a class="skip-link" href="#main-content">Skip to main content</a>
       <nav class="navbar" aria-label="Main navigation">
         <div class="brand"><a href="index.html">BayesDemon</a></div>
+        <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
         <ul id="primary-nav" class="nav-links">
           <li><a href="#overview">Overview</a></li>
@@ -44,6 +46,8 @@
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
             <ul id="stocks-nav" class="dropdown">
               <li><a href="stock-rankings.html">Stock rankings</a></li>
+              <li><a href="superinvestors.html">Superinvestors 13F</a></li>
+              <li><a href="spinoffs.html">Spinoffs</a></li>
             </ul>
           </li>
           <li class="has-dropdown">
@@ -67,8 +71,6 @@
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
             <ul id="research-nav" class="dropdown">
-              <li><a href="spinoffs.html">Spinoffs</a></li>
-              <li><a href="superinvestors.html">Superinvestors</a></li>
               <li><a href="venture-capital.html">Venture capital</a></li>
               <li><a href="compounding-calculator.html">Compounding calculator</a></li>
               <li><a href="break-even-calculator.html">Break-even calculator</a></li>
@@ -81,39 +83,44 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <div id="overview">
       <section class="homepage-intro" aria-labelledby="homepage-title">
         <div class="homepage-intro-copy">
           <p class="homepage-eyebrow">Independent investment research</p>
           <h1 id="homepage-title">Evidence before<br /> conviction.</h1>
+          <p class="homepage-subtitle">545 SEC-backed stock scorecards, 10-year sector P/E history, S&amp;P 500 drawdowns, and macro regimes.</p>
+          <div class="homepage-hero-actions">
+            <button type="button" class="hero-search-btn" data-open-search>Search stocks &amp; sectors <kbd aria-hidden="true">⌘K</kbd></button>
+            <a class="hero-secondary-link" href="stock-rankings.html">Browse stock rankings →</a>
+          </div>
         </div>
       </section>
 
       <section class="overview-grid" aria-label="Research overview">
         <article class="brief" id="macro-brief">
           <h2>Macro conditions</h2>
-          <p class="brief-date" id="brief-macro-date">Loading indicators…</p>
+          <p class="brief-date" id="brief-macro-date">Snapshot · 24 Dec 2026</p>
           <p class="brief-verdict" id="brief-macro-verdict" hidden></p>
           <dl class="brief-data">
-            <div><dt>ISM manufacturing <small></small></dt><dd id="brief-ism">—</dd></div>
-            <div><dt>VIX <small></small></dt><dd id="brief-vix">—</dd></div>
-            <div><dt>Brent crude <small></small></dt><dd id="brief-oil">—</dd></div>
+            <div><dt>ISM manufacturing <small></small></dt><dd id="brief-ism">55.4</dd></div>
+            <div><dt>VIX <small></small></dt><dd id="brief-vix">17.35</dd></div>
+            <div><dt>Brent crude <small></small></dt><dd id="brief-oil">$93.05</dd></div>
           </dl>
           <a class="brief-action" href="macro.html">Explore macro indicators <span>→</span></a>
         </article>
         <article class="brief market-brief">
           <h2>S&amp;P 500 tracker</h2>
-          <p class="brief-date" id="brief-market-date">Loading snapshot…</p>
+          <p class="brief-date" id="brief-market-date">Last price · 23 Dec 2026</p>
           <p class="brief-verdict" id="brief-market-verdict" hidden></p>
           <div class="brief-data">
-            <div class="brief-score"><strong id="brief-score">—</strong> / 100 &middot; Drawdown score</div>
+            <div class="brief-score"><strong id="brief-score">61.73</strong> / 100 &middot; Drawdown score</div>
             <div class="score-rule" aria-hidden="true"><i id="brief-marker" hidden></i></div>
             <dl class="brief-hurdle" id="brief-hurdle" aria-label="CSSPX.MI EUR benchmark hurdle">
-              <div><dt>YTD</dt><dd id="brief-ytd">—</dd></div>
-              <div><dt>1Y</dt><dd id="brief-1y">—</dd></div>
-              <div><dt>5Y CAGR</dt><dd id="brief-5y">—</dd></div>
-              <div><dt>vs ATH</dt><dd id="brief-ath-dd">—</dd></div>
+              <div><dt>YTD</dt><dd id="brief-ytd">+18.0%</dd></div>
+              <div><dt>1Y</dt><dd id="brief-1y">+18.4%</dd></div>
+              <div><dt>5Y CAGR</dt><dd id="brief-5y">+11.7%</dd></div>
+              <div><dt>vs ATH</dt><dd id="brief-ath-dd">-1.6%</dd></div>
             </dl>
             <p class="brief-hint" id="brief-hurdle-note">CSSPX.MI EUR · 0 = deepest discount, 100 = near highs.</p>
             <p class="brief-hint" id="brief-breadth">Loading market breadth…</p>
@@ -121,7 +128,7 @@
           <a class="brief-action" href="sp500-drawdown.html">See market context <span>→</span></a>
         </article>
         <article class="brief" id="risk-brief">
-          <h2>Portfolio risk</h2>
+          <h2>Reference portfolio risk</h2>
           <p class="brief-date" id="brief-risk-date">Verifying drawdown history…</p>
           <p class="brief-verdict" id="brief-risk-verdict" hidden></p>
           <div class="brief-data" aria-live="polite">
@@ -430,7 +437,7 @@
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     Each tracked research company is positioned by its current
                     price-to-tangible-book ratio and trailing-twelve-month
@@ -439,7 +446,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     The upper-left area combines higher FCF yield with lower
                     P/TBV. Green companies beat both portfolio reference lines;
@@ -447,7 +454,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Growth comparison</h5>
+                  <h3>Growth comparison</h3>
                   <p>
                     Each label includes the change from the company&rsquo;s five-year
                     median FCF yield, highlighting businesses whose current cash
@@ -455,7 +462,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     TTM cash flow can be cyclical, and tangible book is less
                     meaningful for asset-light businesses. Use the map as a
@@ -483,14 +490,14 @@
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     The left panel compares each company&rsquo;s return on invested
                     capital with its WACC. The right panel reports return on equity.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Value creation</h5>
+                  <h3>Value creation</h3>
                   <p>
                     A green spread means ROIC exceeds WACC, indicating that the
                     company currently earns more on invested capital than its
@@ -498,14 +505,14 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Ranking</h5>
+                  <h3>Ranking</h3>
                   <p>
                     Companies are sorted by ROIC minus WACC, making the strongest
                     and weakest excess-return profiles immediately visible.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     ROIC and ROE depend on accounting classifications. ROE can be
                     inflated by small or negative equity, while WACC changes with
@@ -542,10 +549,10 @@
             <details class="chart-explainer">
               <summary>What this tells you—and what it doesn’t</summary>
               <div class="explainer-grid">
-                <div class="explainer-item"><h5>Time below a high</h5><p>The upper panel shows time underwater in calendar days. Taller peaks identify longer recovery episodes within this portfolio’s displayed history.</p></div>
-                <div class="explainer-item"><h5>Drawdown depth</h5><p>The lower panel shows the monetary shortfall from a previous portfolio high. Zero means no shortfall. Amounts are not percentages and depend on portfolio size.</p></div>
-                <div class="explainer-item"><h5>Historical context</h5><p>The historical statistics compare the latest daily portfolio state with earlier observed dates. Smaller worse-than percentages mean fewer dates were worse. This does not establish a rare event across the market.</p></div>
-                <div class="explainer-item"><h5>Reading limits</h5><p>This is the existing reconstructed portfolio analysis, grouped by high-water mark. Lines connect episode summaries, not daily observations. A long recovery does not predict when a rebound will come. The original image includes its update date.</p></div>
+                <div class="explainer-item"><h3>Time below a high</h3><p>The upper panel shows time underwater in calendar days. Taller peaks identify longer recovery episodes within this portfolio’s displayed history.</p></div>
+                <div class="explainer-item"><h3>Drawdown depth</h3><p>The lower panel shows the monetary shortfall from a previous portfolio high. Zero means no shortfall. Amounts are not percentages and depend on portfolio size.</p></div>
+                <div class="explainer-item"><h3>Historical context</h3><p>The historical statistics compare the latest daily portfolio state with earlier observed dates. Smaller worse-than percentages mean fewer dates were worse. This does not establish a rare event across the market.</p></div>
+                <div class="explainer-item"><h3>Reading limits</h3><p>This is the existing reconstructed portfolio analysis, grouped by high-water mark. Lines connect episode summaries, not daily observations. A long recovery does not predict when a rebound will come. The original image includes its update date.</p></div>
               </div>
             </details>
           </figure>
@@ -567,28 +574,28 @@
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     The % return needed to get back to the previous all-time
                     high from today’s level.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Bigger drawdowns need disproportionately bigger gains to
                     recover (e.g., -50% needs +100%).
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Why it matters</h5>
+                  <h3>Why it matters</h3>
                   <p>
                     Good companies selling at a discount can provide a margin of
                     safety.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     This is arithmetic, not a forecast. Prices can keep falling,
                     and some companies never recover.
@@ -608,12 +615,12 @@
               decoding="async"
               tabindex="0"
             />
-            <figcaption>Inverse quantile dd</figcaption>
+            <figcaption>Historical drawdown percentile</figcaption>
             <details class="chart-explainer">
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     A 0–100 “how bad is the drawdown?” score vs. that same
                     company’s own history. 100 = near its peak (no drawdown), 0
@@ -621,21 +628,21 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Lower = more stretched vs. history. Use it to compare
                     “stress level” across stocks on the same scale.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Why it matters</h5>
+                  <h3>Why it matters</h3>
                   <p>
                     If fundamentals are intact, deep drawdowns can sometimes
                     offer better entry points than buying near peaks.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     “Cheap” can get cheaper. A low score is not a buy signal by
                     itself—bad businesses can stay down or go to zero.
@@ -660,7 +667,7 @@
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     A rule-based “oversold” indicator. It measures sustained
                     downside pressure and highlights moments where past data
@@ -668,7 +675,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Treat highlighted points as “check this stock now”, not an
                     automatic buy. Combine with fundamentals and position
@@ -676,14 +683,14 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Why it matters</h5>
+                  <h3>Why it matters</h3>
                   <p>
                     Removes emotion: it gives consistent criteria for when to
                     look for entries during sell-offs.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     Signals can be early and keep triggering in a downtrend.
                     Always assume the next signal can fail.
@@ -805,7 +812,7 @@
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     One score that combines multiple signals (returns,
                     drawdowns, and time effects). Higher = “better overall”
@@ -813,18 +820,18 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>Higher composite → stronger multi-metric profile.</p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Why it matters</h5>
+                  <h3>Why it matters</h3>
                   <p>
                     A single metric can be misleading. This helps balance “high
                     return” against “high risk” in one view.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     The score depends on how each metric is weighted. Treat it
                     as a ranking tool, not a guarantee.
@@ -844,7 +851,7 @@
               decoding="async"
               tabindex="0"
             />
-            <figcaption>Relative pe analysis</figcaption>
+            <figcaption>Relative P/E vs. 5-year history</figcaption>
           </figure>
 
           <figure id="earnings-opportunities" class="image-card image-card-wide">
@@ -864,7 +871,7 @@
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     Required EPS growth for a 15% annual return is compared with
                     75% of each company&rsquo;s historical earnings-growth rate,
@@ -872,7 +879,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     A negative gap means the haircut-and-capped historical EPS
                     benchmark exceeded the growth required by the scenario.
@@ -881,7 +888,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Valuation scenario</h5>
+                  <h3>Valuation scenario</h3>
                   <p>
                     The blue case keeps the current P/E. The orange case uses
                     the five-year median P/E, capped at 40. An asterisk marks a
@@ -889,7 +896,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     Historical growth and valuation may not persist. Treat this
                     as a comparative screen, not a standalone investment
@@ -1010,12 +1017,12 @@
               decoding="async"
               tabindex="0"
             />
-            <figcaption>CSSPX Mi CAGR</figcaption>
+            <figcaption>S&amp;P 500 EUR (CSSPX.MI) CAGR</figcaption>
             <details class="chart-explainer">
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     A benchmark CAGR snapshot for an S&amp;P 500 UCITS tracker
                     (in EUR). Think of it as “what a simple index investment
@@ -1023,14 +1030,14 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Higher CAGR is better, but also look for consistency across
                     years (big swings usually mean higher uncertainty).
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Why it matters</h5>
+                  <h3>Why it matters</h3>
                   <p>
                     Use it to sanity-check your strategy: if a strategy can’t
                     beat the index after costs, it’s often not worth the extra
@@ -1038,7 +1045,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     Past performance ≠ future returns. Also, results depend on
                     currency (EUR vs USD) and the chosen time window.
@@ -1062,28 +1069,28 @@
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     The benchmark index tracker price with 100- and
                     200-observation simple moving averages.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Price above both averages points to an upward trend; price
                     below them points to weaker momentum.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Why it matters</h5>
+                  <h3>Why it matters</h3>
                   <p>
                     Use it as a market-regime check before comparing stock
                     rankings or strategy results with the index baseline.
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     Moving averages are lagging indicators and do not predict
                     turning points by themselves.
@@ -1107,7 +1114,7 @@
               <summary>How to read this</summary>
               <div class="explainer-grid">
                 <div class="explainer-item">
-                  <h5>What this shows</h5>
+                  <h3>What this shows</h3>
                   <p>
                     The inflation-adjusted S&amp;P 500 price compared with its
                     recursively estimated long-term trend and one-, two-, and
@@ -1115,7 +1122,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>How to read</h5>
+                  <h3>How to read</h3>
                   <p>
                     Readings above the red two-sigma line meet Jeremy
                     Grantham's statistical bubble threshold. The lower panel
@@ -1123,7 +1130,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Why it matters</h5>
+                  <h3>Why it matters</h3>
                   <p>
                     It puts current valuations in a long historical context
                     and highlights periods of unusually large real-price
@@ -1131,7 +1138,7 @@
                   </p>
                 </div>
                 <div class="explainer-item">
-                  <h5>Caveats</h5>
+                  <h3>Caveats</h3>
                   <p>
                     A two-sigma reading identifies an extreme valuation, not
                     the date of a market peak or crash. Trend estimates also
@@ -1152,7 +1159,7 @@
           <div class="resource-category">
             <h3>Superinvestor Positions</h3>
             <div class="resource-card">
-              <a href="https://www.dataroma.com/m/home.php" target="_blank">
+              <a href="https://www.dataroma.com/m/home.php" target="_blank" rel="noopener noreferrer">
                 <h4>Dataroma</h4>
                 <p>Track superinvestor positions and portfolio changes</p>
               </a>
@@ -1162,7 +1169,7 @@
           <div class="resource-category">
             <h3>Financial Data</h3>
             <div class="resource-card">
-              <a href="https://www.macrotrends.net/" target="_blank">
+              <a href="https://www.macrotrends.net/" target="_blank" rel="noopener noreferrer">
                 <h4>Macrotrends</h4>
                 <p>
                   Financial data, charts, balance sheets, and income statements
@@ -1170,7 +1177,7 @@
               </a>
             </div>
             <div class="resource-card">
-              <a href="https://quickfs.net/" target="_blank">
+              <a href="https://quickfs.net/" target="_blank" rel="noopener noreferrer">
                 <h4>QuickFS</h4>
                 <p>Financial statement data and fundamental analysis</p>
               </a>
@@ -1180,7 +1187,7 @@
           <div class="resource-category">
             <h3>SEC Filings</h3>
             <div class="resource-card">
-              <a href="https://www.sec.gov/search-filings" target="_blank">
+              <a href="https://www.sec.gov/search-filings" target="_blank" rel="noopener noreferrer">
                 <h4>SEC EDGAR</h4>
                 <p>Official SEC filings and company documents</p>
               </a>
@@ -1224,7 +1231,7 @@
 
     <script src="js/overview.js?v=55e05505" defer></script>
     <script src="js/index-snapshot.js?v=0c178932" defer></script>
-    <script src="js/market-movers.js?v=e7df029f" defer></script>
+    <script src="js/market-movers.js?v=d59afb42" defer></script>
     <script src="js/compounding.js?v=3ff5681a" defer></script>
     <script src="js/break-even.js?v=a99448b6" defer></script>
     <script src="js/chart-reader.js?v=0f7d2030" defer></script>
@@ -1236,8 +1243,8 @@
     <script src="js/cagr-drawdown.js?v=b3a8f923" defer></script>
     <script src="js/portfolio-signals-extra.js?v=9ec758c6" defer></script>
     <script src="js/ticker-dossier.js?v=5848f0aa" defer></script>
-    <script src="js/nav.js?v=31bcd235" defer></script>
+    <script src="js/nav.js?v=09dc018f" defer></script>
     <script src="js/glossary.js?v=fa0386ee" defer></script>
-    <script src="js/script.js?v=0f6c6d91" defer></script>
+    <script src="js/script.js?v=2362ae76" defer></script>
   </body>
 </html>

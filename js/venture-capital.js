@@ -2,7 +2,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const state = {
     companies: [],
     funds: [],
+    stockLinks: new Map(),
   };
+
+  const DISPLAY_NAME_OVERRIDES = {
+    reddit: "Reddit",
+  };
+
+  function normCompanyKey(name) {
+    return String(name || "").trim().toLowerCase();
+  }
+
+  function displayCompanyName(name) {
+    const raw = String(name || "").trim();
+    return DISPLAY_NAME_OVERRIDES[raw.toLowerCase()] || raw;
+  }
+
+  function captureSsrStockLinks() {
+    if (!elements.tableBody) return;
+    elements.tableBody.querySelectorAll("a.vc-stock-link").forEach((anchor) => {
+      const key = normCompanyKey(anchor.textContent);
+      const href = anchor.getAttribute("href");
+      if (key && href && !state.stockLinks.has(key)) {
+        state.stockLinks.set(key, href);
+      }
+    });
+  }
 
   const elements = {
     status: document.getElementById("vc-status"),
@@ -170,7 +195,18 @@ document.addEventListener("DOMContentLoaded", () => {
     companies.forEach((company, index) => {
       const row = document.createElement("tr");
       const rank = createElement("td", "vc-rank-cell", String(index + 1));
-      const name = createElement("td", "vc-company-name", company.name);
+      const labelText = displayCompanyName(company.name);
+      const stockHref = state.stockLinks.get(normCompanyKey(company.name));
+      const name = document.createElement("td");
+      name.className = "vc-company-name";
+      let nameContent;
+      if (stockHref) {
+        const stockLink = createElement("a", "vc-stock-link", labelText);
+        stockLink.href = stockHref;
+        nameContent = stockLink;
+      } else {
+        nameContent = document.createTextNode(labelText);
+      }
       const overlap = createElement("td");
       const badge = createElement(
         "span",
@@ -189,9 +225,16 @@ document.addEventListener("DOMContentLoaded", () => {
       row.append(rank, name, overlap);
       if (narrowTable.matches) {
         const details = document.createElement("details");
-        details.append(createElement("summary", "", company.name), list);
+        const summary = createElement("summary", "", labelText);
+        details.append(summary, list);
+        if (stockHref) {
+          const mobileLink = createElement("a", "vc-stock-link", "View SEC scorecard →");
+          mobileLink.href = stockHref;
+          details.append(mobileLink);
+        }
         name.replaceChildren(details);
       } else {
+        name.appendChild(nameContent);
         funds.appendChild(list);
         row.appendChild(funds);
       }
@@ -251,5 +294,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  captureSsrStockLinks();
   loadData();
 });

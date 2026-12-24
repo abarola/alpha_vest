@@ -28,12 +28,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-  <link rel="stylesheet" href="styles.css?v=7315f702" />
+  <link rel="stylesheet" href="styles.css?v=922573aa" />
 </head>
 <body class="spinoffs-page">
   <header class="main-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <nav class="navbar" aria-label="Main navigation">
       <div class="brand"><a href="index.html">BayesDemon</a></div>
+      <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
       <ul id="primary-nav" class="nav-links">
         <li><a href="index.html#overview">Overview</a></li>
@@ -41,6 +43,8 @@
           <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
           <ul id="stocks-nav" class="dropdown">
             <li><a href="stock-rankings.html">Stock rankings</a></li>
+            <li><a href="superinvestors.html">Superinvestors 13F</a></li>
+            <li><a href="spinoffs.html">Spinoffs</a></li>
           </ul>
         </li>
         <li class="has-dropdown">
@@ -64,8 +68,6 @@
         <li class="has-dropdown">
           <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
           <ul id="research-nav" class="dropdown">
-            <li><a href="spinoffs.html">Spinoffs</a></li>
-            <li><a href="superinvestors.html">Superinvestors</a></li>
             <li><a href="venture-capital.html">Venture capital</a></li>
             <li><a href="compounding-calculator.html">Compounding calculator</a></li>
             <li><a href="break-even-calculator.html">Break-even calculator</a></li>
@@ -77,7 +79,7 @@
       </ul>
     </nav>
   </header>
-  <main>
+  <main id="main-content">
     <section class="sp-main" id="browse" aria-labelledby="sp-title">
       <h1 id="sp-title">Spinoff research</h1>
       <div class="sp-provenance" id="sp-provenance" aria-live="polite">Loading source dates…</div>
@@ -88,7 +90,7 @@
         <button id="sp-clear" type="button">Clear filters</button>
       </div>
       <div class="sp-results-line"><p id="sp-status" role="status" aria-live="polite">Loading events…</p><p id="sp-count" aria-live="polite"></p></div>
-      <div id="sp-events" class="sp-events"><div class="ssr-snapshot"><div class="table-container"><table class="reference-table"><thead><tr><th>Date</th><th>Parent</th><th>Separated</th><th>Details</th></tr></thead><tbody><tr><td>2026-12-07</td><td><strong>International Paper ( IP )</strong></td><td>SMDS</td><td>Partial spin of DS Smith EMEA packaging business ( SMDS )</td></tr><tr><td>2026-10-27</td><td><strong>Madison Square Garden Sports ( MSGS )( MSGK )</strong></td><td>MSGR</td><td>Spin of MSG Rangers business ( MSGR )</td></tr><tr><td>2026-10-01</td><td><strong>Modine Manufacturing ( MOD )</strong></td><td>THRM</td><td>Spin-merge of performance tech business with Gentherm ( THRM )</td></tr><tr><td>2026-10-01</td><td><strong>Corteva ( CTVA )</strong></td><td>VYLR</td><td>Spin of Vylor seed unit ( VYLR )</td></tr><tr><td>2026-08-03</td><td><strong>Resideo Technologies ( REZI )</strong></td><td>ADIG</td><td>Spin of ADI Global Distribution ( ADIG )</td></tr><tr><td>2026-07-06</td><td><strong>Middleby ( MIDD )</strong></td><td>MFP</td><td>Spin of Midera Food Processing ( MFP )</td></tr><tr><td>2026-07-01</td><td><strong>S&amp;P Global ( SPGI )</strong></td><td>MBGL</td><td>Spin of Mobility Global ( MBGL )</td></tr><tr><td>2026-06-29</td><td><strong>Honeywell International ( HON )</strong></td><td>HONA</td><td>Spin of Honeywell Aeropsace ( HONA )</td></tr><tr><td>2026-06-01</td><td><strong>FedEx ( FDX )</strong></td><td>FDXF</td><td>Spin of FedEx Freight unit ( FDXF )</td></tr><tr><td>2026-05-28</td><td><strong>Hexagon</strong></td><td>OCTV</td><td>Spin of Octave Intelligence ( OCTV )</td></tr><tr><td>2026-04-20</td><td><strong>AnaptysBio ( ANAB )</strong></td><td>TRAX</td><td>Spin of First Tracks Bioterapeutics ( TRAX )</td></tr><tr><td>2026-04-01</td><td><strong>Aptiv ( APTV )</strong></td><td>VGNT</td><td>Spin of Versigent electrical distribution business ( VGNT )</td></tr><tr><td>2026-02-27</td><td><strong>Avidity Biosciences ( RNA )</strong></td><td>RNA</td><td>Spin of Atrium Therapeutics ( RNA )</td></tr><tr><td>2026-02-09</td><td><strong>BD ( BDX )</strong></td><td>WAT</td><td>Spin-merge of BD&#x27;s Biosciences &amp; Diagnostic Solutions unit with Waters ( WAT )</td></tr><tr><td>2026-01-02</td><td><strong>Comcast ( CMCSA )</strong></td><td>VSNT</td><td>Spin of Versant cable networks business ( VSNT )</td></tr><tr><td>2025-12-06</td><td><strong>Unilever ( UL )</strong></td><td>MICC</td><td>Spin of The Magnum Ice Cream Company ( MICC )</td></tr><tr><td>2025-11-01</td><td><strong>DuPont ( DD )</strong></td><td>Q</td><td>Spin of Qnity Electronics business ( Q )</td></tr><tr><td>2025-10-30</td><td><strong>Honeywell International ( HON )</strong></td><td>SOLS</td><td>Spin of Solstice Advanced Materials business ( SOLS )</td></tr><tr><td>2025-10-01</td><td><strong>Sony ( SONY )</strong></td><td>SFGYY</td><td>Partial spin of Sony Financial Group ( SFGYY )</td></tr><tr><td>2025-07-15</td><td><strong>Liberty Broadband ( LBRDA )( LBRDK )</strong></td><td>GLIBA, GLIBK</td><td>Spin of GCI Liberty telecom unit ( GLIBA )( GLIBK )</td></tr><tr><td>2025-06-28</td><td><strong>Fortive ( FTV )</strong></td><td>RAL</td><td>Spin of Ralliant precision technologies unit ( RAL )</td></tr><tr><td>2025-06-23</td><td><strong>Holcim ( HCMLY )</strong></td><td>AMRZ</td><td>Spin of Amrize, North American business ( AMRZ )</td></tr><tr><td>2025-05-07</td><td><strong>Lionsgate ( LGF-A )( LGF-B )</strong></td><td>LION</td><td>Spin of Lionsgate Studios ( LION )</td></tr><tr><td>2025-05-07</td><td><strong>Costamare ( CMRE )</strong></td><td>CMDB</td><td>Spin of Costamare Bulkers dry bulk business ( CMDB )</td></tr><tr><td>2025-03-31</td><td><strong>IAC ( IAC )</strong></td><td>ANGI</td><td>Spin of stake in Angi ( ANGI )</td></tr></tbody></table></div></div></div>
+      <div id="sp-events" class="sp-events"><div class="ssr-snapshot"><div class="table-container"><table class="reference-table"><thead><tr><th>Date</th><th>Parent</th><th>Separated</th><th>Details</th></tr></thead><tbody><tr><td>2026-12-07</td><td><strong>International Paper (<a class="sp-scorecard-badge" href="stocks/IP-US.html">IP</a>)</strong></td><td>SMDS</td><td>Partial spin of DS Smith EMEA packaging business (SMDS)</td></tr><tr><td>2026-10-27</td><td><strong>Madison Square Garden Sports (MSGS)(MSGK)</strong></td><td>MSGR</td><td>Spin of MSG Rangers business (MSGR)</td></tr><tr><td>2026-10-01</td><td><strong>Modine Manufacturing (MOD)</strong></td><td>THRM</td><td>Spin-merge of performance tech business with Gentherm (THRM)</td></tr><tr><td>2026-10-01</td><td><strong>Corteva (CTVA)</strong></td><td>VYLR</td><td>Spin of Vylor seed unit (VYLR)</td></tr><tr><td>2026-08-03</td><td><strong>Resideo Technologies (REZI)</strong></td><td>ADIG</td><td>Spin of ADI Global Distribution (ADIG)</td></tr><tr><td>2026-07-06</td><td><strong>Middleby (MIDD)</strong></td><td>MFP</td><td>Spin of Midera Food Processing (MFP)</td></tr><tr><td>2026-07-01</td><td><strong>S&amp;P Global (<a class="sp-scorecard-badge" href="stocks/SPGI-US.html">SPGI</a>)</strong></td><td>MBGL</td><td>Spin of Mobility Global (MBGL)</td></tr><tr><td>2026-06-29</td><td><strong>Honeywell International (<a class="sp-scorecard-badge" href="stocks/HON-US.html">HON</a>)</strong></td><td>HONA</td><td>Spin of Honeywell Aeropsace (HONA)</td></tr><tr><td>2026-06-01</td><td><strong>FedEx (<a class="sp-scorecard-badge" href="stocks/FDX-US.html">FDX</a>)</strong></td><td>FDXF</td><td>Spin of FedEx Freight unit (FDXF)</td></tr><tr><td>2026-05-28</td><td><strong>Hexagon</strong></td><td>OCTV</td><td>Spin of Octave Intelligence (OCTV)</td></tr><tr><td>2026-04-20</td><td><strong>AnaptysBio (ANAB)</strong></td><td>TRAX</td><td>Spin of First Tracks Bioterapeutics (TRAX)</td></tr><tr><td>2026-04-01</td><td><strong>Aptiv (<a class="sp-scorecard-badge" href="stocks/APTV-US.html">APTV</a>)</strong></td><td>VGNT</td><td>Spin of Versigent electrical distribution business (VGNT)</td></tr><tr><td>2026-02-27</td><td><strong>Avidity Biosciences (RNA)</strong></td><td>RNA</td><td>Spin of Atrium Therapeutics (RNA)</td></tr><tr><td>2026-02-09</td><td><strong>BD (<a class="sp-scorecard-badge" href="stocks/BDX-US.html">BDX</a>)</strong></td><td><a class="sp-scorecard-badge" href="stocks/WAT-US.html">WAT</a></td><td>Spin-merge of BD&#x27;s Biosciences &amp; Diagnostic Solutions unit with Waters (WAT)</td></tr><tr><td>2026-01-02</td><td><strong>Comcast (<a class="sp-scorecard-badge" href="stocks/CMCSA-US.html">CMCSA</a>)</strong></td><td>VSNT</td><td>Spin of Versant cable networks business (VSNT)</td></tr><tr><td>2025-12-06</td><td><strong>Unilever (UL)</strong></td><td>MICC</td><td>Spin of The Magnum Ice Cream Company (MICC)</td></tr><tr><td>2025-11-01</td><td><strong>DuPont (<a class="sp-scorecard-badge" href="stocks/DD-US.html">DD</a>)</strong></td><td>Q</td><td>Spin of Qnity Electronics business (Q)</td></tr><tr><td>2025-10-30</td><td><strong>Honeywell International (<a class="sp-scorecard-badge" href="stocks/HON-US.html">HON</a>)</strong></td><td>SOLS</td><td>Spin of Solstice Advanced Materials business (SOLS)</td></tr><tr><td>2025-10-01</td><td><strong>Sony (SONY)</strong></td><td>SFGYY</td><td>Partial spin of Sony Financial Group (SFGYY)</td></tr><tr><td>2025-07-15</td><td><strong>Liberty Broadband (LBRDA)(LBRDK)</strong></td><td>GLIBA, GLIBK</td><td>Spin of GCI Liberty telecom unit (GLIBA)(GLIBK)</td></tr><tr><td>2025-06-28</td><td><strong>Fortive (<a class="sp-scorecard-badge" href="stocks/FTV-US.html">FTV</a>)</strong></td><td>RAL</td><td>Spin of Ralliant precision technologies unit (RAL)</td></tr><tr><td>2025-06-23</td><td><strong>Holcim (HCMLY)</strong></td><td>AMRZ</td><td>Spin of Amrize, North American business (AMRZ)</td></tr><tr><td>2025-05-07</td><td><strong>Lionsgate (LGF-A)(LGF-B)</strong></td><td>LION</td><td>Spin of Lionsgate Studios (LION)</td></tr><tr><td>2025-05-07</td><td><strong>Costamare (CMRE)</strong></td><td>CMDB</td><td>Spin of Costamare Bulkers dry bulk business (CMDB)</td></tr><tr><td>2025-03-31</td><td><strong>IAC (IAC)</strong></td><td>ANGI</td><td>Spin of stake in Angi (ANGI)</td></tr></tbody></table></div></div></div>
       <button id="sp-more" type="button" aria-controls="sp-events" hidden>Show more events</button>
     </section>
     <section class="sp-method" aria-labelledby="sp-method-title">
@@ -106,8 +108,8 @@
     <nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About &amp; methodology</a><a href="glossary.html">Glossary</a><a href="stock-rankings.html">Stock rankings</a><a href="sector-monitor.html">Sector monitor</a><a href="macro.html">Macro dashboard</a><a href="compounding-calculator.html">Compounding</a><a href="break-even-calculator.html">Break-even</a><a href="feed.xml">RSS feed</a></nav>
     <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
   </footer>
-  <script src="js/nav.js?v=31bcd235" defer></script>
+  <script src="js/nav.js?v=09dc018f" defer></script>
   <script src="js/glossary.js?v=fa0386ee" defer></script>
-  <script src="js/spinoffs.js?v=d0fc919e" defer></script>
+  <script src="js/spinoffs.js?v=4bd14782" defer></script>
 </body>
 </html>

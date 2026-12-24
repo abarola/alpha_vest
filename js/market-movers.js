@@ -186,6 +186,8 @@
         const daily = snapshot.periods["1d"];
         breadth.textContent = `${daily.advancing} of ${daily.ranked} stocks rose on ${dateFormat.format(snapshot.asOf)}.`;
       }
+      const ssr = document.getElementById("market-movers-ssr");
+      if (ssr) ssr.remove();
       controls.hidden = false;
       results.hidden = false;
       buttons.forEach((button) => {

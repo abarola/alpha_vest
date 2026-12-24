@@ -11,6 +11,63 @@
   let matching = [];
   const batchSize = 20;
   let loaded = false;
+  let stockSlugMap = null;
+
+  function loadPrerenderedStockMap() {
+    if (!window.__bayesDemonPrerenderedStocks) {
+      window.__bayesDemonPrerenderedStocks = fetch("sitemap.xml", { cache: "no-cache" })
+        .then((res) => (res.ok ? res.text() : ""))
+        .then((xml) => {
+          const map = new Map();
+          for (const m of xml.matchAll(/\/stocks\/([A-Za-z0-9._-]+)(?:\.html)?(?=<|\s|$)/gi)) {
+            const slug = m[1];
+            const upper = slug.toUpperCase();
+            map.set(upper, slug);
+            const base = upper.replace(/-(?:US|MI)$/i, "");
+            if (base && !map.has(base)) map.set(base, slug);
+            const dotted = base.replace(/-/g, ".");
+            if (dotted && !map.has(dotted)) map.set(dotted, slug);
+          }
+          return map;
+        })
+        .catch(() => new Map());
+    }
+    return window.__bayesDemonPrerenderedStocks.then((raw) => {
+      const lookup = new Map();
+      if (raw instanceof Map) {
+        for (const [k, v] of raw.entries()) {
+          const upper = String(k).toUpperCase();
+          const base = upper.replace(/-(?:US|MI)$/i, "");
+          if (base && !lookup.has(base)) lookup.set(base, String(v));
+          const dotted = base.replace(/-/g, ".");
+          if (dotted && !lookup.has(dotted)) lookup.set(dotted, String(v));
+        }
+      } else if (raw instanceof Set) {
+        for (const slug of raw) {
+          const upper = String(slug).toUpperCase();
+          const base = upper.replace(/-(?:US|MI)$/i, "");
+          if (base && !lookup.has(base)) lookup.set(base, String(slug));
+          const dotted = base.replace(/-/g, ".");
+          if (dotted && !lookup.has(dotted)) lookup.set(dotted, String(slug));
+        }
+      }
+      return lookup;
+    });
+  }
+
+  function tickerLink(ticker) {
+    const sym = String(ticker?.symbol || "").trim();
+    if (!sym) return null;
+    const upper = sym.toUpperCase();
+    const slug = stockSlugMap?.get(upper) || stockSlugMap?.get(upper.replace(/\./g, "-"));
+    if (slug) {
+      const node = text("a", sym, "sp-ticker-internal");
+      node.href = `stocks/${slug}.html`;
+      node.title = `Open ${sym} SEC scorecard on BayesDemon`;
+      return node;
+    }
+    return link(sym, ticker.url);
+  }
 
   const safeUrl = (value) => {
     try {
@@ -61,7 +118,7 @@
     top.append(main);
     const tickers = text("div", "", "sp-tickers");
     for (const ticker of [...event.parent_tickers, ...event.separated_tickers]) {
-      const anchor = link(ticker.symbol, ticker.url);
+      const anchor = tickerLink(ticker);
       if (anchor) tickers.append(anchor);
     }
     if (tickers.childElementCount) top.append(tickers);
@@ -143,9 +200,17 @@
     render();
     elements.search.focus();
   });
-  fetch("data/spinoffs.json", { cache: "no-cache" })
-    .then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
-    .then(populate)
+  Promise.all([
+    fetch("data/spinoffs.json", { cache: "no-cache" }).then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }),
+    loadPrerenderedStockMap().catch(() => new Map()),
+  ])
+    .then(([data, slugMap]) => {
+      stockSlugMap = slugMap;
+      populate(data);
+    })
     .catch(() => {
       loaded = false;
       events = [];

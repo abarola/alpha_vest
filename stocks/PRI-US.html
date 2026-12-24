@@ -30,12 +30,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-<link href="../styles.css?v=7315f702" rel="stylesheet"/>
+<link href="../styles.css?v=922573aa" rel="stylesheet"/>
 </head>
 <body class="stock-details-page" data-company-name="Primerica, Inc." data-prerendered="1" data-stock-symbol="PRI:US">
 <header class="main-header">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="navbar" aria-label="Main navigation">
     <div class="brand"><a href="../index.html">BayesDemon</a></div>
+    <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
     <ul id="primary-nav" class="nav-links">
       <li><a href="../index.html#overview">Overview</a></li>
@@ -43,6 +45,8 @@
         <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
         <ul id="stocks-nav" class="dropdown">
           <li><a href="../stock-rankings.html">Stock rankings</a></li>
+          <li><a href="../superinvestors.html">Superinvestors 13F</a></li>
+          <li><a href="../spinoffs.html">Spinoffs</a></li>
         </ul>
       </li>
       <li class="has-dropdown">
@@ -66,8 +70,6 @@
       <li class="has-dropdown">
         <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
         <ul id="research-nav" class="dropdown">
-          <li><a href="../spinoffs.html">Spinoffs</a></li>
-          <li><a href="../superinvestors.html">Superinvestors</a></li>
           <li><a href="../venture-capital.html">Venture capital</a></li>
           <li><a href="../compounding-calculator.html">Compounding calculator</a></li>
           <li><a href="../break-even-calculator.html">Break-even calculator</a></li>
@@ -79,7 +81,7 @@
     </ul>
   </nav>
 </header>
-<main class="stock-main" data-median-band="0.15">
+<main id="main-content" class="stock-main" data-median-band="0.15">
 <div class="company-page-heading stock-heading">
 <div class="stock-heading-actions">
 <a class="back-to-rankings" href="../stock-rankings.html">← Back to rankings</a>
@@ -136,6 +138,7 @@
 <div><dt>This stock</dt><dd data-value="">0.19×</dd></div>
 <div><dt>Typical company</dt><dd data-median="">0.21×</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="163.6" height="6" rx="3" fill="#84bdf2" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="169.6" cy="9" r="3.5" fill="#84bdf2" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Similar to typical</p>
 <p class="stock-metric-guide">Higher means a larger cushion.</p>
 </article>
@@ -156,6 +159,7 @@
 <div><dt>This stock</dt><dd data-value="">10.53%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">5.74%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="104.6" y1="2.5" x2="104.6" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 4.79 pp higher</p>
 <p class="stock-metric-guide">Higher usually means more asset value per share.</p>
 </article>
@@ -166,6 +170,7 @@
 <div><dt>This stock</dt><dd data-value="">6.67%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">1.25%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="39.9" y1="2.5" x2="39.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 5.42 pp higher</p>
 <p class="stock-metric-guide">Higher means the cash balance grew faster. Borrowing can also raise cash.</p>
 </article>
@@ -176,6 +181,7 @@
 <div><dt>This stock</dt><dd data-value="">0.00%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">11.21%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="2.0" height="6" rx="3" fill="#7de0b7" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="6.0" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 11.21 pp lower</p>
 <p class="stock-metric-guide">Lower means less of the balance sheet depends on that premium.</p>
 </article>
@@ -192,6 +198,7 @@
 <div><dt>This stock</dt><dd data-value="">0.05×</dd></div>
 <div><dt>Typical company</dt><dd data-median="">2.76×</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="3.3" height="6" rx="3" fill="#7de0b7" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="9.3" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 2.71× lower</p>
 <p class="stock-metric-guide">Lower is usually easier to carry. The comparison requires positive EBITDA.</p>
 </article>
@@ -202,6 +209,7 @@
 <div><dt>This stock</dt><dd data-value="">41.48×</dd></div>
 <div><dt>Typical company</dt><dd data-median="">6.93×</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="36.2" y1="2.5" x2="36.2" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 34.55× higher</p>
 <p class="stock-metric-guide">Higher means a bigger cushion for paying interest.</p>
 </article>
@@ -218,6 +226,7 @@
 <div><dt>This stock</dt><dd data-value="">31.29%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">16.88%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="103.6" y1="2.5" x2="103.6" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 14.41 pp higher</p>
 <p class="stock-metric-guide">Higher generally means more profit per dollar of positive tangible equity.</p>
 </article>
@@ -228,6 +237,7 @@
 <div><dt>This stock</dt><dd data-value="">4.95×</dd></div>
 <div><dt>Typical company</dt><dd data-median="">1.13×</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="47.3" y1="2.5" x2="47.3" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 3.82× higher</p>
 <p class="stock-metric-guide">Higher is better here. Above 1× means returns exceed the estimated cost.</p>
 </article>
@@ -238,6 +248,7 @@
 <div><dt>This stock</dt><dd data-value="">36.16 pts</dd></div>
 <div><dt>Typical company</dt><dd data-median="">21.47 pts</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="113.4" y1="2.5" x2="113.4" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 14.69 pts higher</p>
 <p class="stock-metric-guide">Higher combines more growth, more profit or both. The Rule of 40 is a software-industry heuristic.</p>
 </article>
@@ -248,6 +259,7 @@
 <div><dt>This stock</dt><dd data-value="">102.55%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">101.40%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#84bdf2" /><line x1="184.8" y1="2.5" x2="184.8" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#84bdf2" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Similar to typical</p>
 <p class="stock-metric-guide">Higher usually means more cash backs each dollar of positive profit. The cash flow estimate includes changes in debt.</p>
 </article>
@@ -258,6 +270,7 @@
 <div><dt>This stock</dt><dd data-value="">23.81%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">12.92%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="104.1" y1="2.5" x2="104.1" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 10.89 pp higher</p>
 <p class="stock-metric-guide">Higher generally means more profit per dollar of equity. Heavy borrowing can lift it.</p>
 </article>
@@ -274,6 +287,7 @@
 <div><dt>This stock</dt><dd data-value="">8.95%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">3.82%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="83.2" y1="2.5" x2="83.2" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 5.13 pp higher</p>
 <p class="stock-metric-guide">Higher means more earnings for the price paid.</p>
 </article>
@@ -284,6 +298,7 @@
 <div><dt>This stock</dt><dd data-value="">11.18×</dd></div>
 <div><dt>Typical company</dt><dd data-median="">22.87×</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="88.4" height="6" rx="3" fill="#7de0b7" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="94.4" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 11.69× lower</p>
 <p class="stock-metric-guide">Lower means a cheaper price per dollar of positive profit. Growth prospects can justify a premium.</p>
 </article>
@@ -294,6 +309,7 @@
 <div><dt>This stock</dt><dd data-value="">9.17%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">4.00%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="84.9" y1="2.5" x2="84.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 5.17 pp higher</p>
 <p class="stock-metric-guide">Higher means more cash flow for the price paid. The cash flow estimate includes changes in debt.</p>
 </article>
@@ -304,6 +320,7 @@
 <div><dt>This stock</dt><dd data-value="">0.59×</dd></div>
 <div><dt>Typical company</dt><dd data-median="">1.47×</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="72.6" height="6" rx="3" fill="#7de0b7" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="78.6" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 0.88× lower</p>
 <p class="stock-metric-guide">Lower is cheaper for the measured growth. Both earnings and growth need to be positive.</p>
 </article>
@@ -314,6 +331,7 @@
 <div><dt>This stock</dt><dd data-value="">3.50×</dd></div>
 <div><dt>Typical company</dt><dd data-median="">4.68×</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="135.3" height="6" rx="3" fill="#7de0b7" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="141.3" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 1.18× lower</p>
 <p class="stock-metric-guide">Lower means paying less for each dollar of positive net tangible assets.</p>
 </article>
@@ -324,6 +342,7 @@
 <div><dt>This stock</dt><dd data-value="">0.94×</dd></div>
 <div><dt>Typical company</dt><dd data-median="">1.41×</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="120.6" height="6" rx="3" fill="#7de0b7" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="126.6" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 0.47× lower</p>
 <p class="stock-metric-guide">Below 1× means a lower multiple than its own reference. The typical figure compares that ratio across companies.</p>
 </article>
@@ -338,6 +357,7 @@
 <div><dt>This stock</dt><dd data-value="">-2.21%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">-3.73%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><line x1="110.0" y1="2" x2="110.0" y2="16" stroke="#496b77" stroke-width="1" /><rect x="56.4" y="6" width="53.6" height="6" rx="3" fill="#7de0b7" /><line x1="19.6" y1="2.5" x2="19.6" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="56.4" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 1.52 pp higher</p>
 <p class="stock-metric-guide">Higher is more favorable under the model’s assumptions. Actual results depend on future growth and valuation.</p>
 </article>
@@ -348,6 +368,7 @@
 <div><dt>This stock</dt><dd data-value="">-0.31%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">3.67%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><line x1="110.0" y1="2" x2="110.0" y2="16" stroke="#496b77" stroke-width="1" /><rect x="102.4" y="6" width="7.6" height="6" rx="3" fill="#7de0b7" /><line x1="200.4" y1="2.5" x2="200.4" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="102.4" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 3.98 pp lower</p>
 <p class="stock-metric-guide">Lower means the valuation assumes less growth under the model.</p>
 </article>
@@ -382,6 +403,7 @@
 <div><dt>This stock</dt><dd data-value="">19.08%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">9.90%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="99.8" y1="2.5" x2="99.8" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 9.18 pp higher</p>
 <p class="stock-metric-guide">Higher means faster profit growth per share.</p>
 </article>
@@ -392,6 +414,7 @@
 <div><dt>This stock</dt><dd data-value="">8.47%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">8.86%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="172.9" height="6" rx="3" fill="#84bdf2" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="178.9" cy="9" r="3.5" fill="#84bdf2" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Similar to typical</p>
 <p class="stock-metric-guide">Higher means sales grew faster.</p>
 </article>
@@ -402,6 +425,7 @@
 <div><dt>This stock</dt><dd data-value="">6.19 pp</dd></div>
 <div><dt>Typical company</dt><dd data-median="">-2.12 pp</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><line x1="110.0" y1="2" x2="110.0" y2="16" stroke="#496b77" stroke-width="1" /><rect x="110.0" y="6" width="90.4" height="6" rx="3" fill="#7de0b7" /><line x1="79.0" y1="2.5" x2="79.0" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="200.4" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 8.31 pp higher</p>
 <p class="stock-metric-guide">Positive means growth sped up. Negative means it slowed.</p>
 </article>
@@ -412,6 +436,7 @@
 <div><dt>This stock</dt><dd data-value="">-4.06%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">-0.43%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><line x1="110.0" y1="2" x2="110.0" y2="16" stroke="#496b77" stroke-width="1" /><rect x="19.6" y="6" width="90.4" height="6" rx="3" fill="#7de0b7" /><line x1="100.4" y1="2.5" x2="100.4" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="19.6" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 3.63 pp lower</p>
 <p class="stock-metric-guide">Lower means less dilution. A negative number means the share count shrank.</p>
 </article>
@@ -439,6 +464,7 @@
 <div><dt>This stock</dt><dd data-value="">0 years</dd></div>
 <div><dt>Typical company</dt><dd data-median="">0 years</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="2.0" height="6" rx="3" fill="#84bdf2" /><line x1="6.0" y1="2.5" x2="6.0" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="6.0" cy="9" r="3.5" fill="#84bdf2" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Similar to typical</p>
 <p class="stock-metric-guide">Fewer loss years generally means steadier profits.</p>
 <p class="stock-screen" data-screen="">Meets target · Graham-style target is zero loss years.</p>
@@ -450,6 +476,7 @@
 <div><dt>This stock</dt><dd data-value="">91.08%</dd></div>
 <div><dt>Typical company</dt><dd data-median="">24.65%</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="180.9" height="6" rx="3" fill="#7de0b7" /><line x1="55.0" y1="2.5" x2="55.0" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="186.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 66.43 pp higher</p>
 <p class="stock-metric-guide">Positive means earnings per share improved over the period.</p>
 <p class="stock-screen" data-screen="">Meets target · Graham-style target is positive earnings change.</p>
@@ -461,6 +488,7 @@
 <div><dt>This stock</dt><dd data-value="">38.37</dd></div>
 <div><dt>Typical company</dt><dd data-median="">87.92</dd></div>
 </dl>
+<div class="stock-metric-bar" aria-hidden="true"><svg viewBox="0 0 220 18" width="220" height="18" focusable="false"><rect x="6" y="6" width="208" height="6" rx="3" fill="#182d36" /><rect x="6.0" y="6" width="78.9" height="6" rx="3" fill="#7de0b7" /><line x1="186.9" y1="2.5" x2="186.9" y2="15.5" stroke="#f1f6f4" stroke-width="1.8" stroke-linecap="round" /><circle cx="84.9" cy="9" r="3.5" fill="#7de0b7" stroke="#091318" stroke-width="1" /></svg></div>
 <p class="stock-metric-comparison" data-comparison="">Better than typical · 49.55 lower</p>
 <p class="stock-metric-guide">Lower is cheaper on this measure when profit and book value are positive.</p>
 <p class="stock-screen" data-screen="">Misses target · Graham-style target is below 30.</p>
@@ -469,7 +497,7 @@
 </section>
 <div class="navigation-links">
 <a href="#stock-overview-title">Back to overview</a>
-<a href="../index.html#rankings">Back to rankings</a>
+<a href="../stock-rankings.html">Back to rankings</a>
 </div>
 <section aria-labelledby="stock-peers-title" class="stock-peers"><h2 id="stock-peers-title">Related stock scorecards</h2><div class="stock-peers-grid"><a class="stock-peer-link" href="AAPL-US.html"><strong>AAPL</strong><span>Apple Inc.</span></a><a class="stock-peer-link" href="NVDA-US.html"><strong>NVDA</strong><span>NVIDIA Corp.</span></a><a class="stock-peer-link" href="GOOGL-US.html"><strong>GOOGL</strong><span>Alphabet Inc.</span></a><a class="stock-peer-link" href="MSFT-US.html"><strong>MSFT</strong><span>Microsoft Corp.</span></a><a class="stock-peer-link" href="V-US.html"><strong>V</strong><span>Visa Inc.</span></a><a class="stock-peer-link" href="AMZN-US.html"><strong>AMZN</strong><span>Amazon.com Inc.</span></a><a class="stock-peer-link" href="META-US.html"><strong>META</strong><span>Meta Platforms Inc.</span></a><a class="stock-peer-link" href="TSLA-US.html"><strong>TSLA</strong><span>Tesla, Inc.</span></a></div></section></main>
 <footer class="site-footer">
@@ -478,7 +506,7 @@
 </footer>
 
 
-<script defer="" src="../js/nav.js?v=31bcd235"></script>
+<script defer="" src="../js/nav.js?v=09dc018f"></script>
 <script defer="" src="../js/glossary.js?v=fa0386ee"></script>
 </body>
 </html>

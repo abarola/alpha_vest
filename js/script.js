@@ -659,6 +659,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!table) return;
       const theadTr = table.querySelector("thead tr");
       const tbody = table.querySelector("tbody");
+      theadTr.replaceChildren();
+      tbody.replaceChildren();
 
       const colHints = {
         Elo_Rank: "Pairwise financial strength rank (#1 is strongest)",
@@ -792,6 +794,26 @@ document.addEventListener("DOMContentLoaded", () => {
         sortDirection: headers[sortColumn]?.dataset.sort || "",
       };
       try { sessionStorage.setItem(key, JSON.stringify(state)); } catch (_) { /* Storage is optional. */ }
+    }
+
+    if (input) input.disabled = false;
+    const searchForm = input?.closest("form");
+    const submitBtn = searchForm?.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = false;
+    if (searchForm && !document.getElementById("overview")) {
+      searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const term = normalizeSymbol(input.value);
+        if (!term) {
+          input.focus();
+          return;
+        }
+        const matches = findMatches(term);
+        const exact = matches.find(({ symbol }) => symbol === term || symbol.split(":")[0] === term);
+        if (matches.length === 1) window.location.assign(matches[0].href);
+        else if (exact) window.location.assign(exact.href);
+        else filterRows();
+      });
     }
 
     // Older saved views include visibleSymbols, which can reflect an inverted sort.

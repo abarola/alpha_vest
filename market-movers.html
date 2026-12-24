@@ -28,12 +28,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=7315f702" />
+    <link rel="stylesheet" href="styles.css?v=922573aa" />
   </head>
   <body class="standalone-tool-page">
     <header class="main-header">
+      <a class="skip-link" href="#main-content">Skip to main content</a>
       <nav class="navbar" aria-label="Main navigation">
         <div class="brand"><a href="index.html">BayesDemon</a></div>
+        <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
         <ul id="primary-nav" class="nav-links">
           <li><a href="index.html#overview">Overview</a></li>
@@ -41,6 +43,8 @@
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
             <ul id="stocks-nav" class="dropdown">
               <li><a href="stock-rankings.html">Stock rankings</a></li>
+              <li><a href="superinvestors.html">Superinvestors 13F</a></li>
+              <li><a href="spinoffs.html">Spinoffs</a></li>
             </ul>
           </li>
           <li class="has-dropdown">
@@ -64,8 +68,6 @@
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
             <ul id="research-nav" class="dropdown">
-              <li><a href="spinoffs.html">Spinoffs</a></li>
-              <li><a href="superinvestors.html">Superinvestors</a></li>
               <li><a href="venture-capital.html">Venture capital</a></li>
               <li><a href="compounding-calculator.html">Compounding calculator</a></li>
               <li><a href="break-even-calculator.html">Break-even calculator</a></li>
@@ -78,9 +80,9 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero hero-compact">
-        <h1>S&amp;P 500 Market Movers</h1>
+        <h1 id="market-movers-title">S&amp;P 500 Market Movers</h1>
         <p class="hero-description">
           Track advancing versus declining breadth and the top 15 gainers and losers across the S&amp;P 500 over 1-day, 3-month, 6-month, and 1-year windows.
         </p>
@@ -91,7 +93,6 @@
           <div class="market-movers-header">
             <div>
               <p class="market-movers-eyebrow">Constituent returns</p>
-              <h2 id="market-movers-title">S&amp;P 500 market movers</h2>
               <p class="market-movers-lead">The strongest gains and steepest losses across the index.</p>
             </div>
             <div class="market-movers-switch" role="group" aria-label="Return period" hidden>
@@ -101,19 +102,20 @@
               <button type="button" data-period="1y" aria-label="1 year" aria-pressed="false" aria-controls="market-movers-lists" hidden>1Y</button>
             </div>
           </div>
-          <p class="market-movers-status" role="status">Market movers data is unavailable.</p>
+          <p class="market-movers-status" role="status">As of 23 Dec 2026 · 1D top gainers &amp; losers</p>
+          <div id="market-movers-ssr"><div class="ssr-snapshot"><p class="ssr-meta">S&amp;P 500 1D movers · 23 Dec 2026 · 409 advanced / 94 declined</p><div class="table-container"><table class="reference-table"><thead><tr><th>#</th><th>Top Gainers</th><th>1D</th></tr></thead><tbody><tr><td>1</td><td><strong><a href="stocks/SMCI-US.html">SMCI</a></strong></td><td>+5.47%</td></tr><tr><td>2</td><td><strong><a href="stocks/COHR-US.html">COHR</a></strong></td><td>+5.27%</td></tr><tr><td>3</td><td><strong><a href="stocks/BE-US.html">BE</a></strong></td><td>+5.07%</td></tr><tr><td>4</td><td><strong><a href="stocks/NVDA-US.html">NVDA</a></strong></td><td>+4.36%</td></tr><tr><td>5</td><td><strong><a href="stocks/LULU-US.html">LULU</a></strong></td><td>+4.10%</td></tr><tr><td>6</td><td><strong><a href="stocks/SN-US.html">SN</a></strong></td><td>+3.78%</td></tr><tr><td>7</td><td><strong><a href="stocks/LUV-US.html">LUV</a></strong></td><td>+3.76%</td></tr><tr><td>8</td><td><strong><a href="stocks/DELL-US.html">DELL</a></strong></td><td>+3.46%</td></tr><tr><td>9</td><td><strong><a href="stocks/WDC-US.html">WDC</a></strong></td><td>+3.16%</td></tr><tr><td>10</td><td><strong>FDXF</strong></td><td>+3.15%</td></tr></tbody></table></div><div class="table-container"><table class="reference-table"><thead><tr><th>#</th><th>Top Losers</th><th>1D</th></tr></thead><tbody><tr><td>1</td><td><strong><a href="stocks/EBAY-US.html">EBAY</a></strong></td><td>-2.80%</td></tr><tr><td>2</td><td><strong><a href="stocks/EXPE-US.html">EXPE</a></strong></td><td>-2.55%</td></tr><tr><td>3</td><td><strong><a href="stocks/CSGP-US.html">CSGP</a></strong></td><td>-2.46%</td></tr><tr><td>4</td><td><strong><a href="stocks/RKT-US.html">RKT</a></strong></td><td>-2.04%</td></tr><tr><td>5</td><td><strong><a href="stocks/GDDY-US.html">GDDY</a></strong></td><td>-2.01%</td></tr><tr><td>6</td><td><strong><a href="stocks/ADSK-US.html">ADSK</a></strong></td><td>-1.96%</td></tr><tr><td>7</td><td><strong><a href="stocks/AXON-US.html">AXON</a></strong></td><td>-1.87%</td></tr><tr><td>8</td><td><strong>SKYD</strong></td><td>-1.85%</td></tr><tr><td>9</td><td><strong><a href="stocks/WDAY-US.html">WDAY</a></strong></td><td>-1.53%</td></tr><tr><td>10</td><td><strong><a href="stocks/ROP-US.html">ROP</a></strong></td><td>-1.36%</td></tr></tbody></table></div></div></div>
           <div class="market-movers-results" hidden>
             <div id="market-movers-lists" class="market-movers-grid">
               <section class="market-movers-panel market-movers-up" aria-labelledby="market-movers-up">
                 <header>
-                  <h3 id="market-movers-up"><span aria-hidden="true">↑</span> Gainers</h3>
+                  <h2 id="market-movers-up"><span aria-hidden="true">↑</span> Gainers</h2>
                   <span class="market-movers-breadth"></span>
                 </header>
                 <ol role="list" aria-labelledby="market-movers-up"></ol>
               </section>
               <section class="market-movers-panel market-movers-down" aria-labelledby="market-movers-down">
                 <header>
-                  <h3 id="market-movers-down"><span aria-hidden="true">↓</span> Losers</h3>
+                  <h2 id="market-movers-down"><span aria-hidden="true">↓</span> Losers</h2>
                   <span class="market-movers-breadth"></span>
                 </header>
                 <ol role="list" aria-labelledby="market-movers-down"></ol>
@@ -143,8 +145,8 @@
       <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
     </footer>
 
-    <script src="js/market-movers.js?v=e7df029f" defer></script>
-    <script src="js/nav.js?v=31bcd235" defer></script>
+    <script src="js/market-movers.js?v=d59afb42" defer></script>
+    <script src="js/nav.js?v=09dc018f" defer></script>
     <script src="js/glossary.js?v=fa0386ee" defer></script>
   </body>
 </html>
