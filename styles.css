@@ -889,7 +889,10 @@ main > .hero + .content-section { margin-top: 1rem; }
 
 .lookup-field:focus-within { border-color: var(--accent); }
 
-#rank-filter {
+.lookup-field svg { flex-shrink: 0; }
+
+#rank-filter,
+.lookup-field input {
   flex: 1;
   width: 0;
   min-width: 0;
@@ -901,7 +904,8 @@ main > .hero + .content-section { margin-top: 1rem; }
   color: var(--text);
 }
 
-#rank-filter::placeholder { color: var(--text-muted); }
+#rank-filter::placeholder,
+.lookup-field input::placeholder { color: var(--text-muted); }
 
 .lookup-field button {
   background: var(--accent);
@@ -4723,7 +4727,7 @@ textarea {
   color: var(--text-secondary);
 }
 .error-404-search {
-  max-width: 26rem;
+  max-width: 28rem;
   margin: 0 auto 1.75rem;
 }
 .error-404-search .lookup-field {
