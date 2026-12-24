@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "source": "CUSUM left-tail oversold signal screen and yearly backtest",
   "recentSignals": [
     {
@@ -10,8 +10,8 @@
       "cumReturn": 0.1,
       "avgCumReturn": 1.9,
       "finalCap": 1.1,
-      "cagr5yEur": 0.0905,
-      "eloRank": 463,
+      "cagr5yEur": 0.0869,
+      "eloRank": 300,
       "detailsUrl": "stocks/MSFT-US.html"
     },
     {
@@ -21,8 +21,8 @@
       "cumReturn": -0.1,
       "avgCumReturn": 1.5,
       "finalCap": 0.9,
-      "cagr5yEur": -0.0234,
-      "eloRank": 15,
+      "cagr5yEur": -0.0245,
+      "eloRank": 4,
       "detailsUrl": "stocks/NVR-US.html"
     },
     {
@@ -32,20 +32,20 @@
       "cumReturn": 0.1,
       "avgCumReturn": -0.4,
       "finalCap": 1.1,
-      "cagr5yEur": 0.1121,
-      "eloRank": 864,
-      "detailsUrl": null
+      "cagr5yEur": 0.107,
+      "eloRank": null,
+      "detailsUrl": "stocks/RIG-US.html"
     },
     {
       "date": "2026-12-10",
       "ticker": "AMAT",
       "price": 272.6,
-      "cumReturn": 0.1,
-      "avgCumReturn": 1.9,
-      "finalCap": 1.1,
-      "cagr5yEur": 0.1822,
-      "eloRank": 342,
-      "detailsUrl": null
+      "cumReturn": 0.0,
+      "avgCumReturn": 1.8,
+      "finalCap": 1.0,
+      "cagr5yEur": 0.1647,
+      "eloRank": 202,
+      "detailsUrl": "stocks/AMAT-US.html"
     },
     {
       "date": "2026-12-05",
@@ -53,20 +53,9 @@
       "price": 1228.0,
       "cumReturn": 0.1,
       "avgCumReturn": 0.8,
-      "finalCap": 1.1,
-      "cagr5yEur": -0.1716,
+      "finalCap": 1.2,
+      "cagr5yEur": -0.1705,
       "eloRank": null,
-      "detailsUrl": null
-    },
-    {
-      "date": "2026-12-04",
-      "ticker": "ORCL",
-      "price": 90.2,
-      "cumReturn": 0.2,
-      "avgCumReturn": 0.9,
-      "finalCap": 1.3,
-      "cagr5yEur": 0.0835,
-      "eloRank": 783,
       "detailsUrl": null
     },
     {
@@ -76,20 +65,20 @@
       "cumReturn": 0.1,
       "avgCumReturn": 0.0,
       "finalCap": 1.1,
-      "cagr5yEur": -0.1622,
-      "eloRank": 492,
+      "cagr5yEur": -0.1726,
+      "eloRank": 205,
       "detailsUrl": "stocks/COIN-US.html"
     },
     {
-      "date": "2026-11-20",
-      "ticker": "INTU",
-      "price": 246.5,
-      "cumReturn": 0.0,
-      "avgCumReturn": 0.6,
-      "finalCap": 1.0,
-      "cagr5yEur": -0.1333,
-      "eloRank": 128,
-      "detailsUrl": null
+      "date": "2026-12-04",
+      "ticker": "ORCL",
+      "price": 90.2,
+      "cumReturn": 0.2,
+      "avgCumReturn": 0.8,
+      "finalCap": 1.2,
+      "cagr5yEur": 0.0826,
+      "eloRank": 710,
+      "detailsUrl": "stocks/ORCL-US.html"
     },
     {
       "date": "2026-11-20",
@@ -98,20 +87,31 @@
       "cumReturn": -0.2,
       "avgCumReturn": 1.0,
       "finalCap": 0.8,
-      "cagr5yEur": -0.0059,
+      "cagr5yEur": -0.0041,
       "eloRank": null,
       "detailsUrl": null
     },
     {
       "date": "2026-11-20",
+      "ticker": "INTU",
+      "price": 246.5,
+      "cumReturn": 0.1,
+      "avgCumReturn": 0.6,
+      "finalCap": 1.1,
+      "cagr5yEur": -0.1353,
+      "eloRank": 130,
+      "detailsUrl": "stocks/INTU-US.html"
+    },
+    {
+      "date": "2026-11-20",
       "ticker": "SNPS",
       "price": 361.1,
-      "cumReturn": 0.2,
-      "avgCumReturn": 1.6,
-      "finalCap": 1.2,
-      "cagr5yEur": 0.068,
-      "eloRank": 189,
-      "detailsUrl": null
+      "cumReturn": 0.1,
+      "avgCumReturn": 1.5,
+      "finalCap": 1.1,
+      "cagr5yEur": 0.0408,
+      "eloRank": 700,
+      "detailsUrl": "stocks/SNPS-US.html"
     },
     {
       "date": "2026-11-19",
@@ -120,8 +120,8 @@
       "cumReturn": -0.0,
       "avgCumReturn": 4.6,
       "finalCap": 1.0,
-      "cagr5yEur": 0.3888,
-      "eloRank": 107,
+      "cagr5yEur": 0.3829,
+      "eloRank": 21,
       "detailsUrl": "stocks/NVDA-US.html"
     },
     {
@@ -131,64 +131,20 @@
       "cumReturn": 0.0,
       "avgCumReturn": 2.2,
       "finalCap": 1.0,
-      "cagr5yEur": 0.2701,
-      "eloRank": 202,
-      "detailsUrl": null
+      "cagr5yEur": 0.268,
+      "eloRank": 107,
+      "detailsUrl": "stocks/SCCO-US.html"
     },
     {
       "date": "2026-11-05",
       "ticker": "TSM",
       "price": 313.3,
-      "cumReturn": 0.1,
+      "cumReturn": 0.0,
       "avgCumReturn": 2.6,
-      "finalCap": 1.1,
-      "cagr5yEur": 0.2835,
+      "finalCap": 1.0,
+      "cagr5yEur": 0.2713,
       "eloRank": null,
-      "detailsUrl": null
-    },
-    {
-      "date": "2026-11-05",
-      "ticker": "ORCL",
-      "price": 102.5,
-      "cumReturn": 0.1,
-      "avgCumReturn": 0.9,
-      "finalCap": 1.1,
-      "cagr5yEur": 0.0835,
-      "eloRank": 783,
-      "detailsUrl": null
-    },
-    {
-      "date": "2026-11-05",
-      "ticker": "APH",
-      "price": 63.8,
-      "cumReturn": 0.2,
-      "avgCumReturn": 2.5,
-      "finalCap": 1.2,
-      "cagr5yEur": 0.3326,
-      "eloRank": 16,
-      "detailsUrl": "stocks/APH-US.html"
-    },
-    {
-      "date": "2026-11-05",
-      "ticker": "LEU",
-      "price": 79.2,
-      "cumReturn": -0.1,
-      "avgCumReturn": 0.1,
-      "finalCap": 0.9,
-      "cagr5yEur": 0.0917,
-      "eloRank": 27,
-      "detailsUrl": "stocks/LEU-US.html"
-    },
-    {
-      "date": "2026-11-05",
-      "ticker": "DELL",
-      "price": 282.1,
-      "cumReturn": 0.2,
-      "avgCumReturn": 2.0,
-      "finalCap": 1.2,
-      "cagr5yEur": 0.4949,
-      "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/TSM-US.html"
     },
     {
       "date": "2026-11-05",
@@ -197,8 +153,8 @@
       "cumReturn": 0.5,
       "avgCumReturn": 2.5,
       "finalCap": 1.7,
-      "cagr5yEur": 0.2488,
-      "eloRank": 41,
+      "cagr5yEur": 0.2477,
+      "eloRank": 34,
       "detailsUrl": "stocks/FTNT-US.html"
     },
     {
@@ -208,31 +164,53 @@
       "cumReturn": 0.0,
       "avgCumReturn": 3.4,
       "finalCap": 1.0,
-      "cagr5yEur": 0.1467,
+      "cagr5yEur": 0.1332,
       "eloRank": null,
       "detailsUrl": null
     },
     {
       "date": "2026-11-05",
+      "ticker": "ORCL",
+      "price": 102.5,
+      "cumReturn": 0.1,
+      "avgCumReturn": 0.8,
+      "finalCap": 1.1,
+      "cagr5yEur": 0.0826,
+      "eloRank": 710,
+      "detailsUrl": "stocks/ORCL-US.html"
+    },
+    {
+      "date": "2026-11-05",
+      "ticker": "DELL",
+      "price": 282.1,
+      "cumReturn": 0.2,
+      "avgCumReturn": 2.0,
+      "finalCap": 1.2,
+      "cagr5yEur": 0.4976,
+      "eloRank": null,
+      "detailsUrl": "stocks/DELL-US.html"
+    },
+    {
+      "date": "2026-11-05",
       "ticker": "VST",
-      "price": 100.5,
+      "price": 100.3,
       "cumReturn": 0.3,
       "avgCumReturn": 1.2,
       "finalCap": 1.4,
-      "cagr5yEur": 0.508,
-      "eloRank": 768,
+      "cagr5yEur": 0.5042,
+      "eloRank": 677,
       "detailsUrl": "stocks/VST-US.html"
     },
     {
-      "date": "2026-10-29",
-      "ticker": "GMWKF",
-      "price": 188.3,
+      "date": "2026-11-05",
+      "ticker": "LEU",
+      "price": 79.2,
       "cumReturn": -0.1,
-      "avgCumReturn": 1.9,
+      "avgCumReturn": 0.1,
       "finalCap": 0.9,
-      "cagr5yEur": 0.1325,
-      "eloRank": 10,
-      "detailsUrl": "stocks/GMWKF-US.html"
+      "cagr5yEur": 0.0931,
+      "eloRank": 1,
+      "detailsUrl": "stocks/LEU-US.html"
     },
     {
       "date": "2026-10-29",
@@ -241,9 +219,20 @@
       "cumReturn": 0.1,
       "avgCumReturn": 2.8,
       "finalCap": 1.1,
-      "cagr5yEur": 0.1662,
-      "eloRank": 402,
+      "cagr5yEur": 0.1607,
+      "eloRank": 229,
       "detailsUrl": "stocks/GOOGL-US.html"
+    },
+    {
+      "date": "2026-10-29",
+      "ticker": "GMWKF",
+      "price": 188.3,
+      "cumReturn": -0.0,
+      "avgCumReturn": 1.9,
+      "finalCap": 1.0,
+      "cagr5yEur": 0.1387,
+      "eloRank": 7,
+      "detailsUrl": "stocks/GMWKF-US.html"
     },
     {
       "date": "2026-10-27",
@@ -252,8 +241,8 @@
       "cumReturn": 0.1,
       "avgCumReturn": 2.0,
       "finalCap": 1.1,
-      "cagr5yEur": 0.1162,
-      "eloRank": 4,
+      "cagr5yEur": 0.1133,
+      "eloRank": 9,
       "detailsUrl": "stocks/BKNG-US.html"
     },
     {
@@ -263,7 +252,7 @@
       "cumReturn": 0.1,
       "avgCumReturn": 1.9,
       "finalCap": 1.1,
-      "cagr5yEur": 0.2833,
+      "cagr5yEur": 0.2786,
       "eloRank": null,
       "detailsUrl": null
     },
@@ -272,21 +261,54 @@
       "ticker": "SAF.PA",
       "price": 271.8,
       "cumReturn": 0.2,
-      "avgCumReturn": 2.2,
+      "avgCumReturn": 2.3,
       "finalCap": 1.2,
-      "cagr5yEur": 0.2711,
+      "cagr5yEur": 0.2636,
       "eloRank": null,
       "detailsUrl": null
     },
     {
       "date": "2026-10-22",
+      "ticker": "AMAT",
+      "price": 333.8,
+      "cumReturn": -0.2,
+      "avgCumReturn": 1.8,
+      "finalCap": 0.8,
+      "cagr5yEur": 0.1647,
+      "eloRank": 202,
+      "detailsUrl": "stocks/AMAT-US.html"
+    },
+    {
+      "date": "2026-10-22",
+      "ticker": "ORCL",
+      "price": 111.7,
+      "cumReturn": -0.0,
+      "avgCumReturn": 0.8,
+      "finalCap": 1.0,
+      "cagr5yEur": 0.0826,
+      "eloRank": 710,
+      "detailsUrl": "stocks/ORCL-US.html"
+    },
+    {
+      "date": "2026-10-22",
+      "ticker": "MLI",
+      "price": 48.4,
+      "cumReturn": 0.0,
+      "avgCumReturn": 2.6,
+      "finalCap": 1.0,
+      "cagr5yEur": 0.3244,
+      "eloRank": 5,
+      "detailsUrl": "stocks/MLI-US.html"
+    },
+    {
+      "date": "2026-10-22",
       "ticker": "KLAC",
       "price": 131.4,
-      "cumReturn": 0.0,
+      "cumReturn": -0.0,
       "avgCumReturn": 2.5,
       "finalCap": 1.0,
-      "cagr5yEur": 0.318,
-      "eloRank": 713,
+      "cagr5yEur": 0.2997,
+      "eloRank": 428,
       "detailsUrl": "stocks/KLAC-US.html"
     },
     {
@@ -296,31 +318,9 @@
       "cumReturn": 0.0,
       "avgCumReturn": 1.8,
       "finalCap": 1.0,
-      "cagr5yEur": 0.5363,
-      "eloRank": 459,
+      "cagr5yEur": 0.5158,
+      "eloRank": 385,
       "detailsUrl": "stocks/VRT-US.html"
-    },
-    {
-      "date": "2026-10-22",
-      "ticker": "AMAT",
-      "price": 333.8,
-      "cumReturn": -0.1,
-      "avgCumReturn": 1.9,
-      "finalCap": 0.9,
-      "cagr5yEur": 0.1822,
-      "eloRank": 342,
-      "detailsUrl": null
-    },
-    {
-      "date": "2026-10-22",
-      "ticker": "ORCL",
-      "price": 111.7,
-      "cumReturn": 0.0,
-      "avgCumReturn": 0.9,
-      "finalCap": 1.0,
-      "cagr5yEur": 0.0835,
-      "eloRank": 783,
-      "detailsUrl": null
     },
     {
       "date": "2026-10-20",
@@ -329,20 +329,20 @@
       "cumReturn": -0.1,
       "avgCumReturn": 3.9,
       "finalCap": 0.9,
-      "cagr5yEur": 0.6841,
-      "eloRank": 2,
+      "cagr5yEur": 0.6753,
+      "eloRank": 39,
       "detailsUrl": "stocks/FIX-US.html"
     },
     {
       "date": "2026-10-09",
       "ticker": "ASTS",
       "price": 45.5,
-      "cumReturn": -0.4,
-      "avgCumReturn": 1.5,
-      "finalCap": 0.7,
-      "cagr5yEur": 0.3284,
+      "cumReturn": -0.5,
+      "avgCumReturn": 1.3,
+      "finalCap": 0.6,
+      "cagr5yEur": 0.2826,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/ASTS-US.html"
     },
     {
       "date": "2026-10-08",
@@ -351,9 +351,9 @@
       "cumReturn": -0.0,
       "avgCumReturn": 2.0,
       "finalCap": 1.0,
-      "cagr5yEur": 0.2081,
-      "eloRank": null,
-      "detailsUrl": null
+      "cagr5yEur": 0.2042,
+      "eloRank": 600,
+      "detailsUrl": "stocks/GS-US.html"
     },
     {
       "date": "2026-10-01",
@@ -361,10 +361,21 @@
       "price": 177.5,
       "cumReturn": 0.2,
       "avgCumReturn": 1.5,
-      "finalCap": 1.2,
-      "cagr5yEur": 0.1095,
-      "eloRank": 632,
-      "detailsUrl": null
+      "finalCap": 1.3,
+      "cagr5yEur": 0.1107,
+      "eloRank": 669,
+      "detailsUrl": "stocks/WM-US.html"
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "VICI",
+      "price": 19.9,
+      "cumReturn": 0.1,
+      "avgCumReturn": 0.3,
+      "finalCap": 1.1,
+      "cagr5yEur": 0.0297,
+      "eloRank": 12,
+      "detailsUrl": "stocks/VICI-US.html"
     },
     {
       "date": "2026-09-29",
@@ -373,9 +384,9 @@
       "cumReturn": 0.1,
       "avgCumReturn": 1.5,
       "finalCap": 1.1,
-      "cagr5yEur": 0.0883,
+      "cagr5yEur": 0.0875,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/FICO-US.html"
     },
     {
       "date": "2026-09-24",
@@ -384,31 +395,20 @@
       "cumReturn": 0.3,
       "avgCumReturn": 1.4,
       "finalCap": 1.3,
-      "cagr5yEur": 0.0556,
-      "eloRank": 519,
-      "detailsUrl": null
+      "cagr5yEur": 0.0576,
+      "eloRank": 547,
+      "detailsUrl": "stocks/ROL-US.html"
     },
     {
       "date": "2026-09-24",
       "ticker": "MLM",
       "price": 421.2,
       "cumReturn": 0.2,
-      "avgCumReturn": 1.6,
-      "finalCap": 1.2,
-      "cagr5yEur": 0.0674,
-      "eloRank": 389,
-      "detailsUrl": null
-    },
-    {
-      "date": "2026-09-23",
-      "ticker": "INTU",
-      "price": 249.4,
-      "cumReturn": 0.0,
-      "avgCumReturn": 0.6,
-      "finalCap": 1.0,
-      "cagr5yEur": -0.1333,
-      "eloRank": 128,
-      "detailsUrl": null
+      "avgCumReturn": 1.7,
+      "finalCap": 1.3,
+      "cagr5yEur": 0.0708,
+      "eloRank": 538,
+      "detailsUrl": "stocks/MLM-US.html"
     },
     {
       "date": "2026-09-23",
@@ -417,19 +417,30 @@
       "cumReturn": 0.1,
       "avgCumReturn": 1.4,
       "finalCap": 1.1,
-      "cagr5yEur": 0.1032,
-      "eloRank": 438,
+      "cagr5yEur": 0.1029,
+      "eloRank": 272,
       "detailsUrl": "stocks/MKL-US.html"
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "INTU",
+      "price": 249.4,
+      "cumReturn": 0.0,
+      "avgCumReturn": 0.6,
+      "finalCap": 1.0,
+      "cagr5yEur": -0.1353,
+      "eloRank": 130,
+      "detailsUrl": "stocks/INTU-US.html"
     },
     {
       "date": "2026-09-21",
       "ticker": "NVO",
       "price": 34.7,
-      "cumReturn": 0.0,
+      "cumReturn": 0.1,
       "avgCumReturn": 0.8,
-      "finalCap": 1.0,
-      "cagr5yEur": -0.0319,
-      "eloRank": 103,
+      "finalCap": 1.1,
+      "cagr5yEur": -0.0297,
+      "eloRank": 59,
       "detailsUrl": "stocks/NVO-US.html"
     },
     {
@@ -439,31 +450,9 @@
       "cumReturn": 0.2,
       "avgCumReturn": 2.6,
       "finalCap": 1.3,
-      "cagr5yEur": 0.4801,
-      "eloRank": 799,
-      "detailsUrl": null
-    },
-    {
-      "date": "2026-09-10",
-      "ticker": "EVR",
-      "price": 243.0,
-      "cumReturn": 0.1,
-      "avgCumReturn": 2.5,
-      "finalCap": 1.1,
-      "cagr5yEur": 0.1939,
-      "eloRank": 20,
-      "detailsUrl": "stocks/EVR-US.html"
-    },
-    {
-      "date": "2026-09-04",
-      "ticker": "COST",
-      "price": 764.9,
-      "cumReturn": 0.2,
-      "avgCumReturn": 2.2,
-      "finalCap": 1.3,
-      "cagr5yEur": 0.167,
-      "eloRank": 310,
-      "detailsUrl": "stocks/COST-US.html"
+      "cagr5yEur": 0.4724,
+      "eloRank": 661,
+      "detailsUrl": "stocks/AVGO-US.html"
     },
     {
       "date": "2026-09-04",
@@ -472,9 +461,20 @@
       "cumReturn": -0.3,
       "avgCumReturn": 1.5,
       "finalCap": 0.7,
-      "cagr5yEur": 0.0883,
+      "cagr5yEur": 0.0875,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/FICO-US.html"
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "COST",
+      "price": 764.9,
+      "cumReturn": 0.2,
+      "avgCumReturn": 2.2,
+      "finalCap": 1.3,
+      "cagr5yEur": 0.169,
+      "eloRank": 225,
+      "detailsUrl": "stocks/COST-US.html"
     },
     {
       "date": "2026-09-01",
@@ -483,30 +483,30 @@
       "cumReturn": -0.1,
       "avgCumReturn": 2.5,
       "finalCap": 0.9,
-      "cagr5yEur": 0.318,
-      "eloRank": 713,
+      "cagr5yEur": 0.2997,
+      "eloRank": 428,
       "detailsUrl": "stocks/KLAC-US.html"
     },
     {
-      "date": "2026-08-31",
-      "ticker": "EIX",
-      "price": 45.8,
-      "cumReturn": 0.3,
-      "avgCumReturn": 0.8,
-      "finalCap": 1.3,
-      "cagr5yEur": 0.0493,
-      "eloRank": 12,
-      "detailsUrl": "stocks/EIX-US.html"
+      "date": "2026-08-27",
+      "ticker": "DECK",
+      "price": 74.1,
+      "cumReturn": -0.1,
+      "avgCumReturn": 2.0,
+      "finalCap": 1.0,
+      "cagr5yEur": 0.0607,
+      "eloRank": 17,
+      "detailsUrl": "stocks/DECK-US.html"
     },
     {
       "date": "2026-08-20",
       "ticker": "VST",
-      "price": 118.8,
+      "price": 118.6,
       "cumReturn": 0.2,
       "avgCumReturn": 1.2,
       "finalCap": 1.2,
-      "cagr5yEur": 0.508,
-      "eloRank": 768,
+      "cagr5yEur": 0.5042,
+      "eloRank": 677,
       "detailsUrl": "stocks/VST-US.html"
     },
     {
@@ -516,31 +516,20 @@
       "cumReturn": 0.1,
       "avgCumReturn": 1.7,
       "finalCap": 1.1,
-      "cagr5yEur": 0.1117,
-      "eloRank": 625,
-      "detailsUrl": null
+      "cagr5yEur": 0.11,
+      "eloRank": 642,
+      "detailsUrl": "stocks/LIN-US.html"
     },
     {
       "date": "2026-08-12",
       "ticker": "CDNS",
       "price": 279.9,
-      "cumReturn": 0.1,
-      "avgCumReturn": 2.7,
-      "finalCap": 1.1,
-      "cagr5yEur": 0.1321,
-      "eloRank": 353,
-      "detailsUrl": null
-    },
-    {
-      "date": "2026-08-06",
-      "ticker": "EIX",
-      "price": 57.2,
-      "cumReturn": 0.0,
-      "avgCumReturn": 0.8,
-      "finalCap": 1.0,
-      "cagr5yEur": 0.0493,
-      "eloRank": 12,
-      "detailsUrl": "stocks/EIX-US.html"
+      "cumReturn": -0.1,
+      "avgCumReturn": 2.6,
+      "finalCap": 0.9,
+      "cagr5yEur": 0.0949,
+      "eloRank": 331,
+      "detailsUrl": "stocks/CDNS-US.html"
     },
     {
       "date": "2026-08-06",
@@ -549,9 +538,20 @@
       "cumReturn": 0.5,
       "avgCumReturn": 2.3,
       "finalCap": 1.6,
-      "cagr5yEur": 0.4187,
-      "eloRank": 5,
+      "cagr5yEur": 0.4115,
+      "eloRank": 37,
       "detailsUrl": "stocks/APP-US.html"
+    },
+    {
+      "date": "2026-07-30",
+      "ticker": "ROL",
+      "price": 33.1,
+      "cumReturn": 0.1,
+      "avgCumReturn": 1.4,
+      "finalCap": 1.1,
+      "cagr5yEur": 0.0576,
+      "eloRank": 547,
+      "detailsUrl": "stocks/ROL-US.html"
     }
   ],
   "byTicker": [
@@ -560,10 +560,10 @@
       "latestDate": "2026-12-15",
       "signalCount": 18,
       "latestPrice": 393.07,
-      "latestCumReturn": 0.0887,
-      "avgCumReturn": 1.9453,
-      "cagr5yEur": 0.0905,
-      "eloRank": 463,
+      "latestCumReturn": 0.0898,
+      "avgCumReturn": 1.9463,
+      "cagr5yEur": 0.0869,
+      "eloRank": 300,
       "detailsUrl": "stocks/MSFT-US.html"
     },
     {
@@ -571,10 +571,10 @@
       "latestDate": "2026-12-14",
       "signalCount": 23,
       "latestPrice": 4823.16,
-      "latestCumReturn": -0.0634,
-      "avgCumReturn": 1.4602,
-      "cagr5yEur": -0.0234,
-      "eloRank": 15,
+      "latestCumReturn": -0.0668,
+      "avgCumReturn": 1.4568,
+      "cagr5yEur": -0.0245,
+      "eloRank": 4,
       "detailsUrl": "stocks/NVR-US.html"
     },
     {
@@ -582,31 +582,31 @@
       "latestDate": "2026-12-11",
       "signalCount": 45,
       "latestPrice": 4.15,
-      "latestCumReturn": 0.1055,
-      "avgCumReturn": -0.4157,
-      "cagr5yEur": 0.1121,
-      "eloRank": 864,
-      "detailsUrl": null
+      "latestCumReturn": 0.0746,
+      "avgCumReturn": -0.4466,
+      "cagr5yEur": 0.107,
+      "eloRank": null,
+      "detailsUrl": "stocks/RIG-US.html"
     },
     {
       "ticker": "AMAT",
       "latestDate": "2026-12-10",
       "signalCount": 15,
       "latestPrice": 272.58,
-      "latestCumReturn": 0.0875,
-      "avgCumReturn": 1.8812,
-      "cagr5yEur": 0.1822,
-      "eloRank": 342,
-      "detailsUrl": null
+      "latestCumReturn": 0.0349,
+      "avgCumReturn": 1.8286,
+      "cagr5yEur": 0.1647,
+      "eloRank": 202,
+      "detailsUrl": "stocks/AMAT-US.html"
     },
     {
       "ticker": "ETH-USD",
       "latestDate": "2026-12-05",
       "signalCount": 14,
       "latestPrice": 1228.03,
-      "latestCumReturn": 0.1246,
-      "avgCumReturn": 0.7829,
-      "cagr5yEur": -0.1716,
+      "latestCumReturn": 0.1481,
+      "avgCumReturn": 0.8063,
+      "cagr5yEur": -0.1705,
       "eloRank": null,
       "detailsUrl": null
     },
@@ -615,10 +615,10 @@
       "latestDate": "2026-12-04",
       "signalCount": 6,
       "latestPrice": 84.45,
-      "latestCumReturn": 0.0709,
-      "avgCumReturn": 0.0296,
-      "cagr5yEur": -0.1622,
-      "eloRank": 492,
+      "latestCumReturn": 0.0832,
+      "avgCumReturn": 0.0318,
+      "cagr5yEur": -0.1726,
+      "eloRank": 205,
       "detailsUrl": "stocks/COIN-US.html"
     },
     {
@@ -626,20 +626,20 @@
       "latestDate": "2026-12-04",
       "signalCount": 28,
       "latestPrice": 90.19,
-      "latestCumReturn": 0.2279,
-      "avgCumReturn": 0.8616,
-      "cagr5yEur": 0.0835,
-      "eloRank": 783,
-      "detailsUrl": null
+      "latestCumReturn": 0.1993,
+      "avgCumReturn": 0.833,
+      "cagr5yEur": 0.0826,
+      "eloRank": 710,
+      "detailsUrl": "stocks/ORCL-US.html"
     },
     {
       "ticker": "BTC-USD",
       "latestDate": "2026-11-20",
       "signalCount": 9,
       "latestPrice": 53601.15,
-      "latestCumReturn": -0.2411,
-      "avgCumReturn": 0.9575,
-      "cagr5yEur": -0.0059,
+      "latestCumReturn": -0.1994,
+      "avgCumReturn": 0.9992,
+      "cagr5yEur": -0.0041,
       "eloRank": null,
       "detailsUrl": null
     },
@@ -648,32 +648,32 @@
       "latestDate": "2026-11-20",
       "signalCount": 23,
       "latestPrice": 246.53,
-      "latestCumReturn": 0.0488,
-      "avgCumReturn": 0.6336,
-      "cagr5yEur": -0.1333,
-      "eloRank": 128,
-      "detailsUrl": null
+      "latestCumReturn": 0.0558,
+      "avgCumReturn": 0.6406,
+      "cagr5yEur": -0.1353,
+      "eloRank": 130,
+      "detailsUrl": "stocks/INTU-US.html"
     },
     {
       "ticker": "SNPS",
       "latestDate": "2026-11-20",
       "signalCount": 23,
       "latestPrice": 361.15,
-      "latestCumReturn": 0.2031,
-      "avgCumReturn": 1.5732,
-      "cagr5yEur": 0.068,
-      "eloRank": 189,
-      "detailsUrl": null
+      "latestCumReturn": 0.0888,
+      "avgCumReturn": 1.4589,
+      "cagr5yEur": 0.0408,
+      "eloRank": 700,
+      "detailsUrl": "stocks/SNPS-US.html"
     },
     {
       "ticker": "NVDA",
       "latestDate": "2026-11-19",
       "signalCount": 12,
       "latestPrice": 132.84,
-      "latestCumReturn": -0.0031,
-      "avgCumReturn": 4.5707,
-      "cagr5yEur": 0.3888,
-      "eloRank": 107,
+      "latestCumReturn": -0.0096,
+      "avgCumReturn": 4.5642,
+      "cagr5yEur": 0.3829,
+      "eloRank": 21,
       "detailsUrl": "stocks/NVDA-US.html"
     },
     {
@@ -681,31 +681,31 @@
       "latestDate": "2026-11-18",
       "signalCount": 14,
       "latestPrice": 133.0,
-      "latestCumReturn": 0.0063,
-      "avgCumReturn": 2.1898,
-      "cagr5yEur": 0.2701,
-      "eloRank": 202,
-      "detailsUrl": null
+      "latestCumReturn": 0.0093,
+      "avgCumReturn": 2.1928,
+      "cagr5yEur": 0.268,
+      "eloRank": 107,
+      "detailsUrl": "stocks/SCCO-US.html"
     },
     {
-      "ticker": "APH",
+      "ticker": "LEU",
       "latestDate": "2026-11-05",
-      "signalCount": 18,
-      "latestPrice": 63.77,
-      "latestCumReturn": 0.1511,
-      "avgCumReturn": 2.4658,
-      "cagr5yEur": 0.3326,
-      "eloRank": 16,
-      "detailsUrl": "stocks/APH-US.html"
+      "signalCount": 17,
+      "latestPrice": 79.24,
+      "latestCumReturn": -0.0648,
+      "avgCumReturn": 0.1302,
+      "cagr5yEur": 0.0931,
+      "eloRank": 1,
+      "detailsUrl": "stocks/LEU-US.html"
     },
     {
       "ticker": "ASML.AS",
       "latestDate": "2026-11-05",
       "signalCount": 32,
       "latestPrice": 1250.0,
-      "latestCumReturn": 0.0357,
-      "avgCumReturn": 3.4236,
-      "cagr5yEur": 0.1467,
+      "latestCumReturn": 0.0097,
+      "avgCumReturn": 3.3977,
+      "cagr5yEur": 0.1332,
       "eloRank": null,
       "detailsUrl": null
     },
@@ -714,21 +714,21 @@
       "latestDate": "2026-11-05",
       "signalCount": 13,
       "latestPrice": 313.31,
-      "latestCumReturn": 0.0676,
-      "avgCumReturn": 2.5867,
-      "cagr5yEur": 0.2835,
+      "latestCumReturn": 0.0424,
+      "avgCumReturn": 2.5615,
+      "cagr5yEur": 0.2713,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/TSM-US.html"
     },
     {
       "ticker": "FTNT",
       "latestDate": "2026-11-05",
       "signalCount": 10,
       "latestPrice": 109.04,
-      "latestCumReturn": 0.5161,
-      "avgCumReturn": 2.5167,
-      "cagr5yEur": 0.2488,
-      "eloRank": 41,
+      "latestCumReturn": 0.5357,
+      "avgCumReturn": 2.5363,
+      "cagr5yEur": 0.2477,
+      "eloRank": 34,
       "detailsUrl": "stocks/FTNT-US.html"
     },
     {
@@ -736,43 +736,32 @@
       "latestDate": "2026-11-05",
       "signalCount": 7,
       "latestPrice": 282.08,
-      "latestCumReturn": 0.166,
-      "avgCumReturn": 2.0259,
-      "cagr5yEur": 0.4949,
+      "latestCumReturn": 0.1781,
+      "avgCumReturn": 2.0381,
+      "cagr5yEur": 0.4976,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/DELL-US.html"
     },
     {
       "ticker": "VST",
       "latestDate": "2026-11-05",
       "signalCount": 9,
-      "latestPrice": 100.48,
-      "latestCumReturn": 0.3275,
-      "avgCumReturn": 1.2052,
-      "cagr5yEur": 0.508,
-      "eloRank": 768,
+      "latestPrice": 100.33,
+      "latestCumReturn": 0.3203,
+      "avgCumReturn": 1.198,
+      "cagr5yEur": 0.5042,
+      "eloRank": 677,
       "detailsUrl": "stocks/VST-US.html"
-    },
-    {
-      "ticker": "LEU",
-      "latestDate": "2026-11-05",
-      "signalCount": 17,
-      "latestPrice": 79.24,
-      "latestCumReturn": -0.0583,
-      "avgCumReturn": 0.1367,
-      "cagr5yEur": 0.0917,
-      "eloRank": 27,
-      "detailsUrl": "stocks/LEU-US.html"
     },
     {
       "ticker": "GMWKF",
       "latestDate": "2026-10-29",
       "signalCount": 6,
       "latestPrice": 188.28,
-      "latestCumReturn": -0.0556,
-      "avgCumReturn": 1.8522,
-      "cagr5yEur": 0.1325,
-      "eloRank": 10,
+      "latestCumReturn": -0.0329,
+      "avgCumReturn": 1.8749,
+      "cagr5yEur": 0.1387,
+      "eloRank": 7,
       "detailsUrl": "stocks/GMWKF-US.html"
     },
     {
@@ -780,10 +769,10 @@
       "latestDate": "2026-10-29",
       "signalCount": 22,
       "latestPrice": 254.22,
-      "latestCumReturn": 0.0664,
-      "avgCumReturn": 2.7686,
-      "cagr5yEur": 0.1662,
-      "eloRank": 402,
+      "latestCumReturn": 0.0617,
+      "avgCumReturn": 2.7639,
+      "cagr5yEur": 0.1607,
+      "eloRank": 229,
       "detailsUrl": "stocks/GOOGL-US.html"
     },
     {
@@ -791,10 +780,10 @@
       "latestDate": "2026-10-27",
       "signalCount": 19,
       "latestPrice": 134.0,
-      "latestCumReturn": 0.0553,
-      "avgCumReturn": 2.0411,
-      "cagr5yEur": 0.1162,
-      "eloRank": 4,
+      "latestCumReturn": 0.053,
+      "avgCumReturn": 2.0383,
+      "cagr5yEur": 0.1133,
+      "eloRank": 9,
       "detailsUrl": "stocks/BKNG-US.html"
     },
     {
@@ -802,9 +791,9 @@
       "latestDate": "2026-10-23",
       "signalCount": 19,
       "latestPrice": 99.08,
-      "latestCumReturn": 0.0571,
-      "avgCumReturn": 1.9166,
-      "cagr5yEur": 0.2833,
+      "latestCumReturn": 0.0585,
+      "avgCumReturn": 1.9181,
+      "cagr5yEur": 0.2786,
       "eloRank": null,
       "detailsUrl": null
     },
@@ -813,21 +802,32 @@
       "latestDate": "2026-10-23",
       "signalCount": 31,
       "latestPrice": 271.8,
-      "latestCumReturn": 0.1676,
-      "avgCumReturn": 2.2464,
-      "cagr5yEur": 0.2711,
+      "latestCumReturn": 0.1907,
+      "avgCumReturn": 2.2695,
+      "cagr5yEur": 0.2636,
       "eloRank": null,
       "detailsUrl": null
+    },
+    {
+      "ticker": "MLI",
+      "latestDate": "2026-10-22",
+      "signalCount": 19,
+      "latestPrice": 48.38,
+      "latestCumReturn": 0.0155,
+      "avgCumReturn": 2.602,
+      "cagr5yEur": 0.3244,
+      "eloRank": 5,
+      "detailsUrl": "stocks/MLI-US.html"
     },
     {
       "ticker": "KLAC",
       "latestDate": "2026-10-22",
       "signalCount": 15,
       "latestPrice": 131.38,
-      "latestCumReturn": 0.0467,
-      "avgCumReturn": 2.5061,
-      "cagr5yEur": 0.318,
-      "eloRank": 713,
+      "latestCumReturn": -0.0004,
+      "avgCumReturn": 2.459,
+      "cagr5yEur": 0.2997,
+      "eloRank": 428,
       "detailsUrl": "stocks/KLAC-US.html"
     },
     {
@@ -835,10 +835,10 @@
       "latestDate": "2026-10-22",
       "signalCount": 4,
       "latestPrice": 174.0,
-      "latestCumReturn": 0.0485,
-      "avgCumReturn": 1.8497,
-      "cagr5yEur": 0.5363,
-      "eloRank": 459,
+      "latestCumReturn": 0.0039,
+      "avgCumReturn": 1.8051,
+      "cagr5yEur": 0.5158,
+      "eloRank": 385,
       "detailsUrl": "stocks/VRT-US.html"
     },
     {
@@ -846,10 +846,10 @@
       "latestDate": "2026-10-20",
       "signalCount": 10,
       "latestPrice": 1244.57,
-      "latestCumReturn": -0.0879,
-      "avgCumReturn": 3.9153,
-      "cagr5yEur": 0.6841,
-      "eloRank": 2,
+      "latestCumReturn": -0.0979,
+      "avgCumReturn": 3.9053,
+      "cagr5yEur": 0.6753,
+      "eloRank": 39,
       "detailsUrl": "stocks/FIX-US.html"
     },
     {
@@ -857,76 +857,87 @@
       "latestDate": "2026-10-09",
       "signalCount": 4,
       "latestPrice": 45.45,
-      "latestCumReturn": -0.3911,
-      "avgCumReturn": 1.4621,
-      "cagr5yEur": 0.3284,
+      "latestCumReturn": -0.5326,
+      "avgCumReturn": 1.3206,
+      "cagr5yEur": 0.2826,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/ASTS-US.html"
     },
     {
       "ticker": "GS",
       "latestDate": "2026-10-08",
       "signalCount": 22,
       "latestPrice": 783.29,
-      "latestCumReturn": -0.0192,
-      "avgCumReturn": 2.0052,
-      "cagr5yEur": 0.2081,
-      "eloRank": null,
-      "detailsUrl": null
+      "latestCumReturn": -0.0275,
+      "avgCumReturn": 1.9969,
+      "cagr5yEur": 0.2042,
+      "eloRank": 600,
+      "detailsUrl": "stocks/GS-US.html"
     },
     {
       "ticker": "WM",
       "latestDate": "2026-10-01",
       "signalCount": 17,
       "latestPrice": 177.55,
-      "latestCumReturn": 0.2163,
-      "avgCumReturn": 1.5302,
-      "cagr5yEur": 0.1095,
-      "eloRank": 632,
-      "detailsUrl": null
+      "latestCumReturn": 0.2289,
+      "avgCumReturn": 1.5428,
+      "cagr5yEur": 0.1107,
+      "eloRank": 669,
+      "detailsUrl": "stocks/WM-US.html"
+    },
+    {
+      "ticker": "VICI",
+      "latestDate": "2026-09-30",
+      "signalCount": 10,
+      "latestPrice": 19.86,
+      "latestCumReturn": 0.1116,
+      "avgCumReturn": 0.3443,
+      "cagr5yEur": 0.0297,
+      "eloRank": 12,
+      "detailsUrl": "stocks/VICI-US.html"
     },
     {
       "ticker": "FICO",
       "latestDate": "2026-09-29",
       "signalCount": 20,
       "latestPrice": 543.29,
-      "latestCumReturn": 0.0566,
-      "avgCumReturn": 1.4698,
-      "cagr5yEur": 0.0883,
+      "latestCumReturn": 0.0725,
+      "avgCumReturn": 1.4858,
+      "cagr5yEur": 0.0875,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/FICO-US.html"
     },
     {
       "ticker": "ROL",
       "latestDate": "2026-09-24",
       "signalCount": 19,
       "latestPrice": 26.57,
-      "latestCumReturn": 0.2866,
-      "avgCumReturn": 1.3519,
-      "cagr5yEur": 0.0556,
-      "eloRank": 519,
-      "detailsUrl": null
+      "latestCumReturn": 0.2977,
+      "avgCumReturn": 1.3629,
+      "cagr5yEur": 0.0576,
+      "eloRank": 547,
+      "detailsUrl": "stocks/ROL-US.html"
     },
     {
       "ticker": "MLM",
       "latestDate": "2026-09-24",
       "signalCount": 23,
       "latestPrice": 421.16,
-      "latestCumReturn": 0.196,
-      "avgCumReturn": 1.645,
-      "cagr5yEur": 0.0674,
-      "eloRank": 389,
-      "detailsUrl": null
+      "latestCumReturn": 0.2236,
+      "avgCumReturn": 1.6723,
+      "cagr5yEur": 0.0708,
+      "eloRank": 538,
+      "detailsUrl": "stocks/MLM-US.html"
     },
     {
       "ticker": "MKL",
       "latestDate": "2026-09-23",
       "signalCount": 41,
       "latestPrice": 1521.56,
-      "latestCumReturn": 0.1236,
-      "avgCumReturn": 1.3705,
-      "cagr5yEur": 0.1032,
-      "eloRank": 438,
+      "latestCumReturn": 0.1345,
+      "avgCumReturn": 1.3815,
+      "cagr5yEur": 0.1029,
+      "eloRank": 272,
       "detailsUrl": "stocks/MKL-US.html"
     },
     {
@@ -934,10 +945,10 @@
       "latestDate": "2026-09-21",
       "signalCount": 19,
       "latestPrice": 34.67,
-      "latestCumReturn": 0.0296,
-      "avgCumReturn": 0.7965,
-      "cagr5yEur": -0.0319,
-      "eloRank": 103,
+      "latestCumReturn": 0.0569,
+      "avgCumReturn": 0.8238,
+      "cagr5yEur": -0.0297,
+      "eloRank": 59,
       "detailsUrl": "stocks/NVO-US.html"
     },
     {
@@ -945,118 +956,85 @@
       "latestDate": "2026-09-14",
       "signalCount": 11,
       "latestPrice": 296.24,
-      "latestCumReturn": 0.2339,
-      "avgCumReturn": 2.626,
-      "cagr5yEur": 0.4801,
-      "eloRank": 799,
-      "detailsUrl": null
-    },
-    {
-      "ticker": "EVR",
-      "latestDate": "2026-09-10",
-      "signalCount": 17,
-      "latestPrice": 243.04,
-      "latestCumReturn": 0.074,
-      "avgCumReturn": 2.5249,
-      "cagr5yEur": 0.1939,
-      "eloRank": 20,
-      "detailsUrl": "stocks/EVR-US.html"
+      "latestCumReturn": 0.2315,
+      "avgCumReturn": 2.6235,
+      "cagr5yEur": 0.4724,
+      "eloRank": 661,
+      "detailsUrl": "stocks/AVGO-US.html"
     },
     {
       "ticker": "COST",
       "latestDate": "2026-09-04",
       "signalCount": 17,
       "latestPrice": 764.86,
-      "latestCumReturn": 0.2323,
-      "avgCumReturn": 2.2347,
-      "cagr5yEur": 0.167,
-      "eloRank": 310,
+      "latestCumReturn": 0.2456,
+      "avgCumReturn": 2.248,
+      "cagr5yEur": 0.169,
+      "eloRank": 225,
       "detailsUrl": "stocks/COST-US.html"
     },
     {
-      "ticker": "EIX",
-      "latestDate": "2026-08-31",
-      "signalCount": 32,
-      "latestPrice": 45.82,
-      "latestCumReturn": 0.2627,
-      "avgCumReturn": 0.802,
-      "cagr5yEur": 0.0493,
-      "eloRank": 12,
-      "detailsUrl": "stocks/EIX-US.html"
+      "ticker": "DECK",
+      "latestDate": "2026-08-27",
+      "signalCount": 20,
+      "latestPrice": 74.07,
+      "latestCumReturn": -0.0506,
+      "avgCumReturn": 2.048,
+      "cagr5yEur": 0.0607,
+      "eloRank": 17,
+      "detailsUrl": "stocks/DECK-US.html"
     },
     {
       "ticker": "LIN",
       "latestDate": "2026-08-13",
       "signalCount": 24,
       "latestPrice": 412.12,
-      "latestCumReturn": 0.1285,
-      "avgCumReturn": 1.6829,
-      "cagr5yEur": 0.1117,
-      "eloRank": 625,
-      "detailsUrl": null
+      "latestCumReturn": 0.1347,
+      "avgCumReturn": 1.6892,
+      "cagr5yEur": 0.11,
+      "eloRank": 642,
+      "detailsUrl": "stocks/LIN-US.html"
     },
     {
       "ticker": "CDNS",
       "latestDate": "2026-08-12",
       "signalCount": 19,
       "latestPrice": 279.92,
-      "latestCumReturn": 0.0755,
-      "avgCumReturn": 2.7464,
-      "cagr5yEur": 0.1321,
-      "eloRank": 353,
-      "detailsUrl": null
+      "latestCumReturn": -0.0724,
+      "avgCumReturn": 2.5985,
+      "cagr5yEur": 0.0949,
+      "eloRank": 331,
+      "detailsUrl": "stocks/CDNS-US.html"
     },
     {
       "ticker": "APP",
       "latestDate": "2026-08-06",
       "signalCount": 3,
       "latestPrice": 290.44,
-      "latestCumReturn": 0.4697,
-      "avgCumReturn": 2.2783,
-      "cagr5yEur": 0.4187,
-      "eloRank": 5,
+      "latestCumReturn": 0.4682,
+      "avgCumReturn": 2.2768,
+      "cagr5yEur": 0.4115,
+      "eloRank": 37,
       "detailsUrl": "stocks/APP-US.html"
-    },
-    {
-      "ticker": "GME",
-      "latestDate": "2026-08-05",
-      "signalCount": 37,
-      "latestPrice": 16.48,
-      "latestCumReturn": 0.1434,
-      "avgCumReturn": 0.9059,
-      "cagr5yEur": null,
-      "eloRank": null,
-      "detailsUrl": "stocks/GME-US.html"
     },
     {
       "ticker": "ON",
       "latestDate": "2026-07-28",
       "signalCount": 18,
       "latestPrice": 74.23,
-      "latestCumReturn": -0.1093,
-      "avgCumReturn": 2.009,
+      "latestCumReturn": -0.1363,
+      "avgCumReturn": 1.982,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
-    },
-    {
-      "ticker": "CWEN",
-      "latestDate": "2026-07-24",
-      "signalCount": 16,
-      "latestPrice": 27.36,
-      "latestCumReturn": 0.1151,
-      "avgCumReturn": 0.8731,
-      "cagr5yEur": null,
-      "eloRank": null,
-      "detailsUrl": "stocks/CWEN-US.html"
+      "detailsUrl": "stocks/ON-US.html"
     },
     {
       "ticker": "QCOM",
       "latestDate": "2026-07-01",
       "signalCount": 27,
       "latestPrice": 157.65,
-      "latestCumReturn": -0.0194,
-      "avgCumReturn": 1.3904,
+      "latestCumReturn": -0.0273,
+      "avgCumReturn": 1.3825,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/QCOM-US.html"
@@ -1066,19 +1044,19 @@
       "latestDate": "2026-07-01",
       "signalCount": 16,
       "latestPrice": 94.93,
-      "latestCumReturn": 0.1823,
-      "avgCumReturn": 1.8364,
+      "latestCumReturn": 0.194,
+      "avgCumReturn": 1.8481,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/WMT-US.html"
     },
     {
       "ticker": "OXY",
       "latestDate": "2026-06-26",
       "signalCount": 34,
       "latestPrice": 43.57,
-      "latestCumReturn": 0.0912,
-      "avgCumReturn": 0.672,
+      "latestCumReturn": 0.1075,
+      "avgCumReturn": 0.6884,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/OXY-US.html"
@@ -1088,30 +1066,19 @@
       "latestDate": "2026-06-03",
       "signalCount": 27,
       "latestPrice": 26.11,
-      "latestCumReturn": 0.1811,
-      "avgCumReturn": 1.9473,
+      "latestCumReturn": 0.1909,
+      "avgCumReturn": 1.9571,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/CPRT-US.html"
-    },
-    {
-      "ticker": "SAM",
-      "latestDate": "2026-05-12",
-      "signalCount": 21,
-      "latestPrice": 154.35,
-      "latestCumReturn": 0.2528,
-      "avgCumReturn": 0.4524,
-      "cagr5yEur": null,
-      "eloRank": null,
-      "detailsUrl": "stocks/SAM-US.html"
     },
     {
       "ticker": "LULU",
       "latestDate": "2026-05-04",
       "signalCount": 15,
       "latestPrice": 109.99,
-      "latestCumReturn": -0.2671,
-      "avgCumReturn": 0.9462,
+      "latestCumReturn": -0.2095,
+      "avgCumReturn": 1.0037,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/LULU-US.html"
@@ -1121,8 +1088,8 @@
       "latestDate": "2026-05-01",
       "signalCount": 12,
       "latestPrice": 265.23,
-      "latestCumReturn": 0.3497,
-      "avgCumReturn": 0.9834,
+      "latestCumReturn": 0.3529,
+      "avgCumReturn": 0.9866,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/KNSL-US.html"
@@ -1132,8 +1099,8 @@
       "latestDate": "2026-04-22",
       "signalCount": 17,
       "latestPrice": 396.28,
-      "latestCumReturn": 0.3112,
-      "avgCumReturn": 1.78,
+      "latestCumReturn": 0.3223,
+      "avgCumReturn": 1.7911,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": null
@@ -1143,30 +1110,19 @@
       "latestDate": "2026-04-08",
       "signalCount": 21,
       "latestPrice": 168.41,
-      "latestCumReturn": 0.5371,
-      "avgCumReturn": 1.5931,
+      "latestCumReturn": 0.5503,
+      "avgCumReturn": 1.6063,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/ADP-US.html"
     },
     {
-      "ticker": "GPN",
-      "latestDate": "2026-04-07",
-      "signalCount": 24,
-      "latestPrice": 53.82,
-      "latestCumReturn": 0.4241,
-      "avgCumReturn": 0.6321,
-      "cagr5yEur": null,
-      "eloRank": null,
-      "detailsUrl": "stocks/GPN-US.html"
-    },
-    {
       "ticker": "META",
-      "latestDate": "2026-03-19",
+      "latestDate": "2026-03-20",
       "signalCount": 9,
-      "latestPrice": 527.89,
-      "latestCumReturn": 0.248,
-      "avgCumReturn": 1.5339,
+      "latestPrice": 511.5,
+      "latestCumReturn": 0.2881,
+      "avgCumReturn": 1.5459,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/META-US.html"
@@ -1176,52 +1132,52 @@
       "latestDate": "2026-03-18",
       "signalCount": 21,
       "latestPrice": 249.77,
-      "latestCumReturn": 0.2767,
-      "avgCumReturn": 2.8746,
+      "latestCumReturn": 0.259,
+      "avgCumReturn": 2.857,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/HEI-US.html"
     },
     {
       "ticker": "PANW",
       "latestDate": "2026-02-18",
       "signalCount": 8,
       "latestPrice": 128.55,
-      "latestCumReturn": 1.2789,
-      "avgCumReturn": 2.7435,
+      "latestCumReturn": 1.2836,
+      "avgCumReturn": 2.7482,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/PANW-US.html"
     },
     {
       "ticker": "SHOP",
       "latestDate": "2026-02-12",
       "signalCount": 8,
       "latestPrice": 93.18,
-      "latestCumReturn": 0.5567,
-      "avgCumReturn": 1.9622,
+      "latestCumReturn": 0.582,
+      "avgCumReturn": 1.9875,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/SHOP-US.html"
     },
     {
       "ticker": "CRL",
       "latestDate": "2026-02-11",
       "signalCount": 26,
       "latestPrice": 139.6,
-      "latestCumReturn": 0.8535,
-      "avgCumReturn": 1.5382,
+      "latestCumReturn": 0.859,
+      "avgCumReturn": 1.5437,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/CRL-US.html"
     },
     {
       "ticker": "HRB",
       "latestDate": "2026-02-11",
       "signalCount": 22,
       "latestPrice": 24.01,
-      "latestCumReturn": 0.6344,
-      "avgCumReturn": 1.3521,
+      "latestCumReturn": 0.6346,
+      "avgCumReturn": 1.3523,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/HRB-US.html"
@@ -1231,41 +1187,63 @@
       "latestDate": "2026-02-09",
       "signalCount": 29,
       "latestPrice": 376.73,
-      "latestCumReturn": 0.1746,
-      "avgCumReturn": 2.3953,
+      "latestCumReturn": 0.1785,
+      "avgCumReturn": 2.3991,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/MCO-US.html"
+    },
+    {
+      "ticker": "MOH",
+      "latestDate": "2026-02-06",
+      "signalCount": 20,
+      "latestPrice": 111.84,
+      "latestCumReturn": 0.6197,
+      "avgCumReturn": 1.5912,
+      "cagr5yEur": null,
+      "eloRank": null,
+      "detailsUrl": "stocks/MOH-US.html"
     },
     {
       "ticker": "SPGI",
       "latestDate": "2026-02-03",
       "signalCount": 27,
       "latestPrice": 372.06,
-      "latestCumReturn": 0.1581,
-      "avgCumReturn": 2.2447,
+      "latestCumReturn": 0.1631,
+      "avgCumReturn": 2.2497,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/SPGI-US.html"
     },
     {
       "ticker": "PYPL",
       "latestDate": "2026-02-03",
       "signalCount": 16,
       "latestPrice": 34.95,
-      "latestCumReturn": 0.3952,
-      "avgCumReturn": -0.3881,
+      "latestCumReturn": 0.411,
+      "avgCumReturn": -0.3723,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/PYPL-US.html"
+    },
+    {
+      "ticker": "CORT",
+      "latestDate": "2025-12-31",
+      "signalCount": 9,
+      "latestPrice": 29.62,
+      "latestCumReturn": 0.9264,
+      "avgCumReturn": 2.9979,
+      "cagr5yEur": null,
+      "eloRank": null,
+      "detailsUrl": "stocks/CORT-US.html"
     },
     {
       "ticker": "PDD",
       "latestDate": "2025-12-17",
       "signalCount": 5,
       "latestPrice": 89.37,
-      "latestCumReturn": -0.0842,
-      "avgCumReturn": 0.1476,
+      "latestCumReturn": -0.0622,
+      "avgCumReturn": 0.1696,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/PDD-US.html"
@@ -1275,8 +1253,8 @@
       "latestDate": "2025-11-20",
       "signalCount": 11,
       "latestPrice": 17.54,
-      "latestCumReturn": 0.6511,
-      "avgCumReturn": 0.1244,
+      "latestCumReturn": 0.6344,
+      "avgCumReturn": 0.1077,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/CCSI-US.html"
@@ -1286,63 +1264,74 @@
       "latestDate": "2025-11-14",
       "signalCount": 18,
       "latestPrice": 281.5,
-      "latestCumReturn": 0.3641,
-      "avgCumReturn": 2.1188,
+      "latestCumReturn": 0.3804,
+      "avgCumReturn": 2.1352,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/V-US.html"
+    },
+    {
+      "ticker": "PGR",
+      "latestDate": "2025-10-16",
+      "signalCount": 16,
+      "latestPrice": 178.77,
+      "latestCumReturn": 0.173,
+      "avgCumReturn": 2.4633,
+      "cagr5yEur": null,
+      "eloRank": null,
+      "detailsUrl": "stocks/PGR-US.html"
     },
     {
       "ticker": "OKTA",
       "latestDate": "2025-10-16",
       "signalCount": 6,
       "latestPrice": 75.31,
-      "latestCumReturn": 1.0252,
-      "avgCumReturn": 0.6888,
+      "latestCumReturn": 1.0532,
+      "avgCumReturn": 0.7168,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/OKTA-US.html"
     },
     {
       "ticker": "CNI",
       "latestDate": "2025-08-07",
       "signalCount": 24,
-      "latestPrice": 77.04,
-      "latestCumReturn": 0.3794,
-      "avgCumReturn": 1.316,
+      "latestPrice": 76.54,
+      "latestCumReturn": 0.4036,
+      "avgCumReturn": 1.3402,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/CNI-US.html"
     },
     {
       "ticker": "THG",
       "latestDate": "2025-07-02",
       "signalCount": 24,
       "latestPrice": 133.32,
-      "latestCumReturn": 0.4579,
-      "avgCumReturn": 1.8828,
+      "latestCumReturn": 0.4574,
+      "avgCumReturn": 1.8823,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/THG-US.html"
     },
     {
-      "ticker": "RNR",
+      "ticker": "ACGL",
       "latestDate": "2025-07-02",
-      "signalCount": 29,
-      "latestPrice": 198.39,
-      "latestCumReturn": 0.4138,
-      "avgCumReturn": 1.505,
+      "signalCount": 20,
+      "latestPrice": 74.86,
+      "latestCumReturn": 0.245,
+      "avgCumReturn": 1.8398,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": "stocks/RNR-US.html"
+      "detailsUrl": "stocks/ACGL-US.html"
     },
     {
       "ticker": "CROX",
       "latestDate": "2025-04-08",
       "signalCount": 16,
       "latestPrice": 81.83,
-      "latestCumReturn": 0.4998,
-      "avgCumReturn": 2.3852,
+      "latestCumReturn": 0.4823,
+      "avgCumReturn": 2.3678,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/CROX-US.html"
@@ -1352,8 +1341,8 @@
       "latestDate": "2025-04-07",
       "signalCount": 14,
       "latestPrice": 487.36,
-      "latestCumReturn": 0.3947,
-      "avgCumReturn": 1.2276,
+      "latestCumReturn": 0.4215,
+      "avgCumReturn": 1.2544,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": null
@@ -1363,30 +1352,19 @@
       "latestDate": "2025-04-07",
       "signalCount": 8,
       "latestPrice": 112.49,
-      "latestCumReturn": 0.5933,
-      "avgCumReturn": 1.5925,
+      "latestCumReturn": 0.5982,
+      "avgCumReturn": 1.5974,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": null
-    },
-    {
-      "ticker": "UTHR",
-      "latestDate": "2025-04-04",
-      "signalCount": 16,
-      "latestPrice": 264.82,
-      "latestCumReturn": 0.6849,
-      "avgCumReturn": 2.1865,
-      "cagr5yEur": null,
-      "eloRank": null,
-      "detailsUrl": "stocks/UTHR-US.html"
     },
     {
       "ticker": "SWDA.MI",
       "latestDate": "2025-04-04",
       "signalCount": 16,
       "latestPrice": 89.05,
-      "latestCumReturn": 0.3605,
-      "avgCumReturn": 1.077,
+      "latestCumReturn": 0.3881,
+      "avgCumReturn": 1.1046,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": null
@@ -1395,9 +1373,9 @@
       "ticker": "VTI",
       "latestDate": "2025-04-04",
       "signalCount": 23,
-      "latestPrice": 221.16,
-      "latestCumReturn": 0.4267,
-      "avgCumReturn": 1.6989,
+      "latestPrice": 220.48,
+      "latestCumReturn": 0.4282,
+      "avgCumReturn": 1.7005,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": null
@@ -1407,8 +1385,8 @@
       "latestDate": "2025-04-04",
       "signalCount": 23,
       "latestPrice": 63.95,
-      "latestCumReturn": 0.7288,
-      "avgCumReturn": 1.9805,
+      "latestCumReturn": 0.7344,
+      "avgCumReturn": 1.986,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/JCI-US.html"
@@ -1418,30 +1396,19 @@
       "latestDate": "2025-04-04",
       "signalCount": 22,
       "latestPrice": 94.44,
-      "latestCumReturn": 0.353,
-      "avgCumReturn": 1.446,
+      "latestCumReturn": 0.3702,
+      "avgCumReturn": 1.4632,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/EOG-US.html"
-    },
-    {
-      "ticker": "BRX",
-      "latestDate": "2025-04-03",
-      "signalCount": 16,
-      "latestPrice": 21.44,
-      "latestCumReturn": 0.2507,
-      "avgCumReturn": 1.0281,
-      "cagr5yEur": null,
-      "eloRank": null,
-      "detailsUrl": "stocks/BRX-US.html"
     },
     {
       "ticker": "AMZN",
       "latestDate": "2025-04-03",
       "signalCount": 14,
       "latestPrice": 163.55,
-      "latestCumReturn": 0.4341,
-      "avgCumReturn": 2.9478,
+      "latestCumReturn": 0.4453,
+      "avgCumReturn": 2.959,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/AMZN-US.html"
@@ -1451,8 +1418,8 @@
       "latestDate": "2025-03-11",
       "signalCount": 16,
       "latestPrice": 202.34,
-      "latestCumReturn": 0.4591,
-      "avgCumReturn": 3.5588,
+      "latestCumReturn": 0.4582,
+      "avgCumReturn": 3.558,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/AAPL-US.html"
@@ -1462,8 +1429,8 @@
       "latestDate": "2025-03-11",
       "signalCount": 13,
       "latestPrice": 115.73,
-      "latestCumReturn": 0.4043,
-      "avgCumReturn": 0.4279,
+      "latestCumReturn": 0.3936,
+      "avgCumReturn": 0.4172,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/ABNB-US.html"
@@ -1473,52 +1440,63 @@
       "latestDate": "2025-03-10",
       "signalCount": 9,
       "latestPrice": 204.55,
-      "latestCumReturn": 0.5835,
-      "avgCumReturn": 2.1083,
+      "latestCumReturn": 0.5877,
+      "avgCumReturn": 2.1125,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/TSLA-US.html"
     },
     {
-      "ticker": "CNR",
-      "latestDate": "2025-03-07",
-      "signalCount": 4,
-      "latestPrice": 61.87,
-      "latestCumReturn": 0.1551,
-      "avgCumReturn": 1.299,
-      "cagr5yEur": null,
-      "eloRank": null,
-      "detailsUrl": "stocks/CNR-US.html"
-    },
-    {
       "ticker": "AMR",
-      "latestDate": "2025-03-07",
+      "latestDate": "2025-03-06",
       "signalCount": 3,
-      "latestPrice": 123.09,
-      "latestCumReturn": 0.0794,
-      "avgCumReturn": -0.1993,
+      "latestPrice": 124.1,
+      "latestCumReturn": 0.1413,
+      "avgCumReturn": -0.132,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/AMR-US.html"
+    },
+    {
+      "ticker": "PHM",
+      "latestDate": "2025-02-18",
+      "signalCount": 27,
+      "latestPrice": 99.05,
+      "latestCumReturn": 0.0644,
+      "avgCumReturn": 2.3778,
+      "cagr5yEur": null,
+      "eloRank": null,
+      "detailsUrl": "stocks/PHM-US.html"
     },
     {
       "ticker": "AMD",
       "latestDate": "2025-01-28",
       "signalCount": 10,
       "latestPrice": 109.31,
-      "latestCumReturn": 1.4645,
-      "avgCumReturn": 4.2416,
+      "latestCumReturn": 1.4275,
+      "avgCumReturn": 4.2046,
       "cagr5yEur": null,
       "eloRank": null,
-      "detailsUrl": null
+      "detailsUrl": "stocks/AMD-US.html"
+    },
+    {
+      "ticker": "INCY",
+      "latestDate": "2023-06-09",
+      "signalCount": 16,
+      "latestPrice": 56.61,
+      "latestCumReturn": 0.6345,
+      "avgCumReturn": 2.3409,
+      "cagr5yEur": null,
+      "eloRank": null,
+      "detailsUrl": "stocks/INCY-US.html"
     },
     {
       "ticker": "VIRT",
       "latestDate": "2023-03-10",
       "signalCount": 5,
       "latestPrice": 13.88,
-      "latestCumReturn": 1.2592,
-      "avgCumReturn": 1.3212,
+      "latestCumReturn": 1.2502,
+      "avgCumReturn": 1.3122,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/VIRT-US.html"
@@ -1528,229 +1506,251 @@
       "latestDate": "2022-02-18",
       "signalCount": 3,
       "latestPrice": 9.7,
-      "latestCumReturn": 2.9954,
-      "avgCumReturn": 2.4863,
+      "latestCumReturn": 2.9972,
+      "avgCumReturn": 2.4881,
       "cagr5yEur": null,
       "eloRank": null,
       "detailsUrl": "stocks/PLTR-US.html"
+    },
+    {
+      "ticker": "EXEL",
+      "latestDate": "2020-11-19",
+      "signalCount": 17,
+      "latestPrice": 16.04,
+      "latestCumReturn": 1.3638,
+      "avgCumReturn": 2.6211,
+      "cagr5yEur": null,
+      "eloRank": null,
+      "detailsUrl": "stocks/EXEL-US.html"
+    },
+    {
+      "ticker": "MTG",
+      "latestDate": "2020-04-01",
+      "signalCount": 41,
+      "latestPrice": 4.33,
+      "latestCumReturn": 1.733,
+      "avgCumReturn": 1.8938,
+      "cagr5yEur": null,
+      "eloRank": null,
+      "detailsUrl": "stocks/MTG-US.html"
     }
   ],
   "yearly": [
     {
       "year": 2000,
       "investment": 14.0,
-      "finalCap": 241.88,
-      "multiple": 17.277,
+      "finalCap": 239.47,
+      "multiple": 17.105,
       "yearsElapsed": 26.42,
-      "cagr": 0.1139
+      "cagr": 0.1135
     },
     {
       "year": 2001,
       "investment": 8.0,
-      "finalCap": 428.07,
-      "multiple": 53.509,
+      "finalCap": 423.1,
+      "multiple": 52.888,
       "yearsElapsed": 25.56,
-      "cagr": 0.1685
+      "cagr": 0.1679
     },
     {
       "year": 2002,
       "investment": 6.0,
-      "finalCap": 699.46,
-      "multiple": 116.577,
-      "yearsElapsed": 24.34,
-      "cagr": 0.2159
+      "finalCap": 681.54,
+      "multiple": 113.59,
+      "yearsElapsed": 24.35,
+      "cagr": 0.2145
     },
     {
       "year": 2003,
       "investment": 2.0,
-      "finalCap": 228.08,
-      "multiple": 114.04,
-      "yearsElapsed": 23.39,
-      "cagr": 0.2244
+      "finalCap": 223.56,
+      "multiple": 111.78,
+      "yearsElapsed": 23.4,
+      "cagr": 0.2233
     },
     {
       "year": 2004,
-      "investment": 38.0,
-      "finalCap": 3055.59,
-      "multiple": 80.41,
-      "yearsElapsed": 22.46,
-      "cagr": 0.2157
+      "investment": 42.0,
+      "finalCap": 3099.45,
+      "multiple": 73.796,
+      "yearsElapsed": 22.48,
+      "cagr": 0.2109
     },
     {
       "year": 2005,
-      "investment": 19.0,
-      "finalCap": 985.99,
-      "multiple": 51.894,
-      "yearsElapsed": 21.48,
-      "cagr": 0.2019
+      "investment": 26.0,
+      "finalCap": 1272.6,
+      "multiple": 48.946,
+      "yearsElapsed": 21.54,
+      "cagr": 0.198
     },
     {
       "year": 2006,
-      "investment": 50.0,
-      "finalCap": 2470.98,
-      "multiple": 49.42,
-      "yearsElapsed": 20.55,
-      "cagr": 0.209
+      "investment": 52.0,
+      "finalCap": 2580.82,
+      "multiple": 49.631,
+      "yearsElapsed": 20.54,
+      "cagr": 0.2094
     },
     {
       "year": 2007,
-      "investment": 57.0,
-      "finalCap": 1148.32,
-      "multiple": 20.146,
-      "yearsElapsed": 19.38,
-      "cagr": 0.1676
+      "investment": 64.0,
+      "finalCap": 1181.03,
+      "multiple": 18.454,
+      "yearsElapsed": 19.36,
+      "cagr": 0.1625
     },
     {
       "year": 2008,
-      "investment": 231.0,
-      "finalCap": 10214.0,
-      "multiple": 44.216,
+      "investment": 244.0,
+      "finalCap": 10253.05,
+      "multiple": 42.021,
       "yearsElapsed": 18.39,
-      "cagr": 0.2288
+      "cagr": 0.2254
     },
     {
       "year": 2009,
-      "investment": 46.0,
-      "finalCap": 1121.52,
-      "multiple": 24.381,
+      "investment": 58.0,
+      "finalCap": 1633.25,
+      "multiple": 28.159,
       "yearsElapsed": 17.72,
-      "cagr": 0.1974
+      "cagr": 0.2072
     },
     {
       "year": 2010,
-      "investment": 25.0,
-      "finalCap": 1227.4,
-      "multiple": 49.096,
-      "yearsElapsed": 16.46,
-      "cagr": 0.2669
+      "investment": 26.0,
+      "finalCap": 1258.79,
+      "multiple": 48.415,
+      "yearsElapsed": 16.44,
+      "cagr": 0.2662
     },
     {
       "year": 2011,
-      "investment": 67.0,
-      "finalCap": 2142.09,
-      "multiple": 31.971,
+      "investment": 71.0,
+      "finalCap": 2192.02,
+      "multiple": 30.874,
       "yearsElapsed": 15.4,
-      "cagr": 0.2523
+      "cagr": 0.2495
     },
     {
       "year": 2012,
-      "investment": 21.0,
-      "finalCap": 1007.51,
-      "multiple": 47.977,
-      "yearsElapsed": 14.32,
-      "cagr": 0.3103
+      "investment": 29.0,
+      "finalCap": 1154.9,
+      "multiple": 39.824,
+      "yearsElapsed": 14.38,
+      "cagr": 0.2921
     },
     {
       "year": 2013,
       "investment": 18.0,
-      "finalCap": 284.38,
-      "multiple": 15.799,
+      "finalCap": 293.55,
+      "multiple": 16.308,
       "yearsElapsed": 13.49,
-      "cagr": 0.227
+      "cagr": 0.2299
     },
     {
       "year": 2014,
-      "investment": 17.0,
-      "finalCap": 273.1,
-      "multiple": 16.065,
+      "investment": 19.0,
+      "finalCap": 387.86,
+      "multiple": 20.414,
       "yearsElapsed": 12.45,
-      "cagr": 0.2498
+      "cagr": 0.2741
     },
     {
       "year": 2015,
-      "investment": 53.0,
-      "finalCap": 887.85,
-      "multiple": 16.752,
-      "yearsElapsed": 11.34,
-      "cagr": 0.282
+      "investment": 48.0,
+      "finalCap": 885.9,
+      "multiple": 18.456,
+      "yearsElapsed": 11.33,
+      "cagr": 0.2933
     },
     {
       "year": 2016,
-      "investment": 51.0,
-      "finalCap": 459.67,
-      "multiple": 9.013,
-      "yearsElapsed": 10.75,
-      "cagr": 0.2269
+      "investment": 50.0,
+      "finalCap": 483.46,
+      "multiple": 9.669,
+      "yearsElapsed": 10.78,
+      "cagr": 0.2343
     },
     {
       "year": 2017,
-      "investment": 31.0,
-      "finalCap": 178.95,
-      "multiple": 5.773,
-      "yearsElapsed": 9.47,
-      "cagr": 0.2033
+      "investment": 26.0,
+      "finalCap": 176.78,
+      "multiple": 6.799,
+      "yearsElapsed": 9.49,
+      "cagr": 0.2239
     },
     {
       "year": 2018,
-      "investment": 85.0,
-      "finalCap": 537.18,
-      "multiple": 6.32,
+      "investment": 83.0,
+      "finalCap": 544.02,
+      "multiple": 6.554,
       "yearsElapsed": 8.32,
-      "cagr": 0.2482
+      "cagr": 0.2534
     },
     {
       "year": 2019,
-      "investment": 24.0,
-      "finalCap": 201.38,
-      "multiple": 8.391,
-      "yearsElapsed": 7.43,
-      "cagr": 0.3315
+      "investment": 21.0,
+      "finalCap": 149.19,
+      "multiple": 7.104,
+      "yearsElapsed": 7.39,
+      "cagr": 0.3038
     },
     {
       "year": 2020,
-      "investment": 155.0,
-      "finalCap": 810.17,
-      "multiple": 5.227,
-      "yearsElapsed": 6.69,
-      "cagr": 0.2803
+      "investment": 144.0,
+      "finalCap": 749.37,
+      "multiple": 5.204,
+      "yearsElapsed": 6.71,
+      "cagr": 0.2787
     },
     {
       "year": 2021,
-      "investment": 53.0,
-      "finalCap": 111.09,
-      "multiple": 2.096,
+      "investment": 40.0,
+      "finalCap": 98.65,
+      "multiple": 2.466,
       "yearsElapsed": 5.5,
-      "cagr": 0.1441
+      "cagr": 0.1785
     },
     {
       "year": 2022,
-      "investment": 155.0,
-      "finalCap": 441.79,
-      "multiple": 2.85,
-      "yearsElapsed": 4.51,
-      "cagr": 0.2614
+      "investment": 140.0,
+      "finalCap": 416.51,
+      "multiple": 2.975,
+      "yearsElapsed": 4.52,
+      "cagr": 0.2726
     },
     {
       "year": 2023,
-      "investment": 45.0,
-      "finalCap": 78.63,
-      "multiple": 1.747,
+      "investment": 39.0,
+      "finalCap": 65.31,
+      "multiple": 1.675,
       "yearsElapsed": 3.51,
-      "cagr": 0.1726
+      "cagr": 0.1583
     },
     {
       "year": 2024,
-      "investment": 39.0,
-      "finalCap": 71.56,
-      "multiple": 1.835,
-      "yearsElapsed": 2.45,
-      "cagr": 0.2815
+      "investment": 33.0,
+      "finalCap": 62.1,
+      "multiple": 1.882,
+      "yearsElapsed": 2.41,
+      "cagr": 0.2994
     },
     {
       "year": 2025,
-      "investment": 124.0,
-      "finalCap": 176.19,
-      "multiple": 1.421,
-      "yearsElapsed": 1.62,
-      "cagr": 0.2415
+      "investment": 122.0,
+      "finalCap": 170.71,
+      "multiple": 1.399,
+      "yearsElapsed": 1.6,
+      "cagr": 0.2339
     },
     {
       "year": 2026,
-      "investment": 115.0,
-      "finalCap": 129.94,
-      "multiple": 1.13,
+      "investment": 109.0,
+      "finalCap": 121.43,
+      "multiple": 1.114,
       "yearsElapsed": 0.47,
-      "cagr": 0.1299
+      "cagr": 0.114
     }
   ]
 }

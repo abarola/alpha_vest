@@ -1,55 +1,55 @@
 {
   "schema_version": 1,
   "start": "2017-11-10",
-  "as_of": "2026-12-17",
-  "reference_end": "2026-12-16",
-  "observations": 2215,
-  "current_days": 72,
+  "as_of": "2026-12-23",
+  "reference_end": "2026-12-22",
+  "observations": 2217,
+  "current_days": 78,
   "at_high": false,
   "comparisons": {
     "all": {
-      "count": 2214,
+      "count": 2216,
       "counts": {
-        "longer": 876,
-        "same_duration": 4,
-        "deeper": 410,
+        "longer": 852,
+        "same_duration": 5,
+        "deeper": 760,
         "same_depth": 0
       },
       "percentages": {
-        "longer": 39.57,
-        "same_duration": 0.18,
-        "deeper": 18.52,
+        "longer": 38.45,
+        "same_duration": 0.23,
+        "deeper": 34.3,
         "same_depth": 0.0
       },
       "duration_quantiles": {
         "50": 38.0,
         "75": 169.0,
-        "90": 382.8,
-        "95": 547.35
+        "90": 382.0,
+        "95": 547.25
       }
     },
     "underwater": {
-      "count": 1901,
+      "count": 1903,
       "counts": {
-        "longer": 876,
-        "same_duration": 4,
-        "deeper": 410,
+        "longer": 852,
+        "same_duration": 5,
+        "deeper": 760,
         "same_depth": 0
       },
       "percentages": {
-        "longer": 46.08,
-        "same_duration": 0.21,
-        "deeper": 21.57,
+        "longer": 44.77,
+        "same_duration": 0.26,
+        "deeper": 39.94,
         "same_depth": 0.0
       },
       "duration_quantiles": {
         "50": 59.0,
         "75": 198.0,
-        "90": 428.0,
-        "95": 572.0
+        "90": 427.8,
+        "95": 571.7
       }
     }
   },
   "method": "Daily observed dates, latest excluded; strict worse-than comparisons; equal values counted as ties. Duration in calendar days. Monetary drawdown depth, not percentage loss. Reconstructed portfolio, not realized account performance.",
-  "image_sha256": "ecada3911edbb56f5ca629a8f1deae779d17ba21a565a7ecfb2d0d0adb46247c"
+  "image_sha256": "67da82608460114f0e17c6c7350fa6a041a069f660c11de59e153a9ade0cbef7"
 }

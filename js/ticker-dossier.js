@@ -165,12 +165,28 @@
       tiles.push({ label: "Profitability", value: "Unavailable", badge: "Data offline", tone: "muted", sub: "ROIC/WACC JSON could not be loaded.", cardId: "chart-portfolio_company_roic_roe_wacc_dashboard", covered: false });
     } else if (roic) {
       const pos = roic.aboveWacc === true;
+      const roicNm = !isNum(roic.roic) && (roic.roicStatus === "nonpositive_ic" || roic.roicStatus === "near_zero_ic");
+      const roeNm = !isNum(roic.roe) && roic.roeStatus === "nonpositive_equity";
+      const roicSub = roicNm
+        ? `ROIC N/M (${roic.roicStatus === "nonpositive_ic" ? "negative IC" : "near-zero IC"})`
+        : `ROIC ${fmtRatioPct(roic.roic, false)}`;
+      const roeSub = roeNm
+        ? "ROE N/M (neg. equity)"
+        : `ROE ${fmtRatioPct(roic.roe, false)}`;
       tiles.push({
         label: "Profitability",
-        value: isNum(roic.spread) ? `${fmtRatioPct(roic.spread)} spread` : fmtRatioPct(roic.roic, false),
-        badge: roic.aboveWacc === true ? "ROIC > WACC" : roic.aboveWacc === false ? "Below WACC" : "Partial",
+        value: isNum(roic.spread) ? `${fmtRatioPct(roic.spread)} spread` : (roicNm ? "ROIC N/M" : fmtRatioPct(roic.roic, false)),
+        badge: roic.aboveWacc === true
+          ? "ROIC > WACC"
+          : roic.aboveWacc === false
+            ? "Below WACC"
+            : roic.roicStatus === "nonpositive_ic"
+              ? "Negative IC"
+              : roic.roicStatus === "near_zero_ic"
+                ? "Near-zero IC"
+                : "Partial",
         tone: pos ? "pos" : roic.aboveWacc === false ? "neg" : "muted",
-        sub: `ROIC ${fmtRatioPct(roic.roic, false)} · WACC ${fmtRatioPct(roic.wacc, false)} · ROE ${fmtRatioPct(roic.roe, false)}`,
+        sub: `${roicSub} · WACC ${fmtRatioPct(roic.wacc, false)} · ${roeSub}`,
         cardId: "chart-portfolio_company_roic_roe_wacc_dashboard",
         covered: true,
       });

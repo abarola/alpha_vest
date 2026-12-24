@@ -252,6 +252,17 @@
 
   // ---- Explorer 1: ROIC, ROE & WACC ----
 
+  function formatProfitabilityStatus(status, metricLabel = "Metric") {
+    if (status === "nonpositive_ic") return `${metricLabel} not meaningful (negative invested capital)`;
+    if (status === "near_zero_ic") return `${metricLabel} not meaningful (near-zero invested capital)`;
+    if (status === "nonpositive_equity") return `${metricLabel} not meaningful (negative equity)`;
+    return "Not available";
+  }
+
+  function isNotMeaningfulStatus(status) {
+    return status === "nonpositive_ic" || status === "near_zero_ic" || status === "nonpositive_equity";
+  }
+
   function mountRoicExplorer(card, data, registry) {
     const companies = data.companies;
     let metric = "spread"; // "spread" | "roe"
@@ -363,26 +374,47 @@
       }
       const eyebrow = document.createElement("span");
       eyebrow.className = "vm-eyebrow";
+      const roicNm = !isNum(target.roic) && isNotMeaningfulStatus(target.roicStatus);
+      const fyNum = target.fiscalYear || target.roicFiscalYear || target.roeFiscalYear;
+      const fyLabel = fyNum ? `FY${fyNum}` : "latest fiscal year";
       eyebrow.textContent = target.aboveWacc === true
         ? "Value creator · ROIC > WACC"
         : target.aboveWacc === false
           ? "Below cost of capital"
-          : "Incomplete ROIC/WACC";
+          : roicNm
+            ? "Capital-light / N/M ROIC"
+            : "Incomplete ROIC/WACC";
       const h4 = document.createElement("h4");
       h4.textContent = target.ticker;
       const p = document.createElement("p");
-      p.textContent = isNum(target.spread)
-        ? `Earns ${fmtRatioPct(target.roic, false)} ROIC against ${fmtRatioPct(target.wacc, false)} WACC (${fmtRatioPct(target.spread)} excess spread).`
-        : "One or more profitability inputs are missing in the latest annual filing snapshot.";
+      if (isNum(target.spread)) {
+        p.textContent = `Earns ${fmtRatioPct(target.roic, false)} ROIC against ${fmtRatioPct(target.wacc, false)} WACC (${fmtRatioPct(target.spread)} excess spread).`;
+      } else if (target.roicStatus === "nonpositive_ic") {
+        p.textContent = `ROIC is not meaningful in ${fyLabel} due to negative net invested capital (capital-light business / share buybacks).`;
+      } else if (target.roicStatus === "near_zero_ic") {
+        p.textContent = `ROIC is not meaningful in ${fyLabel} due to near-zero net invested capital (<5% of assets and <15% of gross capital).`;
+      } else {
+        p.textContent = "One or more profitability inputs are missing in the latest annual filing snapshot.";
+      }
       detailEl.append(eyebrow, h4, p);
+      const roicText = isNum(target.roic)
+        ? fmtRatioPct(target.roic, false)
+        : isNotMeaningfulStatus(target.roicStatus)
+          ? formatProfitabilityStatus(target.roicStatus, "ROIC").replace(/^ROIC /, "")
+          : "Not available";
+      const roeText = isNum(target.roe)
+        ? fmtRatioPct(target.roe, false)
+        : isNotMeaningfulStatus(target.roeStatus)
+          ? formatProfitabilityStatus(target.roeStatus, "ROE").replace(/^ROE /, "")
+          : "Not available";
       appendDl(detailEl, [
-        ["ROIC", fmtRatioPct(target.roic, false)],
+        ["ROIC", roicText],
         ["WACC", fmtRatioPct(target.wacc, false)],
-        ["ROIC − WACC spread", fmtRatioPct(target.spread)],
-        ["ROE", fmtRatioPct(target.roe, false)],
+        ["ROIC − WACC spread", isNum(target.spread) ? fmtRatioPct(target.spread) : (roicNm ? "N/M" : "Not available")],
+        ["ROE", roeText],
         ["Cost of equity", fmtRatioPct(target.costOfEquity, false)],
         ["Beta", fmtNum(target.beta, 2)],
-        ["Fiscal year", target.roicFiscalYear ? `FY${target.roicFiscalYear}` : "Not available"],
+        ["Fiscal year", fyNum ? `FY${fyNum}` : "Not available"],
       ]);
       appendDetailActions(detailEl, target.ticker, target.detailsUrl);
     }
@@ -461,9 +493,29 @@
         }
         tr.append(tdBar);
 
-        [fmtRatioPct(row.roic, false), fmtRatioPct(row.wacc, false), fmtRatioPct(row.roe, false)].forEach((txt) => {
+        const roicCellNm = !isNum(row.roic) && isNotMeaningfulStatus(row.roicStatus);
+        const roeCellNm = !isNum(row.roe) && isNotMeaningfulStatus(row.roeStatus);
+        [
+          {
+            txt: isNum(row.roic) ? fmtRatioPct(row.roic, false) : (roicCellNm ? "N/M" : "—"),
+            title: roicCellNm ? formatProfitabilityStatus(row.roicStatus, "ROIC") : "",
+            muted: !isNum(row.roic),
+          },
+          {
+            txt: isNum(row.wacc) ? fmtRatioPct(row.wacc, false) : "—",
+            title: "",
+            muted: !isNum(row.wacc),
+          },
+          {
+            txt: isNum(row.roe) ? fmtRatioPct(row.roe, false) : (roeCellNm ? "N/M" : "—"),
+            title: roeCellNm ? formatProfitabilityStatus(row.roeStatus, "ROE") : "",
+            muted: !isNum(row.roe),
+          },
+        ].forEach(({ txt, title, muted }) => {
           const td = document.createElement("td");
-          td.textContent = txt === "Not available" ? "—" : txt;
+          td.textContent = txt;
+          if (title) td.title = title;
+          if (muted) td.className = "rpe-muted";
           tr.append(td);
         });
         tbody.append(tr);

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "investorCount": 83,
   "totalPortfolioValueUsd": 1245351000000,
   "latestActivityPeriod": "Q3 2026",
@@ -352,7 +352,7 @@
           "portfolioValueUsd": 304200000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=GOOG:US",
+      "detailsUrl": "stocks/GOOG-US.html",
       "signalsUrl": "index.html?ticker=GOOG#portfolio"
     },
     {
@@ -1006,7 +1006,7 @@
           "portfolioValueUsd": 411000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=BRK.B:US",
+      "detailsUrl": "stocks/BRK.B-US.html",
       "signalsUrl": "index.html?ticker=BRK.B#portfolio"
     },
     {
@@ -1102,7 +1102,7 @@
           "portfolioValueUsd": 30800000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=MA:US",
+      "detailsUrl": "stocks/MA-US.html",
       "signalsUrl": "index.html?ticker=MA#portfolio"
     },
     {
@@ -1360,7 +1360,7 @@
           "portfolioValueUsd": 12500000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=TSM:US",
+      "detailsUrl": "stocks/TSM-US.html",
       "signalsUrl": "index.html?ticker=TSM#portfolio"
     },
     {
@@ -1432,7 +1432,7 @@
           "portfolioValueUsd": 1550000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=BRK.A:US",
+      "detailsUrl": "stocks/BRK.A-US.html",
       "signalsUrl": "index.html?ticker=BRK.A#portfolio"
     },
     {
@@ -1558,7 +1558,7 @@
           "portfolioValueUsd": 1980000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=COF:US",
+      "detailsUrl": "stocks/COF-US.html",
       "signalsUrl": "index.html?ticker=COF#portfolio"
     },
     {
@@ -1612,7 +1612,7 @@
           "portfolioValueUsd": 4320000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=ELV:US",
+      "detailsUrl": "stocks/ELV-US.html",
       "signalsUrl": "index.html?ticker=ELV#portfolio"
     },
     {
@@ -1666,7 +1666,7 @@
           "portfolioValueUsd": 6150000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=SUNB:US",
+      "detailsUrl": "stocks/SUNB-US.html",
       "signalsUrl": "index.html?ticker=SUNB#portfolio"
     },
     {
@@ -1714,7 +1714,7 @@
           "portfolioValueUsd": 30800000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=BN:US",
+      "detailsUrl": "stocks/BN-US.html",
       "signalsUrl": "index.html?ticker=BN#portfolio"
     },
     {
@@ -1762,7 +1762,7 @@
           "portfolioValueUsd": 76800000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=SCHW:US",
+      "detailsUrl": "stocks/SCHW-US.html",
       "signalsUrl": "index.html?ticker=SCHW#portfolio"
     },
     {
@@ -1810,7 +1810,7 @@
           "portfolioValueUsd": 1140000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=SPGI:US",
+      "detailsUrl": "stocks/SPGI-US.html",
       "signalsUrl": "index.html?ticker=SPGI#portfolio"
     },
     {
@@ -1852,7 +1852,7 @@
           "portfolioValueUsd": 1710000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=ASML:US",
+      "detailsUrl": "stocks/ASML-US.html",
       "signalsUrl": "index.html?ticker=ASML#portfolio"
     },
     {
@@ -1894,7 +1894,7 @@
           "portfolioValueUsd": 3190000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=AVGO:US",
+      "detailsUrl": "stocks/AVGO-US.html",
       "signalsUrl": "index.html?ticker=AVGO#portfolio"
     },
     {
@@ -1936,7 +1936,7 @@
           "portfolioValueUsd": 404000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=CRM:US",
+      "detailsUrl": "stocks/CRM-US.html",
       "signalsUrl": "index.html?ticker=CRM#portfolio"
     },
     {
@@ -1978,7 +1978,7 @@
           "portfolioValueUsd": 17200000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=DIS:US",
+      "detailsUrl": "stocks/DIS-US.html",
       "signalsUrl": "index.html?ticker=DIS#portfolio"
     },
     {
@@ -2020,7 +2020,7 @@
           "portfolioValueUsd": 3130000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=TDG:US",
+      "detailsUrl": "stocks/TDG-US.html",
       "signalsUrl": "index.html?ticker=TDG#portfolio"
     },
     {
@@ -2062,7 +2062,7 @@
           "portfolioValueUsd": 1710000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=UBER:US",
+      "detailsUrl": "stocks/UBER-US.html",
       "signalsUrl": "index.html?ticker=UBER#portfolio"
     },
     {
@@ -2098,7 +2098,7 @@
           "portfolioValueUsd": 1600000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=AER:US",
+      "detailsUrl": "stocks/AER-US.html",
       "signalsUrl": "index.html?ticker=AER#portfolio"
     },
     {
@@ -2134,7 +2134,7 @@
           "portfolioValueUsd": 8180000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=BDX:US",
+      "detailsUrl": "stocks/BDX-US.html",
       "signalsUrl": "index.html?ticker=BDX#portfolio"
     },
     {
@@ -2170,7 +2170,7 @@
           "portfolioValueUsd": 8180000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=C:US",
+      "detailsUrl": "stocks/C-US.html",
       "signalsUrl": "index.html?ticker=C#portfolio"
     },
     {
@@ -2206,7 +2206,7 @@
           "portfolioValueUsd": 9820000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=CRH:US",
+      "detailsUrl": "stocks/CRH-US.html",
       "signalsUrl": "index.html?ticker=CRH#portfolio"
     },
     {
@@ -2278,7 +2278,7 @@
           "portfolioValueUsd": 186400000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=CVS:US",
+      "detailsUrl": "stocks/CVS-US.html",
       "signalsUrl": "index.html?ticker=CVS#portfolio"
     },
     {
@@ -2314,7 +2314,7 @@
           "portfolioValueUsd": 12500000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=DHR:US",
+      "detailsUrl": "stocks/DHR-US.html",
       "signalsUrl": "index.html?ticker=DHR#portfolio"
     },
     {
@@ -2350,7 +2350,7 @@
           "portfolioValueUsd": 9750000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=FERG:US",
+      "detailsUrl": "stocks/FERG-US.html",
       "signalsUrl": "index.html?ticker=FERG#portfolio"
     },
     {
@@ -2386,7 +2386,7 @@
           "portfolioValueUsd": 2360000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=FICO:US",
+      "detailsUrl": "stocks/FICO-US.html",
       "signalsUrl": "index.html?ticker=FICO#portfolio"
     },
     {
@@ -2422,7 +2422,7 @@
           "portfolioValueUsd": 3160000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=GE:US",
+      "detailsUrl": "stocks/GE-US.html",
       "signalsUrl": "index.html?ticker=GE#portfolio"
     },
     {
@@ -2458,7 +2458,7 @@
           "portfolioValueUsd": 186400000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=HUM:US",
+      "detailsUrl": "stocks/HUM-US.html",
       "signalsUrl": "index.html?ticker=HUM#portfolio"
     },
     {
@@ -2494,7 +2494,7 @@
           "portfolioValueUsd": 3160000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=ICE:US",
+      "detailsUrl": "stocks/ICE-US.html",
       "signalsUrl": "index.html?ticker=ICE#portfolio"
     },
     {
@@ -2530,7 +2530,7 @@
           "portfolioValueUsd": 6150000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=ICLR:US",
+      "detailsUrl": "stocks/ICLR-US.html",
       "signalsUrl": "index.html?ticker=ICLR#portfolio"
     },
     {
@@ -2566,7 +2566,7 @@
           "portfolioValueUsd": 9430000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=IFF:US",
+      "detailsUrl": "stocks/IFF-US.html",
       "signalsUrl": "index.html?ticker=IFF#portfolio"
     },
     {
@@ -2602,7 +2602,7 @@
           "portfolioValueUsd": 15300000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=INTC:US",
+      "detailsUrl": "stocks/INTC-US.html",
       "signalsUrl": "index.html?ticker=INTC#portfolio"
     },
     {
@@ -2674,7 +2674,7 @@
           "portfolioValueUsd": 1550000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=KHC:US",
+      "detailsUrl": "stocks/KHC-US.html",
       "signalsUrl": "index.html?ticker=KHC#portfolio"
     },
     {
@@ -2710,7 +2710,7 @@
           "portfolioValueUsd": 9210000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=LLY:US",
+      "detailsUrl": "stocks/LLY-US.html",
       "signalsUrl": "index.html?ticker=LLY#portfolio"
     },
     {
@@ -2854,7 +2854,7 @@
           "portfolioValueUsd": 1550000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=PFE:US",
+      "detailsUrl": "stocks/PFE-US.html",
       "signalsUrl": "index.html?ticker=PFE#portfolio"
     },
     {
@@ -2926,7 +2926,7 @@
           "portfolioValueUsd": 212000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=PYPL:US",
+      "detailsUrl": "stocks/PYPL-US.html",
       "signalsUrl": "index.html?ticker=PYPL#portfolio"
     },
     {
@@ -2962,7 +2962,7 @@
           "portfolioValueUsd": 1710000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=RPRX:US",
+      "detailsUrl": "stocks/RPRX-US.html",
       "signalsUrl": "index.html?ticker=RPRX#portfolio"
     },
     {
@@ -2992,7 +2992,7 @@
           "portfolioValueUsd": 3160000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=APD:US",
+      "detailsUrl": "stocks/APD-US.html",
       "signalsUrl": "index.html?ticker=APD#portfolio"
     },
     {
@@ -3022,7 +3022,7 @@
           "portfolioValueUsd": 144000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=AXP:US",
+      "detailsUrl": "stocks/AXP-US.html",
       "signalsUrl": "index.html?ticker=AXP#portfolio"
     },
     {
@@ -3052,7 +3052,7 @@
           "portfolioValueUsd": 134000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=BAX:US",
+      "detailsUrl": "stocks/BAX-US.html",
       "signalsUrl": "index.html?ticker=BAX#portfolio"
     },
     {
@@ -3082,7 +3082,7 @@
           "portfolioValueUsd": 461000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=CB:US",
+      "detailsUrl": "stocks/CB-US.html",
       "signalsUrl": "index.html?ticker=CB#portfolio"
     },
     {
@@ -3112,7 +3112,7 @@
           "portfolioValueUsd": 49600000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=CNI:US",
+      "detailsUrl": "stocks/CNI-US.html",
       "signalsUrl": "index.html?ticker=CNI#portfolio"
     },
     {
@@ -3172,7 +3172,7 @@
           "portfolioValueUsd": 677000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=CVX:US",
+      "detailsUrl": "stocks/CVX-US.html",
       "signalsUrl": "index.html?ticker=CVX#portfolio"
     },
     {
@@ -3202,7 +3202,7 @@
           "portfolioValueUsd": 29900000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=DE:US",
+      "detailsUrl": "stocks/DE-US.html",
       "signalsUrl": "index.html?ticker=DE#portfolio"
     },
     {
@@ -3292,7 +3292,7 @@
           "portfolioValueUsd": 404000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=IBKR:US",
+      "detailsUrl": "stocks/IBKR-US.html",
       "signalsUrl": "index.html?ticker=IBKR#portfolio"
     },
     {
@@ -3322,7 +3322,7 @@
           "portfolioValueUsd": 3200000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=IQV:US",
+      "detailsUrl": "stocks/IQV-US.html",
       "signalsUrl": "index.html?ticker=IQV#portfolio"
     },
     {
@@ -3412,7 +3412,7 @@
           "portfolioValueUsd": 4320000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=SNX:US",
+      "detailsUrl": "stocks/SNX-US.html",
       "signalsUrl": "index.html?ticker=SNX#portfolio"
     },
     {
@@ -3490,7 +3490,7 @@
           "portfolioValueUsd": 304200000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=BAC:US",
+      "detailsUrl": "stocks/BAC-US.html",
       "signalsUrl": "index.html?ticker=BAC#portfolio"
     },
     {
@@ -3514,7 +3514,7 @@
           "portfolioValueUsd": 29900000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=CAT:US",
+      "detailsUrl": "stocks/CAT-US.html",
       "signalsUrl": "index.html?ticker=CAT#portfolio"
     },
     {
@@ -3538,7 +3538,7 @@
           "portfolioValueUsd": 34100000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=CTSH:US",
+      "detailsUrl": "stocks/CTSH-US.html",
       "signalsUrl": "index.html?ticker=CTSH#portfolio"
     },
     {
@@ -3562,7 +3562,7 @@
           "portfolioValueUsd": 103200000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=HCA:US",
+      "detailsUrl": "stocks/HCA-US.html",
       "signalsUrl": "index.html?ticker=HCA#portfolio"
     },
     {
@@ -3610,7 +3610,7 @@
           "portfolioValueUsd": 76800000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=KDP:US",
+      "detailsUrl": "stocks/KDP-US.html",
       "signalsUrl": "index.html?ticker=KDP#portfolio"
     },
     {
@@ -3634,7 +3634,7 @@
           "portfolioValueUsd": 304200000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=KO:US",
+      "detailsUrl": "stocks/KO-US.html",
       "signalsUrl": "index.html?ticker=KO#portfolio"
     },
     {
@@ -3706,7 +3706,7 @@
           "portfolioValueUsd": 186400000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=RTX:US",
+      "detailsUrl": "stocks/RTX-US.html",
       "signalsUrl": "index.html?ticker=RTX#portfolio"
     },
     {
@@ -3730,7 +3730,7 @@
           "portfolioValueUsd": 63600000000
         }
       ],
-      "detailsUrl": "stock-details.html?symbol=WDAY:US",
+      "detailsUrl": "stocks/WDAY-US.html",
       "signalsUrl": "index.html?ticker=WDAY#portfolio"
     },
     {
