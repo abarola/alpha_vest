@@ -4353,6 +4353,40 @@ footer.site-footer {
   font-size: 0.88rem;
 }
 
+/* === 15b. Venture Capital Fund Pages & Cross-Links === */
+.vc-back-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.9rem; color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+.vc-back-link:hover { color: var(--accent-hover); text-decoration: underline; }
+.vc-fund-summary { max-width: 72ch; color: var(--text-secondary); font-size: 1.02rem; line-height: 1.65; margin: 0 0 1.35rem; }
+.vc-kpi-small { font-size: 1.05rem; line-height: 1.3; }
+.vc-fund-link { color: var(--text); text-decoration: none; font-weight: 600; }
+.vc-fund-link:hover { color: var(--accent); text-decoration: underline; }
+.vc-fund-tag-link { color: inherit; text-decoration: none; transition: border-color 120ms ease, color 120ms ease; }
+.vc-fund-tag-link:hover { border-color: var(--accent); color: var(--accent); }
+.vc-stock-link { color: var(--text); font-weight: 600; text-decoration: none; }
+.vc-stock-link:hover { color: var(--accent); text-decoration: underline; }
+.vc-ticker-pill { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.45rem; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; vertical-align: middle; }
+.vc-scorecard-link { color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+.vc-scorecard-link:hover { color: var(--accent-hover); text-decoration: underline; }
+.vc-muted { color: var(--text-muted); font-size: 0.84rem; }
+.vc-coinvestor-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.vc-coinvestor-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.48rem 0.85rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+.vc-coinvestor-pill span { color: var(--text-muted); font-size: 0.78rem; font-weight: 500; }
+.vc-coinvestor-pill:hover { border-color: var(--accent); color: var(--accent); }
+.vc-fund-table-wrap { max-height: 760px; overflow: auto; }
+.vc-fund-table { width: 100%; border-collapse: collapse; }
+.vc-fund-table th { position: sticky; top: 0; z-index: 1; }
+.vc-fund-directory { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.65rem; margin-bottom: 1.2rem; }
+.vc-fund-directory a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+.vc-fund-directory a span { color: var(--text-muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.vc-fund-directory a:hover, .vc-fund-directory a.is-active { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 768px) {
+  .vc-fund-table { min-width: 560px; }
+  .vc-fund-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .vc-fund-directory { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* === 16. Hidden State (last in cascade; zero !important) === */
 [hidden],
 .homepage main > [hidden],

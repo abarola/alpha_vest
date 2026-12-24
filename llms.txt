@@ -16,7 +16,7 @@ All published pages and JSON endpoints contain **public market research only** a
 - [Elo Strategy Backtest](https://bayesdemon.com/backtest): Staggered-offset cumulative return backtests across historical rebalance calendars.
 - [Superinvestor 13F Holdings](https://bayesdemon.com/superinvestors): Institutional Top 10 consensus holdings ranked by manager breadth, conviction, and dollar weight.
 - [Corporate Spinoffs](https://bayesdemon.com/spinoffs): Searchable archive of 200+ public corporate separations and source documents.
-- [Venture Capital Portfolio Signals](https://bayesdemon.com/venture-capital): Public and exited companies across leading venture capital funds with co-investment overlap.
+- [Venture Capital Portfolio Signals](https://bayesdemon.com/venture-capital): Public and exited companies across leading venture capital funds with co-investment overlap, plus 10 dedicated per-fund pages (`/vc-funds/<fund-slug>`).
 - [Compound Return & CAGR Calculator](https://bayesdemon.com/compounding-calculator): Interactive multi-decade compounding calculator and growth reference table.
 - [Stock Loss Recovery & Break-Even Calculator](https://bayesdemon.com/break-even-calculator): Interactive drawdown recovery curve and loss-recovery lookup table.
 

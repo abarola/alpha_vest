@@ -2,7 +2,7 @@
 (() => {
   const overview = document.getElementById("overview");
   const sections = [...document.querySelectorAll("main > [id]")];
-  const HOME_TITLE = "BayesDemon — Quantitative Stock Research, S&P 500 Drawdown & Macro Signals";
+  const HOME_TITLE = "BayesDemon — Quantitative Stock & Macro Research";
   const titles = new Map(sections.map(section => [
     section, section === overview ? HOME_TITLE : section.querySelector("h2").textContent + " | BayesDemon",
   ]));

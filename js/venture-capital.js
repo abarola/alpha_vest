@@ -95,6 +95,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function slugifyFund(name) {
+    return String(name || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
   function renderFundBars() {
     if (!elements.fundBars) return;
     elements.fundBars.replaceChildren();
@@ -103,7 +110,8 @@ document.addEventListener("DOMContentLoaded", () => {
     state.funds.forEach((fund, index) => {
       const card = createElement("article", "vc-fund-card");
       const heading = createElement("div", "vc-fund-heading");
-      const label = createElement("span", "vc-fund-name", fund.name);
+      const label = createElement("a", "vc-fund-name vc-fund-link", fund.name);
+      label.href = `vc-funds/${slugifyFund(fund.name)}.html`;
       const value = createElement(
         "strong",
         "vc-fund-count",
@@ -174,7 +182,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const funds = document.createElement("td");
       const list = createElement("div", "vc-fund-list");
       company.funds.forEach((fundName) => {
-        list.appendChild(createElement("span", "vc-fund-tag", fundName));
+        const tag = createElement("a", "vc-fund-tag vc-fund-tag-link", fundName);
+        tag.href = `vc-funds/${slugifyFund(fundName)}.html`;
+        list.appendChild(tag);
       });
       row.append(rank, name, overlap);
       if (narrowTable.matches) {

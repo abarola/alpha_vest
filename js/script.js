@@ -699,21 +699,23 @@ document.addEventListener("DOMContentLoaded", () => {
         if (baseSym) {
           const sigLink = document.createElement("a");
           sigLink.className = "rank-signals-link";
-          sigLink.href = `?ticker=${encodeURIComponent(baseSym)}#portfolio`;
+          sigLink.href = `index.html?ticker=${encodeURIComponent(baseSym)}#portfolio`;
           sigLink.textContent = "Signals →";
           sigLink.setAttribute("aria-label", `View risk signals for ${baseSym}`);
-          sigLink.addEventListener("click", (ev) => {
-            ev.preventDefault();
-            const nextUrl = new URL(location.href);
-            nextUrl.searchParams.set("ticker", baseSym);
-            history.replaceState({}, "", nextUrl.toString());
-            window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker: baseSym } }));
-            if (location.hash === "#portfolio") {
-              window.dispatchEvent(new HashChangeEvent("hashchange"));
-            } else {
-              location.hash = "#portfolio";
-            }
-          });
+          if (document.getElementById("portfolio")) {
+            sigLink.addEventListener("click", (ev) => {
+              ev.preventDefault();
+              const nextUrl = new URL(location.href);
+              nextUrl.searchParams.set("ticker", baseSym);
+              history.replaceState({}, "", nextUrl.toString());
+              window.dispatchEvent(new CustomEvent("bayesdemon:open-dossier", { detail: { ticker: baseSym } }));
+              if (location.hash === "#portfolio") {
+                window.dispatchEvent(new HashChangeEvent("hashchange"));
+              } else {
+                location.hash = "#portfolio";
+              }
+            });
+          }
           sigTd.appendChild(sigLink);
         }
         tr.appendChild(sigTd);
