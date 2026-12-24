@@ -631,8 +631,12 @@ document.addEventListener("DOMContentLoaded", () => {
       "Your browser is too old to load ranking data. Please update it."
     );
   } else {
-    let pagesPromise;
-    const stockPages = () => pagesPromise ??= loadPrerenderedStockPages();
+    const stockPages = () => {
+      if (!window.__bayesDemonPrerenderedStocks) {
+        window.__bayesDemonPrerenderedStocks = loadPrerenderedStockPages();
+      }
+      return window.__bayesDemonPrerenderedStocks;
+    };
     if (window.onFirstSectionOpen) {
       window.onFirstSectionOpen("current-portfolio", () => initCurrentHoldings(stockPages()));
       window.onFirstSectionOpen("rankings", () => initRankings(stockPages()));

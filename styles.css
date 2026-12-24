@@ -4387,6 +4387,50 @@ footer.site-footer {
   .vc-fund-directory { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* === 15c. GICS Sector Valuation Pages === */
+.sector-summary { max-width: 74ch; color: var(--text-secondary); font-size: 1.02rem; line-height: 1.65; margin: 0 0 1.35rem; }
+.sector-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.sector-kpi-card { min-width: 0; }
+.sector-regime-pill { display: inline-block; padding: 0.14rem 0.52rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; border: 1px solid var(--line-strong); }
+.sector-regime-pill.is-cheap { color: #4fc3a1; border-color: rgba(79, 195, 161, 0.45); background: rgba(79, 195, 161, 0.1); }
+.sector-regime-pill.is-normal { color: var(--text-secondary); border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
+.sector-regime-pill.is-rich { color: #ef6c6c; border-color: rgba(239, 108, 108, 0.45); background: rgba(239, 108, 108, 0.1); }
+.sector-pe-chart-wrap { margin: 0 0 1.15rem; padding: 0.9rem 1rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.sector-pe-svg { width: 100%; height: auto; display: block; }
+.sector-chart-note { margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.45; }
+.sector-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sector-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sector-table th, .sector-table td { white-space: nowrap; }
+.sector-constituents-wrap { max-height: 760px; overflow: auto; }
+.sector-constituents-table th { position: sticky; top: 0; z-index: 1; }
+.sector-pos { color: #4fc3a1; font-weight: 600; }
+.sector-neg { color: #ef6c6c; font-weight: 600; }
+.sector-muted { color: var(--text-muted); }
+.sector-stock-link { color: var(--text); font-weight: 700; text-decoration: none; }
+.sector-stock-link:hover { color: var(--accent); text-decoration: underline; }
+.sector-stock-plain { color: var(--text-secondary); font-weight: 600; }
+.sector-company-name { color: var(--text-muted); font-size: 0.82rem; font-weight: 400; margin-left: 0.35rem; }
+.sector-ticker-cell, .sector-sub-cell { white-space: normal; min-width: 11rem; }
+.sector-scorecard-link { color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+.sector-scorecard-link:hover { color: var(--accent-hover); text-decoration: underline; }
+.sector-dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.65rem; margin-bottom: 1.2rem; }
+.sector-dir-grid a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+.sector-dir-grid a small { color: var(--text-muted); font-size: 0.78rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sector-dir-grid a:hover, .sector-dir-grid a.is-active { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 1080px) {
+  .sector-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .sector-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sector-table { min-width: 620px; }
+  .sector-dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .sector-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+  .sector-dir-grid { grid-template-columns: minmax(0, 1fr); }
+  .sector-ticker-cell, .sector-sub-cell { min-width: 9rem; }
+}
+
 /* === 16. Hidden State (last in cascade; zero !important) === */
 [hidden],
 .homepage main > [hidden],

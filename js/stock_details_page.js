@@ -187,23 +187,96 @@ document.addEventListener("DOMContentLoaded", async () => {
     return null;
   }
 
-  async function redirectToStatic(symbol) {
-    if (params.get("no_prerender") === "1") return false;
-    const safe = symbol.replace(/[:/\\\s]+/g, "-").replace(/[^A-Z0-9._-]/g, "");
-    if (!safe || window.location.pathname.endsWith(`/stocks/${safe}.html`)) return false;
-    const candidates = new Set(["stocks/", "../stocks/", "/stocks/"].map((directory) =>
-      new URL(`${directory}${safe}.html`, window.location.href).href));
+  function sanitizeSlug(raw) {
+    return String(raw || "")
+      .trim()
+      .toUpperCase()
+      .replace(/[:/\\\s]+/g, "-")
+      .replace(/[^A-Z0-9._-]/g, "");
+  }
+
+  function splitSymbol(raw) {
+    const clean = String(raw || "").trim().toUpperCase();
+    const idx = clean.indexOf(":");
+    if (idx < 0) return { base: clean, exchange: null };
+    return { base: clean.slice(0, idx), exchange: clean.slice(idx + 1) };
+  }
+
+  function candidateStaticSlugs(sym) {
+    const clean = String(sym || "").trim().toUpperCase();
+    if (!clean) return [];
+    const slugs = [];
+    const add = (value) => {
+      const slug = sanitizeSlug(value);
+      if (slug && !slugs.includes(slug)) slugs.push(slug);
+    };
+    add(clean);
+    const { base, exchange } = splitSymbol(clean);
+    if (exchange !== null) {
+      if (base.includes("-")) add(`${base.replace(/-/g, ".")}:${exchange}`);
+    } else {
+      add(`${clean}:US`);
+      if (clean.includes("-")) add(`${clean.replace(/-/g, ".")}:US`);
+    }
+    return slugs;
+  }
+
+  function matchesStaticSymbol(pageSymbol, requestedSymbol) {
+    const act = String(pageSymbol || "").trim().toUpperCase();
+    const req = String(requestedSymbol || "").trim().toUpperCase();
+    if (!act || !req) return false;
+    if (act === req) return true;
+    const normBase = (base) => base.replace(/-/g, ".");
+    const actParts = splitSymbol(act);
+    const reqParts = splitSymbol(req);
+    if (reqParts.exchange !== null) {
+      return actParts.exchange === reqParts.exchange && normBase(actParts.base) === normBase(reqParts.base);
+    }
+    return actParts.exchange === "US" && normBase(actParts.base) === normBase(reqParts.base);
+  }
+
+  async function loadSitemapStockSlugs() {
+    const candidates = new Set(["sitemap.xml", "../sitemap.xml", "/sitemap.xml"].map((p) =>
+      new URL(p, window.location.href).href));
     for (const url of candidates) {
       try {
-        // The host can return the homepage with HTTP 200 for a missing file.
         const response = await fetch(url, { cache: "no-cache" });
         if (!response.ok) continue;
-        const page = new DOMParser().parseFromString(await response.text(), "text/html");
-        if (page.body.dataset.prerendered !== "1" || page.body.dataset.stockSymbol !== symbol) continue;
-        window.location.replace(url);
-        return true;
+        const xml = await response.text();
+        const slugs = new Set();
+        const matches = xml.matchAll(/<loc>\s*https?:\/\/[^<\s]+\/stocks\/([A-Za-z0-9._-]+?)(?:\.html)?\s*<\/loc>/gi);
+        for (const match of matches) {
+          if (match && match[1]) slugs.add(match[1].toUpperCase());
+        }
+        if (slugs.size) return slugs;
       } catch {
-        // Try the next available path.
+        // Try the next sitemap path.
+      }
+    }
+    return null;
+  }
+
+  async function redirectToStatic(sym, preferredSlugs = null) {
+    if (params.get("no_prerender") === "1") return false;
+    const slugs = preferredSlugs ? preferredSlugs : candidateStaticSlugs(sym);
+    for (const slug of slugs) {
+      if (!slug ||
+          window.location.pathname.endsWith(`/stocks/${slug}.html`) ||
+          window.location.pathname.endsWith(`/stocks/${slug}`)) return false;
+      const candidates = new Set(["stocks/", "../stocks/", "/stocks/"].map((directory) =>
+        new URL(`${directory}${slug}.html`, window.location.href).href));
+      for (const url of candidates) {
+        try {
+          // The host can return the homepage with HTTP 200 for a missing file.
+          const response = await fetch(url, { cache: "no-cache" });
+          if (!response.ok) continue;
+          const page = new DOMParser().parseFromString(await response.text(), "text/html");
+          if (page.body.dataset.prerendered !== "1" || !matchesStaticSymbol(page.body.dataset.stockSymbol, sym)) continue;
+          window.location.replace(url);
+          return true;
+        } catch {
+          // Try the next available path.
+        }
       }
     }
     return false;
@@ -218,7 +291,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   const preloaded = preloadedData();
-  const symbol = (params.get("symbol") || document.body.dataset.stockSymbol || preloaded?.symbol || "").trim().toUpperCase();
+  const symbol = (
+    params.get("symbol") ||
+    params.get("ticker") ||
+    document.body.dataset.stockSymbol ||
+    preloaded?.symbol ||
+    ""
+  ).trim().toUpperCase();
   if (!symbol) {
     unavailable("Choose a stock from the rankings to see its metrics.");
     return;
@@ -231,9 +310,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     signalsLink.href = `index.html?ticker=${encodeURIComponent(baseSym)}#portfolio`;
   }
 
+  if (params.get("no_prerender") !== "1") {
+    const sitemapSlugs = await loadSitemapStockSlugs();
+    if (sitemapSlugs && sitemapSlugs.size) {
+      const matched = candidateStaticSlugs(symbol).filter((slug) => sitemapSlugs.has(slug));
+      if (matched.length && (await redirectToStatic(symbol, matched))) {
+        return;
+      }
+    }
+  }
+
   const rows = await getDashboardRows();
   // Never substitute a different listing when an exchange was specified.
   const row = rows?.find((record) => rowSymbol(record) === symbol) ||
+    rows?.find((record) => matchesStaticSymbol(rowSymbol(record), symbol)) ||
     (!symbol.includes(":") && rows?.find((record) => rowSymbol(record).split(":")[0] === symbol));
 
   if (row) {

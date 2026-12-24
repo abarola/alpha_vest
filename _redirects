@@ -1,0 +1,3 @@
+# Legacy / non-canonical route redirects (Cloudflare Pages)
+/portfolio/strategies /backtest 301
+/portfolio/strategies/ /backtest 301

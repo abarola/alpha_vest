@@ -10,7 +10,7 @@ All published pages and JSON endpoints contain **public market research only** a
 - [Quantitative Stock Rankings](https://bayesdemon.com/stock-rankings): Multi-factor Elo, TOPSIS, and Ensemble company rankings with a full static directory of stock scorecards (`/stocks/<TICKER>-US`).
 - [S&P 500 Drawdown Tracker](https://bayesdemon.com/sp500-drawdown): CSSPX.MI EUR benchmark hurdle metrics (YTD, 1Y, 5Y CAGR, drawdown from ATH), 0–100 drawdown quantile, moving averages, and real-price bubble bands.
 - [S&P 500 Market Movers](https://bayesdemon.com/market-movers): Advancing/declining breadth and top 15 gainers and losers across 1D, 3M, 6M, and 1Y windows.
-- [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, and 10Y/15Y equal-weight median P/E valuation ranges.
+- [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, and 10Y/15Y equal-weight median P/E valuation ranges, plus 11 dedicated per-sector pages (`/sectors/<sector-slug>`).
 - [Macroeconomic Dashboard](https://bayesdemon.com/macro): 13 indicators across equities, fixed income & rates, commodities, and macro economy, plus daily EUR/USD vs US–Germany 10Y yield spread.
 - [Power Law & Clenow 12–1 Momentum](https://bayesdemon.com/power_law): Interactive Clenow 12–1 trend-smoothness ranking, buffered after-tax EUR backtest diagnostics, and return persistence charts.
 - [Elo Strategy Backtest](https://bayesdemon.com/backtest): Staggered-offset cumulative return backtests across historical rebalance calendars.

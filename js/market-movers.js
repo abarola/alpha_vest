@@ -20,6 +20,40 @@
   const symbolPattern = /^[A-Z][A-Z0-9-]{0,9}$/;
   let period = "1d";
   let expanded = false;
+  let prerenderedPages = null;
+  let lastSnapshot = null;
+
+  function loadPrerenderedStocks() {
+    if (window.__bayesDemonPrerenderedStocks) return window.__bayesDemonPrerenderedStocks;
+    window.__bayesDemonPrerenderedStocks = (async () => {
+      const safeSymbols = new Set();
+      try {
+        const resp = await fetch("sitemap.xml", { cache: "no-store" });
+        if (!resp.ok) return safeSymbols;
+        const xml = await resp.text();
+        const matches = xml.matchAll(/<loc>\s*https?:\/\/[^<\s]+\/stocks\/([A-Za-z0-9._-]+?)(?:\.html)?\s*<\/loc>/gi);
+        for (const match of matches) {
+          if (match && match[1]) safeSymbols.add(match[1].toUpperCase());
+        }
+      } catch {
+        // Keep graceful fallback to stock-details route.
+      }
+      return safeSymbols;
+    })();
+    return window.__bayesDemonPrerenderedStocks;
+  }
+
+  function resolveStockHref(symbol) {
+    const clean = String(symbol || "").trim().toUpperCase();
+    if (prerenderedPages && prerenderedPages.size) {
+      const candidates = [`${clean}-US`];
+      if (clean.includes("-")) candidates.push(`${clean.replace(/-/g, ".")}-US`);
+      for (const safe of candidates) {
+        if (prerenderedPages.has(safe)) return `stocks/${safe}.html`;
+      }
+    }
+    return `stock-details.html?symbol=${encodeURIComponent(`${clean}:US`)}`;
+  }
 
   function parseDate(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
@@ -91,7 +125,7 @@
       track.append(bar);
       const symWrap = element("strong", "market-movers-symbol");
       const symLink = document.createElement("a");
-      symLink.href = `stock-details.html?symbol=${encodeURIComponent(`${symbol}:US`)}`;
+      symLink.href = resolveStockHref(symbol);
       symLink.textContent = symbol;
       symWrap.append(symLink);
       row.append(rank, symWrap, track,
@@ -127,11 +161,26 @@
 
   async function load() {
     const breadth = document.getElementById("brief-breadth");
+    const hostSection = card.closest("main > [id]");
+    const isLazySection = Boolean(hostSection && typeof window.onFirstSectionOpen === "function");
+    if (isLazySection) {
+      window.onFirstSectionOpen(hostSection.id, async () => {
+        prerenderedPages = await loadPrerenderedStocks();
+        if (lastSnapshot) render(lastSnapshot);
+      });
+    }
     status.textContent = "Loading market movers…";
     try {
-      const response = await fetch("data/market_movers.json", { cache: "no-cache" });
+      const [response, pages] = isLazySection
+        ? [await fetch("data/market_movers.json", { cache: "no-cache" }), null]
+        : await Promise.all([
+          fetch("data/market_movers.json", { cache: "no-cache" }),
+          loadPrerenderedStocks(),
+        ]);
+      if (pages) prerenderedPages = pages;
       if (!response.ok) throw new Error("Market movers fetch failed");
       const snapshot = readSnapshot(await response.json());
+      lastSnapshot = snapshot;
       render(snapshot);
       if (breadth) {
         const daily = snapshot.periods["1d"];
