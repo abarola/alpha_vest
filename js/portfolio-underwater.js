@@ -65,14 +65,29 @@
     try {
       const source = new URL(img.getAttribute('src'), document.baseURI);
       const summaryURL = new URL(source); summaryURL.pathname = summaryURL.pathname.replace(/\.png$/i, '.json');
-      const [summaryResponse, imageResponse] = await Promise.all([
-        fetch(summaryURL, { cache: 'no-cache' }), fetch(source, { cache: 'no-cache' })
-      ]);
-      if (!summaryResponse.ok || !imageResponse.ok) throw new Error('missing');
+      const summaryResponse = await fetch(summaryURL, { cache: 'no-cache' });
+      if (!summaryResponse.ok) throw new Error('missing');
       const data = await summaryResponse.json();
+      const imageURL = new URL(source);
+      if (typeof data?.image_sha256 === 'string' && /^[0-9a-f]{64}$/i.test(data.image_sha256)) {
+        imageURL.searchParams.set('v', data.image_sha256.slice(0, 12));
+      }
+      const imageResponse = await fetch(imageURL, { cache: 'no-cache' });
+      if (!imageResponse.ok) throw new Error('missing');
       const digest = await crypto.subtle.digest('SHA-256', await imageResponse.arrayBuffer());
       const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
       if (hash !== data.image_sha256) throw new Error('mismatch');
+      if (imageURL.searchParams.has('v')) {
+        const syncImgSrc = () => {
+          if (img.src !== imageURL.href) img.src = imageURL.href;
+        };
+        const hostSection = card.closest('main > [id]');
+        if (hostSection && typeof window.onFirstSectionOpen === 'function') {
+          window.onFirstSectionOpen(hostSection.id, syncImgSrc);
+        } else {
+          syncImgSrc();
+        }
+      }
       if (data.schema_version !== 1 || !Number.isInteger(data.current_days) || data.current_days < 0 ||
           !/^\d{4}-\d{2}-\d{2}$/.test(data.as_of) || !/^\d{4}-\d{2}-\d{2}$/.test(data.start) ||
           !/^\d{4}-\d{2}-\d{2}$/.test(data.reference_end) || data.start > data.reference_end || data.reference_end >= data.as_of ||

@@ -15,7 +15,13 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /images/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/images/portfolio_performance/Portfolio_time_under_water_analysis.png
+  Cache-Control: public, max-age=0, must-revalidate
+
+/images/portfolio_performance/Portfolio_time_under_water_analysis.json
+  Cache-Control: public, max-age=0, must-revalidate
 
 /favicon.svg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
