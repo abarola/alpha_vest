@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>BayesDemon — Quantitative Investment Research</title>
+    <link>https://bayesdemon.com/</link>
+    <description>Latest public research snapshots from BayesDemon: S&amp;P 500 drawdown context, macroeconomic indicators, market movers, Clenow 12–1 momentum, 13F superinvestor consensus, oversold signals, corporate spinoffs, and SEC stock coverage.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://bayesdemon.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SEC Stock Report Coverage: 545 Company Pages (560 Total URLs)</title>
+      <link>https://bayesdemon.com/stock-rankings</link>
+      <guid isPermaLink="false">bayesdemon:stock-coverage:2026-12-23-560-545</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Canonical sitemap now indexes 560 public pages including 545 prerendered SEC-backed stock analysis scorecards (latest modification 2026-12-23).</description>
+    </item>
+    <item>
+      <title>Superinvestor 13F Consensus (Q3 2026): 83 Managers Tracked</title>
+      <link>https://bayesdemon.com/superinvestors</link>
+      <guid isPermaLink="false">bayesdemon:superinvestors:2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Top 10 conviction consensus across 83 institutional managers (activity period Q3 2026, as of 2026-12-22). Most widely held: AMZN (26), GOOG (26), MSFT (23), META (22), V (18).</description>
+    </item>
+    <item>
+      <title>S&amp;P 500 Drawdown Tracker (CSSPX.MI): Score 53.0/100 (2026-12-22)</title>
+      <link>https://bayesdemon.com/sp500-drawdown</link>
+      <guid isPermaLink="false">bayesdemon:sp500-drawdown:2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <description>CSSPX.MI EUR benchmark snapshot as of 2026-12-22: drawdown quantile 53.0/100, drawdown from ATH -2.27%, YTD +17.17%, 1Y CAGR +17.73%, 5Y CAGR +11.81%.</description>
+    </item>
+    <item>
+      <title>CUSUM Left-Tail Oversold Signals (2026-12-22): 50 Recent</title>
+      <link>https://bayesdemon.com/#portfolio</link>
+      <guid isPermaLink="false">bayesdemon:oversold-signals:2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <description>50 recent CUSUM downside-deviation signals as of 2026-12-22. Most recent: MSFT (2026-12-15), NVR (2026-12-14), RIG (2026-12-11), AMAT (2026-12-10), ETH-USD (2026-12-05).</description>
+    </item>
+    <item>
+      <title>Macroeconomic Dashboard Snapshot (2026-12-22): 13 Indicators</title>
+      <link>https://bayesdemon.com/macro</link>
+      <guid isPermaLink="false">bayesdemon:macro:2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <description>13 macroeconomic indicators updated; VIX 17.00; ISM 55.4; HY spread 365 bps; EUR/USD 1.0707 (US–DE 10Y spread 182 bps as of 2026-12-21).</description>
+    </item>
+    <item>
+      <title>S&amp;P 500 Market Movers (2026-12-21): Breadth &amp; Leaders</title>
+      <link>https://bayesdemon.com/market-movers</link>
+      <guid isPermaLink="false">bayesdemon:market-movers:2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <description>S&amp;P 500 market movers (503 constituents) as of 2026-12-21: 1D leader CSGP (+8.8%), laggard HAS (-6.5%); 1Y leader MRNA (+626.8%), laggard FICO (-64.9%).</description>
+    </item>
+    <item>
+      <title>Clenow 12–1 Momentum Rankings (2026-12-21): 496 Public Stocks</title>
+      <link>https://bayesdemon.com/power_law</link>
+      <guid isPermaLink="false">bayesdemon:clenow-momentum:2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Buffered Clenow 12–1 trend-smoothness ranking refreshed across 496 public US equities as of 2026-12-21. Top 5 ranked: MRNA, DELL, HPE, AMD, MU.</description>
+    </item>
+    <item>
+      <title>Corporate Spinoffs Archive (233 Events, Updated 2026-12-07)</title>
+      <link>https://bayesdemon.com/spinoffs</link>
+      <guid isPermaLink="false">bayesdemon:spinoffs:2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <description>233 public corporate separation events indexed. Latest 3: International Paper ( IP ) -&gt; SMDS (2026-12-07); Madison Square Garden Sports ( MSGS )( MSGK ) -&gt; MSGR (2026-10-27); Modine Manufacturing ( MOD ) -&gt; THRM (2026-10-01).</description>
+    </item>
+  </channel>
+</rss>

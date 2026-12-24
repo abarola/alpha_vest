@@ -25,6 +25,7 @@ All published pages and JSON endpoints contain **public market research only** a
 - [About BayesDemon](https://bayesdemon.com/about): Research philosophy, public data provenance, methodology overview, and educational disclaimer.
 - [Quantitative Investing Glossary](https://bayesdemon.com/glossary): Definitions of ROIC, WACC, ROE, FCF yield, P/TBV, PEG, Elo, TOPSIS, CUSUM, drawdown score, VIX, ISM, high-yield spread, equity risk premium, CAGR, and 13F.
 - [Sitemap](https://bayesdemon.com/sitemap.xml): Complete XML index of canonical public URLs.
+- [Research Updates RSS Feed](https://bayesdemon.com/feed.xml): Machine-readable feed of latest drawdown, macro, momentum, 13F superinvestor, and spinoff snapshots.
 
 ## Public JSON Data Endpoints
 
