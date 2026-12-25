@@ -18,59 +18,59 @@
     },
     "images/cumulative_return_BT_strategy_offset_1.png": {
       "kind": "data",
-      "date": "2026-11-27",
+      "date": "2026-12-24",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "4daade7079d9aee99f7f6f598e6a18a3a413c6d55d306830ee758a5764fa40f0"
+      "surface": "dark",
+      "sha256": "ee2c531195398a8ac4d6d34f0f8ac9d6023eb8a3cf87d846ef096ef627ba8e69"
     },
     "images/cumulative_return_BT_strategy_offset_2.png": {
       "kind": "data",
-      "date": "2026-11-27",
+      "date": "2026-12-24",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "59e41c03294a44c050ac93071f03b1be15e84e5f0833f1f72f2bacfff497a2a7"
+      "surface": "dark",
+      "sha256": "6588138fe88d8d07a5abe9dce4691fde6bd4396893cf73c86ce44e24f234c62e"
     },
     "images/cumulative_return_BT_strategy_offset_3.png": {
       "kind": "data",
-      "date": "2026-11-27",
+      "date": "2026-12-24",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "51b87c501ff338dfac3f7370dcd27cd42a9cd6ecc59d919ec446c2fe6aef7cd2"
+      "surface": "dark",
+      "sha256": "a538cd213bbe5d160ad756ff42ff7edaa49397f341e2c3450392b5578dfa2f51"
     },
     "images/cumulative_return_BT_strategy_offset_4.png": {
       "kind": "data",
-      "date": "2026-11-27",
+      "date": "2026-12-24",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "8e3fce2276986b8303b54781b3c7367f453814e784a4cb568498c1281940c466"
+      "surface": "dark",
+      "sha256": "c4372cf10378649dc5aea4e554b503d8cc9f9922bb0aba8a38ebb351be0c4202"
     },
     "images/cumulative_return_BT_strategy_offset_5.png": {
       "kind": "data",
-      "date": "2026-11-27",
+      "date": "2026-12-24",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "84e6b9c01ad0cb06912f20a435db6c7b8ff4196d5e85868f47d460b201ef008e"
+      "surface": "dark",
+      "sha256": "825ea6e0b28d95fab4b6144846a7dd89f30e16444b867c56376ba45b1f9f04bc"
     },
     "images/cumulative_return_BT_strategy_offset_6.png": {
       "kind": "data",
-      "date": "2026-11-27",
+      "date": "2026-12-24",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "e9aa02982957747c2e4971784f4ed33a129f98d0e166b2466571aa68c252dc3c"
+      "surface": "dark",
+      "sha256": "a1a73491c81ba3e3ca32596ac2fe97dc9b2ecff262cedebd57f3d76a48756265"
     },
     "images/cumulative_return_BT_strategy_offset_7.png": {
       "kind": "data",
-      "date": "2026-11-27",
+      "date": "2026-12-24",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "3d85a2cb87bfc7f3ba8f33f5c9a71e9a81d763bfa77b3ede41bf7754d0452def"
+      "surface": "dark",
+      "sha256": "b2ac102d7e693e6d84ddf03e895d3a2b6179a9f1f844b7aa515263ca307c8e61"
     },
     "images/cumulative_return_BT_strategy_offset_8.png": {
       "kind": "data",
-      "date": "2026-11-27",
+      "date": "2026-12-24",
       "cadence_days": 120,
-      "surface": "light",
-      "sha256": "195e27718a59b338c277ceeb14c3daa175477a8cf376e96e1de377607d252559"
+      "surface": "dark",
+      "sha256": "a14b32eade93fe310b82fd2e4fe8ac4bc2271d78af525357a395ab33e48e25d0"
     },
     "images/macro/10Y_3M_treasury_spread_quantiles.png": {
       "kind": "data",
