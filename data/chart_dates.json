@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24",
+  "generated_at": "2026-12-25",
   "images": {
     "images/CSSPX_Mi_CAGR.png": {
       "kind": "updated",
@@ -112,14 +112,14 @@
       "date": "2026-12-23",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "2de0b048b28ec600f5dbd5c194e3a450a5bda9fd3a7605ef50708b5c6d739c7d"
+      "sha256": "936da7b0621f0490d315e007dbdb64953bcfcfb29b7f335173ac127b74e5d7ab"
     },
     "images/macro/cobalt_price_history.png": {
       "kind": "data",
       "date": "2026-12-23",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "d0d7cb825f906ba399adc29e94b6d14aace67917f2a71cc7a537113fd011d97b"
+      "sha256": "1dbfc9c886470d89d1ab48adbf87502db4fd59d24e4b5c840a74ae5b1832866d"
     },
     "images/macro/copper_gold_ratio_quantiles.png": {
       "kind": "data",
@@ -128,12 +128,26 @@
       "surface": "dark",
       "sha256": "45ef5f2f7ed209148c28f53f0ab9ca64e5d016e899297296051c75068fc14c51"
     },
+    "images/macro/copper_price_history.png": {
+      "kind": "data",
+      "date": "2026-12-24",
+      "cadence_days": 14,
+      "surface": "dark",
+      "sha256": "c9c916263e19ddab93006d25fdf683a6743f665fb7f39e1249d8a84bf6929a4b"
+    },
     "images/macro/equity_risk_premium_quantiles.png": {
       "kind": "data",
       "date": "2026-12-22",
       "cadence_days": 14,
       "surface": "dark",
       "sha256": "c08c5081c847502aea5911f5d125a539590abbeb5386325704f500b8608625c0"
+    },
+    "images/macro/gold_price_history.png": {
+      "kind": "data",
+      "date": "2026-12-24",
+      "cadence_days": 14,
+      "surface": "dark",
+      "sha256": "4f04a11134c1f9d0475bed55a71d6b7d1b8578aa054a81e4cfd2adf2d12fe3da"
     },
     "images/macro/gold_vol_quantiles.png": {
       "kind": "data",
@@ -168,7 +182,7 @@
       "date": "2026-12-24",
       "cadence_days": 14,
       "surface": "dark",
-      "sha256": "c3d4edf768011b091330f8aab20f4dcb56be23a50c707d1ac86cc55cd2bfe8b3"
+      "sha256": "5b6819f9230ee5d6780e38ef1dad70ac042181fe6adf125ea300bc98bfdde8ee"
     },
     "images/macro/macro_environment_analysis.png": {
       "kind": "updated",

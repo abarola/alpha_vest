@@ -11,7 +11,7 @@ All published pages and JSON endpoints contain **public market research only** a
 - [S&P 500 Drawdown Tracker](https://bayesdemon.com/sp500-drawdown): CSSPX.MI EUR benchmark hurdle metrics (YTD, 1Y, 5Y CAGR, drawdown from ATH), 0–100 drawdown quantile, moving averages, and real-price bubble bands.
 - [S&P 500 Market Movers](https://bayesdemon.com/market-movers): Advancing/declining breadth and top 15 gainers and losers across 1D, 3M, 6M, and 1Y windows.
 - [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, and 10Y/15Y equal-weight median P/E valuation ranges, plus 11 dedicated per-sector pages (`/sectors/<sector-slug>`).
-- [Macroeconomic Dashboard](https://bayesdemon.com/macro): 13 indicators across equities, fixed income & rates, commodities, and macro economy, plus daily EUR/USD vs US–Germany 10Y yield spread.
+- [Macroeconomic Dashboard](https://bayesdemon.com/macro): 16 indicators across equities, fixed income & rates, commodities, and macro economy, interactive 100/200-day MA charts for Brent oil (FRED), copper, gold, coal, lithium, and cobalt, plus daily EUR/USD vs US–Germany 10Y yield spread.
 - [Power Law & Clenow 12–1 Momentum](https://bayesdemon.com/power_law): Interactive Clenow 12–1 trend-smoothness ranking, buffered after-tax EUR backtest diagnostics, and return persistence charts.
 - [Elo Strategy Backtest](https://bayesdemon.com/backtest): Staggered-offset cumulative return backtests across historical rebalance calendars.
 - [Superinvestor 13F Holdings](https://bayesdemon.com/superinvestors): Institutional Top 10 consensus holdings ranked by manager breadth, conviction, and dollar weight.
@@ -31,6 +31,7 @@ All published pages and JSON endpoints contain **public market research only** a
 
 - [Index Snapshot](https://bayesdemon.com/data/index_snapshot.json): CSSPX.MI drawdown score and EUR performance metrics.
 - [Macro Summary](https://bayesdemon.com/data/macro_summary.json): Latest readings, dates, and historical quantiles for macro indicators.
+- [Commodity Price History (100/200 MA)](https://bayesdemon.com/data/commodities_history.json): Brent oil (FRED DCOILBRENTEU, 1987–present), copper, gold, coal, lithium, and cobalt series with uniform business-day 100-day and 200-day moving averages.
 - [Market Movers](https://bayesdemon.com/data/market_movers.json): S&P 500 gainers, losers, and breadth across 1D/3M/6M/1Y.
 - [Clenow 12–1 Momentum](https://bayesdemon.com/data/clenow_momentum.json): Public US equity trend-smoothness scores and backtest diagnostics.
 - [Superinvestors](https://bayesdemon.com/data/superinvestors.json): Aggregated 13F consensus holdings.

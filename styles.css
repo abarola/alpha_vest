@@ -2928,7 +2928,7 @@ abbr.glossary-term.is-open {
 }
 
 .macro-summary-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.macro-summary-header h3 { margin: 0; font-size: 1.25rem; color: var(--text); }
+.macro-summary-header :is(h2, h3) { margin: 0; font-size: 1.25rem; color: var(--text); }
 .macro-summary-meta,
 .macro-summary-empty { color: var(--text-muted); font-size: 0.84rem; }
 
@@ -3149,7 +3149,7 @@ abbr.glossary-term.is-open {
 .fx-values .macro-summary-label,
 .fx-values .macro-summary-detail { min-height: 0; }
 .fx-chart { margin: 0 0 1rem; min-width: 0; }
-.fx-chart h4 { margin: 0; font: 600 0.94rem/1.5 var(--font-ui); }
+.fx-chart :is(h3, h4) { margin: 0; font: 600 0.94rem/1.5 var(--font-ui); }
 .fx-chart svg { width: 100%; display: block; overflow: visible; }
 .fx-chart text { fill: var(--text-muted); font: 11px var(--font-ui); }
 .fx-chart .fx-grid { stroke: var(--line); stroke-width: 1; }
@@ -3177,6 +3177,96 @@ abbr.glossary-term.is-open {
 .fx-details li { font-size: 0.82rem; }
 .fx-details p { margin-block: 0.7rem; }
 .fx-details ul { padding-left: 1.2rem; }
+
+/* Interactive Commodities Explorer (100/200-day MA) */
+.comm-panel[data-state="stale"] #comm-status { color: var(--warn); }
+.comm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 1rem;
+}
+.comm-tabs,
+.comm-controls-right,
+.comm-ranges,
+.comm-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.comm-controls-right { gap: 0.75rem; }
+.comm-pill {
+  appearance: none;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font: 600 0.82rem/1 var(--font-ui);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.comm-pill-sm {
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+}
+.comm-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.comm-pill.active,
+.comm-pill[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.comm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.comm-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  background: var(--swatch, var(--text-secondary));
+}
+.comm-lg-price { --swatch: #dceae6; }
+.comm-lg-ma100 { --swatch: var(--accent); }
+.comm-lg-ma200 { --swatch: var(--warn); }
+.comm-lg-bands::before {
+  background: transparent;
+  border-top: 2px dashed var(--text-muted);
+  height: 0;
+}
+.comm-chart .comm-price { stroke: #dceae6; stroke-width: 1.65; }
+.comm-chart .comm-ma100 { stroke: var(--accent); stroke-width: 1.6; }
+.comm-chart .comm-ma200 { stroke: var(--warn); stroke-width: 1.6; }
+.comm-chart .comm-qline { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
+.comm-chart .comm-qlabel { fill: var(--text-muted); font: 600 10px var(--font-ui); opacity: 0.85; }
+.comm-chart .comm-dot { stroke: var(--bg); stroke-width: 1.5; }
+.comm-chart .comm-dot-price { fill: #dceae6; }
+.comm-chart .comm-dot-ma100 { fill: var(--accent); }
+.comm-chart .comm-dot-ma200 { fill: var(--warn); }
+.comm-pos { color: var(--good); }
+.comm-neg { color: var(--bad); }
+.comm-table-title { margin: 1.15rem 0 0.2rem; font: 600 0.94rem/1.4 var(--font-ui); color: var(--text); }
+.comm-table tbody tr { cursor: pointer; }
+.comm-table tbody tr[data-active="true"] th,
+.comm-table tbody tr[data-active="true"] td { background: var(--surface-hover); }
+.comm-table tbody tr[data-active="true"] th { color: var(--accent); }
+.comm-ssr-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); }
 
 /* === 12. Spinoffs Page === */
 .sp-main { max-width: var(--content-width); margin: 0 auto; padding: 1.75rem clamp(1rem, 4vw, 2rem) 2.5rem; }
@@ -3987,6 +4077,8 @@ abbr.glossary-term.is-open {
   .fx-panel .macro-summary-value { font-size: 1.25rem; }
   .fx-panel th, .fx-panel td { padding: 0.6rem 0.45rem; }
   .fx-panel table { font-size: 0.78rem; }
+  .comm-pill { min-height: 40px; padding-inline: 0.72rem; }
+  .comm-controls-right { width: 100%; justify-content: space-between; gap: 0.5rem; }
 }
 
 @media (max-width: 620px) {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24",
+  "generated_at": "2026-12-25",
   "as_of": "2026-12-24",
   "metrics": [
     {
@@ -151,6 +151,39 @@
       "quantile": 29.636711281070742,
       "history_start": "2021-09-06",
       "observations": 523
+    },
+    {
+      "id": "copper",
+      "label": "Copper price",
+      "unit": "$/lb",
+      "decimals": 2,
+      "value": 5.455,
+      "date": "2026-12-24",
+      "quantile": 47.75160599571734,
+      "history_start": "2021-12-27",
+      "observations": 467
+    },
+    {
+      "id": "gold",
+      "label": "Gold price",
+      "unit": "$/oz",
+      "decimals": 0,
+      "value": 3638.64,
+      "date": "2026-12-24",
+      "quantile": 43.897216274089935,
+      "history_start": "2021-12-27",
+      "observations": 467
+    },
+    {
+      "id": "cobalt",
+      "label": "Cobalt price",
+      "unit": "$/t",
+      "decimals": 0,
+      "value": 49585.0,
+      "date": "2026-12-23",
+      "quantile": 52.117863720073665,
+      "history_start": "2021-09-06",
+      "observations": 543
     }
   ]
 }

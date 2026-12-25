@@ -63,7 +63,7 @@
     const title = components ? "Component 10-year yields" : "EUR/USD and the yield spread";
     const definitions = components ? [["germany_10y_pct", "Germany 10Y", "fx-teal"], ["us_10y_pct", "US Treasury 10Y", "fx-amber"]] :
       [["eurusd", "EUR/USD · left", "fx-teal"], ["spread_bps", "US−Germany spread · right", "fx-amber"]];
-    figure.append(node("h4", "", title));
+    figure.append(node("h3", "", title));
     const legend = node("div", "fx-legend"); definitions.forEach(([, label]) => legend.append(node("span", "", label))); figure.append(legend);
     const plot = node("div"); figure.append(plot);
     const readout = node("p", "fx-readout"); readout.setAttribute("aria-live", "polite"); figure.append(readout);
@@ -148,7 +148,7 @@
         node("div", "macro-summary-value", number(data.latest[key], decimals) + (key.endsWith("_pct") ? "%" : key === "spread_bps" ? " bps" : "")), node("div", "macro-summary-detail", unit)); values.append(card);
     }
     root.append(values); chart(root, data); chart(root, data, true);
-    root.append(node("h4", "", "Latest value in historical context"));
+    root.append(node("h3", "", "Latest value in historical context"));
     const rows = ["eurusd", "spread_bps"].map(key => [key === "eurusd" ? "EUR/USD" : "US−Germany spread", ...[1, 5, 10].map(year => {
       const q = data.quantiles.find(row => row.series === key && row.years === year);
       return `${number(q.latest_percentile)}${q.latest_percentile === null ? "" : "%"}${q.full_window_covered ? "" : " · partial"}`;
