@@ -1,26 +1,34 @@
 {
-  "generated_at": "2026-12-25T21:47:31.375593",
-  "policy_name": "exploit_PP1xPP2_xov_k12_t080_rp120_th09_val15_qual40_cost25_standard_policy_v1",
-  "policy_signature": "0e376c8f51ec",
-  "weights_signature": "fbc49e08c55b",
+  "generated_at": "2026-12-26T13:12:27.511250",
+  "policy_name": "exploit_pp2_pure_growthNegEpsLift_eyFinalTrim_val15_qual40_grow25_standard_policy_v1",
+  "policy_signature": "0bc7eb70b85c",
+  "weights_signature": "58219d7ed1d0",
   "run_mode": "script_deploy_standard_policy_v1",
   "data_window": {
-    "start_date": "2011-12-31",
-    "end_date": "2026-09-30",
-    "rebalance_periods": 59,
-    "panel_rows": 21039,
-    "exclusion_rows": 42209,
+    "start_date": "2012-03-31",
+    "end_date": "2026-06-30",
+    "rebalance_periods": 58,
+    "panel_rows": 31801,
+    "exclusion_rows": 48501,
     "unresolved_outcome_rows": 0,
     "point_in_time_contract": "legacy_fiscal_date_unverified",
     "factor_coverage_contract": "optional_capital_intensity_median_v2",
     "factor_preprocessing_contract": "shared_peg_tbv_roic_clean_v1",
-    "dropped_sparse_periods": 0,
-    "min_eval_eligible_rows": 5,
+    "temporal_split_contract": "option_b_size_neutral_v3",
+    "temporal_split_mode": "full",
+    "temporal_split_signature": "7e50775dc311",
+    "search_end_date": "2024-03-31",
+    "oos_start_date": "2024-09-30",
+    "oos_end_date": "2026-06-30",
+    "dropped_sparse_periods": 5,
+    "min_eval_eligible_rows": 100,
+    "calibration_mode": "smooth_rank_v2",
+    "sizing_mode": "smooth_v2",
     "artifact_level": "full"
   },
   "metrics": {
-    "cagr": 0.2601697169800723,
-    "annualized_volatility": 0.18223833169865056,
-    "max_drawdown": 0.12225610312222412
+    "cagr": 0.23731472819118027,
+    "annualized_volatility": 0.1899132026025956,
+    "max_drawdown": 0.204697692279587
   }
 }
