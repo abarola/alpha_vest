@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=22ae2880" />
+    <link rel="stylesheet" href="styles.css?v=c9734ff5" />
   </head>
   <body class="stock-details-page">
     <header class="main-header">
@@ -92,6 +92,15 @@
 
       <p id="stock-data-status" class="stock-data-status" role="status">Loading company data…</p>
       <noscript><p>Choose a pre-rendered company from the <a href="stock-rankings.html">rankings</a> or enable JavaScript to load other companies.</p></noscript>
+
+      <section id="stock-charts" class="stock-charts-section" aria-labelledby="stock-charts-title">
+        <div class="stock-charts-header">
+          <h2 id="stock-charts-title">Price trend &amp; earnings history</h2>
+        </div>
+        <p id="stock-charts-status" class="stock-charts-status" role="status">Loading interactive price and earnings charts…</p>
+        <div id="stock-charts-root" class="stock-charts-root"></div>
+        <noscript><p class="stock-charts-noscript">Enable JavaScript to inspect the interactive 100/200-day moving average and log earnings (Peter Lynch) charts.</p></noscript>
+      </section>
 
       <section class="stock-overview" aria-labelledby="stock-overview-title">
         <h2 id="stock-overview-title">At a glance</h2>
@@ -489,6 +498,7 @@
     </footer>
     <script src="js/xlsx.full.min.js?v=36a42f40" defer></script>
     <script src="js/stock_details_page.js?v=c0d5e97a" defer></script>
+    <script src="js/stock-charts.js?v=f2c68d1c" defer></script>
     <script src="js/nav.js?v=09dc018f" defer></script>
     <script src="js/glossary.js?v=fa0386ee" defer></script>
   </body>
