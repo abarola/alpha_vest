@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S&amp;P 500 Sector Monitor | BayesDemon</title>
-  <meta name="description" content="Compare S&amp;P 500 sector and sub-industry returns, breadth, constituent tickers, and 10Y/15Y historical median P/E valuation ranges." />
+  <meta name="description" content="S&amp;P 500 sector returns, 10Y/15Y median P/E valuation ranges, SPDR correlations, market stress mood, and downside stress beta." />
   <meta name="theme-color" content="#091318" />
   <link rel="canonical" href="https://bayesdemon.com/sector-monitor" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="BayesDemon" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="S&amp;P 500 Sector Monitor | BayesDemon" />
-  <meta property="og:description" content="Compare S&amp;P 500 sector and sub-industry returns, breadth, constituent tickers, and 10Y/15Y historical median P/E valuation ranges." />
+  <meta property="og:description" content="S&amp;P 500 sector returns, 10Y/15Y median P/E valuation ranges, SPDR correlations, market stress mood, and downside stress beta." />
   <meta property="og:url" content="https://bayesdemon.com/sector-monitor" />
   <meta property="og:image" content="https://bayesdemon.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -21,10 +21,10 @@
   <meta property="og:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="S&amp;P 500 Sector Monitor | BayesDemon" />
-  <meta name="twitter:description" content="Compare S&amp;P 500 sector and sub-industry returns, breadth, constituent tickers, and 10Y/15Y historical median P/E valuation ranges." />
+  <meta name="twitter:description" content="S&amp;P 500 sector returns, 10Y/15Y median P/E valuation ranges, SPDR correlations, market stress mood, and downside stress beta." />
   <meta name="twitter:image" content="https://bayesdemon.com/og-image.png" />
   <meta name="twitter:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
-  <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"S&P 500 Sector Monitor | BayesDemon","url":"https://bayesdemon.com/sector-monitor","description":"Compare S&P 500 sector and sub-industry returns, breadth, constituent tickers, and 10Y/15Y historical median P/E valuation ranges.","isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"S&P 500 Sector Monitor","item":"https://bayesdemon.com/sector-monitor"}]}]}</script>
+  <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"S&P 500 Sector Monitor | BayesDemon","url":"https://bayesdemon.com/sector-monitor","description":"S&P 500 sector returns, 10Y/15Y median P/E valuation ranges, SPDR correlations, market stress mood, and downside stress beta.","isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"S&P 500 Sector Monitor","item":"https://bayesdemon.com/sector-monitor"}]}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
@@ -90,7 +90,45 @@
     .secondary > summary { width: fit-content; padding: .25rem 0; }
     #sector-monitor .secondary :is(p, ul) { margin: .38rem 0 .1rem; font-size: inherit; }
     .secondary ul { padding-left: 1.15rem; }
-    #drilldown, .method, #valuation-panel { margin-top: .9rem; }
+    #drilldown, .method, #valuation-panel, #correlation-panel { margin-top: .9rem; }
+    .mood-banner { display: flex; flex-direction: column; gap: .32rem; margin-top: .65rem; padding: .75rem .9rem; border: 1px solid var(--line); border-left: 3.5px solid var(--muted); border-radius: .55rem; background: #0e1d23; }
+    .mood-banner[data-tone="bad"] { border-left-color: var(--red); background: #211519; }
+    .mood-banner[data-tone="warn"] { border-left-color: var(--gold); background: #201c14; }
+    .mood-banner[data-tone="good"] { border-left-color: var(--green); background: #102420; }
+    .mood-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; }
+    .mood-badge { display: inline-block; padding: .16rem .5rem; border-radius: .35rem; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #1b2b32; color: var(--muted); }
+    .mood-banner[data-tone="bad"] .mood-badge { background: rgba(242, 155, 155, .2); color: var(--red); }
+    .mood-banner[data-tone="warn"] .mood-badge { background: rgba(230, 195, 143, .2); color: var(--gold); }
+    .mood-banner[data-tone="good"] .mood-badge { background: rgba(125, 224, 183, .2); color: var(--green); }
+    .mood-stamp { color: var(--muted); font-size: .76rem; }
+    #sector-monitor .mood-banner p { font-size: .84rem; color: var(--text); }
+    #sector-monitor .mood-banner .mood-note { font-size: .78rem; color: var(--muted); }
+    .mood-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .5rem; margin-top: .7rem; }
+    .corr-chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .8rem; margin-top: .85rem; }
+    .corr-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; font-size: .74rem; color: var(--muted); }
+    .corr-legend > span { display: inline-flex; align-items: center; gap: .35rem; }
+    .corr-swatch { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--green); }
+    .corr-swatch--short { border-top: 1.5px solid var(--gold); opacity: .8; }
+    .corr-swatch--stress { border-top: 1.2px dashed var(--red); }
+    .corr-swatch--pick { border-top: 1.2px dotted var(--green); }
+    .corr-swatch--band { width: 10px; height: 10px; border-top: 0; border-radius: 2px; background: rgba(242, 155, 155, .2); border: 1px solid rgba(242, 155, 155, .35); }
+    .corr-chart-wrap { width: 100%; overflow: hidden; margin-top: .4rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--bg); padding: .35rem .25rem .15rem; }
+    #corr-history-chart { display: block; width: 100%; height: auto; max-height: 235px; }
+    .corr-table { table-layout: auto; margin-top: .8rem; }
+    #sector-monitor .corr-table thead th { white-space: nowrap; }
+    #sector-monitor .corr-table th:first-child { width: 22%; min-width: 10.5rem; }
+    .corr-table th.db-col { text-align: center; min-width: 11rem; }
+    .etf-tag { display: inline-block; margin-left: .35rem; padding: .06rem .32rem; border-radius: .25rem; background: #172b32; color: var(--muted); font-size: .68rem; font-weight: 600; vertical-align: middle; }
+    .db-cell { display: flex; align-items: center; justify-content: center; gap: .38rem; }
+    .db-bound { min-width: 2.15rem; font-size: .68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .db-bound.left { text-align: right; }
+    .db-bound.right { text-align: left; }
+    .db-track { position: relative; flex: 1; min-width: 4.5rem; max-width: 9rem; height: 16px; display: flex; align-items: center; }
+    .db-rail { position: absolute; left: 0; right: 0; height: 2px; border-radius: 1px; background: #233840; }
+    .db-seg { position: absolute; height: 3px; border-radius: 2px; background: #64828b; }
+    .db-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--green); border: 1.5px solid #091318; transform: translateX(-50%); }
+    .db-diamond { position: absolute; width: 8px; height: 8px; background: var(--red); border: 1.5px solid #091318; transform: translateX(-50%) rotate(45deg); }
+    .corr-stale { color: var(--gold); font-weight: 600; }
     .val-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
     .val-controls button[data-tip] { position: relative; }
     .val-controls button[data-tip]::after {
@@ -192,6 +230,7 @@
     @media (max-width: 560px) {
       .table-scroll table { min-width: 31rem; font-size: .76rem; border-spacing: .18rem .16rem; }
       .table-scroll .val-table { min-width: 41rem; }
+      .table-scroll .corr-table { min-width: 44rem; }
       #sector-monitor thead th, td { padding-inline: .24rem; white-space: nowrap; }
       #sector-monitor thead th { font-size: .68rem; }
       .sector-button { min-height: 32px; padding-inline: .22rem; }
@@ -258,7 +297,7 @@
   <header class="masthead">
     <div><p class="eyebrow">S&amp;P 500 research</p><h1>Sector Monitor</h1><p class="stamp" id="stamp"></p></div>
   </header>
-  <noscript class="sector-ssr-snapshot"><div class="ssr-snapshot"><h2>S&amp;P 500 Sector Returns &amp; Historical Median P/E (2026-12-23)</h2><p class="ssr-meta">Enable JavaScript for interactive sub-industry drilldowns, range bars, and SVG history charts.</p><div class="table-container"><table class="reference-table"><thead><tr><th>Sector</th><th>#</th><th>1D</th><th>1M</th><th>3M</th><th>6M</th><th>1Y</th><th>Current P/E</th><th>10Y Median P/E</th><th>SPDR ETF P/E</th></tr></thead><tbody><tr><td><a href="sectors/communication-services.html"><strong>Communication Services</strong></a></td><td>19</td><td>+0.63%</td><td>+9.99%</td><td>+11.03%</td><td>+8.64%</td><td>+1.14%</td><td>23.6×</td><td>23.0×</td><td>18.5×</td></tr><tr><td><a href="sectors/consumer-discretionary.html"><strong>Consumer Discretionary</strong></a></td><td>48</td><td>+0.53%</td><td>-3.77%</td><td>+5.36%</td><td>+1.51%</td><td>-3.83%</td><td>20.0×</td><td>23.3×</td><td>24.8×</td></tr><tr><td><a href="sectors/consumer-staples.html"><strong>Consumer Staples</strong></a></td><td>33</td><td>+0.68%</td><td>-2.63%</td><td>+5.89%</td><td>+5.70%</td><td>+12.13%</td><td>26.3×</td><td>25.8×</td><td>25.4×</td></tr><tr><td><a href="sectors/energy.html"><strong>Energy</strong></a></td><td>22</td><td>+0.14%</td><td>+3.27%</td><td>-1.70%</td><td>+6.71%</td><td>+32.61%</td><td>14.2×</td><td>19.0×</td><td>13.6×</td></tr><tr><td><a href="sectors/financials.html"><strong>Financials</strong></a></td><td>77</td><td>+0.52%</td><td>-3.88%</td><td>+0.45%</td><td>+2.09%</td><td>-1.69%</td><td>14.6×</td><td>16.0×</td><td>15.8×</td></tr><tr><td><a href="sectors/health-care.html"><strong>Health Care</strong></a></td><td>60</td><td>+0.61%</td><td>-0.52%</td><td>+8.74%</td><td>+23.01%</td><td>+20.72%</td><td>34.8×</td><td>30.6×</td><td>30.7×</td></tr><tr><td><a href="sectors/industrials.html"><strong>Industrials</strong></a></td><td>83</td><td>+1.16%</td><td>+2.68%</td><td>+5.35%</td><td>+1.54%</td><td>+12.27%</td><td>26.5×</td><td>25.5×</td><td>26.6×</td></tr><tr><td><a href="sectors/information-technology.html"><strong>Information Technology</strong></a></td><td>76</td><td>+0.72%</td><td>+7.64%</td><td>-6.01%</td><td>-0.13%</td><td>+23.66%</td><td>32.4×</td><td>31.7×</td><td>25.7×</td></tr><tr><td><a href="sectors/materials.html"><strong>Materials</strong></a></td><td>23</td><td>+0.93%</td><td>-3.49%</td><td>-2.75%</td><td>-0.48%</td><td>+13.44%</td><td>28.4×</td><td>23.9×</td><td>22.3×</td></tr><tr><td><a href="sectors/real-estate.html"><strong>Real Estate</strong></a></td><td>29</td><td>+0.93%</td><td>+2.00%</td><td>+4.82%</td><td>+1.07%</td><td>+11.48%</td><td>30.5×</td><td>37.6×</td><td>29.8×</td></tr><tr><td><a href="sectors/utilities.html"><strong>Utilities</strong></a></td><td>30</td><td>+0.63%</td><td>-1.22%</td><td>+9.52%</td><td>-3.75%</td><td>+9.41%</td><td>19.6×</td><td>21.7×</td><td>18.0×</td></tr></tbody></table></div></div></noscript>
+  <noscript class="sector-ssr-snapshot"><div class="ssr-snapshot"><h2>S&amp;P 500 Sector Returns &amp; Historical Median P/E (2026-12-24)</h2><p class="ssr-meta">Enable JavaScript for interactive sub-industry drilldowns, range bars, and SVG history charts.</p><div class="table-container"><table class="reference-table"><thead><tr><th>Sector</th><th>#</th><th>1D</th><th>1M</th><th>3M</th><th>6M</th><th>1Y</th><th>Current P/E</th><th>10Y Median P/E</th><th>SPDR ETF P/E</th></tr></thead><tbody><tr><td><a href="sectors/communication-services.html"><strong>Communication Services</strong></a></td><td>19</td><td>+1.08%</td><td>+9.34%</td><td>+10.07%</td><td>+11.97%</td><td>+2.05%</td><td>23.5×</td><td>25.1×</td><td>18.8×</td></tr><tr><td><a href="sectors/consumer-discretionary.html"><strong>Consumer Discretionary</strong></a></td><td>48</td><td>+0.73%</td><td>-2.72%</td><td>+6.58%</td><td>-0.70%</td><td>-3.33%</td><td>20.3×</td><td>23.3×</td><td>24.9×</td></tr><tr><td><a href="sectors/consumer-staples.html"><strong>Consumer Staples</strong></a></td><td>33</td><td>+0.78%</td><td>-3.36%</td><td>+8.35%</td><td>+5.91%</td><td>+12.88%</td><td>26.5×</td><td>25.7×</td><td>25.5×</td></tr><tr><td><a href="sectors/energy.html"><strong>Energy</strong></a></td><td>22</td><td>+1.15%</td><td>+2.41%</td><td>-2.87%</td><td>+8.82%</td><td>+34.94%</td><td>14.4×</td><td>19.0×</td><td>13.7×</td></tr><tr><td><a href="sectors/financials.html"><strong>Financials</strong></a></td><td>77</td><td>+0.98%</td><td>-3.96%</td><td>+0.64%</td><td>+3.33%</td><td>-0.68%</td><td>14.7×</td><td>16.2×</td><td>15.9×</td></tr><tr><td><a href="sectors/health-care.html"><strong>Health Care</strong></a></td><td>60</td><td>+0.77%</td><td>+0.88%</td><td>+9.69%</td><td>+21.83%</td><td>+21.74%</td><td>35.1×</td><td>30.3×</td><td>31.0×</td></tr><tr><td><a href="sectors/industrials.html"><strong>Industrials</strong></a></td><td>83</td><td>+0.67%</td><td>+1.99%</td><td>+7.60%</td><td>+0.25%</td><td>+11.33%</td><td>26.4×</td><td>25.4×</td><td>26.8×</td></tr><tr><td><a href="sectors/information-technology.html"><strong>Information Technology</strong></a></td><td>76</td><td>+0.73%</td><td>+7.53%</td><td>-5.74%</td><td>-0.21%</td><td>+24.69%</td><td>32.6×</td><td>32.5×</td><td>25.8×</td></tr><tr><td><a href="sectors/materials.html"><strong>Materials</strong></a></td><td>23</td><td>+0.83%</td><td>-5.66%</td><td>-0.21%</td><td>-1.45%</td><td>+14.47%</td><td>28.7×</td><td>23.9×</td><td>22.5×</td></tr><tr><td><a href="sectors/real-estate.html"><strong>Real Estate</strong></a></td><td>29</td><td>+1.38%</td><td>+1.69%</td><td>+6.77%</td><td>+2.01%</td><td>+12.32%</td><td>30.7×</td><td>38.2×</td><td>30.2×</td></tr><tr><td><a href="sectors/utilities.html"><strong>Utilities</strong></a></td><td>30</td><td>+1.00%</td><td>-0.95%</td><td>+11.90%</td><td>-3.92%</td><td>+10.13%</td><td>19.8×</td><td>21.4×</td><td>18.2×</td></tr></tbody></table></div></div></noscript>
   <section class="panel" id="template-notice" hidden>
     <h2>Open the populated report</h2>
     <p class="context">This is the HTML template. <a id="local-report-link">Open the Sector Monitor with data</a>.</p>
@@ -303,6 +342,43 @@
     </div>
     <p class="context">Equal-weight median P/E (1 / median earnings yield). Track shows historical min–max; shaded band shows 25th–75th percentile; white tick is median; dot is current (green ≤25th pct, red ≥75th pct). Select a sector for history chart and ETF context.</p>
   </section>
+  <section class="panel" id="correlation-panel" aria-labelledby="correlation-title" hidden>
+    <div class="panel-header">
+      <h2 id="correlation-title">Market stress &amp; pricing mood</h2>
+      <div class="val-controls">
+        <div class="switch" role="group" aria-label="Correlation window" id="corr-window"></div>
+        <div class="switch" role="group" aria-label="Sort correlation table" id="corr-sort"></div>
+      </div>
+    </div>
+    <p class="context" id="corr-coverage" role="status"></p>
+    <div class="mood-banner" id="corr-mood-banner" data-tone="neutral">
+      <div class="mood-head">
+        <span class="mood-badge" id="corr-mood-badge">—</span>
+        <span class="mood-stamp" id="corr-mood-stamp"></span>
+      </div>
+      <p id="corr-mood-summary"></p>
+      <p class="mood-note" id="corr-mood-note"></p>
+    </div>
+    <div class="mood-chips" id="corr-chips"></div>
+    <div class="corr-chart-head">
+      <div class="corr-legend" aria-hidden="true">
+        <span><i class="corr-swatch"></i>6M inter-sector avg</span>
+        <span><i class="corr-swatch corr-swatch--short"></i>1M avg</span>
+        <span><i class="corr-swatch corr-swatch--stress"></i>0.80 panic line</span>
+        <span><i class="corr-swatch corr-swatch--pick"></i>0.35 stock-picker line</span>
+        <span><i class="corr-swatch corr-swatch--band"></i>SPY DD ≤ −10%</span>
+      </div>
+      <div class="switch" role="group" aria-label="Correlation history range" id="corr-range"></div>
+    </div>
+    <div class="corr-chart-wrap" id="corr-chart-wrap"></div>
+    <div class="table-scroll">
+      <table class="corr-table" aria-labelledby="correlation-title">
+        <thead id="corr-columns"></thead>
+        <tbody id="corr-rows"></tbody>
+      </table>
+    </div>
+    <p class="context">Survivorship-free cap-weighted SPDR sector ETFs vs SPY (USD total return; drawdown may differ from EUR CSSPX.MI due to FX). Calm dot = SPY DD &gt; −10%; red diamond = SPY DD ≤ −10%. Stress Beta combines correlation and relative volatility in drawdowns. Descriptive regime context only — not a standalone buy/sell timing signal.</p>
+  </section>
   <section class="panel" id="drilldown" aria-labelledby="detail-title" hidden>
     <div class="panel-header"><h2 id="detail-title" tabindex="-1"></h2><button type="button" class="close" id="close">Close details</button></div>
     <p class="context" id="sector-detail"></p>
@@ -310,10 +386,10 @@
     <div class="industry-grid industry-heading" id="industry-heading" aria-hidden="true"><span>Sub-industry / tickers</span><span>Return</span><span>Vs market</span><span>Rising</span></div>
     <div id="industries"></div>
   </section>
-    <section class="panel" id="sector-pages-directory" aria-labelledby="sector-pages-title">
+  <section class="panel" id="sector-pages-directory" aria-labelledby="sector-pages-title">
     <div class="panel-header"><h2 id="sector-pages-title">Individual GICS sector valuation pages</h2></div>
     <p class="context">Open any sector for its 10-year historical P/E chart, sub-industry breakdown, and constituent SEC scorecards.</p>
-    <nav class="sector-monitor-links" id="sector-monitor-links" aria-label="GICS sector valuation pages"><a href="sectors/communication-services.html">Communication Services <span>23.6×</span></a><a href="sectors/consumer-discretionary.html">Consumer Discretionary <span>20.0×</span></a><a href="sectors/consumer-staples.html">Consumer Staples <span>26.3×</span></a><a href="sectors/energy.html">Energy <span>14.2×</span></a><a href="sectors/financials.html">Financials <span>14.6×</span></a><a href="sectors/health-care.html">Health Care <span>34.8×</span></a><a href="sectors/industrials.html">Industrials <span>26.5×</span></a><a href="sectors/information-technology.html">Information Technology <span>32.4×</span></a><a href="sectors/materials.html">Materials <span>28.4×</span></a><a href="sectors/real-estate.html">Real Estate <span>30.5×</span></a><a href="sectors/utilities.html">Utilities <span>19.6×</span></a></nav>
+    <nav class="sector-monitor-links" id="sector-monitor-links" aria-label="GICS sector valuation pages"><a href="sectors/communication-services.html">Communication Services <span>23.5×</span></a><a href="sectors/consumer-discretionary.html">Consumer Discretionary <span>20.3×</span></a><a href="sectors/consumer-staples.html">Consumer Staples <span>26.5×</span></a><a href="sectors/energy.html">Energy <span>14.4×</span></a><a href="sectors/financials.html">Financials <span>14.7×</span></a><a href="sectors/health-care.html">Health Care <span>35.1×</span></a><a href="sectors/industrials.html">Industrials <span>26.4×</span></a><a href="sectors/information-technology.html">Information Technology <span>32.6×</span></a><a href="sectors/materials.html">Materials <span>28.7×</span></a><a href="sectors/real-estate.html">Real Estate <span>30.7×</span></a><a href="sectors/utilities.html">Utilities <span>19.8×</span></a></nav>
   </section>
   <details class="panel secondary method">
     <summary>Method and coverage</summary>
@@ -322,6 +398,7 @@
     <p>Thin groups have fewer than five covered companies or less than 80% coverage. They are excluded from the shortlists and extremes.</p>
     <p>Sector P/E uses the inverted median earnings yield (1 / median of EPS ÷ price) across covered constituents so loss-making firms remain in the distribution rather than biasing cyclical medians downward. Historical monthly ranges pair SEC 10-K earnings (split-aligned backwards across Yahoo stock splits and linearly interpolated across fiscal years) with unadjusted monthly closing prices so past dividends do not distort historical multiples. Current P/E combines today’s closing prices with cached trailing 12-month diluted EPS (Yahoo Finance, 7-day cache, SEC FY fallback when unavailable).</p>
     <p>Select Sector SPDR ETF trailing P/Es (XLB–XLY, SPY) appear in each sector drilldown as a secondary cap-weighted reference. Caveats: historical ranges use today’s S&amp;P 500 membership (survivorship bias), and Real Estate GAAP P/E appears structurally elevated because depreciation depresses net income relative to FFO.</p>
+    <p>Market stress &amp; pricing mood uses survivorship-free daily adjusted closes for SPY and all 11 Select Sector SPDR ETFs (XLK–XLC; continuous Core-9 average pairwise correlation since 1999, XLRE since Oct 2015, XLC since Jun 2018). High 1M inter-sector correlation (≥ 0.80) combined with an SPY drawdown (≤ −10%) flags indiscriminate macro liquidation; low 6M correlation (≤ 0.35) near highs flags narrow/divergent dispersion. Correlation is a coincident regime and diversification lens — panics can fall further before recovering, and small historical crisis counts preclude using it as a mechanical timing rule.</p>
     <ul id="missing"></ul>
   </details>
   </div>
@@ -347,6 +424,23 @@
   let selected = null;
   let valLookback = "10y";
   let valSort = "pct";
+  let corrWindow = "6m";
+  let corrSort = "corr";
+  let corrRange = "max";
+  const corrWindowLabels = { "1m": "1M", "6m": "6M", "1y": "1Y" };
+  const corrWindowField = { "1m": "corr_21d", "6m": "corr_126d", "1y": "corr_252d" };
+  const corrWindowTips = {
+    "1m": "21-session (~1 month) rolling daily return correlation vs SPY. Fast reaction to macro shocks; noisier than 6M.",
+    "6m": "126-session (~6 month) rolling daily return correlation vs SPY. Primary regime measure.",
+    "1y": "252-session (~1 year) rolling daily return correlation vs SPY. Slow persistent trend.",
+  };
+  const corrSortLabels = { corr: "Lowest corr", beta: "Stress β", name: "Sector" };
+  const corrSortTips = {
+    corr: "Sort from lowest to highest correlation in the active window (most independent sectors first).",
+    beta: "Sort from lowest to highest downside beta during SPY drawdowns ≤ −10%.",
+    name: "Sort alphabetically by GICS sector name (A–Z).",
+  };
+  const corrRangeLabels = { "5y": "5Y", "10y": "10Y", max: "Max" };
   const valLookbackLabels = { "10y": "10Y", "15y": "15Y" };
   const valLookbackTips = {
     "10y": "Compare current P/E against the past 10 years (120 monthly observations).",
@@ -401,6 +495,12 @@
   function hasValuation() {
     return Boolean(data && data.valuation && data.valuation.sectors && data.valuation.market);
   }
+  function hasCorrelation() {
+    return Boolean(data && data.correlation && data.correlation.sectors && data.correlation.summary && data.correlation.mood);
+  }
+  const corrFormat = (value, digits = 2) => Number.isFinite(value) ? value.toFixed(digits) : "—";
+  const betaFormat = (value) => Number.isFinite(value) ? `${value.toFixed(2)}×` : "—";
+  const corrPctTone = (pct) => !Number.isFinite(pct) ? "normal" : pct < 20 ? "cheap" : pct >= 80 ? "rich" : "normal";
   const title = (group) => group.sub_industry || group.sector;
   const rank = (groups) => [...groups].sort((a, b) =>
     Number(b[period].eligible) - Number(a[period].eligible) ||
@@ -668,6 +768,314 @@
     byId("valuation-rows").replaceChildren(...rows, mktRow);
   }
 
+  function buildDumbbellCell(calm, stress) {
+    const td = node("td");
+    if (!Number.isFinite(calm) || !Number.isFinite(stress)) {
+      td.textContent = "—";
+      td.className = "val-muted";
+      return td;
+    }
+    const minScale = 0.25;
+    const maxScale = 1.0;
+    const pctPos = (v) => Math.max(0, Math.min(100, ((v - minScale) / (maxScale - minScale)) * 100));
+    const wrap = node("div", "db-cell");
+    const shift = stress - calm;
+    wrap.title = `Calm (DD > −10%): ${calm.toFixed(2)} · Stress (DD ≤ −10%): ${stress.toFixed(2)} (${shift >= 0 ? "+" : ""}${shift.toFixed(2)} shift)`;
+    wrap.append(node("span", "db-bound left", calm.toFixed(2)));
+    const track = node("div", "db-track");
+    track.setAttribute("aria-hidden", "true");
+    track.append(node("span", "db-rail"));
+    const p1 = pctPos(Math.min(calm, stress));
+    const p2 = pctPos(Math.max(calm, stress));
+    const seg = node("span", "db-seg");
+    seg.style.left = `${p1.toFixed(2)}%`;
+    seg.style.width = `${Math.max(1.5, p2 - p1).toFixed(2)}%`;
+    const dot = node("span", "db-dot");
+    dot.style.left = `${pctPos(calm).toFixed(2)}%`;
+    const dia = node("span", "db-diamond");
+    dia.style.left = `${pctPos(stress).toFixed(2)}%`;
+    track.append(seg, dot, dia);
+    wrap.append(track, node("span", "db-bound right", stress.toFixed(2)));
+    td.append(wrap);
+    return td;
+  }
+
+  function renderCorrHistorySvg(corr) {
+    const wrap = byId("corr-chart-wrap");
+    const raw = Array.isArray(corr.history) ? corr.history : [];
+    const sliceCount = corrRange === "5y" ? 261 : corrRange === "10y" ? 522 : raw.length;
+    const rows = raw.slice(-sliceCount).filter((r) => Array.isArray(r) && r.length >= 4 && typeof r[0] === "string");
+    if (rows.length < 4) {
+      wrap.replaceChildren(node("p", "context", "Correlation history chart unavailable."));
+      return;
+    }
+
+    const W = 760, H = 210, PL = 42, PR = 18, PT = 14, PB = 26;
+    const plotW = W - PL - PR;
+    const plotH = H - PT - PB;
+    const yMin = 0.0, yMax = 1.0;
+    const xOf = (i) => PL + (i / Math.max(1, rows.length - 1)) * plotW;
+    const yOf = (v) => PT + plotH - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * plotH;
+
+    const svg = svgNode("svg", {
+      id: "corr-history-chart",
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": `Core-9 SPDR average pairwise correlation (${corrRange.toUpperCase()}) with SPY drawdown stress bands`,
+    });
+    svg.append(svgNode("title", {}, "Core-9 SPDR Inter-Sector Correlation History"));
+
+    // Shaded SPY drawdown <= -10% stress bands
+    const stressThresh = corr.thresholds?.stress_dd_pct ?? -10.0;
+    let bandStart = null;
+    for (let i = 0; i < rows.length; i++) {
+      const inStress = Number.isFinite(rows[i][3]) && rows[i][3] <= stressThresh;
+      if (inStress && bandStart === null) bandStart = i;
+      if ((!inStress || i === rows.length - 1) && bandStart !== null) {
+        const endIdx = inStress ? i : i - 1;
+        const x1 = xOf(bandStart);
+        const x2 = xOf(endIdx);
+        svg.append(svgNode("rect", {
+          x: x1.toFixed(1),
+          y: PT,
+          width: Math.max(1.5, x2 - x1).toFixed(1),
+          height: plotH,
+          fill: "#f29b9b",
+          "fill-opacity": "0.14",
+        }));
+        bandStart = null;
+      }
+    }
+
+    // Y grid ticks
+    for (const tick of [0.2, 0.4, 0.6, 0.8, 1.0]) {
+      const yy = yOf(tick);
+      svg.append(svgNode("line", {
+        x1: PL, y1: yy.toFixed(1), x2: PL + plotW, y2: yy.toFixed(1),
+        stroke: "#233840", "stroke-width": 0.8,
+      }));
+      svg.append(svgNode("text", {
+        x: PL - 6, y: (yy + 3.5).toFixed(1), "text-anchor": "end",
+        fill: "#b6c7cb", "font-size": 10,
+      }, tick.toFixed(1)));
+    }
+
+    // Threshold lines
+    const panicLine = corr.thresholds?.panic_corr_21d ?? 0.80;
+    const pickLine = corr.thresholds?.stock_picker_corr_126d ?? 0.35;
+    svg.append(svgNode("line", {
+      x1: PL, y1: yOf(panicLine).toFixed(1), x2: PL + plotW, y2: yOf(panicLine).toFixed(1),
+      stroke: "#f29b9b", "stroke-width": 1.1, "stroke-dasharray": "5 4", "stroke-opacity": "0.85",
+    }));
+    svg.append(svgNode("line", {
+      x1: PL, y1: yOf(pickLine).toFixed(1), x2: PL + plotW, y2: yOf(pickLine).toFixed(1),
+      stroke: "#7de0b7", "stroke-width": 1.1, "stroke-dasharray": "2 4", "stroke-opacity": "0.85",
+    }));
+
+    const buildPath = (colIdx) => {
+      let d = "";
+      let down = false;
+      for (let i = 0; i < rows.length; i++) {
+        const v = rows[i][colIdx];
+        if (!Number.isFinite(v)) { down = false; continue; }
+        d += `${down ? "L" : "M"}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)} `;
+        down = true;
+      }
+      return d.trim();
+    };
+
+    const d21 = buildPath(2);
+    if (d21) {
+      svg.append(svgNode("path", {
+        d: d21, fill: "none", stroke: "#e6c38f", "stroke-width": 0.9, "stroke-opacity": "0.52",
+      }));
+    }
+    const d126 = buildPath(1);
+    if (d126) {
+      svg.append(svgNode("path", {
+        d: d126, fill: "none", stroke: "#7de0b7", "stroke-width": 2.0, "stroke-linejoin": "round", "stroke-linecap": "round",
+      }));
+    }
+
+    // Latest dot on 6M line
+    const lastRow = rows.at(-1);
+    if (Number.isFinite(lastRow[1])) {
+      svg.append(svgNode("circle", {
+        cx: xOf(rows.length - 1).toFixed(1), cy: yOf(lastRow[1]).toFixed(1), r: 4.5,
+        fill: "#7de0b7", stroke: "#091318", "stroke-width": 1.5,
+      }));
+    }
+
+    // X-axis year ticks
+    const spanYears = Math.max(1, Number(rows.at(-1)[0].slice(0, 4)) - Number(rows[0][0].slice(0, 4)));
+    const yearStep = spanYears <= 6 ? 1 : spanYears <= 12 ? 2 : 4;
+    let lastYr = -999;
+    for (let i = 0; i < rows.length; i++) {
+      const yr = Number(rows[i][0].slice(0, 4));
+      if (i === 0 || (yr - lastYr >= yearStep && i < rows.length - 20)) {
+        lastYr = yr;
+        svg.append(svgNode("text", {
+          x: xOf(i).toFixed(1), y: H - 7, "text-anchor": i === 0 ? "start" : "middle",
+          fill: "#b6c7cb", "font-size": 10,
+        }, String(yr)));
+      }
+    }
+    svg.append(svgNode("text", {
+      x: xOf(rows.length - 1).toFixed(1), y: H - 7, "text-anchor": "end",
+      fill: "#f1f6f4", "font-size": 10, "font-weight": 600,
+    }, rows.at(-1)[0].slice(0, 4)));
+
+    wrap.replaceChildren(svg);
+  }
+
+  function renderCorrelationPanel() {
+    const panel = byId("correlation-panel");
+    if (!hasCorrelation()) { panel.hidden = true; return; }
+    panel.hidden = false;
+    const corr = data.correlation;
+    const sum = corr.summary;
+    const mood = corr.mood;
+
+    for (const btn of byId("corr-window").children) btn.setAttribute("aria-pressed", String(btn.dataset.window === corrWindow));
+    for (const btn of byId("corr-sort").children) btn.setAttribute("aria-pressed", String(btn.dataset.sort === corrSort));
+    for (const btn of byId("corr-range").children) btn.setAttribute("aria-pressed", String(btn.dataset.range === corrRange));
+
+    const covEl = byId("corr-coverage");
+    const staleWarn = Number.isFinite(corr.stale_days) && corr.stale_days > 4
+      ? ` · ETF cache lags by ${corr.stale_days}d`
+      : "";
+    const asOfLabel = corr.as_of ? dateFormat.format(utc(corr.as_of)) : "—";
+    const startYear = corr.history_start ? corr.history_start.slice(0, 4) : "—";
+    covEl.textContent = `SPDR ETFs vs ${corr.benchmark} through ${asOfLabel} · Core-9 continuous history since ${startYear}${staleWarn}`;
+    covEl.classList.toggle("corr-stale", Boolean(staleWarn));
+
+    const banner = byId("corr-mood-banner");
+    banner.dataset.tone = mood.tone || "neutral";
+    byId("corr-mood-badge").textContent = mood.label || "Unavailable";
+    byId("corr-mood-stamp").textContent = `As of ${asOfLabel}`;
+    byId("corr-mood-summary").textContent = mood.summary || "";
+    byId("corr-mood-note").textContent = mood.action_note || "";
+
+    const chipsBox = byId("corr-chips");
+    chipsBox.replaceChildren();
+    const addChip = (label, value, sub, extraClass = "") => {
+      const chip = node("div", "val-chip");
+      chip.append(node("span", "val-chip-label", label), node("span", `val-chip-value ${extraClass}`, value));
+      if (sub) chip.append(node("span", "val-chip-sub", sub));
+      chipsBox.append(chip);
+    };
+    addChip(
+      "6M inter-sector corr",
+      corrFormat(sum.inter_126d),
+      Number.isFinite(sum.inter_126d_pct) ? `${ordinal(sum.inter_126d_pct)} pct · med ${corrFormat(sum.inter_126d_median)}` : "Core-9 avg pairwise",
+      !Number.isFinite(sum.inter_126d) ? "" : sum.inter_126d <= 0.35 ? "val-pos" : sum.inter_126d >= 0.70 ? "val-neg" : "",
+    );
+    addChip(
+      "1M inter-sector corr",
+      corrFormat(sum.inter_21d),
+      Number.isFinite(sum.inter_21d_pct) ? `${ordinal(sum.inter_21d_pct)} pct · ≥0.80 panic` : "Fast shock gauge",
+      Number.isFinite(sum.inter_21d) && sum.inter_21d >= 0.80 ? "val-neg" : "",
+    );
+    addChip(
+      "SPY vs ATH (USD)",
+      number(sum.spy_dd_pct, "%", 1, true),
+      sum.spy_ath_date ? `ATH ${dateFormat.format(utc(sum.spy_ath_date))} · ≤−10% stress` : "USD total return · −10% stress",
+      Number.isFinite(sum.spy_dd_pct) && sum.spy_dd_pct <= -10.0 ? "val-neg" : "",
+    );
+    addChip(
+      "Decorrelated sectors",
+      Number.isFinite(sum.decorrelated_count) ? `${sum.decorrelated_count} / ${sum.total_sectors}` : "—",
+      `6M corr < 20th hist. pct · 11-sec ${corrFormat(sum.all11_126d)}`,
+      sum.decorrelated_count >= 7 ? "val-pos" : "",
+    );
+
+    renderCorrHistorySvg(corr);
+
+    const activeField = corrWindowField[corrWindow];
+    const headerRow = node("tr");
+    const colSpecs = [
+      ["Sector", "", "Click a sector to open its drilldown, P/E history, and constituent tickers.", "name"],
+      [`${corrWindowLabels[corrWindow]} vs SPY`, "", corrWindowTips[corrWindow], "corr"],
+      ["6M hist. pct", "", "Historical percentile of 126d rolling correlation vs SPY (0th = most independent, 100th = tightly coupled).", ""],
+      ["Calm → Stress (DD ≤ −10%)", "db-col", "Green dot = daily corr when SPY DD > −10%. Red diamond = daily corr when SPY DD ≤ −10%.", ""],
+      ["Stress β", "", "Downside beta during SPY drawdowns ≤ −10% (combines correlation and relative volatility). Lower = better equity cushion.", "beta"],
+      ["Yearly corr", "", "Correlation of completed non-overlapping calendar-year returns vs SPY.", ""],
+      ["vs XLK (6M)", "", "Trailing 126-session daily return correlation vs Information Technology (XLK) to spot hidden growth overlap.", ""],
+    ];
+    for (const [label, cls, tip, sortKey] of colSpecs) {
+      const th = node("th", cls, label);
+      th.scope = "col";
+      if (tip) th.title = tip;
+      if (sortKey && sortKey === corrSort) th.setAttribute("aria-sort", "ascending");
+      headerRow.append(th);
+    }
+    byId("corr-columns").replaceChildren(headerRow);
+
+    const entries = Object.entries(corr.sectors).map(([secName, stats]) => ({ sector: secName, stats }));
+    entries.sort((a, b) => {
+      if (corrSort === "name") return a.sector.localeCompare(b.sector);
+      if (corrSort === "beta") return (a.stats.stress_beta ?? Infinity) - (b.stats.stress_beta ?? Infinity) || a.sector.localeCompare(b.sector);
+      return (a.stats[activeField] ?? Infinity) - (b.stats[activeField] ?? Infinity) || a.sector.localeCompare(b.sector);
+    });
+
+    const bodyRows = entries.map(({ sector: secName, stats }) => {
+      const row = node("tr");
+      const th = node("th");
+      th.scope = "row";
+      const btn = node("button", "sector-button");
+      btn.type = "button";
+      btn.dataset.sector = secName;
+      btn.setAttribute("aria-controls", "drilldown");
+      btn.setAttribute("aria-expanded", String(selected?.sector === secName));
+      const labelWrap = node("span", "sector-name", secName);
+      labelWrap.append(node("span", "etf-tag", stats.etf || ""));
+      const arrow = node("span", "sector-arrow", "›");
+      arrow.setAttribute("aria-hidden", "true");
+      btn.append(labelWrap, arrow);
+      btn.addEventListener("click", () => {
+        const match = data.sectors.find((g) => g.sector === secName) || null;
+        chooseSector(selected?.sector === secName ? null : match);
+      });
+      th.append(btn);
+
+      const curCorr = stats[activeField];
+      const curCell = node("td", Number.isFinite(curCorr) && curCorr <= 0.25 ? "val-pos" : Number.isFinite(curCorr) && curCorr >= 0.80 ? "val-neg" : "", corrFormat(curCorr));
+
+      const pctCell = node("td");
+      if (Number.isFinite(stats.corr_126d_pct)) {
+        const tone = corrPctTone(stats.corr_126d_pct);
+        pctCell.append(node("span", `regime-pill ${tone}`, ordinal(stats.corr_126d_pct)));
+        if (Number.isFinite(stats.corr_126d_median)) {
+          pctCell.title = `6M median ${corrFormat(stats.corr_126d_median)} · history from ${stats.history_start || "—"}`;
+        }
+      } else {
+        pctCell.textContent = "—";
+        pctCell.className = "val-muted";
+      }
+
+      const betaCell = node("td", Number.isFinite(stats.stress_beta) && stats.stress_beta <= 0.75 ? "val-pos" : Number.isFinite(stats.stress_beta) && stats.stress_beta >= 1.10 ? "val-neg" : "", betaFormat(stats.stress_beta));
+      if (Number.isFinite(stats.full_beta)) {
+        const nStTxt = Number.isFinite(stats.n_stress) ? ` · n=${stats.n_stress} stress days` : "";
+        betaCell.title = `Full-period beta ${betaFormat(stats.full_beta)}${nStTxt}`;
+      }
+
+      const yrCell = node("td", "val-muted", corrFormat(stats.yearly_corr));
+      if (Number.isFinite(stats.monthly_corr) || Number.isFinite(stats.semiannual_corr)) {
+        const nYrTxt = Number.isFinite(stats.n_years) ? ` (n=${stats.n_years} full yrs)` : "";
+        yrCell.title = `Monthly ${corrFormat(stats.monthly_corr)} · Semi-Annual ${corrFormat(stats.semiannual_corr)} · Yearly ${corrFormat(stats.yearly_corr)}${nYrTxt}`;
+      }
+
+      const xlkCell = node("td", stats.etf === "XLK" ? "val-muted" : (Number.isFinite(stats.vs_xlk_126d) && stats.vs_xlk_126d <= 0.20 ? "val-pos" : Number.isFinite(stats.vs_xlk_126d) && stats.vs_xlk_126d >= 0.70 ? "val-neg" : "val-muted"), corrFormat(stats.vs_xlk_126d));
+      if (stats.etf !== "XLK" && Number.isFinite(stats.vs_xlk_stress)) {
+        xlkCell.title = `Stress corr vs XLK (DD ≤ −10%): ${corrFormat(stats.vs_xlk_stress)}`;
+      }
+
+      row.append(th, curCell, pctCell, buildDumbbellCell(stats.calm_corr, stats.stress_corr), betaCell, yrCell, xlkCell);
+      return row;
+    });
+    byId("corr-rows").replaceChildren(...bodyRows);
+  }
+
   function renderPeHistorySvg(secName, secVal, win) {
     const monthsCount = valLookback === "15y" ? 180 : 120;
     const rawSeries = Array.isArray(secVal.series) ? secVal.series.slice(-monthsCount) : [];
@@ -910,7 +1318,7 @@
   function chooseSector(group) {
     const previous = selected;
     selected = group;
-    for (const button of document.querySelectorAll("#sectors button, #valuation-rows button")) {
+    for (const button of document.querySelectorAll("#sectors button, #valuation-rows button, #corr-rows button")) {
       button.setAttribute("aria-expanded", String(button.dataset.sector === group?.sector));
     }
     drilldown();
@@ -1018,6 +1426,36 @@
         byId("val-sort").append(btn);
       }
     }
+    if (hasCorrelation()) {
+      for (const wk of Object.keys(corrWindowLabels)) {
+        const btn = node("button", "", corrWindowLabels[wk]);
+        btn.type = "button";
+        btn.dataset.window = wk;
+        btn.dataset.tip = corrWindowTips[wk];
+        btn.setAttribute("aria-label", `${corrWindowLabels[wk]} correlation window`);
+        btn.setAttribute("aria-description", corrWindowTips[wk]);
+        btn.addEventListener("click", () => { corrWindow = wk; renderCorrelationPanel(); });
+        byId("corr-window").append(btn);
+      }
+      for (const sk of Object.keys(corrSortLabels)) {
+        const btn = node("button", "", corrSortLabels[sk]);
+        btn.type = "button";
+        btn.dataset.sort = sk;
+        btn.dataset.tip = corrSortTips[sk];
+        btn.setAttribute("aria-label", `Sort correlation table by ${corrSortLabels[sk]}`);
+        btn.setAttribute("aria-description", corrSortTips[sk]);
+        btn.addEventListener("click", () => { corrSort = sk; renderCorrelationPanel(); });
+        byId("corr-sort").append(btn);
+      }
+      for (const rk of Object.keys(corrRangeLabels)) {
+        const btn = node("button", "", corrRangeLabels[rk]);
+        btn.type = "button";
+        btn.dataset.range = rk;
+        btn.setAttribute("aria-label", `${corrRangeLabels[rk]} correlation history range`);
+        btn.addEventListener("click", () => { corrRange = rk; renderCorrHistorySvg(data.correlation); for (const b of byId("corr-range").children) b.setAttribute("aria-pressed", String(b.dataset.range === corrRange)); });
+        byId("corr-range").append(btn);
+      }
+    }
     byId("close").addEventListener("click", () => chooseSector(null));
     byId("stamp").textContent = `${dateFormat.format(utc(data.as_of))} · ${data.size} companies · ${data.sectors.length} sectors · ${data.sub_industries.length} sub-industries`;
     for (const window of Object.values(data.windows)) {
@@ -1027,6 +1465,7 @@
     renderSignals();
     sectorTable();
     renderValuationPanel();
+    renderCorrelationPanel();
     byId("report-view").hidden = false;
   }
 
