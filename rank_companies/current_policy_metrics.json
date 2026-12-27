@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:12:27.511250",
+  "generated_at": "2026-12-27T18:14:28.530772",
   "policy_name": "exploit_pp2_pure_growthNegEpsLift_eyFinalTrim_val15_qual40_grow25_standard_policy_v1",
   "policy_signature": "0bc7eb70b85c",
   "weights_signature": "58219d7ed1d0",
@@ -8,8 +8,8 @@
     "start_date": "2012-03-31",
     "end_date": "2026-06-30",
     "rebalance_periods": 58,
-    "panel_rows": 31801,
-    "exclusion_rows": 48501,
+    "panel_rows": 31812,
+    "exclusion_rows": 48490,
     "unresolved_outcome_rows": 0,
     "point_in_time_contract": "legacy_fiscal_date_unverified",
     "factor_coverage_contract": "optional_capital_intensity_median_v2",
@@ -27,8 +27,8 @@
     "artifact_level": "full"
   },
   "metrics": {
-    "cagr": 0.23731472819118027,
-    "annualized_volatility": 0.1899132026025956,
-    "max_drawdown": 0.204697692279587
+    "cagr": 0.22949836551110492,
+    "annualized_volatility": 0.1839482563748567,
+    "max_drawdown": 0.23615553406321244
   }
 }

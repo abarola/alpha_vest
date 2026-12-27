@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=8cb68eb8" />
+    <link rel="stylesheet" href="styles.css?v=257f4890" />
   </head>
   <body class="stock-details-page">
     <header class="main-header">
@@ -106,36 +106,40 @@
       <section class="stock-overview" aria-labelledby="stock-overview-title">
         <h2 id="stock-overview-title">At a glance</h2>
         <p>“Typical company” means the middle value across the dashboard. Choose a section to see where this stock stands.</p>
-        <nav class="stock-overview-grid" aria-label="Financial metrics">
-          <a class="stock-overview-link" href="#balance-sheet-strength">
-            <strong>Balance sheet</strong>
-            <span data-summary="balance-sheet-strength">Awaiting comparison</span>
-          </a>
-          <a class="stock-overview-link" href="#debt-service">
-            <strong>Debt</strong>
-            <span data-summary="debt-service">Awaiting comparison</span>
-          </a>
-          <a class="stock-overview-link" href="#profitability">
-            <strong>Profitability</strong>
-            <span data-summary="profitability">Awaiting comparison</span>
-          </a>
-          <a class="stock-overview-link" href="#valuation">
-            <strong>Valuation</strong>
-            <span data-summary="valuation">Awaiting comparison</span>
-          </a>
-          <a class="stock-overview-link" href="#growth">
-            <strong>Growth</strong>
-            <span data-summary="growth">Awaiting comparison</span>
-          </a>
-          <a class="stock-overview-link" href="#graham-value-investor-indicator">
-            <strong>Graham-style checks</strong>
-            <span data-summary="graham-value-investor-indicator">Awaiting comparison</span>
-          </a>
-        </nav>
+        <div class="stock-overview-layout">
+          <figure class="stock-radar-card" id="stock-radar" aria-label="Fundamental profile radar chart"><p class="stock-radar-empty">Loading profile…</p></figure>
+          <nav class="stock-overview-grid" aria-label="Financial metrics">
+            <a class="stock-overview-link" href="#balance-sheet-strength">
+              <span class="stock-overview-link-head"><strong>Balance sheet</strong><span class="stock-overview-pct" data-pillar-pct="balance-sheet-strength">—</span></span>
+              <span data-summary="balance-sheet-strength">Awaiting comparison</span>
+            </a>
+            <a class="stock-overview-link" href="#debt-service">
+              <span class="stock-overview-link-head"><strong>Debt</strong><span class="stock-overview-pct" data-pillar-pct="debt-service">—</span></span>
+              <span data-summary="debt-service">Awaiting comparison</span>
+            </a>
+            <a class="stock-overview-link" href="#profitability">
+              <span class="stock-overview-link-head"><strong>Profitability</strong><span class="stock-overview-pct" data-pillar-pct="profitability">—</span></span>
+              <span data-summary="profitability">Awaiting comparison</span>
+            </a>
+            <a class="stock-overview-link" href="#valuation">
+              <span class="stock-overview-link-head"><strong>Valuation</strong><span class="stock-overview-pct" data-pillar-pct="valuation">—</span></span>
+              <span data-summary="valuation">Awaiting comparison</span>
+            </a>
+            <a class="stock-overview-link" href="#growth">
+              <span class="stock-overview-link-head"><strong>Growth</strong><span class="stock-overview-pct" data-pillar-pct="growth">—</span></span>
+              <span data-summary="growth">Awaiting comparison</span>
+            </a>
+            <a class="stock-overview-link" href="#graham-value-investor-indicator">
+              <span class="stock-overview-link-head"><strong>Graham-style checks</strong><span class="stock-overview-pct" data-pillar-pct="graham-value-investor-indicator">—</span></span>
+              <span data-summary="graham-value-investor-indicator">Awaiting comparison</span>
+            </a>
+          </nav>
+        </div>
         <details class="stock-method">
           <summary>How to read the comparison</summary>
           <p><strong>Typical company</strong> is the median (middle value) among companies with a usable figure in this dashboard. <span id="stock-cohort"></span> The comparison pools industries and uses each company’s available fiscal period. Similar businesses can be a more useful comparison for some metrics.</p>
           <p><strong>Better</strong> and <strong>Worse</strong> follow the direction shown on each card. Values within 15% of the median, or equal at the shown precision, are treated as similar. At a zero median, the comparison uses the sign of the difference. A move from 8% to 10% is 2 percentage points (pp). Graham-style targets appear alongside the usual comparison.</p>
+          <p>The radar chart plots each section’s average directional percentile (0–100, higher is better) across all companies in the dashboard; the dashed ring marks the 50th percentile (typical company). Valuation scores the six observed multiples (excluding modeled valuation scenarios), with earnings yield and P/E averaged together so earnings valuation is not counted twice. Sections with no usable metrics are marked N/A rather than zero.</p>
         </details>
       </section>
 
@@ -349,7 +353,7 @@
         <h3 class="stock-subheading">Valuation scenarios</h3>
         <p class="stock-section-intro">These estimates show what different growth and price assumptions imply.</p>
         <div class="stock-metrics">
-          <article class="stock-metric" data-metric="expected_growth_market_cap_10Y" data-unit="percent" data-direction="higher" data-positive="market_cap net_income median_price_to_earnings" data-present="median_net_income_growth" data-minimum="-1">
+          <article class="stock-metric" data-metric="expected_growth_market_cap_10Y" data-unit="percent" data-direction="higher" data-positive="market_cap net_income median_price_to_earnings" data-present="median_net_income_growth" data-minimum="-1" data-radar-exclude="1">
             <h3>Modeled annual change in market value</h3>
             <p class="stock-metric-definition">Estimated annual change in the company’s stock market value over ten years, assuming reduced historical profit growth and a reduced historical P/E.</p>
             <dl class="stock-metric-values">
@@ -359,7 +363,7 @@
             <p class="stock-metric-comparison" data-comparison>Awaiting data</p>
             <p class="stock-metric-guide">Higher is more favorable under the model’s assumptions. Actual results depend on future growth and valuation.</p>
           </article>
-          <article class="stock-metric" data-metric="implied_perpetual_growth_curr_market_cap" data-unit="percent" data-direction="lower" data-positive="market_cap net_income wacc">
+          <article class="stock-metric" data-metric="implied_perpetual_growth_curr_market_cap" data-unit="percent" data-direction="lower" data-positive="market_cap net_income wacc" data-radar-exclude="1">
             <h3>Long-run growth implied by the price</h3>
             <p class="stock-metric-definition">Estimated cost of capital minus the earnings yield. This simple model estimates the growth rate suggested by the current price.</p>
             <dl class="stock-metric-values">
@@ -498,8 +502,8 @@
       <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
     </footer>
     <script src="js/xlsx.full.min.js?v=36a42f40" defer></script>
-    <script src="js/stock_details_page.js?v=c0d5e97a" defer></script>
-    <script src="js/stock-charts.js?v=f2c68d1c" defer></script>
+    <script src="js/stock_details_page.js?v=06bda98c" defer></script>
+    <script src="js/stock-charts.js?v=5a14458b" defer></script>
     <script src="js/nav.js?v=09dc018f" defer></script>
     <script src="js/glossary.js?v=f6b15c3b" defer></script>
   </body>

@@ -18,6 +18,10 @@
     ["max", "Max", null],
   ];
   const MAX_GAP_DAYS = 550;
+  const CAGR_MIN_HORIZON_YEARS = 1.25;
+  const CAGR_CAP_PCT = 65;
+  const CAGR_PRICE_WINDOW_DAYS = 30;
+  const CAGR_TROUGH_FRAC = 0.15;
 
   const isFiniteNum = value => typeof value === "number" && Number.isFinite(value);
   const isPosNum = value => isFiniteNum(value) && value > 0;
@@ -75,7 +79,253 @@
   function formatSignedPct(value) {
     if (!isFiniteNum(value)) return "—";
     if (Math.abs(value) < 0.05) return "0.0%";
-    return `${value > 0 ? "+" : ""}${value.toFixed(1)}%`;
+    return `${value > 0 ? "+" : "−"}${Math.abs(value).toFixed(1)}%`;
+  }
+
+  function formatSignedPp(value) {
+    if (!isFiniteNum(value)) return "—";
+    if (Math.abs(value) < 0.05) return "0.0 pp";
+    return `${value > 0 ? "+" : "−"}${Math.abs(value).toFixed(1)} pp`;
+  }
+
+  function medianPriceAroundDay(dArr, pArr, targetDay, windowDays = CAGR_PRICE_WINDOW_DAYS) {
+    if (!Array.isArray(dArr) || !Array.isArray(pArr) || !dArr.length || dArr.length !== pArr.length) {
+      return null;
+    }
+    if (!isFiniteNum(targetDay)) return null;
+    const loDay = targetDay - windowDays;
+    const hiDay = targetDay + windowDays;
+
+    // lower_bound for loDay
+    let l = 0;
+    let r = dArr.length;
+    while (l < r) {
+      const m = (l + r) >>> 1;
+      if (dArr[m] < loDay) l = m + 1;
+      else r = m;
+    }
+    const startIdx = l;
+
+    // upper_bound for hiDay
+    l = startIdx;
+    r = dArr.length;
+    while (l < r) {
+      const m = (l + r) >>> 1;
+      if (dArr[m] <= hiDay) l = m + 1;
+      else r = m;
+    }
+    const endIdx = l;
+
+    if (endIdx > startIdx) {
+      const vals = [];
+      for (let i = startIdx; i < endIdx; i++) {
+        if (isPosNum(pArr[i])) vals.push(pArr[i]);
+      }
+      if (vals.length) {
+        vals.sort((a, b) => a - b);
+        const mid = vals.length >>> 1;
+        return vals.length % 2 ? vals[mid] : 0.5 * (vals[mid - 1] + vals[mid]);
+      }
+    }
+
+    // Fallback: nearest single valid point within <= 45 calendar days
+    const idx = nearestIndex(dArr, targetDay);
+    if (idx >= 0 && idx < dArr.length && Math.abs(dArr[idx] - targetDay) <= 45 && isPosNum(pArr[idx])) {
+      return pArr[idx];
+    }
+    return null;
+  }
+
+  function computeCagrAttribution(data, lynchBase, opts = {}) {
+    const metric = opts.metric === "ni" ? "ni" : "eps";
+    const rangeId = opts.rangeId || "10y";
+    const minHorizonYears = isPosNum(opts.minHorizonYears) ? opts.minHorizonYears : CAGR_MIN_HORIZON_YEARS;
+    const capPct = isPosNum(opts.capPct) ? opts.capPct : CAGR_CAP_PCT;
+    const priceWindowDays = isPosNum(opts.priceWindowDays) ? opts.priceWindowDays : CAGR_PRICE_WINDOW_DAYS;
+    const isEps = metric === "eps";
+
+    const funds = Array.isArray(data && data.fundamentals) ? data.fundamentals : [];
+    const rawMetricRows = funds
+      .map(f => ({
+        fy: f.fy,
+        d: f.d,
+        val: isEps ? f.eps : f.ni,
+      }))
+      .filter(f => isIntDay(f.d) && isFiniteNum(f.val));
+
+    // Resolve earnings endpoint: prefer Yahoo TTM when finite, else latest finite FY
+    let endDay = null;
+    let endVal = null;
+    let endLabel = "TTM";
+    let endSource = "missing";
+    const ttm = data && data.ttm ? data.ttm : null;
+    const ttmCandidate = ttm ? (isEps ? ttm.eps : ttm.ni) : null;
+    if (ttm && isIntDay(ttm.d) && isFiniteNum(ttmCandidate)) {
+      endDay = ttm.d;
+      endVal = ttmCandidate;
+      endSource = "ttm";
+      endLabel = "TTM";
+    } else if (rawMetricRows.length) {
+      const lastRow = rawMetricRows[rawMetricRows.length - 1];
+      endDay = lastRow.d;
+      endVal = lastRow.val;
+      endSource = "fy";
+      endLabel = `FY${lastRow.fy}`;
+    }
+
+    let ttmEqualsLastFy = false;
+    if (endSource === "ttm" && rawMetricRows.length) {
+      const lastRow = rawMetricRows[rawMetricRows.length - 1];
+      const lastVal = lastRow.val;
+      if (isFiniteNum(lastVal) && Math.abs(endVal - lastVal) <= 1e-6 * Math.max(1, Math.abs(endVal))) {
+        ttmEqualsLastFy = true;
+        // Avoid diluting annualized CAGR when Yahoo TTM merely repeats the last SEC 10-K.
+        if (lastRow.d < endDay) {
+          endDay = lastRow.d;
+          endLabel = `FY${lastRow.fy}`;
+        }
+      }
+    }
+
+    const pDays = lynchBase && Array.isArray(lynchBase.d) ? lynchBase.d : [];
+    const pVals = lynchBase && Array.isArray(lynchBase.p) ? lynchBase.p : [];
+    let priceEndDay = pDays.length ? pDays[pDays.length - 1] : null;
+    let priceEndVal = pVals.length ? pVals[pVals.length - 1] : null;
+    let priceEndLabel = "Now";
+    let priceAlignedToEnd = false;
+
+    if (isIntDay(endDay) && isIntDay(priceEndDay) && (priceEndDay - endDay) > 45) {
+      const alignedP = medianPriceAroundDay(pDays, pVals, endDay, priceWindowDays);
+      if (isPosNum(alignedP)) {
+        priceEndDay = endDay;
+        priceEndVal = alignedP;
+        priceEndLabel = endLabel;
+        priceAlignedToEnd = true;
+      }
+    }
+
+    if (!isPosNum(endVal) || !isIntDay(endDay) || !isIntDay(priceEndDay) || !isPosNum(priceEndVal)) {
+      return {
+        status: !isFiniteNum(endVal) ? "empty" : "negative_endpoint",
+        metric,
+        isEps,
+        endDay,
+        endVal,
+        endLabel,
+        endSource,
+        ttmEqualsLastFy,
+        priceEndDay,
+        priceEndVal,
+        priceEndLabel,
+        priceAlignedToEnd,
+        capPct,
+        excludedShortCount: 0,
+        bars: [],
+        summaryBar: null,
+      };
+    }
+
+    const posVals = rawMetricRows.map(r => r.val).filter(isPosNum).sort((a, b) => a - b);
+    const medianPosMetric = posVals.length
+      ? (posVals.length % 2 ? posVals[posVals.length >>> 1] : 0.5 * (posVals[(posVals.length >>> 1) - 1] + posVals[posVals.length >>> 1]))
+      : null;
+
+    const spec = LYNCH_RANGES.find(([id]) => id === rangeId);
+    const winCutoff = spec && spec[2] ? priceEndDay - spec[2] - 190 : -Infinity;
+
+    let excludedShortCount = 0;
+    const bars = [];
+    for (const f of rawMetricRows) {
+      if (f.d < winCutoff) continue;
+      const dtMetric = (endDay - f.d) / 365.25;
+      const dtPrice = (priceEndDay - f.d) / 365.25;
+      if (dtMetric < minHorizonYears || dtPrice < minHorizonYears) {
+        excludedShortCount += 1;
+        continue;
+      }
+      const basePrice = medianPriceAroundDay(pDays, pVals, f.d, priceWindowDays);
+      if (!isPosNum(basePrice)) continue;
+
+      const priceCagrRaw = (Math.pow(priceEndVal / basePrice, 1 / dtPrice) - 1) * 100;
+      const priceCagr = isFiniteNum(priceCagrRaw) ? priceCagrRaw : null;
+      const isLoss = !isPosNum(f.val);
+      let metricCagr = null;
+      if (!isLoss) {
+        const metricCagrRaw = (Math.pow(endVal / f.val, 1 / dtMetric) - 1) * 100;
+        metricCagr = isFiniteNum(metricCagrRaw) ? metricCagrRaw : null;
+      }
+      const gap = isFiniteNum(priceCagr) && isFiniteNum(metricCagr) ? priceCagr - metricCagr : null;
+      const isTrough = !isLoss && isPosNum(medianPosMetric) && f.val < CAGR_TROUGH_FRAC * medianPosMetric;
+
+      bars.push({
+        fy: f.fy,
+        baseDay: f.d,
+        dtMetric,
+        dtPrice,
+        baseMetric: f.val,
+        basePrice,
+        priceCagr,
+        metricCagr,
+        gap,
+        isLoss,
+        isTrough,
+        metricCapped: isFiniteNum(metricCagr) && Math.abs(metricCagr) > capPct,
+        priceCapped: isFiniteNum(priceCagr) && Math.abs(priceCagr) > capPct,
+      });
+    }
+
+    const hasValidMetricBar = bars.some(b => isFiniteNum(b.metricCagr));
+    if (!bars.length || !hasValidMetricBar) {
+      return {
+        status: "empty",
+        metric,
+        isEps,
+        endDay,
+        endVal,
+        endLabel,
+        endSource,
+        ttmEqualsLastFy,
+        priceEndDay,
+        priceEndVal,
+        priceEndLabel,
+        priceAlignedToEnd,
+        capPct,
+        excludedShortCount,
+        bars,
+        summaryBar: null,
+      };
+    }
+
+    const anchorYears = rangeId === "5y" ? 5 : (rangeId === "15y" ? 15 : 10);
+    let summaryBar = null;
+    let bestDist = Infinity;
+    for (const b of bars) {
+      if (!isFiniteNum(b.gap)) continue;
+      const dist = Math.abs(b.dtMetric - anchorYears);
+      if (dist < bestDist) {
+        bestDist = dist;
+        summaryBar = b;
+      }
+    }
+
+    return {
+      status: "ready",
+      metric,
+      isEps,
+      endDay,
+      endVal,
+      endLabel,
+      endSource,
+      ttmEqualsLastFy,
+      priceEndDay,
+      priceEndVal,
+      priceEndLabel,
+      priceAlignedToEnd,
+      capPct,
+      excludedShortCount,
+      bars,
+      summaryBar,
+    };
   }
 
   function formatPe(value) {
@@ -1246,6 +1496,294 @@
         obs.observe(plot);
         observers.push(obs);
       }
+
+      // Companion Return Attribution Panel: CAGR to TTM / latest FY (synced to Lynch toggles)
+      const attr = computeCagrAttribution(data, lynchBase, {
+        metric: state.lynchMetric,
+        rangeId: state.lynchRange,
+      });
+      const cagrSection = node("div", "sc-cagr-section");
+      const cagrHead = node("div", "sc-cagr-head");
+      cagrHead.append(
+        node("h4", "sc-cagr-title", `Annualized Growth to ${attr.endLabel} (${isEps ? "EPS" : "Net Income"} vs. Share Price)`)
+      );
+      if (attr.status === "ready" && attr.summaryBar) {
+        const sb = attr.summaryBar;
+        const tone = sb.gap >= 3 ? "is-expanded" : (sb.gap <= -3 ? "is-compressed" : "is-neutral");
+        const stripText = isEps
+          ? `FY${sb.fy}→${attr.endLabel} (${sb.dtMetric.toFixed(1)}Y): Price ${formatSignedPct(sb.priceCagr)} = EPS ${formatSignedPct(sb.metricCagr)} + Multiple ${formatSignedPp(sb.gap)}/yr`
+          : `FY${sb.fy}→${attr.endLabel} (${sb.dtMetric.toFixed(1)}Y): Price ${formatSignedPct(sb.priceCagr)} vs. NI ${formatSignedPct(sb.metricCagr)} (${formatSignedPp(sb.gap)}/yr)`;
+        cagrHead.append(node("span", `sc-cagr-strip ${tone}`, stripText));
+      }
+      cagrSection.append(cagrHead);
+
+      if (attr.status !== "ready") {
+        const reason = attr.status === "negative_endpoint"
+          ? `Latest ${attr.endLabel} ${isEps ? "EPS" : "Net Income"} is non-positive (${isEps ? formatEps(attr.endVal) : formatCompactUsd(attr.endVal)}), so annualized earnings growth to ${attr.endLabel} is undefined.`
+          : `Insufficient positive fiscal-year history with horizon ≥ ${CAGR_MIN_HORIZON_YEARS.toFixed(2)} years in this timeframe.`;
+        cagrSection.append(node("p", "sc-cagr-empty", reason));
+        card.append(cagrSection);
+        return card;
+      }
+
+      const anyLoss = attr.bars.some(b => b.isLoss);
+      const anyCapped = attr.bars.some(b => b.metricCapped || b.priceCapped);
+      const hasPosCapped = attr.bars.some(
+        b => (b.metricCapped && b.metricCagr > 0) || (b.priceCapped && b.priceCagr > 0)
+      );
+      const hasNegCapped = attr.bars.some(
+        b => (b.metricCapped && b.metricCagr < 0) || (b.priceCapped && b.priceCagr < 0)
+      );
+      const hasHorizonMismatch = !attr.priceAlignedToEnd && Math.abs((attr.priceEndDay || 0) - (attr.endDay || 0)) > 45;
+      const cagrLegend = node("div", "comm-legend sc-cagr-legend");
+      cagrLegend.append(
+        node("span", "sc-lg-earn", `${isEps ? "EPS" : "Net Income"} CAGR → ${attr.endLabel}`),
+        node("span", "sc-lg-price", `Price CAGR → ${attr.priceEndLabel}`)
+      );
+      if (anyLoss) cagrLegend.append(node("span", "sc-lg-loss", "Loss base (≤0)"));
+      if (anyCapped) cagrLegend.append(node("span", "sc-lg-cap", `Capped ±${attr.capPct}%/yr`));
+      cagrSection.append(cagrLegend);
+
+      const cagrPlot = node("div", "stock-chart-plot sc-cagr-plot");
+      const cagrReadout = node("p", "fx-readout stock-chart-readout sc-cagr-readout");
+      cagrReadout.setAttribute("aria-live", "polite");
+      cagrSection.append(cagrPlot, cagrReadout);
+      card.append(cagrSection);
+
+      const bars = attr.bars;
+      const defaultBarIdx = attr.summaryBar
+        ? Math.max(0, bars.findIndex(b => b.fy === attr.summaryBar.fy))
+        : bars.length - 1;
+      let selBar = defaultBarIdx;
+
+      const formatCapLabel = val => {
+        const absRounded = Math.round(Math.abs(val));
+        const sign = val > 0 ? "+" : "−";
+        return absRounded === attr.capPct
+          ? `${val > 0 ? ">" : "<"}${sign}${attr.capPct}%`
+          : `${sign}${absRounded}%`;
+      };
+
+      const drawCagr = () => {
+        const width = Math.max(260, cagrPlot.clientWidth || 900);
+        const height = width < 560 ? 195 : 215;
+        const left = width < 560 ? 44 : 52;
+        const right = width - 14;
+        const top = hasPosCapped ? 32 : 14;
+        const bottom = height - (hasNegCapped ? 48 : 26);
+        const innerW = Math.max(10, right - left);
+        const n = bars.length;
+
+        const rawPos = Math.max(0, ...bars.map(b => Math.max(
+          isFiniteNum(b.priceCagr) ? Math.min(attr.capPct, b.priceCagr) : 0,
+          isFiniteNum(b.metricCagr) ? Math.min(attr.capPct, b.metricCagr) : 0
+        )));
+        const rawNeg = Math.min(0, ...bars.map(b => Math.min(
+          isFiniteNum(b.priceCagr) ? Math.max(-attr.capPct, b.priceCagr) : 0,
+          isFiniteNum(b.metricCagr) ? Math.max(-attr.capPct, b.metricCagr) : 0
+        )));
+        const yMax = rawPos > 0 ? Math.min(attr.capPct, Math.max(10, Math.ceil(rawPos / 10) * 10)) : 10;
+        const yMin = rawNeg < 0
+          ? Math.max(-attr.capPct, rawNeg >= -1 ? -5 : Math.floor(rawNeg / 10) * 10)
+          : 0;
+        const ySpan = Math.max(1, yMax - yMin);
+        const y = v => bottom - ((v - yMin) / ySpan) * (bottom - top);
+        const y0 = y(0);
+
+        const svg = svgNode("svg", {
+          viewBox: `0 0 ${width} ${height}`,
+          role: "img",
+          tabindex: "0",
+          "aria-label": `${data.ticker} annualized growth to ${attr.endLabel} comparing ${isEps ? "EPS" : "net income"} CAGR against share price CAGR for starting fiscal years ${bars[0].fy} to ${bars[n - 1].fy}. Use mouse, touch, or arrow keys to inspect.`,
+        });
+        svg.append(
+          svgNode("title", {}, `${data.ticker} ${isEps ? "EPS" : "Net Income"} vs. Share Price CAGR to ${attr.endLabel}`),
+          svgNode("desc", {}, `Grouped bars starting from each fiscal year (horizon ≥ ${CAGR_MIN_HORIZON_YEARS}Y, ±30d median base price, capped at ±${attr.capPct}%/yr).`)
+        );
+
+        // Y-axis grid ticks
+        const tickStep = ySpan > 90 ? 25 : (ySpan > 55 ? 20 : (ySpan > 25 ? 10 : 5));
+        const firstTick = Math.ceil(yMin / tickStep) * tickStep;
+        for (let tv = firstTick; tv <= yMax + 0.01; tv += tickStep) {
+          const ty = y(tv);
+          svg.append(
+            svgNode("line", { x1: left, x2: right, y1: ty, y2: ty, class: tv === 0 ? "sc-cagr-zero" : "fx-grid" }),
+            svgNode("text", { x: left - 6, y: ty + 3.5, "text-anchor": "end" }, `${tv}%`)
+          );
+        }
+        if (firstTick > 0 || (firstTick % tickStep !== 0)) {
+          svg.append(svgNode("line", { x1: left, x2: right, y1: y0, y2: y0, class: "sc-cagr-zero" }));
+        }
+
+        const slotW = innerW / n;
+        const groupPad = Math.max(1.5, slotW * 0.14);
+        const pairGap = slotW > 18 ? 1.8 : 0.8;
+        const barW = Math.max(2, Math.min(18, (slotW - groupPad * 2 - pairGap) / 2));
+
+        const activeCol = svgNode("rect", {
+          x: left,
+          y: top,
+          width: slotW,
+          height: bottom - top,
+          class: "sc-cagr-active-col",
+          rx: 2,
+        });
+        svg.append(activeCol);
+
+        const maxXLabels = Math.max(4, Math.floor(innerW / (width < 560 ? 34 : 38)));
+        const xStride = Math.max(1, Math.ceil(n / maxXLabels));
+        const showOverflowLabels = slotW >= 28;
+        const placedCapLabels = [];
+
+        const tryPlaceCapLabel = (cxLabel, yAnchor, up, val, cls) => {
+          if (!showOverflowLabels) return;
+          const label = formatCapLabel(val);
+          const halfW = (label.length * 5.2 + 3) / 2;
+          const clampedX = Math.max(left + halfW, Math.min(right - halfW, cxLabel));
+          const offsets = up ? [-5, -16] : [11, 22];
+          for (const dy of offsets) {
+            const ly = yAnchor + dy;
+            if (up && ly < 9) continue;
+            if (!up && ly > height - 20) continue;
+            const collides = placedCapLabels.some(
+              p => p.up === up && Math.abs(p.y - ly) < 9 && Math.abs(p.x - clampedX) < (p.halfW + halfW)
+            );
+            if (!collides) {
+              placedCapLabels.push({ x: clampedX, y: ly, halfW, up });
+              svg.append(
+                svgNode("text", {
+                  x: clampedX,
+                  y: ly,
+                  "text-anchor": "middle",
+                  class: cls,
+                }, label)
+              );
+              return;
+            }
+          }
+        };
+
+        bars.forEach((b, i) => {
+          const cx = left + (i + 0.5) * slotW;
+          const xEarn = cx - pairGap / 2 - barW;
+          const xPrice = cx + pairGap / 2;
+
+          // Earnings bar (or explicit <=0 loss marker)
+          if (b.isLoss) {
+            svg.append(
+              svgNode("line", { x1: xEarn, x2: xEarn + barW, y1: y0 - 2, y2: y0 + 2, class: "sc-loss-mark" }),
+              svgNode("line", { x1: xEarn, x2: xEarn + barW, y1: y0 + 2, y2: y0 - 2, class: "sc-loss-mark" })
+            );
+            if (showOverflowLabels) {
+              svg.append(
+                svgNode("text", { x: xEarn + barW / 2, y: Math.max(top + 8, y0 - 6), "text-anchor": "middle", class: "sc-cagr-loss-txt" }, "≤0")
+              );
+            }
+          } else if (isFiniteNum(b.metricCagr)) {
+            const valClamped = Math.max(-attr.capPct, Math.min(attr.capPct, b.metricCagr));
+            const yVal = y(valClamped);
+            svg.append(svgNode("rect", {
+              x: xEarn,
+              y: Math.min(y0, yVal),
+              width: barW,
+              height: Math.max(1.2, Math.abs(yVal - y0)),
+              class: `sc-cagr-earn${b.metricCapped ? " is-capped" : ""}`,
+              rx: 1,
+            }));
+            if (b.metricCapped) {
+              tryPlaceCapLabel(xEarn + barW / 2, yVal, b.metricCagr > 0, b.metricCagr, "sc-cagr-cap-txt");
+            }
+          }
+
+          // Share price bar
+          if (isFiniteNum(b.priceCagr)) {
+            const valClamped = Math.max(-attr.capPct, Math.min(attr.capPct, b.priceCagr));
+            const yVal = y(valClamped);
+            svg.append(svgNode("rect", {
+              x: xPrice,
+              y: Math.min(y0, yVal),
+              width: barW,
+              height: Math.max(1.2, Math.abs(yVal - y0)),
+              class: `sc-cagr-price${b.priceCapped ? " is-capped" : ""}`,
+              rx: 1,
+            }));
+            if (b.priceCapped) {
+              tryPlaceCapLabel(xPrice + barW / 2, yVal, b.priceCagr > 0, b.priceCagr, "sc-cagr-cap-txt is-price");
+            }
+          }
+
+          // X-axis fiscal year labels (adaptive stride prevents overlap)
+          if (i % xStride === 0 || i === n - 1) {
+            if (i === n - 1 && (n - 1) % xStride !== 0 && ((n - 1) % xStride) < xStride * 0.5 && n > 2) {
+              // Avoid crowding right next to prior tick
+            } else {
+              svg.append(
+                svgNode("text", { x: cx, y: height - 8, "text-anchor": "middle" }, `'${String(b.fy).slice(-2)}`)
+              );
+            }
+          }
+        });
+
+        const updateBarReadout = idx => {
+          selBar = Math.max(0, Math.min(n - 1, idx));
+          const b = bars[selBar];
+          activeCol.setAttribute("x", left + selBar * slotW);
+          const metricName = isEps ? "EPS" : "NI";
+          const baseMetricTxt = isEps ? formatEps(b.baseMetric) : formatCompactUsd(b.baseMetric);
+          const horizonTxt = hasHorizonMismatch
+            ? `FY${b.fy} → ${attr.endLabel} (${b.dtMetric.toFixed(1)}Y ${metricName} / ${b.dtPrice.toFixed(1)}Y Price)`
+            : `FY${b.fy} → ${attr.endLabel} (${b.dtMetric.toFixed(1)}Y)`;
+          const parts = [
+            horizonTxt,
+            `Price ${formatSignedPct(b.priceCagr)} (base ${formatUsd(b.basePrice)} med${attr.priceAlignedToEnd ? `, end ${attr.priceEndLabel}` : ""})`,
+            b.isLoss
+              ? `${metricName} N/A (loss year ${baseMetricTxt})`
+              : `${metricName} ${formatSignedPct(b.metricCagr)} (base ${baseMetricTxt})`,
+          ];
+          if (isFiniteNum(b.gap)) {
+            parts.push(`${isEps ? "Multiple" : "Gap"} ${formatSignedPp(b.gap)}/yr`);
+          }
+          const notes = [];
+          if (b.isTrough) notes.push("trough base");
+          if (b.metricCapped || b.priceCapped) notes.push(`bar capped ±${attr.capPct}%`);
+          if (attr.ttmEqualsLastFy) notes.push("TTM = last FY");
+          if (attr.priceAlignedToEnd) notes.push(`price aligned to ${attr.priceEndLabel}`);
+          if (notes.length) parts.push(`[${notes.join(", ")}]`);
+          cagrReadout.textContent = parts.join(" · ");
+        };
+
+        const handleBarPointer = event => {
+          const bounds = svg.getBoundingClientRect();
+          const px = ((event.clientX - bounds.left) / (bounds.width || 1)) * width;
+          const idx = Math.floor((px - left) / slotW);
+          updateBarReadout(idx);
+        };
+        svg.addEventListener("pointermove", handleBarPointer);
+        svg.addEventListener("pointerdown", handleBarPointer);
+        svg.addEventListener("keydown", event => {
+          const next = { ArrowLeft: selBar - 1, ArrowRight: selBar + 1, Home: 0, End: n - 1 }[event.key];
+          if (next !== undefined) {
+            event.preventDefault();
+            updateBarReadout(next);
+          }
+        });
+
+        cagrPlot.replaceChildren(svg);
+        updateBarReadout(selBar);
+      };
+
+      drawCagr();
+      if (typeof ResizeObserver !== "undefined") {
+        let prevW = cagrPlot.clientWidth;
+        const obsCagr = new ResizeObserver(() => {
+          if (Math.abs(cagrPlot.clientWidth - prevW) > 2) {
+            prevW = cagrPlot.clientWidth;
+            drawCagr();
+          }
+        });
+        obsCagr.observe(cagrPlot);
+        observers.push(obsCagr);
+      }
       return card;
     }
 
@@ -1266,6 +1804,11 @@
           "p",
           "",
           "The log Peter Lynch chart uses SEC 10-K fiscal years aligned to today’s split basis. On a logarithmic axis, equal vertical distances represent equal percentage moves. In EPS mode, the default anchor uses 0.75× the stock’s historical median P/E (a 25% margin-of-safety buffer), with a toggle to Peter Lynch’s classic 15× EPS line. Switching between EPS and Net Income highlights share buyback accretion (EPS growing faster than Net Income) or dilution. Loss years (≤ 0) cannot appear on a log axis: the line breaks and an × marker appears along the bottom axis. When newer than the latest SEC filing, a dashed diamond shows Yahoo’s trailing TTM EPS and (for USD-reporting issuers only) TTM Net Income. Descriptive research only; not investment advice."
+        ),
+        node(
+          "p",
+          "",
+          "The companion Annualized Growth to TTM bar chart decomposes returns from each starting fiscal year (minimum horizon 1.25 years to prevent sub-year annualization spikes) using the ±30-day median share price around each fiscal year-end to dampen earnings-day noise. Prices are ex-dividend split-adjusted closes. When TTM is unavailable (e.g., non-USD ADRs in Net Income mode) or repeats the last SEC 10-K, both endpoints align to the latest reported fiscal year-end (>45 days gap) so earnings and price share the exact same horizon. The summary pill anchors on the horizon closest to the selected range (10Y in Max mode). In EPS mode, arithmetic Price CAGR minus EPS CAGR approximates annualized P/E expansion or compression (diverging slightly from exact geometric P/E change at very high growth rates). Loss/zero base years are marked ≤0 instead of 0%, bars exceeding ±65%/yr are visually capped with exact values in the readout, and trough base years (<15% of median positive earnings) are flagged."
         )
       );
 
@@ -1309,6 +1852,7 @@
       formatEps,
       formatCompactUsd,
       formatSignedPct,
+      formatSignedPp,
       formatPe,
       validate,
       computeSma,
@@ -1317,6 +1861,8 @@
       niceLogTicks,
       computeLockedLogScale,
       interpolateAnnualSeries,
+      medianPriceAroundDay,
+      computeCagrAttribution,
     };
   }
   if (typeof document === "undefined") return;
