@@ -2219,14 +2219,16 @@ figcaption { font-size: 0.88rem; color: var(--text-secondary); text-align: cente
 
 /* === 10. Interactive Portfolio Risk Readers (Underwater, Valuation Map, Momentum) === */
 .underwater-reader .chart-reader-caption h3 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); letter-spacing: -0.03em; }
-.underwater-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; margin: 1.15rem 0; }
-.underwater-modes { display: flex; flex-wrap: wrap; gap: 0.2rem; padding: 0.25rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); }
-.underwater-reader button { min-height: 44px; padding: 0.5rem 0.85rem; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: 500 0.85rem var(--font-ui); cursor: pointer; }
+.underwater-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 1.15rem 0; }
+.underwater-modes { display: flex; flex-wrap: wrap; gap: 0.2rem; padding: 0.2rem; background: var(--bg-deep); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.uw-controls-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.uw-ranges { display: flex; flex-wrap: wrap; gap: 0.2rem; padding: 0.2rem; background: var(--bg-deep); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.underwater-reader button { min-height: 44px; padding: 0.5rem 0.85rem; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: 500 0.84rem var(--font-ui); cursor: pointer; }
 .underwater-reader button:hover { background: var(--surface-hover); color: var(--text); }
 .underwater-reader button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.underwater-zoom { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.82rem; }
-.underwater-zoom input { width: 95px; accent-color: var(--accent); min-height: 44px; }
-.underwater-zoom output { min-width: 3em; font-variant-numeric: tabular-nums; }
+.underwater-reader .uw-pill { border-color: var(--line); font-family: var(--font-mono); font-size: 0.78rem; }
+.underwater-reader .uw-ranges .uw-pill { border-color: transparent; }
+.underwater-reader .uw-clear-ep { border-color: var(--accent-line); background: var(--accent-bg); color: var(--accent); }
 
 .underwater-insight {
   padding: 0.95rem 1.15rem;
@@ -2240,16 +2242,89 @@ figcaption { font-size: 0.88rem; color: var(--text-secondary); text-align: cente
 .underwater-insight strong { color: var(--text); font-size: 0.98rem; }
 .underwater-insight p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; margin: 0.3rem 0 0; max-width: 82ch; }
 
-.underwater-reader .underwater-frame { max-height: none; overflow: auto; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: #ffffff; }
-.underwater-canvas { position: relative; width: max(100%, 720px); aspect-ratio: 1280 / 460; overflow: hidden; }
-.underwater-reader .underwater-canvas img { position: absolute; top: 0; left: 0; display: block; width: 100%; max-width: none; height: auto; margin: 0; }
-.underwater-canvas[data-view="depth"] { aspect-ratio: 1280 / 500; }
-.underwater-canvas[data-view="depth"] img { transform: translateY(-47.9166667%); }
-.underwater-canvas[data-view="both"] { aspect-ratio: 1280 / 960; }
+.uw-plot {
+  width: 100%;
+  background: var(--bg-deep);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  padding: 0.45rem 0.25rem 0.2rem;
+  overflow: hidden;
+}
+.uw-svg,
+.uw-ssr-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+.uw-svg { cursor: crosshair; outline: none; }
+.uw-svg:focus-visible { box-shadow: 0 0 0 2px var(--accent) inset; }
+.uw-svg :where(text),
+.uw-ssr-svg :where(text) { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+.uw-svg .uw-panel-title { fill: var(--text-secondary); font-size: 11.5px; font-weight: 600; font-family: var(--font-ui); }
+.uw-grid { stroke: var(--line); stroke-width: 1; }
+.uw-zero-line { stroke: var(--control-line); stroke-width: 1.1; }
+.uw-qline { stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.85; }
+.uw-q50 { stroke: var(--accent); }
+.uw-q90 { stroke: var(--warn); }
+.uw-q-dd10 { stroke: var(--bad); opacity: 0.72; }
+.uw-svg .uw-qlabel { fill: var(--text-secondary); font-size: 10px; font-weight: 600; }
+.uw-svg .uw-qlabel-bad { fill: var(--bad); }
+.uw-line-days { fill: none; stroke: var(--cool); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+.uw-line-dd { fill: none; stroke: var(--bad); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+.uw-band { fill: var(--accent); fill-opacity: 0.14; stroke: var(--accent-line); stroke-width: 1; }
+.uw-cursor { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.8; pointer-events: none; }
+.uw-dot-days { fill: var(--cool); stroke: var(--bg-deep); stroke-width: 1.5; pointer-events: none; }
+.uw-dot-dd { fill: var(--bad); stroke: var(--bg-deep); stroke-width: 1.5; pointer-events: none; }
+.uw-readout {
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--line-strong);
+  border-top: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.uw-ssr-svg { background: var(--bg-deep); border: 1px solid var(--line-strong); border-radius: var(--radius-panel); margin-bottom: 1rem; }
+.uw-ssr-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  text-align: left;
+}
+.uw-ssr-kpis > div { padding: 0.65rem 0.8rem; background: var(--surface-raised); border: 1px solid var(--line); }
+.uw-ssr-kpis dt { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+.uw-ssr-kpis dd { margin: 0; font-family: var(--font-mono); font-size: 0.96rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 
-.underwater-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0; text-align: left; }
-.underwater-footer span { color: var(--text-muted); font-size: 0.8rem; }
-.underwater-reader .underwater-footer button { color: var(--accent); }
+.uw-episodes-section { margin: 1.25rem 0; text-align: left; }
+.uw-episodes-head { margin-bottom: 0.75rem; }
+.uw-episodes-head h4 { margin: 0 0 0.25rem; font: 600 1.05rem var(--font-ui); color: var(--text); }
+.uw-episodes-head p { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+.uw-scroll-hint { display: none; margin: 0 0 0.45rem; font-size: 0.78rem; color: var(--text-muted); }
+.uw-episodes .uw-sort-btn { min-height: 44px; padding: 0.35rem 0.4rem; font-weight: 600; color: inherit; background: transparent; border: 0; text-align: left; }
+.uw-episodes .uw-sort-btn:hover { color: var(--accent); background: transparent; }
+.uw-episodes tbody tr.uw-ep-row { cursor: pointer; }
+.uw-episodes tbody tr.uw-ep-row:hover { background: var(--surface-hover); }
+.uw-episodes tbody tr.uw-ep-row[data-selected="true"] { background: var(--accent-bg); outline: 1px solid var(--accent-line); outline-offset: -1px; }
+.uw-episodes tbody tr.uw-ep-row:focus-visible,
+.uw-episodes tbody tr.uw-ep-row[data-selected="true"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.uw-episodes .uw-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.uw-episodes .uw-dd-val { font-family: var(--font-mono); color: var(--bad); font-variant-numeric: tabular-nums; }
+.uw-ongoing-badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
 
 .underwater-statistics {
   padding: 1.15rem;
@@ -2282,7 +2357,7 @@ figcaption { font-size: 0.88rem; color: var(--text-secondary); text-align: cente
 .underwater-quantiles strong { color: var(--text); font-size: 0.98rem; font-weight: 600; }
 
 .underwater-stat-method { border-top: 1px solid var(--line); padding-top: 0.75rem; }
-.underwater-stat-method summary { color: var(--accent); font-size: 0.82rem; cursor: pointer; }
+.underwater-stat-method summary { color: var(--accent); font-size: 0.82rem; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .underwater-stat-method p,
 .underwater-stat-status { font-size: 0.85rem; line-height: 1.55; color: var(--text-secondary); }
 
@@ -4550,6 +4625,10 @@ abbr.glossary-term.is-open {
   .underwater-controls { gap: 0.45rem; }
   .underwater-modes { width: 100%; }
   .underwater-modes button { flex: 1; padding: 0.5rem; font-size: 0.78rem; }
+  .uw-controls-right { width: 100%; justify-content: space-between; }
+  .uw-ranges { flex: 1; }
+  .uw-ranges .uw-pill { flex: 1; padding: 0.5rem 0.4rem; }
+  .uw-scroll-hint { display: block; }
   .underwater-statistics { padding: 1rem; }
   .underwater-stat-grid { grid-template-columns: 1fr 1fr; }
   .underwater-stat-card:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 0.75rem; }
@@ -5675,7 +5754,7 @@ textarea {
 .td-field-head input[type="number"],
 .break-even-readouts strong,
 .underwater-stat-card strong,
-.underwater-zoom output,
+.uw-readout,
 .macro-summary-value,
 .macro-reading,
 .macro-rank,
@@ -6146,7 +6225,6 @@ html[data-density="compact"] #sector-monitor .val-chip {
 .si-legacy-details[hidden],
 .si-fallback[hidden],
 .glossary-popover[hidden],
-.underwater-reader .chart-reader-toolbar[hidden],
 .ticker-dossier [hidden],
 .stock-charts-status[hidden] {
   display: none;

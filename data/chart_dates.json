@@ -250,13 +250,6 @@
       "surface": "dark",
       "sha256": "7988679477d54e22cf00b2e4e05a6547b42784fde450d8db2bb2feffb3c6790e"
     },
-    "images/portfolio_performance/Portfolio_time_under_water_analysis.png": {
-      "kind": "data",
-      "date": "2026-12-23",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "67da82608460114f0e17c6c7350fa6a041a069f660c11de59e153a9ade0cbef7"
-    },
     "images/portfolio_performance/bubble_chart_Average_CAGR_invquant_dd.png": {
       "kind": "data",
       "date": "2026-12-24",

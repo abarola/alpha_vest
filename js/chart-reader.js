@@ -7,7 +7,7 @@
     portfolio_company_valuation_map_yahoo_ttm: ["Free cash flow yield vs. valuation", "Screen the tracked research universe against portfolio-weighted FCF yield and price-to-tangible-book reference lines.", "Valuation map", "Valuation & quality"],
     portfolio_company_roic_roe_wacc_dashboard: ["Profitability and the cost of capital", "Compare ROIC, ROE and WACC side by side across the tracked research universe, then use the detailed notes to interpret the gaps.", "Profitability", "Valuation & quality"],
     stock_momentum_dashboard: ["Price momentum across tracked assets", "Compare trend strength across the tracked research universe. Each asset counts once, including benchmarks and watchlist names.", "Price momentum", "Momentum & signals"],
-    Portfolio_time_under_water_analysis: ["Time below a previous high", "Explore how long your portfolio spent below a previous high, and how deep the drawdown became.", "Time underwater", "Drawdowns & recovery"],
+    Portfolio_time_under_water_analysis: ["Time below a previous high", "Explore how long the reference portfolio spent below a previous high and how deep percentage drawdowns became across historical cycles.", "Time underwater", "Drawdowns & recovery"],
     return_required_for_all_time_high: ["The climb back to an all-time high", "Compare the percentage gain each stock would need to regain its previous high.", "Recovery to a high", "Drawdowns & recovery"],
     inverse_quantile_dd: ["Current drawdown in historical context", "Compare today’s drawdown with each stock’s historical drawdown distribution. Open the reading notes for the indicator’s interpretation.", "Historical drawdowns", "Drawdowns & recovery"],
     potential_buying_signals: ["Potential entry signals", "Review the highlighted signals alongside the underlying price history and moving averages.", "Entry signals", "Momentum & signals"],
@@ -61,7 +61,7 @@
     ];
   }
 
-  const dimensions = {"CSSPX_Mi_CAGR":[1200,1000],"CSSPX_Mi_price_moving_averages":[2386,1493],"cumulative_return_BT_strategy_offset_1":[1280,960],"cumulative_return_BT_strategy_offset_2":[1280,960],"cumulative_return_BT_strategy_offset_3":[1280,960],"cumulative_return_BT_strategy_offset_4":[1280,960],"cumulative_return_BT_strategy_offset_5":[1280,960],"cumulative_return_BT_strategy_offset_6":[1280,960],"cumulative_return_BT_strategy_offset_7":[1280,960],"cumulative_return_BT_strategy_offset_8":[1280,960],"10Y_3M_treasury_spread_quantiles":[2384,1790],"M1_change_quantiles":[2384,1790],"bank_prime_loan_rate":[1920,960],"coal_price_history":[1200,600],"cobalt_price_history":[1200,600],"copper_gold_ratio_quantiles":[2383,1790],"equity_risk_premium_quantiles":[2384,1790],"gold_vol_quantiles":[2384,1790],"high_yield_quantiles":[2384,1790],"housing_price_index_and_debt_service":[2384,1776],"ism_manufacturing_actual":[1800,1200],"lithium_price_history":[1200,600],"macro_inflation_m1_treasuries":[2384,1790],"mises_stationarity_index_quantiles":[2880,1800],"nyse_advance_decline_volume_ratio":[2080,1120],"oil_price_quantiles":[2384,1790],"real_estate_cycle":[2384,1790],"short_term_debt_cycle":[2383,1790],"unemployment_rate_US_quantiles":[2383,1790],"usd_purchasing_power_depreciation":[2384,1790],"vix_quantiles":[2384,1790],"Portfolio_time_under_water_analysis":[1280,960],"bubble_chart_Average_CAGR_invquant_dd":[2386,1789],"bubble_chart_CAGR_2Y_invquant_dd":[2386,1789],"bubble_chart_CAGR_5Y_invquant_dd":[2386,1789],"composite_indicator_analysis":[2386,1789],"compounding_effect_analysis":[2386,1772],"distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_2Y_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_5Y_vs_invquant_dd":[2386,1789],"implied_eps_growth_comparison":[3008,10396],"inverse_quantile_dd":[1280,960],"performance_oversold_strategy":[1200,1000],"portfolio_company_roic_roe_wacc_dashboard":[3440,3044],"portfolio_company_valuation_map_yahoo_ttm":[3260,2000],"potential_buying_signals":[1280,960],"relative_pe_analysis":[9230,2294],"return_required_for_all_time_high":[1280,960],"stock_momentum_dashboard":[1200,600],"box_by_offset":[1491,873],"clenow_12_1_ranking":[1640,1073],"clenow_backtest_diagnostics":[1783,1182],"current_vs_next_scatter":[1492,896],"heatmap_mean_return":[1343,1045],"offset1_ytd_bars":[1788,930],"return_histogram":[1491,896],"sp500_real_price_bubble_indicator":[2384,1788],"top_stocks_superinvestors_count":[1057,804],"top_stocks_superinvestors_weighted_portfolio_value":[1056,804],"top_stocks_superinvestors_weighted_top_position":[1057,804]};
+  const dimensions = {"CSSPX_Mi_CAGR":[1200,1000],"CSSPX_Mi_price_moving_averages":[2386,1493],"cumulative_return_BT_strategy_offset_1":[1280,960],"cumulative_return_BT_strategy_offset_2":[1280,960],"cumulative_return_BT_strategy_offset_3":[1280,960],"cumulative_return_BT_strategy_offset_4":[1280,960],"cumulative_return_BT_strategy_offset_5":[1280,960],"cumulative_return_BT_strategy_offset_6":[1280,960],"cumulative_return_BT_strategy_offset_7":[1280,960],"cumulative_return_BT_strategy_offset_8":[1280,960],"10Y_3M_treasury_spread_quantiles":[2384,1790],"M1_change_quantiles":[2384,1790],"bank_prime_loan_rate":[1920,960],"coal_price_history":[1200,600],"cobalt_price_history":[1200,600],"copper_gold_ratio_quantiles":[2383,1790],"equity_risk_premium_quantiles":[2384,1790],"gold_vol_quantiles":[2384,1790],"high_yield_quantiles":[2384,1790],"housing_price_index_and_debt_service":[2384,1776],"ism_manufacturing_actual":[1800,1200],"lithium_price_history":[1200,600],"macro_inflation_m1_treasuries":[2384,1790],"mises_stationarity_index_quantiles":[2880,1800],"nyse_advance_decline_volume_ratio":[2080,1120],"oil_price_quantiles":[2384,1790],"real_estate_cycle":[2384,1790],"short_term_debt_cycle":[2383,1790],"unemployment_rate_US_quantiles":[2383,1790],"usd_purchasing_power_depreciation":[2384,1790],"vix_quantiles":[2384,1790],"bubble_chart_Average_CAGR_invquant_dd":[2386,1789],"bubble_chart_CAGR_2Y_invquant_dd":[2386,1789],"bubble_chart_CAGR_5Y_invquant_dd":[2386,1789],"composite_indicator_analysis":[2386,1789],"compounding_effect_analysis":[2386,1772],"distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_2Y_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_5Y_vs_invquant_dd":[2386,1789],"implied_eps_growth_comparison":[3008,10396],"inverse_quantile_dd":[1280,960],"performance_oversold_strategy":[1200,1000],"portfolio_company_roic_roe_wacc_dashboard":[3440,3044],"portfolio_company_valuation_map_yahoo_ttm":[3260,2000],"potential_buying_signals":[1280,960],"relative_pe_analysis":[9230,2294],"return_required_for_all_time_high":[1280,960],"stock_momentum_dashboard":[1200,600],"box_by_offset":[1491,873],"clenow_12_1_ranking":[1640,1073],"clenow_backtest_diagnostics":[1783,1182],"current_vs_next_scatter":[1492,896],"heatmap_mean_return":[1343,1045],"offset1_ytd_bars":[1788,930],"return_histogram":[1491,896],"sp500_real_price_bubble_indicator":[2384,1788],"top_stocks_superinvestors_count":[1057,804],"top_stocks_superinvestors_weighted_portfolio_value":[1056,804],"top_stocks_superinvestors_weighted_top_position":[1057,804]};
 
   const darkSurfaceCharts = new Set(["stock_momentum_dashboard"]);
   const galleries = "#gallery-portfolio, #gallery-indext-stat, #gallery-strategy-return, #macro-gallery, #si-metrics, #pl-clenow, #pl-historical, #pl-ytd";
@@ -291,18 +291,19 @@
 
   function mount(root) {
     if (!root) return;
-    const cards = Array.from(root.children).filter((el) => el.classList.contains("image-card") && el.querySelector("img"));
+    const cards = Array.from(root.children).filter((el) => el.classList.contains("image-card") && (el.querySelector("img") || el.dataset.chartKey));
     if (!cards.length || cards.every((card) => card.dataset.readerReady)) return;
     root.querySelector(".chart-reader-controls")?.remove();
     root.classList.add("chart-reader");
     const id = root.id || `chart-reader-${++sequence}`;
     const items = cards.map((card, index) => {
       const img = card.querySelector("img");
-      const rawSrc = imgSource(img);
-      const filename = new URL(rawSrc, document.baseURI).pathname.split("/").pop();
-      const key = filename.replace(/\.[^.]+$/, "");
+      const rawSrc = img ? imgSource(img) : "";
+      const key = img
+        ? new URL(rawSrc, document.baseURI).pathname.split("/").pop().replace(/\.[^.]+$/, "")
+        : card.dataset.chartKey;
       const original = card.querySelector("figcaption");
-      const fallback = original?.textContent.trim() || img.alt;
+      const fallback = original?.textContent.trim() || (img ? img.alt : key);
       const [title, summary, label = title, group = "Charts"] = descriptions[key] || [fallback, "Read the plotted series and reference levels together; enlarge the chart for finer detail."];
       card.id ||= `chart-${key.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
       card.dataset.readerReady = "true";
@@ -316,12 +317,24 @@
       heading.textContent = title;
       const freshness = document.createElement("div");
       freshness.className = "chart-freshness";
-      freshness.dataset.freshnessState = "loading";
-      registerFreshness(freshness, rawSrc);
+      if (img) {
+        freshness.dataset.freshnessState = "loading";
+        registerFreshness(freshness, rawSrc);
+      } else if (card.dataset.asOf) {
+        renderFreshnessElement(
+          freshness,
+          formatFreshness({ kind: "data", date: card.dataset.asOf, cadence_days: 14 })
+        );
+      } else {
+        freshness.dataset.freshnessState = "loading";
+      }
       const description = document.createElement("p");
       description.textContent = summary;
       caption.append(heading, freshness, description);
       figure.prepend(caption);
+      if (!img) {
+        return { card, key, size: null, title, label, group, heading, img: null, refreshHint: () => {} };
+      }
       img.alt = title;
       img.dataset.caption = title;
       const size = dimensions[key] || (key.endsWith("_price_history") ? [1200, 600] : undefined);
@@ -416,7 +429,7 @@
       });
       if (select) select.value = String(index);
       counter.textContent = `Chart ${index + 1} of ${items.length}`;
-      if (!overviewMode) {
+      if (!overviewMode && items[index].img) {
         hydrateImg(items[index].img);
         items[index].img.loading = "eager";
       }
@@ -479,7 +492,16 @@
         label.textContent = item.title;
         const shortcutDate = document.createElement("span");
         shortcutDate.className = "chart-shortcut-date";
-        registerFreshness(shortcutDate, imgSource(item.img), { compact: true });
+        shortcutDate.dataset.chartKey = item.key;
+        if (item.img) {
+          registerFreshness(shortcutDate, imgSource(item.img), { compact: true });
+        } else if (item.card.dataset.asOf) {
+          renderFreshnessElement(
+            shortcutDate,
+            formatFreshness({ kind: "data", date: item.card.dataset.asOf, cadence_days: 14 }),
+            { compact: true }
+          );
+        }
         const arrow = document.createElement("span");
         arrow.setAttribute("aria-hidden", "true");
         arrow.textContent = " →";
@@ -487,6 +509,7 @@
         shortcuts.append(open);
         return;
       }
+      if (!item.img) return;
       const preview = document.createElement("article");
       preview.className = "chart-preview";
       open.className = "chart-preview-open";
