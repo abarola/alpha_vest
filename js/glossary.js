@@ -83,6 +83,18 @@
       def: "Compound Annual Growth Rate: the steady yearly return rate needed to grow from a starting value to an ending value.",
     },
     {
+      id: "tax-drag",
+      label: "Tax drag",
+      pattern: /\btax drag\b/i,
+      def: "The annual compounding return lost to realizing capital gains or receiving taxable dividends early instead of letting capital compound tax-deferred.",
+    },
+    {
+      id: "turnover",
+      label: "Turnover",
+      pattern: /\b(?:portfolio )?turnover\b/i,
+      def: "The percentage of a portfolio bought and sold in a year. Higher turnover accelerates capital-gains taxes and trading friction, raising the return needed to beat buy-and-hold.",
+    },
+    {
       id: "elo",
       label: "Elo rank",
       pattern: /\bElo rank\b/i,
@@ -111,13 +123,10 @@
     "svg", "button", "a", "abbr", "summary", "script", "style",
     ".glossary-popover", ".chart-readout", ".dossier-opt-sym",
     ".si-bar-ticker", ".market-movers-symbol", "td[data-symbol]",
+    ".tax-drag-controls", ".tax-drag-tabs", ".tax-drag-visual",
   ].join(",");
 
   const TERM_BY_ID = new Map(TERMS.map((t) => [t.id, t]));
-  const COMBINED_RE = new RegExp(
-    TERMS.map((t) => `(${t.pattern.source})`).join("|"),
-    "g"
-  );
 
   // Build exact case-aware matcher per capture group
   function matchTerm(text, startIdx) {

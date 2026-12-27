@@ -19,11 +19,12 @@ All published pages and JSON endpoints contain **public market research only** a
 - [Venture Capital Portfolio Signals](https://bayesdemon.com/venture-capital): Public and exited companies across leading venture capital funds with co-investment overlap, plus 10 dedicated per-fund pages (`/vc-funds/<fund-slug>`).
 - [Compound Return & CAGR Calculator](https://bayesdemon.com/compounding-calculator): Interactive multi-decade compounding calculator and growth reference table.
 - [Stock Loss Recovery & Break-Even Calculator](https://bayesdemon.com/break-even-calculator): Interactive drawdown recovery curve and loss-recovery lookup table.
+- [Capital Gains Tax Drag & Turnover Calculator](https://bayesdemon.com/tax-drag-calculator): Interactive buy-and-hold vs active turnover tax simulator and winner lock-in switching hurdle calculator.
 
 ## Methodology & Reference
 
 - [About BayesDemon](https://bayesdemon.com/about): Research philosophy, public data provenance, methodology overview, and educational disclaimer.
-- [Quantitative Investing Glossary](https://bayesdemon.com/glossary): Definitions of ROIC, WACC, ROE, FCF yield, P/TBV, PEG, Elo, TOPSIS, CUSUM, drawdown score, VIX, ISM, high-yield spread, equity risk premium, CAGR, and 13F.
+- [Quantitative Investing Glossary](https://bayesdemon.com/glossary): Definitions of ROIC, WACC, ROE, FCF yield, P/TBV, PEG, Elo, TOPSIS, CUSUM, drawdown score, VIX, ISM, high-yield spread, equity risk premium, CAGR, tax drag, turnover, and 13F.
 - [Sitemap](https://bayesdemon.com/sitemap.xml): Complete XML index of canonical public URLs.
 - [Research Updates RSS Feed](https://bayesdemon.com/feed.xml): Machine-readable feed of latest drawdown, macro, momentum, 13F superinvestor, and spinoff snapshots.
 

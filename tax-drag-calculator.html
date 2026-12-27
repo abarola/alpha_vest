@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capital Gains Tax Drag &amp; Turnover Calculator | BayesDemon</title>
+    <meta name="description" content="Compare buy-and-hold vs active turnover after capital-gains tax and fees, and calculate the return hurdle needed to switch out of a winning stock." />
+    <meta name="theme-color" content="#091318" />
+    <link rel="canonical" href="https://bayesdemon.com/tax-drag-calculator" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="BayesDemon Quantitative Research Feed" href="https://bayesdemon.com/feed.xml" />
+    <meta property="og:site_name" content="BayesDemon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Capital Gains Tax Drag &amp; Turnover Calculator | BayesDemon" />
+    <meta property="og:description" content="Compare buy-and-hold vs active turnover after capital-gains tax and fees, and calculate the return hurdle needed to switch out of a winning stock." />
+    <meta property="og:url" content="https://bayesdemon.com/tax-drag-calculator" />
+    <meta property="og:image" content="https://bayesdemon.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Capital Gains Tax Drag &amp; Turnover Calculator | BayesDemon" />
+    <meta name="twitter:description" content="Compare buy-and-hold vs active turnover after capital-gains tax and fees, and calculate the return hurdle needed to switch out of a winning stock." />
+    <meta name="twitter:image" content="https://bayesdemon.com/og-image.png" />
+    <meta name="twitter:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
+    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Capital Gains Tax Drag & Turnover Calculator | BayesDemon","url":"https://bayesdemon.com/tax-drag-calculator","description":"Compare buy-and-hold vs active turnover after capital-gains tax and fees, and calculate the return hurdle needed to switch out of a winning stock.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Tax Drag Calculator","item":"https://bayesdemon.com/tax-drag-calculator"}]}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap" />
+    <link rel="stylesheet" href="styles.css?v=8cb68eb8" />
+  </head>
+  <body class="standalone-tool-page">
+    <header class="main-header">
+      <a class="skip-link" href="#main-content">Skip to main content</a>
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="brand"><a href="index.html">BayesDemon</a></div>
+        <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="index.html#overview">Overview</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+            <ul id="stocks-nav" class="dropdown">
+              <li><a href="stock-rankings.html">Stock rankings</a></li>
+              <li><a href="superinvestors.html">Superinvestors 13F</a></li>
+              <li><a href="spinoffs.html">Spinoffs</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+            <ul id="markets-nav" class="dropdown">
+              <li><a href="sp500-drawdown.html">S&P 500 drawdown</a></li>
+              <li><a href="market-movers.html">Market movers</a></li>
+              <li><a href="sector-monitor.html">Sector monitor</a></li>
+              <li><a href="macro.html">Macro dashboard</a></li>
+              <li><a href="index.html#portfolio">Portfolio risk signals</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+            <ul id="strategy-nav" class="dropdown">
+              <li><a href="index.html#current-portfolio">Model portfolio targets</a></li>
+              <li><a href="backtest.html">Strategy backtest</a></li>
+              <li><a href="power_law.html">Power law</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
+            <ul id="research-nav" class="dropdown">
+              <li><a href="venture-capital.html">Venture capital</a></li>
+              <li><a href="compounding-calculator.html">Compounding calculator</a></li>
+              <li><a href="break-even-calculator.html">Break-even calculator</a></li>
+              <li><a href="tax-drag-calculator.html">Tax drag calculator</a></li>
+              <li><a href="glossary.html">Glossary</a></li>
+              <li><a href="about.html">About & methodology</a></li>
+              <li><a href="index.html#links">Resources</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero hero-compact">
+        <h1>Tax Drag &amp; Turnover Calculator</h1>
+        <p class="hero-description">
+          Quantify how realizing capital gains early shrinks compounding—and calculate the exact return hurdle a replacement investment must clear to beat holding a winner.
+        </p>
+      </section>
+
+      <section id="tax-drag-lab" class="content-section tax-drag-section" aria-labelledby="tax-drag-title" data-no-reveal>
+        <h2 id="tax-drag-title" class="sr-only">Interactive Tax Drag &amp; Switching Lab</h2>
+
+        <div class="tax-drag-card">
+          <div class="tax-drag-interactive" hidden>
+            <div class="tax-drag-tabs" role="tablist" aria-label="Tax analysis modes">
+              <button
+                type="button"
+                id="tab-turnover"
+                class="tax-drag-tab"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-turnover"
+              >
+                <span class="tax-drag-tab-title">Trading vs. Buy &amp; Hold</span>
+                <span class="tax-drag-tab-sub">Turnover &amp; tax-timing penalty</span>
+              </button>
+              <button
+                type="button"
+                id="tab-switch"
+                class="tax-drag-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-switch"
+                tabindex="-1"
+              >
+                <span class="tax-drag-tab-title">&ldquo;Should I Switch?&rdquo;</span>
+                <span class="tax-drag-tab-sub">Winner lock-in break-even</span>
+              </button>
+            </div>
+
+            <!-- === TAB 1: Trading vs. Buy-and-Hold === -->
+            <div
+              id="panel-turnover"
+              class="tax-drag-panel"
+              role="tabpanel"
+              aria-labelledby="tab-turnover"
+            >
+              <div class="tax-drag-layout">
+                <div class="tax-drag-controls">
+                  <div class="tax-drag-presets">
+                    <span class="tax-drag-preset-label">Tax rate presets</span>
+                    <div class="tax-drag-preset-row" role="group" aria-label="Capital gains tax presets">
+                      <button type="button" class="td-preset-btn" data-td-tax-preset data-value="26" aria-pressed="true">Italy 26%</button>
+                      <button type="button" class="td-preset-btn" data-td-tax-preset data-value="26.38" aria-pressed="false">DE 26.38%</button>
+                      <button type="button" class="td-preset-btn" data-td-tax-preset data-value="24" aria-pressed="false">UK 24%</button>
+                      <button type="button" class="td-preset-btn" data-td-tax-preset data-value="15" aria-pressed="false">US 15%</button>
+                      <button type="button" class="td-preset-btn" data-td-tax-preset data-value="20" aria-pressed="false">US 20%</button>
+                      <button type="button" class="td-preset-btn" data-td-tax-preset data-value="0" aria-pressed="false">0%</button>
+                    </div>
+                  </div>
+
+                  <div class="tax-drag-presets">
+                    <span class="tax-drag-preset-label">Turnover presets</span>
+                    <div class="tax-drag-preset-row" role="group" aria-label="Annual turnover presets">
+                      <button type="button" class="td-preset-btn" data-td-turnover-preset data-value="0" aria-pressed="false">B&amp;H 0%</button>
+                      <button type="button" class="td-preset-btn" data-td-turnover-preset data-value="15" aria-pressed="false">Quality 15%</button>
+                      <button type="button" class="td-preset-btn" data-td-turnover-preset data-value="60" aria-pressed="false">Buffered 60%</button>
+                      <button type="button" class="td-preset-btn" data-td-turnover-preset data-value="100" aria-pressed="true">Annual 100%</button>
+                      <button type="button" class="td-preset-btn" data-td-turnover-preset data-value="200" aria-pressed="false">Quarterly 200%</button>
+                    </div>
+                  </div>
+
+                  <div class="td-control-grid">
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="td-principal">Starting capital (€)</label>
+                        <input id="td-principal-num" type="number" min="100" max="100000000" step="1000" value="10000" aria-label="Starting capital in euros" />
+                      </div>
+                      <input id="td-principal" type="range" min="1000" max="100000" step="1000" value="10000" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="td-return">Pre-tax CAGR (% / yr)</label>
+                        <input id="td-return-num" type="number" min="-20" max="50" step="0.5" value="12" aria-label="Pre-tax annual return percentage" />
+                      </div>
+                      <input id="td-return" type="range" min="4" max="25" step="0.5" value="12" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="td-years">Horizon (years)</label>
+                        <input id="td-years-num" type="number" min="1" max="60" step="1" value="20" aria-label="Investment horizon in years" />
+                      </div>
+                      <input id="td-years" type="range" min="5" max="40" step="1" value="20" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="td-tax">Capital-gains tax (%)</label>
+                        <input id="td-tax-num" type="number" min="0" max="60" step="0.01" value="26" aria-label="Capital gains tax rate percentage" />
+                      </div>
+                      <input id="td-tax" type="range" min="0" max="50" step="0.5" value="26" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="td-turnover">Annual turnover (% / yr)</label>
+                        <input id="td-turnover-num" type="number" min="0" max="1000" step="1" value="100" aria-label="Annual portfolio turnover percentage" />
+                      </div>
+                      <input id="td-turnover" type="range" min="0" max="400" step="5" value="100" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="td-cost">Round-trip cost &amp; FX (%)</label>
+                        <input id="td-cost-num" type="number" min="0" max="10" step="0.05" value="0.3" aria-label="Round-trip trading and FX cost percentage" />
+                      </div>
+                      <input id="td-cost" type="range" min="0" max="2" step="0.05" value="0.3" />
+                    </div>
+
+                    <div class="td-field td-field--full">
+                      <div class="td-field-head">
+                        <label for="td-div">Dividend / distribution yield (% / yr, taxed yearly)</label>
+                        <input id="td-div-num" type="number" min="0" max="20" step="0.1" value="0" aria-label="Annual dividend or distribution yield percentage" />
+                      </div>
+                      <input id="td-div" type="range" min="0" max="8" step="0.25" value="0" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tax-drag-visual">
+                  <div class="td-kpi-grid" aria-live="polite">
+                    <article class="td-kpi">
+                      <span>Buy &amp; Hold (liquidated)</span>
+                      <strong id="td-kpi-bh-final" class="td-accent">€73,983</strong>
+                      <small id="td-kpi-bh-sub">10.52% net CAGR · €22,480 exit tax</small>
+                    </article>
+                    <article class="td-kpi">
+                      <span id="td-kpi-active-label">Active trading (liquidated)</span>
+                      <strong id="td-kpi-active-final" class="td-bad">€52,373</strong>
+                      <small id="td-kpi-active-sub">8.63% net CAGR · €1,649 fees</small>
+                    </article>
+                    <article class="td-kpi">
+                      <span>Wealth lost to timing</span>
+                      <strong id="td-kpi-lost" class="td-warn">−€21,610</strong>
+                      <small id="td-kpi-lost-sub">29.2% of B&amp;H · −1.89 pp/yr</small>
+                    </article>
+                    <article class="td-kpi">
+                      <span>Required pre-tax alpha</span>
+                      <strong id="td-kpi-hurdle" class="td-text">+2.57 pp/yr</strong>
+                      <small id="td-kpi-hurdle-sub">Needs 14.57%/yr pre-tax to tie</small>
+                    </article>
+                  </div>
+
+                  <figure class="tax-drag-figure">
+                    <div class="tax-drag-legend">
+                      <span><i class="td-swatch td-swatch--unliq"></i>Buy &amp; Hold (pre-tax ceiling)</span>
+                      <span><i class="td-swatch td-swatch--bh"></i>Buy &amp; Hold (liquidated)</span>
+                      <span><i class="td-swatch td-swatch--active"></i><span id="td-legend-active">Active trading (liquidated)</span></span>
+                    </div>
+                    <svg id="td-turnover-plot" class="tax-drag-plot" role="img" aria-label="Liquidated portfolio wealth over time comparing buy-and-hold against active trading with early capital-gains taxation"></svg>
+                    <figcaption>Years invested (after-tax liquidated EUR basis)</figcaption>
+                  </figure>
+
+                  <div class="td-attribution" aria-label="Ending wealth attribution vs buy-and-hold liquidated">
+                    <div class="td-bar-track" aria-hidden="true">
+                      <span id="td-bar-principal" class="td-bar-seg td-bar-seg--principal"></span>
+                      <span id="td-bar-gain" class="td-bar-seg td-bar-seg--gain"></span>
+                      <span id="td-bar-lost" class="td-bar-seg td-bar-seg--lost"></span>
+                    </div>
+                    <div class="td-bar-legend">
+                      <span><i class="td-dot-chip td-dot-chip--principal"></i><span id="td-bar-principal-label">Principal</span> <strong id="td-bar-principal-val">€10,000</strong></span>
+                      <span><i class="td-dot-chip td-dot-chip--gain"></i>Net gain kept <strong id="td-bar-gain-val">€42,373</strong></span>
+                      <span><i class="td-dot-chip td-dot-chip--lost"></i><span id="td-bar-lost-label">Lost to early tax &amp; fees</span> <strong id="td-bar-lost-val">€21,610</strong></span>
+                    </div>
+                  </div>
+
+                  <p id="td-turnover-takeaway" class="tax-drag-takeaway" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- === TAB 2: "Should I Switch?" Winner Lock-In === -->
+            <div
+              id="panel-switch"
+              class="tax-drag-panel"
+              role="tabpanel"
+              aria-labelledby="tab-switch"
+              hidden
+            >
+              <div class="tax-drag-layout">
+                <div class="tax-drag-controls">
+                  <div class="tax-drag-presets">
+                    <span class="tax-drag-preset-label">Embedded gain presets</span>
+                    <div class="tax-drag-preset-row" role="group" aria-label="Unrealized embedded gain presets">
+                      <button type="button" class="td-preset-btn" data-sw-gain-preset data-value="25" aria-pressed="false">+25%</button>
+                      <button type="button" class="td-preset-btn" data-sw-gain-preset data-value="50" aria-pressed="false">+50%</button>
+                      <button type="button" class="td-preset-btn" data-sw-gain-preset data-value="100" aria-pressed="true">+100% (2×)</button>
+                      <button type="button" class="td-preset-btn" data-sw-gain-preset data-value="200" aria-pressed="false">+200% (3×)</button>
+                      <button type="button" class="td-preset-btn" data-sw-gain-preset data-value="400" aria-pressed="false">+400% (5×)</button>
+                    </div>
+                  </div>
+
+                  <div class="tax-drag-presets">
+                    <span class="tax-drag-preset-label">Tax rate presets</span>
+                    <div class="tax-drag-preset-row" role="group" aria-label="Capital gains tax presets for switching">
+                      <button type="button" class="td-preset-btn" data-sw-tax-preset data-value="26" aria-pressed="true">Italy 26%</button>
+                      <button type="button" class="td-preset-btn" data-sw-tax-preset data-value="26.38" aria-pressed="false">DE 26.38%</button>
+                      <button type="button" class="td-preset-btn" data-sw-tax-preset data-value="24" aria-pressed="false">UK 24%</button>
+                      <button type="button" class="td-preset-btn" data-sw-tax-preset data-value="15" aria-pressed="false">US 15%</button>
+                      <button type="button" class="td-preset-btn" data-sw-tax-preset data-value="20" aria-pressed="false">US 20%</button>
+                      <button type="button" class="td-preset-btn" data-sw-tax-preset data-value="0" aria-pressed="false">0%</button>
+                    </div>
+                  </div>
+
+                  <div class="td-control-grid">
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="sw-value">Position value (€)</label>
+                        <input id="sw-value-num" type="number" min="100" max="100000000" step="1000" value="10000" aria-label="Current position value in euros" />
+                      </div>
+                      <input id="sw-value" type="range" min="1000" max="100000" step="1000" value="10000" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="sw-gain">Embedded gain (%)</label>
+                        <input id="sw-gain-num" type="number" min="0" max="1000" step="5" value="100" aria-label="Unrealized embedded gain percentage" />
+                      </div>
+                      <input id="sw-gain" type="range" min="0" max="500" step="5" value="100" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="sw-hold-ret">Current holding CAGR (%)</label>
+                        <input id="sw-hold-ret-num" type="number" min="-20" max="50" step="0.25" value="10" aria-label="Expected annual return of current holding" />
+                      </div>
+                      <input id="sw-hold-ret" type="range" min="0" max="25" step="0.5" value="10" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="sw-new-ret">Replacement CAGR (%)</label>
+                        <input id="sw-new-ret-num" type="number" min="-20" max="50" step="0.25" value="12" aria-label="Expected annual return of replacement holding" />
+                      </div>
+                      <input id="sw-new-ret" type="range" min="0" max="30" step="0.5" value="12" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="sw-horizon">Remaining horizon (years)</label>
+                        <input id="sw-horizon-num" type="number" min="1" max="40" step="1" value="10" aria-label="Remaining holding period in years" />
+                      </div>
+                      <input id="sw-horizon" type="range" min="1" max="25" step="1" value="10" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="sw-tax">Capital-gains tax (%)</label>
+                        <input id="sw-tax-num" type="number" min="0" max="60" step="0.01" value="26" aria-label="Capital gains tax rate for switch" />
+                      </div>
+                      <input id="sw-tax" type="range" min="0" max="50" step="0.5" value="26" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="sw-cost">Switching cost &amp; FX (%)</label>
+                        <input id="sw-cost-num" type="number" min="0" max="10" step="0.05" value="0.3" aria-label="Total sell plus buy switching cost percentage" />
+                      </div>
+                      <input id="sw-cost" type="range" min="0" max="2" step="0.05" value="0.3" />
+                    </div>
+
+                    <div class="td-field">
+                      <div class="td-field-head">
+                        <label for="sw-loss">Loss carryforward offset (€)</label>
+                        <input id="sw-loss-num" type="number" min="0" max="100000000" step="100" value="0" aria-label="Available tax-loss carryforward offset in euros" />
+                      </div>
+                      <input id="sw-loss" type="range" min="0" max="50000" step="500" value="0" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tax-drag-visual">
+                  <div class="td-kpi-grid" aria-live="polite">
+                    <article class="td-kpi">
+                      <span>Upfront tax &amp; fees</span>
+                      <strong id="sw-kpi-tax" class="td-bad">€1,322</strong>
+                      <small id="sw-kpi-tax-sub">€1,292 CGT + €30 fees</small>
+                    </article>
+                    <article class="td-kpi">
+                      <span>Working capital after switch</span>
+                      <strong id="sw-kpi-working" class="td-warn">€8,678</strong>
+                      <small id="sw-kpi-working-sub">−13.2% working capital (basis €5,000 → €8,678)</small>
+                    </article>
+                    <article class="td-kpi">
+                      <span>Min. replacement CAGR</span>
+                      <strong id="sw-kpi-req" class="td-accent">11.00%/yr</strong>
+                      <small id="sw-kpi-req-sub">+1.00 pp/yr vs 10.0% hold</small>
+                    </article>
+                    <article class="td-kpi">
+                      <span>Break-even horizon</span>
+                      <strong id="sw-kpi-be" class="td-text">0.8 yrs</strong>
+                      <small id="sw-kpi-be-sub">Inside your 10-year horizon</small>
+                    </article>
+                  </div>
+
+                  <figure class="tax-drag-figure">
+                    <div class="tax-drag-legend">
+                      <span><i class="td-swatch td-swatch--bh"></i>Hold current (liquidated)</span>
+                      <span><i class="td-swatch td-swatch--switch"></i>Sell, pay tax &amp; switch (liquidated)</span>
+                    </div>
+                    <svg id="td-switch-plot" class="tax-drag-plot" role="img" aria-label="After-tax liquidated wealth over time comparing holding a winner versus paying capital-gains tax to switch"></svg>
+                    <figcaption>Years remaining (after-tax liquidated EUR basis)</figcaption>
+                  </figure>
+
+                  <p id="sw-switch-takeaway" class="tax-drag-takeaway" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tax-drag-fallback">
+            <p class="compounding-note">
+              At 12%/yr pre-tax over 20 years (26% CGT, 0.30% round-trip cost), €10,000 grows to <strong>€73,983</strong> after exit tax with buy-and-hold versus <strong>€52,373</strong> at 100% annual turnover—a <strong>+2.57 pp/yr</strong> pre-tax alpha hurdle just to tie. Enable JavaScript to explore interactive sliders, presets, and winner-switching break-even curves.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section seo-guide" aria-labelledby="td-ref-turnover-title">
+        <h2 id="td-ref-turnover-title">€10,000 over 20 years: Buy &amp; Hold vs. Active Turnover</h2>
+        <p class="section-lead">
+          Illustrative fully liquidated EUR ending values assuming constant annual returns, 26% capital-gains tax, 0.30% round-trip trading/FX friction, and 0% distributions.
+        </p>
+        <div class="table-container">
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th scope="col">Pre-tax CAGR</th>
+                <th scope="col">Buy &amp; Hold (0%)</th>
+                <th scope="col">20% Turnover</th>
+                <th scope="col">100% Turnover</th>
+                <th scope="col">Lost (100% vs B&amp;H)</th>
+                <th scope="col">Alpha Hurdle (100%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>10% / yr</td><td>€52,383</td><td>€45,088 (+0.98 pp/yr)</td><td>€39,839</td><td>−€12,544</td><td>+2.00 pp/yr</td></tr>
+              <tr><td>12% / yr</td><td>€73,983</td><td>€61,206 (+1.24 pp/yr)</td><td>€52,373</td><td>−€21,610</td><td>+2.57 pp/yr</td></tr>
+              <tr><td>15% / yr</td><td>€123,712</td><td>€96,635 (+1.63 pp/yr)</td><td>€78,397</td><td>−€45,316</td><td>+3.47 pp/yr</td></tr>
+              <tr><td>20% / yr</td><td>€286,298</td><td>€205,164 (+2.24 pp/yr)</td><td>€150,889</td><td>−€135,409</td><td>+5.05 pp/yr</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="td-ref-switch-title" class="td-guide-subhead">Winner lock-in switching hurdle (vs. 10%/yr incumbent)</h2>
+        <p class="section-lead">
+          Minimum annual pre-tax return a replacement investment must compound at (with no further switching) to match holding a €10,000 winner at 26% CGT and 0.30% switching cost (€0 loss carryforward).
+        </p>
+        <div class="table-container">
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th scope="col">Embedded Gain</th>
+                <th scope="col">Upfront Tax + Fees</th>
+                <th scope="col">Working Capital Left</th>
+                <th scope="col">5Y Min. CAGR</th>
+                <th scope="col">10Y Min. CAGR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>+50% (1.5×)</td><td>€859 + €30</td><td>€9,111</td><td>10.85% (+0.85 pp/yr)</td><td>10.66% (+0.66 pp/yr)</td></tr>
+              <tr><td>+100% (2.0×)</td><td>€1,292 + €30</td><td>€8,678</td><td>11.29% (+1.29 pp/yr)</td><td>11.00% (+1.00 pp/yr)</td></tr>
+              <tr><td>+200% (3.0×)</td><td>€1,726 + €30</td><td>€8,244</td><td>11.77% (+1.77 pp/yr)</td><td>11.37% (+1.37 pp/yr)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="seo-formula-box">
+          <h3>Methodology &amp; Limitations</h3>
+          <p>
+            <strong>Weighted-average lot-pool basis (Tab 1):</strong> Each period tracks market value <code>M</code> and tax cost basis <code>B</code> separately. Selling fraction <code>u</code> incurs trading/FX friction <code>c</code> on gross proceeds; realized gain <code>max(0, netProceeds − u·B)</code> is taxed at rate <code>τ</code>, and the net proceeds re-enter the pool at stepped-up basis. When turnover exceeds 100%/yr, the year splits into <code>⌊T⌋</code> full turns spaced by <code>dt = 1/T</code> plus any fractional remainder (<code>rem/T</code>), keeping transitions smooth across 100%, 200%, and higher while optional dividends stay on a fixed annual year-end schedule. Both curves are compared on an identical fully liquidated basis after exit tax.
+          </p>
+          <p>
+            <strong>Deferred-tax float &amp; switching hurdle (Tab 2):</strong> Selling a winner with embedded gain shrinks working capital from <code>V₀</code> to <code>V₁ = V₀(1 − c) − τ·max(0, V₀(1 − c) − B₀ − L₀)</code>, where <code>B₀ = V₀ ÷ (1 + g)</code> is original basis and <code>L₀</code> is an optional loss-carryforward offset. On a liquidated basis, holding still beats switching at the same return because unpaid tax continues compounding for your benefit.
+          </p>
+          <p>
+            <strong>Key caveats (educational only, not tax advice):</strong> Constant annual returns actually <em>understate</em> real-world trading drag because volatile markets realize taxable gains in up years while unused loss credits can expire (e.g., 4-year caps in Italy). Tab 1 models zero realized-loss offsets/carryforwards (<code>max(0, netProceeds − u·B)</code>), and compares optional dividend distributions against an accumulating (0% yield) buy-and-hold benchmark. Individual regimes also differ on FIFO vs. weighted-average basis, dividend withholding taxes, wash-sale rules, and tax-advantaged accounts.
+          </p>
+        </div>
+
+        <nav class="related-links" aria-label="Related research tools">
+          <a href="compounding-calculator.html">Compounding Calculator (Pre-Tax) →</a>
+          <a href="break-even-calculator.html">Break-Even Loss Recovery Calculator →</a>
+          <a href="power_law.html">Power Law &amp; Buffered Momentum →</a>
+          <a href="backtest.html">Elo Strategy Backtest (Pre-Tax) →</a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About &amp; methodology</a><a href="glossary.html">Glossary</a><a href="stock-rankings.html">Stock rankings</a><a href="sector-monitor.html">Sector monitor</a><a href="macro.html">Macro dashboard</a><a href="compounding-calculator.html">Compounding</a><a href="break-even-calculator.html">Break-even</a><a href="tax-drag-calculator.html">Tax drag</a><a href="feed.xml">RSS feed</a></nav>
+      <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
+    </footer>
+
+    <script src="js/tax-drag.js?v=e8e71e71" defer></script>
+    <script src="js/nav.js?v=09dc018f" defer></script>
+    <script src="js/glossary.js?v=f6b15c3b" defer></script>
+  </body>
+</html>
