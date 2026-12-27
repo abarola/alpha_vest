@@ -1,9 +1,10 @@
-/* BayesDemon — flat, solid, high-contrast stylesheet (zero !important, zero glass/glow) */
+/* BayesDemon — sharp quant-editorial stylesheet (zero !important, zero glass/glow) */
 
 :root {
   color-scheme: dark;
 
   /* Core palette (opaque solid surfaces, crisp 1px borders) */
+  --bg-deep: #060d11;
   --bg: #091318;
   --surface: #101e24;
   --surface-raised: #14252d;
@@ -11,6 +12,8 @@
   --line: #233840;
   --line-strong: #324d57;
   --control-line: #496b77;
+  --elevation: 0 0 0 1px rgba(255, 255, 255, 0.055);
+  --elevation-hover: 0 0 0 1px rgba(108, 214, 196, 0.28);
 
   /* Ink */
   --text: #f1f6f4;
@@ -48,13 +51,15 @@
   /* Layout & type */
   --font-ui: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Fraunces", Georgia, serif;
-  --radius-lg: 10px;
-  --radius-md: 8px;
-  --radius-sm: 6px;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-lg: 2px;
+  --radius-md: 2px;
+  --radius-sm: 2px;
+  --radius-panel: 0px;
   --content-width: 1200px;
-  --header-height: 64px;
+  --header-height: 56px;
   --section-space: clamp(2.5rem, 5vw, 4rem);
-  --popover-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --popover-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 32px rgba(0, 0, 0, 0.58);
 }
 
 /* === 1. Base & Typography === */
@@ -88,7 +93,12 @@ h1, h2, h3, h4 {
   line-height: 1.18;
   color: var(--text);
   letter-spacing: -0.025em;
+  text-wrap: balance;
   margin-bottom: 1rem;
+}
+
+code, kbd, pre, samp {
+  font-family: var(--font-mono);
 }
 
 h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
@@ -119,7 +129,7 @@ a:hover { color: var(--accent-hover); }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 :is(h1, h2)[tabindex="-1"]:focus {
@@ -131,15 +141,15 @@ a:hover { color: var(--accent-hover); }
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .navbar {
   max-width: var(--content-width);
-  min-height: 64px;
+  min-height: 56px;
   margin: 0 auto;
-  padding: 0.6rem clamp(1rem, 4vw, 2rem);
+  padding: 0.45rem clamp(1rem, 4vw, 2rem);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -239,8 +249,8 @@ main [id] { scroll-margin-top: calc(var(--header-height) + 1rem); }
 footer {
   text-align: center;
   padding: 2.5rem clamp(1rem, 4vw, 2rem);
-  border-top: 1px solid var(--line);
-  background: var(--bg);
+  border-top: 1px solid var(--line-strong);
+  background: var(--bg-deep);
 }
 
 footer p {
@@ -278,7 +288,11 @@ footer p {
 }
 
 main > .hero + .content-section { margin-top: 1rem; }
-.homepage main > .content-section { margin-top: 2rem; }
+.homepage main > .content-section {
+  margin-top: 2rem;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
 
 .content-section h2 {
   margin-top: 0;
@@ -400,7 +414,8 @@ main > .hero + .content-section { margin-top: 1rem; }
 .table-container {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   overflow-x: auto;
   margin-bottom: 1.75rem;
   -webkit-overflow-scrolling: touch;
@@ -495,7 +510,7 @@ main > .hero + .content-section { margin-top: 1rem; }
   color: var(--text);
   font-weight: 700;
   padding: 0 3px;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
 }
 
 /* === 5. Homepage Overview & Research Rail === */
@@ -539,7 +554,8 @@ main > .hero + .content-section { margin-top: 1rem; }
   padding: clamp(1rem, 1.8vw, 1.45rem);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
 }
 
 #overview h2 {
@@ -562,7 +578,7 @@ main > .hero + .content-section { margin-top: 1rem; }
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   border-left: 3px solid var(--line-strong);
-  background: var(--bg);
+  background: var(--bg-deep);
   color: var(--text-secondary);
   font-size: 0.8rem;
   line-height: 1.42;
@@ -670,8 +686,8 @@ main > .hero + .content-section { margin-top: 1rem; }
   margin: 0.55rem 0 0.45rem;
   padding: 0.45rem 0.5rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm, 8px);
-  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
 }
 .brief-hurdle > div {
   display: flex;
@@ -754,7 +770,8 @@ main > .hero + .content-section { margin-top: 1rem; }
   grid-template-columns: 1.2fr 1fr 0.85fr;
   padding: 0.85rem 0 1rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   background: var(--surface);
 }
 
@@ -768,7 +785,7 @@ main > .hero + .content-section { margin-top: 1rem; }
 
 .portfolio-backtest {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--bg);
+  background: var(--bg-deep);
 }
 
 .portfolio-backtest .portfolio-group-label { color: var(--text-muted); }
@@ -1280,7 +1297,8 @@ main > .hero + .content-section { margin-top: 1rem; }
   align-items: start;
   padding: clamp(1rem, 2.5vw, 1.75rem);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   background: var(--surface);
 }
 .compounding-copy { grid-area: intro; }
@@ -2354,7 +2372,7 @@ figcaption { font-size: 0.88rem; color: var(--text-secondary); text-align: cente
   margin-left: 0.35rem;
   padding: 0.06rem 0.38rem;
   border: 1px solid var(--accent-line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--accent-bg);
   color: var(--accent);
   font-size: 0.7rem;
@@ -2754,7 +2772,7 @@ figcaption { font-size: 0.88rem; color: var(--text-secondary); text-align: cente
 .cd-band-pill {
   display: inline-block;
   padding: 0.16rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.75rem;
   font-weight: 600;
   border: 1px solid var(--line-strong);
@@ -2951,7 +2969,7 @@ abbr.glossary-term.is-open {
   min-height: 34px;
   padding: 0.28rem 0.72rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text-secondary);
   font: 600 0.8rem var(--font-ui);
@@ -3036,7 +3054,7 @@ abbr.glossary-term.is-open {
 }
 .dossier-pill {
   padding: 0.12rem 0.48rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.72rem;
   font-weight: 600;
   border: 1px solid var(--line);
@@ -3051,7 +3069,7 @@ abbr.glossary-term.is-open {
   display: inline-flex;
   align-items: center;
   padding: 0.2rem 0.62rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--bg);
   color: var(--text-secondary);
@@ -3192,7 +3210,7 @@ abbr.glossary-term.is-open {
 .mom-regime-pill {
   display: inline-block;
   padding: 0.14rem 0.48rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.73rem;
   font-weight: 600;
   border: 1px solid var(--line-strong);
@@ -3510,7 +3528,7 @@ abbr.glossary-term.is-open {
   min-height: 36px;
   padding: 0.35rem 0.85rem;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text-secondary);
   font: 600 0.82rem/1 var(--font-ui);
@@ -4018,7 +4036,7 @@ abbr.glossary-term.is-open {
 .pl-zone-badge {
   display: inline-block;
   padding: 0.14rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   font-size: 0.72rem;
   font-weight: 700;
@@ -4159,7 +4177,8 @@ abbr.glossary-term.is-open {
   margin: 0;
   padding: 0.6rem 0.45rem 0.7rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   background: var(--surface);
   display: flex;
   flex-direction: column;
@@ -4237,7 +4256,7 @@ abbr.glossary-term.is-open {
 }
 .stock-overview-link strong::after { content: "↓" / ""; color: var(--accent); margin-inline-start: 0.45rem; }
 .stock-overview-link:hover,
-.stock-overview-link:focus-visible { background: var(--surface-hover); border-color: var(--accent); color: var(--text); }
+.stock-overview-link:focus-visible { background: var(--surface-hover); border-color: var(--accent); box-shadow: var(--elevation-hover); color: var(--text); }
 .stock-overview-link > span:not(.stock-overview-link-head) { color: var(--text-secondary); font-size: 0.85rem; }
 .stock-overview-pct {
   flex: none;
@@ -4279,7 +4298,7 @@ abbr.glossary-term.is-open {
 .stock-method summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .stock-method p { margin: 0.5rem 0 0; max-width: 82ch; color: var(--text-secondary); font-size: 0.9rem; }
 
-.stock-section { margin-bottom: 1.35rem; padding: clamp(0.85rem, 2.4vw, 1.4rem); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.stock-section { margin-bottom: 1.35rem; padding: clamp(0.85rem, 2.4vw, 1.4rem); border: 1px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--elevation); background: var(--surface); }
 .stock-subheading { margin: 1.4rem 0 0.25rem; }
 
 .stock-metric {
@@ -4288,8 +4307,9 @@ abbr.glossary-term.is-open {
   min-width: 0;
   padding: clamp(0.8rem, 1.8vw, 1.1rem);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--bg);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
+  background: var(--bg-deep);
 }
 .stock-metric h3 { margin: 0 0 0.35rem; color: var(--text); font-size: 1.04rem; line-height: 1.3; }
 .stock-metric-definition,
@@ -4571,8 +4591,8 @@ abbr.glossary-term.is-open {
 footer.site-footer {
   text-align: center;
   padding: 2rem clamp(1rem, 4vw, 2rem);
-  border-top: 1px solid var(--line);
-  background: var(--bg);
+  border-top: 1px solid var(--line-strong);
+  background: var(--bg-deep);
 }
 .footer-links {
   display: flex;
@@ -4621,7 +4641,8 @@ footer.site-footer {
   margin-top: 1.4rem;
   padding: 1.25rem 1.4rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm, 10px);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   background: var(--surface, #101e24);
 }
 .seo-formula-box h3 {
@@ -4674,7 +4695,7 @@ footer.site-footer {
   display: block;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface, #101e24);
   color: var(--text);
   font-size: 0.85rem;
@@ -4686,6 +4707,7 @@ footer.site-footer {
 .stock-directory-grid a:hover,
 .stock-directory-grid a:focus-visible {
   border-color: var(--accent);
+  box-shadow: var(--elevation-hover);
   color: var(--accent);
 }
 
@@ -4700,7 +4722,8 @@ footer.site-footer {
 .about-card {
   padding: 1.15rem 1.25rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm, 10px);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   background: var(--surface, #101e24);
   display: flex;
   flex-direction: column;
@@ -4751,7 +4774,7 @@ footer.site-footer {
   margin-left: 0.45rem;
   padding: 0.14rem 0.5rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface, #101e24);
   color: var(--accent);
   font-size: 0.48em;
@@ -4763,7 +4786,8 @@ footer.site-footer {
   margin: 1.1rem 0 1.4rem;
   padding: 1.15rem 1.35rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm, 10px);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   background: var(--surface, #101e24);
 }
 .stock-executive-summary h2 {
@@ -4787,7 +4811,7 @@ footer.site-footer {
   display: inline-block;
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--accent);
   font-size: 0.82rem;
@@ -4820,7 +4844,7 @@ footer.site-footer {
   gap: 0.18rem;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface, #101e24);
   color: var(--text);
   text-decoration: none;
@@ -4839,6 +4863,7 @@ footer.site-footer {
 .stock-peer-link:hover,
 .stock-peer-link:focus-visible {
   border-color: var(--accent);
+  box-shadow: var(--elevation-hover);
 }
 
 .stock-dir-az {
@@ -4855,7 +4880,7 @@ footer.site-footer {
   height: 2rem;
   padding: 0 0.35rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface, #101e24);
   color: var(--text);
   font-size: 0.82rem;
@@ -4895,7 +4920,7 @@ footer.site-footer {
 .vc-fund-tag-link:hover { border-color: var(--accent); color: var(--accent); }
 .vc-stock-link { color: var(--text); font-weight: 600; text-decoration: none; }
 .vc-stock-link:hover { color: var(--accent); text-decoration: underline; }
-.vc-ticker-pill { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.45rem; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; vertical-align: middle; }
+.vc-ticker-pill { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.45rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; vertical-align: middle; }
 .vc-scorecard-link { color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
 .vc-scorecard-link:hover { color: var(--accent-hover); text-decoration: underline; }
 .vc-muted { color: var(--text-muted); font-size: 0.84rem; }
@@ -4922,11 +4947,11 @@ footer.site-footer {
 .sector-summary { max-width: 74ch; color: var(--text-secondary); font-size: 1.02rem; line-height: 1.65; margin: 0 0 1.35rem; }
 .sector-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
 .sector-kpi-card { min-width: 0; }
-.sector-regime-pill { display: inline-block; padding: 0.14rem 0.52rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; border: 1px solid var(--line-strong); }
+.sector-regime-pill { display: inline-block; padding: 0.14rem 0.52rem; border-radius: var(--radius-sm); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em; border: 1px solid var(--line-strong); }
 .sector-regime-pill.is-cheap { color: #4fc3a1; border-color: rgba(79, 195, 161, 0.45); background: rgba(79, 195, 161, 0.1); }
 .sector-regime-pill.is-normal { color: var(--text-secondary); border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
 .sector-regime-pill.is-rich { color: #ef6c6c; border-color: rgba(239, 108, 108, 0.45); background: rgba(239, 108, 108, 0.1); }
-.sector-pe-chart-wrap { margin: 0 0 1.15rem; padding: 0.9rem 1rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.sector-pe-chart-wrap { margin: 0 0 1.15rem; padding: 0.9rem 1rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--elevation); background: var(--surface); }
 .sector-pe-svg { width: 100%; height: auto; display: block; }
 .sector-chart-note { margin: 0.5rem 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.45; }
 .sector-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -5005,7 +5030,7 @@ textarea {
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--control-line);
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--bg);
   color: var(--text-secondary);
   font: 500 0.85rem/1.2 var(--font-ui);
   cursor: pointer;
@@ -5020,10 +5045,10 @@ textarea {
 .hero-search-btn kbd {
   padding: 0.1rem 0.35rem;
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--bg);
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
   color: var(--text-muted);
-  font: 600 0.72rem/1.2 var(--font-ui);
+  font: 600 0.72rem/1.2 var(--font-mono);
 }
 .cmdk-backdrop {
   position: fixed;
@@ -5040,10 +5065,10 @@ textarea {
   max-height: 75vh;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
   background: var(--surface);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 0 1px rgba(108, 214, 196, 0.16), 0 20px 48px rgba(0, 0, 0, 0.72);
   overflow: hidden;
 }
 .cmdk-bar {
@@ -5068,10 +5093,10 @@ textarea {
 .cmdk-close {
   padding: 0.28rem 0.55rem;
   border: 1px solid var(--control-line);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: var(--surface-raised);
   color: var(--text-secondary);
-  font: 600 0.75rem/1.2 var(--font-ui);
+  font: 600 0.75rem/1.2 var(--font-mono);
   cursor: pointer;
 }
 .cmdk-close:hover {
@@ -5119,7 +5144,7 @@ textarea {
 .cmdk-badge {
   flex-shrink: 0;
   padding: 0.14rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -5140,7 +5165,7 @@ textarea {
 .cmdk-hint {
   padding: 0.5rem 0.9rem;
   border-top: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--bg-deep);
   color: var(--text-muted);
   font-size: 0.76rem;
 }
@@ -5219,7 +5244,8 @@ textarea {
   margin: clamp(3rem, 8vh, 6rem) auto;
   padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   background: var(--surface);
   text-align: center;
 }
@@ -5272,7 +5298,7 @@ textarea {
   align-items: center;
   padding: 0.18rem 0.55rem;
   border: 1px solid var(--accent-line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--accent-bg);
   color: var(--accent);
   font-size: 0.82rem;
@@ -5325,7 +5351,8 @@ textarea {
   min-width: 0;
   padding: clamp(0.9rem, 2vw, 1.25rem);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation);
   background: var(--surface);
 }
 .stock-chart-head {
@@ -5363,7 +5390,7 @@ textarea {
 }
 .stock-chart-kpis .macro-summary-card {
   padding: 0.65rem 0.8rem;
-  background: var(--bg);
+  background: var(--bg-deep);
 }
 .stock-chart-legend {
   margin-bottom: 0.4rem;
@@ -5397,8 +5424,8 @@ textarea {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--bg);
+  border-radius: var(--radius-panel);
+  background: var(--bg-deep);
   overflow: hidden;
 }
 .stock-chart-plot svg {
@@ -5453,7 +5480,7 @@ textarea {
   padding: 1.15rem 1rem;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-md);
-  background: var(--bg);
+  background: var(--bg-deep);
   color: var(--text-secondary);
 }
 .stock-chart-empty strong {
@@ -5490,7 +5517,7 @@ textarea {
 .sc-cagr-strip {
   display: inline-block;
   padding: 0.22rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--text-secondary);
@@ -5561,7 +5588,7 @@ textarea {
   padding: 0.65rem 0.85rem;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-md);
-  background: var(--bg);
+  background: var(--bg-deep);
   color: var(--text-secondary);
   font-size: 0.84rem;
 }
@@ -5574,6 +5601,135 @@ textarea {
     border-radius: var(--radius-sm);
   }
 }
+
+/* === 15e. Quant-Editorial Monospace Typography & Optical Calibration === */
+.homepage-eyebrow,
+.stock-sector-eyebrow,
+.error-404-code,
+.brief-date,
+.stock-period,
+.stock-ticker-badge,
+.vc-ticker-pill,
+.sp-scorecard-badge,
+.cmdk-badge,
+.cmdk-close,
+.cmdk-hint,
+.nav-search-trigger kbd,
+.hero-search-btn kbd,
+.portfolio-status,
+.trust-item,
+.ssr-meta,
+.chart-freshness,
+.chart-shortcut-date,
+.chart-group-count,
+.macro-cat-count,
+.macro-group-count,
+.vc-fund-count,
+.ieg-count,
+.dossier-coverage,
+.dossier-opt-cov,
+.dossier-chip-score,
+.dossier-pill,
+.mom-regime-pill,
+.pl-zone-badge,
+.sector-regime-pill,
+.cd-band-pill,
+.stock-overview-pct,
+.stock-metric-comparison,
+.sc-cagr-strip,
+.snapshot-label,
+.portfolio-group-label,
+.table-container th,
+.reference-table thead th,
+.table-container td,
+.reference-table td,
+.sector-table,
+.valuation-explorer table,
+.rpe-explorer table,
+.ieg-table,
+.fx-panel table,
+.vc-fund-table,
+#current-holdings-table td:nth-child(2) a,
+#rank-table td:first-child a,
+.stock-directory-grid a,
+.stock-dir-az a,
+.stock-peer-link strong,
+.sector-stock-link,
+.sector-stock-plain,
+.vc-fund-directory a span,
+.sector-dir-grid a small,
+.market-movers-row,
+.cmdk-item-copy strong,
+.brief-data dd,
+.brief-score strong,
+.brief-hurdle,
+.snapshot-card strong,
+.index-score-number,
+.index-hurdle,
+.compounding-summary strong,
+.compounding-controls label strong,
+.td-kpi-grid strong,
+.td-field-head input[type="number"],
+.break-even-readouts strong,
+.underwater-stat-card strong,
+.underwater-zoom output,
+.macro-summary-value,
+.macro-reading,
+.macro-rank,
+.fx-readout,
+.si-kpi-val,
+.si-bar-val,
+.si-detail-ranks,
+.si-detail-activity,
+.si-holder-slot,
+.si-holder-aum,
+.si-td-num,
+.si-td-act,
+.pl-detail-dl dd,
+.pl-readout-item,
+.pl-bt-stats,
+.dossier-tile-value,
+.dossier-tile-sub,
+.mom-rc-num,
+.vm-detail dd,
+.stock-metric-values dd,
+.stock-radar-score,
+.stock-chart-readout,
+.chart-readout,
+.lightbox-zoom-level,
+.stock-chart-plot svg text,
+.vm-axis,
+.vm-axis-label,
+.chart-hurdle-label-10,
+.chart-axis-10,
+.chart-hurdle-label-20,
+.chart-axis-20,
+.chart-ref-text,
+.cd-vti-axis-label,
+.cd-scale-note,
+.comp-main-label,
+.comp-curve-ref10-label,
+.comp-curve-ref7-label,
+.td-label-unliq,
+.td-label-bh,
+.td-label-active,
+.td-label-switch,
+.td-crossover-label,
+.td-bar-legend,
+.os-bar-val {
+  font-family: var(--font-mono);
+}
+
+/* Optical width calibration for JetBrains Mono */
+.table-container td { font-size: 0.86rem; }
+.table-container th { font-size: 0.72rem; letter-spacing: 0.06em; }
+.brief-score strong { font-size: 2.2rem; letter-spacing: -0.05em; }
+.brief-hurdle dd { font-size: 0.78rem; }
+.brief-hurdle dt { font-size: 0.64rem; }
+.stock-metric-values dd { font-size: clamp(0.95rem, 1.7vw, 1.18rem); }
+.stock-overview-pct { font-size: 0.72rem; }
+.stock-directory-grid a { font-size: 0.8rem; }
+.sc-cagr-strip { font-size: 0.72rem; }
 
 /* === 16. Hidden State (last in cascade; zero !important) === */
 [hidden],
