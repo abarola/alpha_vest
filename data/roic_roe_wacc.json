@@ -58,6 +58,24 @@
       "detailsUrl": "stocks/MA-US.html"
     },
     {
+      "ticker": "MU",
+      "fiscalYear": 2026,
+      "roic": 0.8193,
+      "roicFiscalYear": 2026,
+      "roicPeriodEnd": "2026-09-03",
+      "roicStatus": "ok",
+      "roe": 0.614,
+      "roeFiscalYear": 2026,
+      "roeStatus": "ok",
+      "wacc": 0.1594,
+      "waccDate": "2026-12-21",
+      "spread": 0.6598,
+      "aboveWacc": true,
+      "beta": 2.46,
+      "costOfEquity": 0.1598,
+      "detailsUrl": "stocks/MU-US.html"
+    },
+    {
       "ticker": "FTNT",
       "fiscalYear": 2025,
       "roic": 0.7322,
@@ -202,24 +220,6 @@
       "detailsUrl": "stocks/ADP-US.html"
     },
     {
-      "ticker": "INCY",
-      "fiscalYear": 2025,
-      "roic": 0.5512,
-      "roicFiscalYear": 2025,
-      "roicPeriodEnd": "2025-12-31",
-      "roicStatus": "ok",
-      "roe": 0.249,
-      "roeFiscalYear": 2025,
-      "roeStatus": "ok",
-      "wacc": 0.0847,
-      "waccDate": "2026-12-21",
-      "spread": 0.4665,
-      "aboveWacc": true,
-      "beta": 0.777,
-      "costOfEquity": 0.0848,
-      "detailsUrl": "stocks/INCY-US.html"
-    },
-    {
       "ticker": "NVO",
       "fiscalYear": 2024,
       "roic": 0.5274,
@@ -254,24 +254,6 @@
       "beta": 0.768,
       "costOfEquity": 0.0844,
       "detailsUrl": "stocks/V-US.html"
-    },
-    {
-      "ticker": "EXEL",
-      "fiscalYear": 2026,
-      "roic": 0.3856,
-      "roicFiscalYear": 2026,
-      "roicPeriodEnd": "2026-01-02",
-      "roicStatus": "ok",
-      "roe": 0.3621,
-      "roeFiscalYear": 2026,
-      "roeStatus": "ok",
-      "wacc": 0.0691,
-      "waccDate": "2026-12-21",
-      "spread": 0.3165,
-      "aboveWacc": true,
-      "beta": 0.431,
-      "costOfEquity": 0.0693,
-      "detailsUrl": "stocks/EXEL-US.html"
     },
     {
       "ticker": "MLI",
@@ -362,24 +344,6 @@
       "beta": 1.228,
       "costOfEquity": 0.1049,
       "detailsUrl": "stocks/ABNB-US.html"
-    },
-    {
-      "ticker": "PGR",
-      "fiscalYear": 2025,
-      "roic": 0.3033,
-      "roicFiscalYear": 2025,
-      "roicPeriodEnd": "2025-12-31",
-      "roicStatus": "ok",
-      "roe": 0.3729,
-      "roeFiscalYear": 2025,
-      "roeStatus": "ok",
-      "wacc": 0.0587,
-      "waccDate": "2026-12-21",
-      "spread": 0.2446,
-      "aboveWacc": true,
-      "beta": 0.206,
-      "costOfEquity": 0.0593,
-      "detailsUrl": "stocks/PGR-US.html"
     },
     {
       "ticker": "LULU",
@@ -562,6 +526,24 @@
       "detailsUrl": "stocks/ROL-US.html"
     },
     {
+      "ticker": "APH",
+      "fiscalYear": 2025,
+      "roic": 0.2458,
+      "roicFiscalYear": 2025,
+      "roicPeriodEnd": "2025-12-31",
+      "roicStatus": "ok",
+      "roe": 0.3184,
+      "roeFiscalYear": 2025,
+      "roeStatus": "ok",
+      "wacc": 0.1022,
+      "waccDate": "2026-12-21",
+      "spread": 0.1436,
+      "aboveWacc": true,
+      "beta": 1.272,
+      "costOfEquity": 0.1068,
+      "detailsUrl": "stocks/APH-US.html"
+    },
+    {
       "ticker": "MCO",
       "fiscalYear": 2025,
       "roic": 0.2451,
@@ -650,6 +632,24 @@
       "beta": 1.519,
       "costOfEquity": 0.1178,
       "detailsUrl": "stocks/CCSI-US.html"
+    },
+    {
+      "ticker": "CF",
+      "fiscalYear": 2025,
+      "roic": 0.1959,
+      "roicFiscalYear": 2025,
+      "roicPeriodEnd": "2025-12-31",
+      "roicStatus": "ok",
+      "roe": 0.2313,
+      "roeFiscalYear": 2025,
+      "roeStatus": "ok",
+      "wacc": 0.07,
+      "waccDate": "2026-12-21",
+      "spread": 0.1259,
+      "aboveWacc": true,
+      "beta": 0.553,
+      "costOfEquity": 0.0748,
+      "detailsUrl": "stocks/CF-US.html"
     },
     {
       "ticker": "PYPL",
@@ -832,24 +832,6 @@
       "detailsUrl": "stocks/INTU-US.html"
     },
     {
-      "ticker": "PHM",
-      "fiscalYear": 2025,
-      "roic": 0.1984,
-      "roicFiscalYear": 2025,
-      "roicPeriodEnd": "2025-12-31",
-      "roicStatus": "ok",
-      "roe": 0.1709,
-      "roeFiscalYear": 2025,
-      "roeStatus": "ok",
-      "wacc": 0.1011,
-      "waccDate": "2026-12-21",
-      "spread": 0.0973,
-      "aboveWacc": true,
-      "beta": 1.155,
-      "costOfEquity": 0.1016,
-      "detailsUrl": "stocks/PHM-US.html"
-    },
-    {
       "ticker": "CPRT",
       "fiscalYear": 2026,
       "roic": 0.1824,
@@ -920,24 +902,6 @@
       "beta": 1.114,
       "costOfEquity": 0.0998,
       "detailsUrl": "stocks/CDNS-US.html"
-    },
-    {
-      "ticker": "MOH",
-      "fiscalYear": 2025,
-      "roic": 0.1591,
-      "roicFiscalYear": 2025,
-      "roicPeriodEnd": "2025-12-31",
-      "roicStatus": "ok",
-      "roe": 0.116,
-      "roeFiscalYear": 2025,
-      "roeStatus": "ok",
-      "wacc": 0.0737,
-      "waccDate": "2026-12-21",
-      "spread": 0.0855,
-      "aboveWacc": true,
-      "beta": 0.728,
-      "costOfEquity": 0.0826,
-      "detailsUrl": "stocks/MOH-US.html"
     },
     {
       "ticker": "PLTR",
@@ -1138,6 +1102,24 @@
       "detailsUrl": "stocks/HEI-US.html"
     },
     {
+      "ticker": "SMCI",
+      "fiscalYear": 2026,
+      "roic": 0.1614,
+      "roicFiscalYear": 2026,
+      "roicPeriodEnd": "2026-06-30",
+      "roicStatus": "ok",
+      "roe": 0.154,
+      "roeFiscalYear": 2026,
+      "roeStatus": "ok",
+      "wacc": 0.1277,
+      "waccDate": "2026-12-21",
+      "spread": 0.0337,
+      "aboveWacc": true,
+      "beta": 2.27,
+      "costOfEquity": 0.1513,
+      "detailsUrl": "stocks/SMCI-US.html"
+    },
+    {
       "ticker": "LIN",
       "fiscalYear": 2025,
       "roic": 0.1084,
@@ -1244,6 +1226,24 @@
       "beta": 0.926,
       "costOfEquity": 0.0914,
       "detailsUrl": "stocks/CNI-US.html"
+    },
+    {
+      "ticker": "WBS",
+      "fiscalYear": 2025,
+      "roic": 0.1143,
+      "roicFiscalYear": 2025,
+      "roicPeriodEnd": "2025-12-31",
+      "roicStatus": "ok",
+      "roe": 0.1056,
+      "roeFiscalYear": 2025,
+      "roeStatus": "ok",
+      "wacc": 0.0923,
+      "waccDate": "2026-12-21",
+      "spread": 0.022,
+      "aboveWacc": true,
+      "beta": 1.005,
+      "costOfEquity": 0.0949,
+      "detailsUrl": "stocks/WBS-US.html"
     },
     {
       "ticker": "RPRX",
@@ -1408,24 +1408,6 @@
       "detailsUrl": "stocks/ICE-US.html"
     },
     {
-      "ticker": "CORT",
-      "fiscalYear": 2025,
-      "roic": 0.0733,
-      "roicFiscalYear": 2025,
-      "roicPeriodEnd": "2025-12-31",
-      "roicStatus": "ok",
-      "roe": 0.1538,
-      "roeFiscalYear": 2025,
-      "roeStatus": "ok",
-      "wacc": 0.0779,
-      "waccDate": "2026-12-21",
-      "spread": -0.0046,
-      "aboveWacc": false,
-      "beta": 0.623,
-      "costOfEquity": 0.0779,
-      "detailsUrl": "stocks/CORT-US.html"
-    },
-    {
       "ticker": "DIS",
       "fiscalYear": 2026,
       "roic": 0.0927,
@@ -1460,24 +1442,6 @@
       "beta": 0.944,
       "costOfEquity": 0.0922,
       "detailsUrl": "stocks/AER-US.html"
-    },
-    {
-      "ticker": "VICI",
-      "fiscalYear": 2025,
-      "roic": 0.0622,
-      "roicFiscalYear": 2025,
-      "roicPeriodEnd": "2025-12-31",
-      "roicStatus": "ok",
-      "roe": 0.0998,
-      "roeFiscalYear": 2025,
-      "roeStatus": "ok",
-      "wacc": 0.0713,
-      "waccDate": "2026-12-21",
-      "spread": -0.0091,
-      "aboveWacc": false,
-      "beta": 0.643,
-      "costOfEquity": 0.0788,
-      "detailsUrl": "stocks/VICI-US.html"
     },
     {
       "ticker": "ORCL",

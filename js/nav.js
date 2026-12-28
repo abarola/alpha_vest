@@ -257,9 +257,122 @@
       }
     };
 
-    // === Workspace mode toggles ===
+    // === Workspace mode toggles + discoverable header/mobile controls ===
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const makeWsIcon = (kind) => {
+      if (typeof document.createElementNS !== "function") {
+        const span = document.createElement("span");
+        span.setAttribute("aria-hidden", "true");
+        const fallback = {
+          density: "≡",
+          wide: "↔",
+          outline: "☰",
+          copy: "⧉",
+          check: "✓",
+          link: "#",
+          table: "⊞",
+        };
+        span.textContent = fallback[kind] || "·";
+        return span;
+      }
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("width", kind === "link" || kind === "check" || kind === "copy" || kind === "table" ? "14" : "16");
+      svg.setAttribute("height", kind === "link" || kind === "check" || kind === "copy" || kind === "table" ? "14" : "16");
+      svg.setAttribute("viewBox", "0 0 16 16");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.5");
+      svg.setAttribute("stroke-linecap", "square");
+      svg.setAttribute("aria-hidden", "true");
+      const addPath = (d) => {
+        const p = document.createElementNS(SVG_NS, "path");
+        p.setAttribute("d", d);
+        svg.append(p);
+      };
+      if (kind === "density") {
+        addPath("M2.5 4h11M2.5 6.7h11M2.5 9.3h11M2.5 12h11");
+      } else if (kind === "wide") {
+        addPath("M5.5 5L2.5 8l3 3M10.5 5l3 3-3 3M2.5 8h11");
+      } else if (kind === "outline") {
+        addPath("M2.5 4h1.2M6 4h7.5M2.5 8h1.2M6 8h5.5M2.5 12h1.2M6 12h6.5");
+      } else if (kind === "copy") {
+        addPath("M5.5 5.5h8v8h-8zM3 10.5H2.5v-8h8V3");
+      } else if (kind === "check") {
+        addPath("M3 8.5l3.2 3.2L13 4.8");
+      } else if (kind === "link") {
+        addPath("M6.5 9.5l3-3M5 7L3.5 8.5a2.1 2.1 0 003 3L8 10M11 9l1.5-1.5a2.1 2.1 0 00-3-3L8 6");
+      } else if (kind === "table") {
+        addPath("M2.5 3h11v10h-11zM2.5 6.5h11M6.5 6.5V13");
+      }
+      return svg;
+    };
+
     const isCompact = () => document.documentElement.dataset.density === "compact";
     const isWide = () => document.documentElement.dataset.width === "wide";
+
+    const wsControls = document.createElement("div");
+    wsControls.className = "nav-ws-controls";
+    wsControls.setAttribute("role", "group");
+    wsControls.setAttribute("aria-label", "Workspace layout");
+
+    const densityBtn = document.createElement("button");
+    densityBtn.type = "button";
+    densityBtn.className = "nav-ws-btn nav-ws-btn--density";
+    densityBtn.title = "Compact density (d)";
+    densityBtn.setAttribute("aria-label", "Toggle compact density");
+    densityBtn.setAttribute("aria-pressed", "false");
+    densityBtn.append(makeWsIcon("density"));
+
+    const wideBtn = document.createElement("button");
+    wideBtn.type = "button";
+    wideBtn.className = "nav-ws-btn nav-ws-btn--wide";
+    wideBtn.title = "Wide focus (f)";
+    wideBtn.setAttribute("aria-label", "Toggle wide focus");
+    wideBtn.setAttribute("aria-pressed", "false");
+    wideBtn.append(makeWsIcon("wide"));
+
+    wsControls.append(densityBtn, wideBtn);
+
+    const navbarEl = header.querySelector(".navbar");
+    const searchTriggerEl = navbarEl?.querySelector(".nav-search-trigger");
+    if (navbarEl && typeof navbarEl.insertBefore === "function") {
+      if (searchTriggerEl && searchTriggerEl.nextSibling) {
+        navbarEl.insertBefore(wsControls, searchTriggerEl.nextSibling);
+      } else {
+        navbarEl.insertBefore(wsControls, menuBtn);
+      }
+    } else if (navbarEl) {
+      navbarEl.append(wsControls);
+    }
+
+    const mobileWsItem = document.createElement("li");
+    mobileWsItem.className = "nav-ws-mobile-item";
+    const mobileDensityBtn = document.createElement("button");
+    mobileDensityBtn.type = "button";
+    mobileDensityBtn.className = "nav-ws-mobile-btn";
+    mobileDensityBtn.setAttribute("aria-pressed", "false");
+    const mobileDensityLabel = document.createElement("span");
+    mobileDensityLabel.textContent = "Compact density";
+    const mobileDensityState = document.createElement("kbd");
+    mobileDensityState.className = "nav-ws-mobile-state";
+    mobileDensityState.textContent = "Off";
+    mobileDensityBtn.append(mobileDensityLabel, mobileDensityState);
+    mobileWsItem.append(mobileDensityBtn);
+    nav.append(mobileWsItem);
+
+    const syncWorkspaceButtons = () => {
+      const compact = isCompact();
+      const wide = isWide();
+      densityBtn.setAttribute("aria-pressed", String(compact));
+      densityBtn.classList.toggle("is-active", compact);
+      wideBtn.setAttribute("aria-pressed", String(wide));
+      wideBtn.classList.toggle("is-active", wide);
+      mobileDensityBtn.setAttribute("aria-pressed", String(compact));
+      mobileDensityBtn.classList.toggle("is-active", compact);
+      mobileDensityState.textContent = compact ? "On" : "Off";
+    };
+    syncWorkspaceButtons();
+
     const toggleDensity = () => {
       const next = !isCompact();
       if (next) {
@@ -269,6 +382,7 @@
         delete document.documentElement.dataset.density;
         safeSet(STORAGE_KEYS.density, null);
       }
+      syncWorkspaceButtons();
       showOsd(`Compact density: ${next ? "ON" : "OFF"}`);
     };
     const toggleWide = () => {
@@ -281,8 +395,46 @@
         delete document.documentElement.dataset.width;
         safeSet(STORAGE_KEYS.width, null);
       }
-      showOsd(`Wide workspace: ${next ? "ON" : "OFF"}`);
+      syncWorkspaceButtons();
+      showOsd(`Wide focus: ${next ? "ON" : "OFF"}`);
     };
+
+    densityBtn.addEventListener("click", toggleDensity);
+    wideBtn.addEventListener("click", toggleWide);
+    mobileDensityBtn.addEventListener("click", toggleDensity);
+
+    // === Text helpers (skipping hidden/duplicate/UI-chrome nodes) ===
+    const SKIP_TEXT_CLASSES = ["column-short", "sr-only", "visually-hidden", "bd-anchor-copy"];
+    const hasSkipClass = (el) =>
+      Boolean(el?.classList && SKIP_TEXT_CLASSES.some((c) => el.classList.contains(c)));
+    const readCleanText = (node) => {
+      if (!node) return "";
+      if (node.nodeType === 3) return node.textContent || "";
+      if (node.nodeType !== 1) return "";
+      if (hasSkipClass(node) || node.getAttribute?.("aria-hidden") === "true") return "";
+      const kids = node.childNodes && node.childNodes.length ? node.childNodes : node.children;
+      if (kids && kids.length) {
+        let out = "";
+        for (let i = 0; i < kids.length; i++) {
+          const part = readCleanText(kids[i]);
+          if (!part) continue;
+          if (out && !/[\s(\[]$/.test(out) && !/^[\s,.;:)\]]/.test(part)) {
+            out += " ";
+          }
+          out += part;
+        }
+        if (
+          !out &&
+          !node.childNodes &&
+          node.children?.every((c) => hasSkipClass(c) || c.getAttribute?.("aria-hidden") === "true")
+        ) {
+          return node.textContent || "";
+        }
+        return out;
+      }
+      return node.textContent || "";
+    };
+    const normalizeInline = (str) => String(str || "").replace(/[\t\r\n]+/g, " ").replace(/\s+/g, " ").trim();
 
     // === Dynamic "On this page" section discovery ===
     const EXCLUDED_SECTION_IDS = new Set([
@@ -293,34 +445,38 @@
     ]);
     const collectPageSections = () => {
       const main = document.querySelector("main") || document.body;
-      const candidates = main.querySelectorAll("section[id], #overview, section > h2[id], section > h3[id]");
+      const candidates = main.querySelectorAll("section[id], #overview, .sp500-chart-card[id], section > h2[id], section > h3[id], .panel-header > h2[id]");
       const seenIds = new Set();
       const seenLabels = new Set();
       const sections = [];
       candidates.forEach((node) => {
-        if (sections.length >= 12) return;
+        if (sections.length >= 16) return;
         const isHeading = node.tagName === "H2" || node.tagName === "H3";
         if (isHeading && node.parentElement && node.parentElement.id) return;
         const id = node.id;
         if (!id || EXCLUDED_SECTION_IDS.has(id) || seenIds.has(id)) return;
-        if (node.closest("[hidden]") || node.hasAttribute("hidden")) return;
+        if (node.closest?.("[hidden]") || node.hasAttribute("hidden")) return;
+        const headingEl = isHeading ? node : node.querySelector("h2, h3");
+        if (headingEl && (headingEl.classList?.contains("sr-only") || headingEl.classList?.contains("visually-hidden"))) {
+          return;
+        }
         let label = "";
         if (id === "overview") {
           label = "Overview";
-        } else if (isHeading) {
-          label = node.textContent || "";
-        } else {
-          const h = node.querySelector("h2, h3");
-          if (h) label = h.textContent || "";
+        } else if (headingEl) {
+          label = readCleanText(headingEl);
         }
         label = label.replace(/[↓↑→←↗⌄›]/g, "").replace(/\s+/g, " ").trim();
-        if (!label || label.length > 60) return;
+        if (!label || label.length > 64) return;
         const normLabel = label.toLowerCase();
         if (seenLabels.has(normLabel)) return;
         seenIds.add(id);
         seenLabels.add(normLabel);
         sections.push({
           kind: "Section",
+          id,
+          node,
+          headingEl: headingEl || null,
           label,
           sub: `#${id}`,
           href: `#${id}`,
@@ -332,19 +488,41 @@
     };
 
     // === Context-aware & global Actions ===
-    const buildStockBrief = () => {
+    const readStockMeta = () => {
       const stockSym = document.body.getAttribute("data-stock-symbol") || "";
       const baseSym = stockSym.split(":", 1)[0].trim().toUpperCase();
       const company = (document.body.getAttribute("data-company-name") || baseSym).trim();
       const period = (document.getElementById("stock-period")?.textContent || "").trim();
       const summary = (document.querySelector(".stock-executive-summary p")?.textContent || "").trim();
-      const signals = Array.from(document.querySelectorAll(".stock-signal-strip a"))
-        .map((a) => (a.textContent || "").trim())
+      const pillars = Array.from(document.querySelectorAll(".stock-overview-link"))
+        .map((card) => {
+          const name = normalizeInline(card.querySelector("strong")?.textContent || "");
+          const pct = normalizeInline(card.querySelector("[data-pillar-pct]")?.textContent || "");
+          return name && pct ? `${name} ${pct}` : "";
+        })
         .filter(Boolean);
+      const signals = Array.from(document.querySelectorAll(".stock-signal-strip a"))
+        .map((a) => normalizeInline(a.textContent || ""))
+        .filter(Boolean);
+      return { baseSym, company, period, summary, pillars, signals };
+    };
+    const buildStockBrief = () => {
+      const { baseSym, company, period, summary, pillars, signals } = readStockMeta();
       const lines = [`${company} (${baseSym})${period ? ` — ${period}` : ""}`];
       if (summary) lines.push(summary);
+      if (pillars.length) lines.push(`Pillars: ${pillars.join(" · ")}`);
       if (signals.length) lines.push(`Signals: ${signals.join(" · ")}`);
       lines.push(location.href);
+      return lines.join("\n");
+    };
+    const buildStockMarkdown = () => {
+      const { baseSym, company, period, summary, pillars, signals } = readStockMeta();
+      const lines = [`### ${company} (${baseSym})`];
+      if (period) lines.push(`- **Period:** ${period}`);
+      if (summary) lines.push(`- **Summary:** ${summary}`);
+      if (pillars.length) lines.push(`- **Radar percentiles:** ${pillars.join(" · ")}`);
+      if (signals.length) lines.push(`- **Signals:** ${signals.join(" · ")}`);
+      lines.push(`- **Source:** ${location.href}`);
       return lines.join("\n");
     };
 
@@ -377,10 +555,37 @@
         }
         actions.push({
           kind: "Action",
+          label: `Copy ticker (${baseSym})`,
+          sub: "Copy symbol to clipboard",
+          run: () => copyText(baseSym).then(() => showOsd(`Copied ticker: ${baseSym} ✓`), () => showOsd("Copy unavailable")),
+          search: `copy ticker symbol ${baseSym}`.toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
           label: "Copy scorecard brief",
           sub: "Plain-text public summary for notes",
           run: () => copyText(buildStockBrief()).then(() => showOsd("Scorecard brief copied ✓"), () => showOsd("Copy unavailable")),
-          search: "copy scorecard brief summary markdown notes share".toLowerCase(),
+          search: "copy scorecard brief summary notes share".toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: "Copy Markdown brief",
+          sub: "Structured Markdown block with radar & signals",
+          run: () => copyText(buildStockMarkdown()).then(() => showOsd("Markdown brief copied ✓"), () => showOsd("Copy unavailable")),
+          search: "copy markdown brief obsidian notion notes share".toLowerCase(),
+        });
+      }
+
+      if (secDrawer && secDrawerSections.length >= 3) {
+        actions.push({
+          kind: "Action",
+          label: secDrawer.hidden ? "Open page outline drawer" : "Close page outline drawer",
+          sub: coarsePointer.matches ? "Jump to any section on this page" : "Toggle collapsible section outline · shortcut o",
+          run: () => {
+            closeSearch();
+            toggleSectionDrawer();
+          },
+          search: "page outline drawer sections jump toc navigation o".toLowerCase(),
         });
       }
 
@@ -395,8 +600,8 @@
       if (window.innerWidth >= 1280) {
         actions.push({
           kind: "Action",
-          label: `Wide workspace: ${isWide() ? "On" : "Off"}`,
-          sub: "Expand layout width to 1520px · shortcut f",
+          label: `Wide focus: ${isWide() ? "On" : "Off"}`,
+          sub: "Expand layout width to 1560px · shortcut f",
           run: toggleWide,
           search: "wide workspace focus expand width layout f".toLowerCase(),
         });
@@ -1033,6 +1238,7 @@
           }
         } else if (event.key === "Escape") {
           event.preventDefault();
+          event.stopPropagation();
           closeSearch();
         }
       });
@@ -1102,8 +1308,9 @@
       {
         title: "Workspace",
         rows: [
+          ["o", "Toggle page outline drawer"],
           ["d", "Toggle compact density"],
-          ["f", "Toggle wide workspace (≥1280px)"],
+          ["f", "Toggle wide focus (≥1280px)"],
           ["?", "Toggle this shortcut guide"],
           ["Esc", "Close active modal"],
         ],
@@ -1201,6 +1408,526 @@
       }
     }
 
+    // === One-Click Copy Utilities & Collapsible Section Jump Drawer (D071) ===
+    const flashTimers = new WeakMap();
+    const flashButtonState = (btn, origIcon, labelEl, origText, tempText, ms = 1500) => {
+      const prev = flashTimers.get(btn);
+      if (prev) clearTimeout(prev);
+      btn.classList.add("is-copied");
+      const firstChild = btn.children && btn.children[0];
+      if (firstChild) {
+        const checkIcon = makeWsIcon("check");
+        if (typeof firstChild.replaceWith === "function") firstChild.replaceWith(checkIcon);
+        else if (labelEl) btn.replaceChildren(checkIcon, labelEl);
+        else btn.replaceChildren(checkIcon);
+      }
+      if (labelEl) labelEl.textContent = tempText;
+      const timer = setTimeout(() => {
+        btn.classList.remove("is-copied");
+        const curFirst = btn.children && btn.children[0];
+        if (curFirst) {
+          const restoreIcon = makeWsIcon(origIcon);
+          if (typeof curFirst.replaceWith === "function") curFirst.replaceWith(restoreIcon);
+          else if (labelEl) btn.replaceChildren(restoreIcon, labelEl);
+          else btn.replaceChildren(restoreIcon);
+        }
+        if (labelEl) labelEl.textContent = origText;
+        flashTimers.delete(btn);
+      }, ms);
+      flashTimers.set(btn, timer);
+    };
+
+    const serializeTableTsv = (table) => {
+      if (!table) return { tsv: "", rowCount: 0 };
+      const isRowVisible = (row) => {
+        if (!row || row.hidden || row.hasAttribute?.("hidden")) return false;
+        const inlineDisp = row.style && typeof row.style === "object"
+          ? (row.style.display || (row.style._map ? row.style._map.get("display") : ""))
+          : "";
+        return inlineDisp !== "none";
+      };
+      const rowToCells = (row) =>
+        Array.from(row.querySelectorAll("th, td"))
+          .filter((cell) => {
+            const disp = cell.style && typeof cell.style === "object"
+              ? (cell.style.display || (cell.style._map ? cell.style._map.get("display") : ""))
+              : "";
+            return !cell.hidden && !cell.hasAttribute?.("hidden") && disp !== "none";
+          })
+          .map((cell) => normalizeInline(readCleanText(cell)));
+
+      const lines = [];
+      table.querySelectorAll("thead tr").forEach((row) => {
+        if (!isRowVisible(row)) return;
+        const cells = rowToCells(row);
+        if (cells.length) lines.push(cells.join("\t"));
+      });
+      let bodyRows = 0;
+      table.querySelectorAll("tbody tr").forEach((row) => {
+        if (!isRowVisible(row)) return;
+        const cells = rowToCells(row);
+        if (cells.length) {
+          lines.push(cells.join("\t"));
+          bodyRows++;
+        }
+      });
+      return { tsv: lines.join("\n"), rowCount: bodyRows };
+    };
+
+    const enhanceCopyUtilities = () => {
+      // A. Stock scorecard quick-copy bar (public metadata only)
+      const stockSym = document.body.getAttribute("data-stock-symbol") || "";
+      const templateNotice = document.getElementById("template-notice");
+      const noticeHidden = !templateNotice || templateNotice.hidden || templateNotice.hasAttribute("hidden");
+      if (stockSym && noticeHidden && !document.querySelector(".stock-copy-bar")) {
+        const heading = document.querySelector(".stock-heading");
+        if (heading) {
+          const baseSym = stockSym.split(":", 1)[0].trim().toUpperCase();
+          const bar = document.createElement("div");
+          bar.className = "stock-copy-bar";
+          bar.setAttribute("role", "group");
+          bar.setAttribute("aria-label", "Quick copy scorecard");
+
+          const makeCopyBtn = (cls, iconKind, text, ariaLabel, getValue, tempText, osdMsg) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `bd-copy-btn ${cls}`;
+            btn.setAttribute("aria-label", ariaLabel);
+            const icon = makeWsIcon(iconKind);
+            const span = document.createElement("span");
+            span.textContent = text;
+            btn.append(icon, span);
+            btn.addEventListener("click", () => {
+              const payload = getValue();
+              copyText(payload).then(
+                () => {
+                  flashButtonState(btn, iconKind, span, text, tempText, 1500);
+                  showOsd(osdMsg);
+                },
+                () => showOsd("Copy unavailable")
+              );
+            });
+            return btn;
+          };
+
+          bar.append(
+            makeCopyBtn(
+              "bd-copy-btn--ticker",
+              "copy",
+              `Copy ${baseSym}`,
+              `Copy ticker ${baseSym}`,
+              () => baseSym,
+              `Copied ${baseSym}`,
+              `Copied ticker: ${baseSym} ✓`
+            ),
+            makeCopyBtn(
+              "bd-copy-btn--brief",
+              "copy",
+              "Copy brief",
+              "Copy plain-text scorecard brief",
+              buildStockBrief,
+              "Copied",
+              "Scorecard brief copied ✓"
+            ),
+            makeCopyBtn(
+              "bd-copy-btn--md",
+              "copy",
+              "Copy Markdown",
+              "Copy structured Markdown brief",
+              buildStockMarkdown,
+              "Copied",
+              "Markdown brief copied ✓"
+            )
+          );
+
+          const periodEl = heading.querySelector(".stock-period");
+          if (periodEl && typeof heading.insertBefore === "function") {
+            heading.insertBefore(bar, periodEl.nextSibling);
+          } else {
+            heading.append(bar);
+          }
+        }
+      }
+
+      // B. Section heading copy-anchor buttons
+      const sections = collectPageSections();
+      sections.forEach((sec) => {
+        if (sec.id === "overview" || !sec.headingEl) return;
+        const h = sec.headingEl;
+        if (h.querySelector(".bd-anchor-copy")) return;
+        if (h.classList?.contains("sr-only") || h.classList?.contains("visually-hidden")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bd-anchor-copy";
+        btn.title = "Copy link to section";
+        btn.setAttribute("aria-label", `Copy link to ${sec.label}`);
+        btn.append(makeWsIcon("link"));
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const url = new URL(`#${sec.id}`, location.href).href;
+          copyText(url).then(
+            () => {
+              flashButtonState(btn, "link", null, "", "", 1500);
+              showOsd(`Link copied: #${sec.id} ✓`);
+            },
+            () => showOsd("Copy unavailable")
+          );
+        });
+        h.append(btn);
+      });
+
+      // C. Analytical table Copy TSV utility
+      const tableWrappers = Array.from(
+        document.querySelectorAll(".table-container, #sector-monitor .table-scroll")
+      );
+      tableWrappers.forEach((wrap) => {
+        if (wrap.dataset && wrap.dataset.bdCopyAttached === "1") return;
+        if (wrap.closest?.("[hidden]") || wrap.closest?.(".cmdk-backdrop") || wrap.closest?.(".lightbox-backdrop")) return;
+        const table = wrap.querySelector("table");
+        if (!table || table.classList?.contains("ticker-table")) return;
+        if (!table.querySelector("thead")) return;
+        const rowCount = table.querySelectorAll("tbody tr").length;
+        if (table.id !== "rank-table" && rowCount < 2) return;
+        if (wrap.dataset) wrap.dataset.bdCopyAttached = "1";
+
+        const tools = document.createElement("div");
+        tools.className = "bd-table-tools";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bd-table-copy";
+        btn.setAttribute("aria-label", "Copy table as tab-separated values");
+        const span = document.createElement("span");
+        span.textContent = "Copy TSV";
+        btn.append(makeWsIcon("table"), span);
+        btn.addEventListener("click", () => {
+          const { tsv, rowCount: visibleCount } = serializeTableTsv(table);
+          if (!visibleCount || !tsv) {
+            showOsd("No visible rows to copy");
+            return;
+          }
+          copyText(tsv).then(
+            () => {
+              flashButtonState(btn, "table", span, "Copy TSV", `Copied ${visibleCount} rows`, 1600);
+              showOsd(`Copied ${visibleCount} rows (TSV) ✓`);
+            },
+            () => showOsd("Copy unavailable")
+          );
+        });
+        tools.append(btn);
+        if (wrap.parentElement && typeof wrap.parentElement.insertBefore === "function") {
+          wrap.parentElement.insertBefore(tools, wrap);
+        }
+      });
+    };
+
+    // Collapsible Section Jump Drawer
+    let secDrawerToggle = null;
+    let secDrawer = null;
+    let secDrawerList = null;
+    let secDrawerCurrentEl = null;
+    let secDrawerCountEl = null;
+    let secDrawerTotalEl = null;
+    let secDrawerSections = [];
+    let secDrawerSignature = "";
+    let secDrawerActiveId = "";
+    let secObserver = null;
+
+    const setActiveDrawerSection = (id) => {
+      if (!secDrawerSections.length) return;
+      const idx = secDrawerSections.findIndex((s) => s.id === id);
+      const activeIdxSafe = idx >= 0 ? idx : 0;
+      const activeSec = secDrawerSections[activeIdxSafe];
+      secDrawerActiveId = activeSec.id;
+      if (secDrawerCurrentEl) secDrawerCurrentEl.textContent = activeSec.label;
+      if (secDrawerCountEl) secDrawerCountEl.textContent = `${activeIdxSafe + 1}/${secDrawerSections.length}`;
+      if (secDrawerList) {
+        secDrawerList.querySelectorAll(".sec-drawer-link").forEach((a) => {
+          const isMatch = a.dataset?.secId === activeSec.id || a.getAttribute("data-sec-id") === activeSec.id;
+          a.classList.toggle("is-active", isMatch);
+          if (isMatch) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+      }
+    };
+
+    const closeSectionDrawer = (restoreFocus = false) => {
+      if (!secDrawer || secDrawer.hidden) return;
+      secDrawer.hidden = true;
+      document.documentElement.classList.remove("sec-drawer-open");
+      if (secDrawerToggle) {
+        secDrawerToggle.setAttribute("aria-expanded", "false");
+        if (restoreFocus && typeof secDrawerToggle.focus === "function") {
+          secDrawerToggle.focus();
+        }
+      }
+    };
+
+    const openSectionDrawer = () => {
+      if (!secDrawer || secDrawerSections.length < 3) return;
+      secDrawer.hidden = false;
+      document.documentElement.classList.add("sec-drawer-open");
+      if (secDrawerToggle) secDrawerToggle.setAttribute("aria-expanded", "true");
+      const activeLink =
+        secDrawerList?.querySelector(".sec-drawer-link.is-active") ||
+        secDrawerList?.querySelector(".sec-drawer-link");
+      if (activeLink && typeof activeLink.focus === "function") activeLink.focus();
+    };
+
+    const toggleSectionDrawer = () => {
+      if (!secDrawer || secDrawerSections.length < 3) return;
+      if (secDrawer.hidden) openSectionDrawer();
+      else closeSectionDrawer(true);
+    };
+
+    const initOrRefreshSectionDrawer = () => {
+      const is404 = Boolean(document.querySelector(".error-404-section"));
+      const sections = is404 ? [] : collectPageSections();
+      if (is404 || sections.length < 3) {
+        closeSectionDrawer(false);
+        if (secDrawerToggle) secDrawerToggle.hidden = true;
+        if (secObserver) {
+          secObserver.disconnect();
+          secObserver = null;
+        }
+        secDrawerSections = [];
+        secDrawerSignature = "";
+        return;
+      }
+      if (secDrawerToggle) secDrawerToggle.hidden = false;
+      const sig = sections.map((s) => `${s.id}:${s.label}`).join("|");
+      if (sig === secDrawerSignature && secDrawer) return;
+      secDrawerSections = sections;
+      secDrawerSignature = sig;
+
+      if (!secDrawerToggle) {
+        secDrawerToggle = document.createElement("button");
+        secDrawerToggle.type = "button";
+        secDrawerToggle.className = "sec-drawer-toggle";
+        secDrawerToggle.setAttribute("aria-expanded", "false");
+        secDrawerToggle.setAttribute("aria-controls", "bd-section-drawer");
+        secDrawerToggle.setAttribute("aria-label", "Toggle page sections outline");
+        secDrawerCurrentEl = document.createElement("span");
+        secDrawerCurrentEl.className = "sec-drawer-current";
+        secDrawerCountEl = document.createElement("span");
+        secDrawerCountEl.className = "sec-drawer-count";
+        const kbdEl = document.createElement("kbd");
+        kbdEl.className = "sec-drawer-kbd";
+        kbdEl.setAttribute("aria-hidden", "true");
+        kbdEl.textContent = "o";
+        secDrawerToggle.append(makeWsIcon("outline"), secDrawerCurrentEl, secDrawerCountEl, kbdEl);
+        secDrawerToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleSectionDrawer();
+        });
+
+        secDrawer = document.createElement("nav");
+        secDrawer.id = "bd-section-drawer";
+        secDrawer.className = "sec-drawer";
+        secDrawer.setAttribute("aria-label", "On this page");
+        secDrawer.hidden = true;
+
+        const head = document.createElement("div");
+        head.className = "sec-drawer-head";
+        const eye = document.createElement("span");
+        eye.className = "sec-drawer-eyebrow";
+        eye.textContent = "On this page";
+        secDrawerTotalEl = document.createElement("span");
+        secDrawerTotalEl.className = "sec-drawer-total";
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "sec-drawer-close";
+        closeBtn.setAttribute("aria-label", "Close page outline");
+        closeBtn.textContent = coarsePointer.matches ? "Close" : "Esc";
+        closeBtn.addEventListener("click", () => closeSectionDrawer(true));
+        head.append(eye, secDrawerTotalEl, closeBtn);
+
+        secDrawerList = document.createElement("ol");
+        secDrawerList.className = "sec-drawer-list";
+        secDrawer.append(head, secDrawerList);
+
+        document.body.append(secDrawerToggle, secDrawer);
+
+        document.addEventListener("click", (event) => {
+          if (!secDrawer || secDrawer.hidden) return;
+          if (!secDrawer.contains(event.target) && !secDrawerToggle.contains(event.target)) {
+            closeSectionDrawer(false);
+          }
+        });
+      }
+
+      if (secDrawerTotalEl) secDrawerTotalEl.textContent = `${sections.length} sections`;
+      if (secDrawerList) {
+        secDrawerList.replaceChildren();
+        sections.forEach((sec, idx) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.className = "sec-drawer-link";
+          a.href = `#${sec.id}`;
+          a.setAttribute("data-sec-id", sec.id);
+          a.dataset.secId = sec.id;
+          const num = document.createElement("span");
+          num.className = "sec-drawer-num";
+          num.textContent = String(idx + 1).padStart(2, "0");
+          const labelSpan = document.createElement("span");
+          labelSpan.className = "sec-drawer-label";
+          labelSpan.textContent = sec.label;
+          a.append(num, labelSpan);
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            setActiveDrawerSection(sec.id);
+            const target = document.getElementById(sec.id);
+            if (target && typeof target.scrollIntoView === "function") {
+              const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+              target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            }
+            try {
+              if (typeof history !== "undefined" && typeof history.replaceState === "function") {
+                history.replaceState(null, "", `#${sec.id}`);
+              }
+            } catch {
+              // Ignore history restrictions.
+            }
+            if (target && typeof target.focus === "function") {
+              const hadTabIndex = target.hasAttribute?.("tabindex");
+              if (!hadTabIndex) {
+                target.setAttribute("tabindex", "-1");
+                target.addEventListener?.("blur", () => target.removeAttribute("tabindex"), { once: true });
+              }
+              try {
+                target.focus({ preventScroll: true });
+              } catch {
+                target.focus();
+              }
+            }
+            closeSectionDrawer(false);
+          });
+          li.append(a);
+          secDrawerList.append(li);
+        });
+      }
+
+      const hashId = (location.hash || "").replace(/^#/, "");
+      const initialId = sections.some((s) => s.id === hashId)
+        ? hashId
+        : (secDrawerActiveId && sections.some((s) => s.id === secDrawerActiveId) ? secDrawerActiveId : sections[0].id);
+      setActiveDrawerSection(initialId);
+
+      if (secObserver) {
+        secObserver.disconnect();
+        secObserver = null;
+      }
+      if (typeof IntersectionObserver === "function") {
+        secObserver = new IntersectionObserver(
+          (entries) => {
+            const y = window.scrollY || 0;
+            const ih = window.innerHeight || 0;
+            const sh = document.documentElement.scrollHeight || 0;
+            if (secDrawerSections.length >= 2 && sh > ih && y + ih >= sh - 24) {
+              setActiveDrawerSection(secDrawerSections[secDrawerSections.length - 1].id);
+              return;
+            }
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length) {
+              const id = visible[0].target.id;
+              if (id && secDrawerSections.some((s) => s.id === id)) {
+                setActiveDrawerSection(id);
+              }
+            }
+          },
+          { rootMargin: "-18% 0px -68% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => {
+          if (sec.node) secObserver.observe(sec.node);
+        });
+      }
+    };
+
+    enhanceCopyUtilities();
+    initOrRefreshSectionDrawer();
+    const refreshEnhancements = () => {
+      enhanceCopyUtilities();
+      initOrRefreshSectionDrawer();
+    };
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(refreshEnhancements);
+    }
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("load", refreshEnhancements, { once: true });
+      window.addEventListener("hashchange", () => {
+        const hashId = (location.hash || "").replace(/^#/, "");
+        if (hashId && secDrawerSections.some((s) => s.id === hashId)) {
+          setActiveDrawerSection(hashId);
+        }
+      });
+      let scrollSpyPending = false;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollSpyPending || !secDrawerSections.length) return;
+          scrollSpyPending = true;
+          const checkBounds = () => {
+            scrollSpyPending = false;
+            if (!secDrawerSections.length) return;
+            const y = window.scrollY || 0;
+            const ih = window.innerHeight || 0;
+            const sh = document.documentElement.scrollHeight || 0;
+            if (secDrawerSections.length >= 2 && sh > ih && y + ih >= sh - 24) {
+              setActiveDrawerSection(secDrawerSections[secDrawerSections.length - 1].id);
+            } else if (y <= 12) {
+              setActiveDrawerSection(secDrawerSections[0].id);
+            }
+          };
+          if (typeof requestAnimationFrame === "function") requestAnimationFrame(checkBounds);
+          else checkBounds();
+        },
+        { passive: true }
+      );
+    }
+    // Re-sync copy buttons & section drawer when async panels (e.g. sector-monitor.html, sp500-drawdown.html) unhide or inject DOM.
+    const mainForWatch = document.querySelector("main");
+    if (mainForWatch && typeof MutationObserver === "function") {
+      const isOwnInjectedNode = (n) =>
+        Boolean(
+          n &&
+            n.nodeType === 1 &&
+            (n.classList?.contains("bd-table-tools") ||
+              n.classList?.contains("bd-anchor-copy") ||
+              n.classList?.contains("stock-copy-bar"))
+        );
+      let refreshPending = false;
+      const scheduleRefresh = (mutations) => {
+        if (Array.isArray(mutations) && mutations.length) {
+          const relevant = mutations.some((m) => {
+            if (m.type === "attributes") return true;
+            if (m.type === "childList") {
+              const touched = [...(m.addedNodes || []), ...(m.removedNodes || [])];
+              return touched.some((n) => !isOwnInjectedNode(n));
+            }
+            return false;
+          });
+          if (!relevant) return;
+        }
+        if (refreshPending) return;
+        refreshPending = true;
+        const run = () => {
+          refreshPending = false;
+          refreshEnhancements();
+        };
+        if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+        else setTimeout(run, 0);
+      };
+      const hiddenObserver = new MutationObserver(scheduleRefresh);
+      hiddenObserver.observe(mainForWatch, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["hidden"],
+      });
+    }
+
     // === Mobile Thumb-Zone Quick-Launch FAB ===
     const fab = document.createElement("button");
     fab.type = "button";
@@ -1254,6 +1981,11 @@
         if (backdrop && !backdrop.hidden) {
           event.preventDefault();
           closeSearch();
+          return;
+        }
+        if (secDrawer && !secDrawer.hidden) {
+          event.preventDefault();
+          closeSectionDrawer(true);
           return;
         }
         const openDropdown = toggles.find((button) => button.getAttribute("aria-expanded") === "true");
@@ -1312,6 +2044,11 @@
       } else if (key === "?") {
         event.preventDefault();
         openKeys(document.activeElement);
+      } else if (key === "o") {
+        if (secDrawer && secDrawerSections.length >= 3) {
+          event.preventDefault();
+          toggleSectionDrawer();
+        }
       } else if (key === "d") {
         event.preventDefault();
         toggleDensity();

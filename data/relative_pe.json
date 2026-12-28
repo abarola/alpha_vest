@@ -1,78 +1,110 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-28",
   "benchmark": {
     "symbol": "SPY",
-    "pe": 22.28
+    "pe": 22.41
   },
   "companies": [
     {
       "ticker": "SNDK",
-      "pe": 5.84,
-      "relativePe": 0.262,
+      "pe": 5.59,
+      "relativePe": 0.25,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": null
     },
     {
+      "ticker": "SMCI",
+      "pe": 5.63,
+      "relativePe": 0.251,
+      "epsGrowth5y": 73.23,
+      "peg": 0.08,
+      "detailsUrl": "stocks/SMCI-US.html"
+    },
+    {
+      "ticker": "MU",
+      "pe": 6.71,
+      "relativePe": 0.299,
+      "epsGrowth5y": 70.62,
+      "peg": 0.09,
+      "detailsUrl": "stocks/MU-US.html"
+    },
+    {
       "ticker": "CCSI",
-      "pe": 7.17,
-      "relativePe": 0.322,
+      "pe": 7.11,
+      "relativePe": 0.317,
       "epsGrowth5y": -10.61,
       "peg": null,
       "detailsUrl": "stocks/CCSI-US.html"
     },
     {
       "ticker": "VIRT",
-      "pe": 7.61,
+      "pe": 7.66,
       "relativePe": 0.342,
       "epsGrowth5y": -0.12,
       "peg": null,
       "detailsUrl": "stocks/VIRT-US.html"
     },
     {
+      "ticker": "CF",
+      "pe": 7.86,
+      "relativePe": 0.351,
+      "epsGrowth5y": 43.58,
+      "peg": 0.18,
+      "detailsUrl": "stocks/CF-US.html"
+    },
+    {
       "ticker": "MTG",
-      "pe": 8.14,
-      "relativePe": 0.365,
+      "pe": 8.29,
+      "relativePe": 0.37,
       "epsGrowth5y": 19.47,
-      "peg": 0.42,
+      "peg": 0.43,
       "detailsUrl": "stocks/MTG-US.html"
     },
     {
       "ticker": "ACGL",
-      "pe": 8.37,
-      "relativePe": 0.376,
+      "pe": 8.5,
+      "relativePe": 0.379,
       "epsGrowth5y": 28.43,
-      "peg": 0.29,
+      "peg": 0.3,
       "detailsUrl": "stocks/ACGL-US.html"
     },
     {
       "ticker": "LULU",
-      "pe": 8.44,
-      "relativePe": 0.379,
+      "pe": 8.66,
+      "relativePe": 0.387,
       "epsGrowth5y": 24.13,
-      "peg": 0.35,
+      "peg": 0.36,
       "detailsUrl": "stocks/LULU-US.html"
     },
     {
       "ticker": "HRB",
-      "pe": 8.85,
-      "relativePe": 0.397,
+      "pe": 8.72,
+      "relativePe": 0.389,
       "epsGrowth5y": 12.94,
-      "peg": 0.68,
+      "peg": 0.67,
       "detailsUrl": "stocks/HRB-US.html"
     },
     {
       "ticker": "AER",
-      "pe": 8.95,
-      "relativePe": 0.402,
+      "pe": 9.09,
+      "relativePe": 0.406,
       "epsGrowth5y": 33.48,
       "peg": 0.27,
       "detailsUrl": "stocks/AER-US.html"
     },
     {
+      "ticker": "EGO",
+      "pe": 9.19,
+      "relativePe": 0.41,
+      "epsGrowth5y": null,
+      "peg": null,
+      "detailsUrl": null
+    },
+    {
       "ticker": "CVS",
-      "pe": 9.21,
+      "pe": 9.28,
       "relativePe": 0.414,
       "epsGrowth5y": -23.94,
       "peg": null,
@@ -80,351 +112,319 @@
     },
     {
       "ticker": "EOG",
-      "pe": 9.27,
-      "relativePe": 0.416,
+      "pe": 9.57,
+      "relativePe": 0.427,
       "epsGrowth5y": 3.36,
-      "peg": 2.76,
+      "peg": 2.85,
       "detailsUrl": "stocks/EOG-US.html"
     },
     {
-      "ticker": "EGO",
-      "pe": 9.59,
-      "relativePe": 0.431,
-      "epsGrowth5y": null,
-      "peg": null,
-      "detailsUrl": null
-    },
-    {
-      "ticker": "DECK",
-      "pe": 9.81,
-      "relativePe": 0.44,
-      "epsGrowth5y": -12.22,
-      "peg": null,
-      "detailsUrl": "stocks/DECK-US.html"
-    },
-    {
       "ticker": "PDD",
-      "pe": 9.91,
-      "relativePe": 0.445,
+      "pe": 9.82,
+      "relativePe": 0.438,
       "epsGrowth5y": 83.09,
       "peg": 0.12,
       "detailsUrl": "stocks/PDD-US.html"
     },
     {
+      "ticker": "DECK",
+      "pe": 9.95,
+      "relativePe": 0.444,
+      "epsGrowth5y": 25.61,
+      "peg": 0.39,
+      "detailsUrl": "stocks/DECK-US.html"
+    },
+    {
       "ticker": "NVO",
-      "pe": 9.94,
-      "relativePe": 0.446,
+      "pe": 10.23,
+      "relativePe": 0.456,
       "epsGrowth5y": 21.24,
-      "peg": 0.47,
+      "peg": 0.48,
       "detailsUrl": "stocks/NVO-US.html"
     },
     {
       "ticker": "COF",
-      "pe": 10.5,
-      "relativePe": 0.471,
+      "pe": 10.49,
+      "relativePe": 0.468,
       "epsGrowth5y": -4.9,
       "peg": null,
       "detailsUrl": "stocks/COF-US.html"
     },
     {
       "ticker": "CROX",
-      "pe": 10.75,
-      "relativePe": 0.482,
+      "pe": 10.71,
+      "relativePe": 0.478,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": "stocks/CROX-US.html"
     },
     {
       "ticker": "PYPL",
-      "pe": 10.77,
-      "relativePe": 0.483,
+      "pe": 10.86,
+      "relativePe": 0.485,
       "epsGrowth5y": 8.85,
-      "peg": 1.22,
+      "peg": 1.23,
       "detailsUrl": "stocks/PYPL-US.html"
     },
     {
-      "ticker": "THG",
-      "pe": 10.82,
-      "relativePe": 0.486,
-      "epsGrowth5y": 14.03,
-      "peg": 0.77,
-      "detailsUrl": "stocks/THG-US.html"
-    },
-    {
       "ticker": "C",
-      "pe": 10.89,
-      "relativePe": 0.489,
+      "pe": 10.87,
+      "relativePe": 0.485,
       "epsGrowth5y": 8.17,
       "peg": 1.33,
       "detailsUrl": "stocks/C-US.html"
     },
     {
-      "ticker": "VICI",
-      "pe": 11.11,
-      "relativePe": 0.499,
-      "epsGrowth5y": 8.32,
-      "peg": 1.34,
-      "detailsUrl": "stocks/VICI-US.html"
+      "ticker": "THG",
+      "pe": 10.94,
+      "relativePe": 0.488,
+      "epsGrowth5y": 14.03,
+      "peg": 0.78,
+      "detailsUrl": "stocks/THG-US.html"
     },
     {
       "ticker": "RIG",
-      "pe": 11.4,
-      "relativePe": 0.512,
+      "pe": 11.21,
+      "relativePe": 0.5,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": "stocks/RIG-US.html"
     },
     {
-      "ticker": "PGR",
-      "pe": 11.46,
-      "relativePe": 0.514,
-      "epsGrowth5y": 14.76,
-      "peg": 0.78,
-      "detailsUrl": "stocks/PGR-US.html"
-    },
-    {
       "ticker": "OXY",
-      "pe": 11.57,
-      "relativePe": 0.519,
+      "pe": 11.79,
+      "relativePe": 0.526,
       "epsGrowth5y": 0.47,
-      "peg": 24.61,
+      "peg": 25.08,
       "detailsUrl": "stocks/OXY-US.html"
     },
     {
       "ticker": "GS",
-      "pe": 11.73,
-      "relativePe": 0.526,
+      "pe": 11.88,
+      "relativePe": 0.53,
       "epsGrowth5y": 15.71,
-      "peg": 0.75,
+      "peg": 0.76,
       "detailsUrl": "stocks/GS-US.html"
     },
     {
-      "ticker": "PHM",
-      "pe": 12.08,
-      "relativePe": 0.542,
-      "epsGrowth5y": 16.51,
-      "peg": 0.73,
-      "detailsUrl": "stocks/PHM-US.html"
+      "ticker": "WBS",
+      "pe": 12.63,
+      "relativePe": 0.564,
+      "epsGrowth5y": 20.21,
+      "peg": 0.63,
+      "detailsUrl": "stocks/WBS-US.html"
     },
     {
       "ticker": "QCOM",
-      "pe": 12.93,
-      "relativePe": 0.58,
+      "pe": 12.86,
+      "relativePe": 0.574,
       "epsGrowth5y": 10.04,
-      "peg": 1.29,
+      "peg": 1.28,
       "detailsUrl": "stocks/QCOM-US.html"
     },
     {
-      "ticker": "MKL",
-      "pe": 13.26,
-      "relativePe": 0.595,
-      "epsGrowth5y": 24.92,
-      "peg": 0.53,
-      "detailsUrl": "stocks/MKL-US.html"
-    },
-    {
       "ticker": "NVR",
-      "pe": 13.41,
-      "relativePe": 0.602,
+      "pe": 13.38,
+      "relativePe": 0.597,
       "epsGrowth5y": 13.66,
       "peg": 0.98,
       "detailsUrl": "stocks/NVR-US.html"
     },
     {
+      "ticker": "MKL",
+      "pe": 13.47,
+      "relativePe": 0.601,
+      "epsGrowth5y": 24.92,
+      "peg": 0.54,
+      "detailsUrl": "stocks/MKL-US.html"
+    },
+    {
       "ticker": "MLI",
-      "pe": 13.48,
-      "relativePe": 0.605,
-      "epsGrowth5y": 22.67,
-      "peg": 0.59,
+      "pe": 13.52,
+      "relativePe": 0.603,
+      "epsGrowth5y": 40.91,
+      "peg": 0.33,
       "detailsUrl": "stocks/MLI-US.html"
     },
     {
       "ticker": "CRM",
-      "pe": 13.71,
-      "relativePe": 0.615,
+      "pe": 13.82,
+      "relativePe": 0.617,
       "epsGrowth5y": 12.23,
-      "peg": 1.12,
+      "peg": 1.13,
       "detailsUrl": "stocks/CRM-US.html"
     },
     {
       "ticker": "GCT",
-      "pe": 14.0,
-      "relativePe": 0.628,
+      "pe": 13.86,
+      "relativePe": 0.619,
       "epsGrowth5y": -1.79,
       "peg": null,
       "detailsUrl": "stocks/GCT-US.html"
     },
     {
-      "ticker": "GOOG",
-      "pe": 14.73,
-      "relativePe": 0.661,
-      "epsGrowth5y": 29.83,
-      "peg": 0.49,
-      "detailsUrl": "stocks/GOOG-US.html"
-    },
-    {
       "ticker": "SNX",
-      "pe": 14.79,
-      "relativePe": 0.664,
+      "pe": 14.82,
+      "relativePe": 0.661,
       "epsGrowth5y": -0.51,
       "peg": null,
       "detailsUrl": "stocks/SNX-US.html"
     },
     {
-      "ticker": "GOOGL",
+      "ticker": "GOOG",
       "pe": 14.97,
-      "relativePe": 0.672,
+      "relativePe": 0.668,
       "epsGrowth5y": 29.83,
       "peg": 0.5,
-      "detailsUrl": "stocks/GOOGL-US.html"
+      "detailsUrl": "stocks/GOOG-US.html"
     },
     {
       "ticker": "DELL",
-      "pe": 15.02,
-      "relativePe": 0.674,
+      "pe": 14.97,
+      "relativePe": 0.668,
       "epsGrowth5y": 15.52,
-      "peg": 0.97,
+      "peg": 0.96,
       "detailsUrl": "stocks/DELL-US.html"
     },
     {
       "ticker": "NVDA",
-      "pe": 15.12,
-      "relativePe": 0.679,
-      "epsGrowth5y": 23.15,
-      "peg": 0.65,
+      "pe": 15.14,
+      "relativePe": 0.676,
+      "epsGrowth5y": 95.18,
+      "peg": 0.16,
       "detailsUrl": "stocks/NVDA-US.html"
     },
     {
+      "ticker": "GOOGL",
+      "pe": 15.19,
+      "relativePe": 0.678,
+      "epsGrowth5y": 29.83,
+      "peg": 0.51,
+      "detailsUrl": "stocks/GOOGL-US.html"
+    },
+    {
       "ticker": "INTU",
-      "pe": 15.88,
-      "relativePe": 0.713,
+      "pe": 15.78,
+      "relativePe": 0.704,
       "epsGrowth5y": 16.84,
       "peg": 0.94,
       "detailsUrl": "stocks/INTU-US.html"
     },
     {
       "ticker": "SCHW",
-      "pe": 16.19,
-      "relativePe": 0.726,
+      "pe": 16.29,
+      "relativePe": 0.727,
       "epsGrowth5y": 17.01,
-      "peg": 0.95,
+      "peg": 0.96,
       "detailsUrl": "stocks/SCHW-US.html"
     },
     {
-      "ticker": "ELV",
-      "pe": 16.28,
-      "relativePe": 0.731,
-      "epsGrowth5y": 6.99,
-      "peg": 2.33,
-      "detailsUrl": "stocks/ELV-US.html"
-    },
-    {
-      "ticker": "BRK-B",
-      "pe": 16.38,
-      "relativePe": 0.735,
-      "epsGrowth5y": null,
-      "peg": null,
-      "detailsUrl": "stocks/BRK.B-US.html"
-    },
-    {
-      "ticker": "BRK-A",
-      "pe": 16.4,
-      "relativePe": 0.736,
-      "epsGrowth5y": null,
-      "peg": null,
-      "detailsUrl": "stocks/BRK.A-US.html"
-    },
-    {
       "ticker": "BKNG",
-      "pe": 16.4,
-      "relativePe": 0.736,
+      "pe": 16.46,
+      "relativePe": 0.734,
       "epsGrowth5y": 158.3,
       "peg": 0.1,
       "detailsUrl": "stocks/BKNG-US.html"
     },
     {
-      "ticker": "FICO",
-      "pe": 16.87,
-      "relativePe": 0.757,
-      "epsGrowth5y": 22.07,
-      "peg": 0.76,
-      "detailsUrl": "stocks/FICO-US.html"
+      "ticker": "BRK-A",
+      "pe": 16.53,
+      "relativePe": 0.737,
+      "epsGrowth5y": null,
+      "peg": null,
+      "detailsUrl": "stocks/BRK.A-US.html"
     },
     {
-      "ticker": "AXP",
-      "pe": 17.04,
-      "relativePe": 0.765,
-      "epsGrowth5y": 32.47,
-      "peg": 0.52,
-      "detailsUrl": "stocks/AXP-US.html"
+      "ticker": "BRK-B",
+      "pe": 16.53,
+      "relativePe": 0.738,
+      "epsGrowth5y": null,
+      "peg": null,
+      "detailsUrl": "stocks/BRK.B-US.html"
+    },
+    {
+      "ticker": "ELV",
+      "pe": 16.57,
+      "relativePe": 0.739,
+      "epsGrowth5y": 6.99,
+      "peg": 2.37,
+      "detailsUrl": "stocks/ELV-US.html"
     },
     {
       "ticker": "GTT.PA",
       "pe": 17.23,
-      "relativePe": 0.773,
+      "relativePe": 0.769,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": null
     },
     {
+      "ticker": "AXP",
+      "pe": 17.29,
+      "relativePe": 0.772,
+      "epsGrowth5y": 32.47,
+      "peg": 0.53,
+      "detailsUrl": "stocks/AXP-US.html"
+    },
+    {
+      "ticker": "FICO",
+      "pe": 17.58,
+      "relativePe": 0.785,
+      "epsGrowth5y": 22.07,
+      "peg": 0.8,
+      "detailsUrl": "stocks/FICO-US.html"
+    },
+    {
       "ticker": "KNSL",
-      "pe": 17.25,
-      "relativePe": 0.774,
+      "pe": 17.92,
+      "relativePe": 0.8,
       "epsGrowth5y": 41.11,
-      "peg": 0.42,
+      "peg": 0.44,
       "detailsUrl": "stocks/KNSL-US.html"
     },
     {
       "ticker": "SCCO",
-      "pe": 19.13,
-      "relativePe": 0.859,
+      "pe": 19.04,
+      "relativePe": 0.85,
       "epsGrowth5y": 20.88,
-      "peg": 0.92,
+      "peg": 0.91,
       "detailsUrl": "stocks/SCCO-US.html"
     },
     {
       "ticker": "VST",
-      "pe": 19.99,
-      "relativePe": 0.897,
+      "pe": 19.93,
+      "relativePe": 0.889,
       "epsGrowth5y": 10.89,
-      "peg": 1.84,
+      "peg": 1.83,
       "detailsUrl": "stocks/VST-US.html"
     },
     {
-      "ticker": "EXEL",
-      "pe": 20.1,
-      "relativePe": 0.902,
-      "epsGrowth5y": 31.02,
-      "peg": 0.65,
-      "detailsUrl": "stocks/EXEL-US.html"
-    },
-    {
       "ticker": "ORCL",
-      "pe": 20.11,
-      "relativePe": 0.902,
+      "pe": 20.04,
+      "relativePe": 0.894,
       "epsGrowth5y": 5.08,
-      "peg": 3.96,
+      "peg": 3.94,
       "detailsUrl": "stocks/ORCL-US.html"
     },
     {
       "ticker": "HCC",
-      "pe": 20.23,
-      "relativePe": 0.908,
+      "pe": 20.19,
+      "relativePe": 0.901,
       "epsGrowth5y": -22.08,
       "peg": null,
       "detailsUrl": "stocks/HCC-US.html"
     },
     {
       "ticker": "CNI",
-      "pe": 21.4,
-      "relativePe": 0.961,
+      "pe": 21.69,
+      "relativePe": 0.968,
       "epsGrowth5y": 2.17,
-      "peg": 9.86,
+      "peg": 9.99,
       "detailsUrl": "stocks/CNI-US.html"
     },
     {
       "ticker": "VTI",
-      "pe": 21.77,
+      "pe": 21.88,
       "relativePe": 0.977,
       "epsGrowth5y": null,
       "peg": null,
@@ -432,496 +432,480 @@
     },
     {
       "ticker": "AMZN",
-      "pe": 22.12,
-      "relativePe": 0.993,
+      "pe": 22.16,
+      "relativePe": 0.989,
       "epsGrowth5y": 27.96,
       "peg": 0.79,
       "detailsUrl": "stocks/AMZN-US.html"
     },
     {
       "ticker": "TSM",
-      "pe": 22.67,
-      "relativePe": 1.018,
+      "pe": 22.42,
+      "relativePe": 1.001,
       "epsGrowth5y": 25.75,
-      "peg": 0.88,
+      "peg": 0.87,
       "detailsUrl": "stocks/TSM-US.html"
     },
     {
       "ticker": "CPRT",
-      "pe": 22.7,
-      "relativePe": 1.019,
+      "pe": 22.82,
+      "relativePe": 1.018,
       "epsGrowth5y": 9.83,
-      "peg": 2.31,
+      "peg": 2.32,
       "detailsUrl": "stocks/CPRT-US.html"
     },
     {
       "ticker": "FERG",
-      "pe": 22.83,
-      "relativePe": 1.025,
+      "pe": 22.98,
+      "relativePe": 1.026,
       "epsGrowth5y": 17.06,
-      "peg": 1.34,
+      "peg": 1.35,
       "detailsUrl": "stocks/FERG-US.html"
     },
     {
+      "ticker": "GMWKF",
+      "pe": 23.09,
+      "relativePe": 1.03,
+      "epsGrowth5y": 24.29,
+      "peg": 0.95,
+      "detailsUrl": "stocks/GMWKF-US.html"
+    },
+    {
       "ticker": "LEU",
-      "pe": 22.84,
-      "relativePe": 1.025,
+      "pe": 23.23,
+      "relativePe": 1.037,
       "epsGrowth5y": 46.91,
-      "peg": 0.49,
+      "peg": 0.5,
       "detailsUrl": "stocks/LEU-US.html"
     },
     {
       "ticker": "SUNB",
-      "pe": 23.32,
-      "relativePe": 1.047,
+      "pe": 23.39,
+      "relativePe": 1.044,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": "stocks/SUNB-US.html"
     },
     {
-      "ticker": "GMWKF",
-      "pe": 23.33,
-      "relativePe": 1.047,
-      "epsGrowth5y": 24.29,
-      "peg": 0.96,
-      "detailsUrl": "stocks/GMWKF-US.html"
-    },
-    {
-      "ticker": "MSFT",
-      "pe": 24.02,
-      "relativePe": 1.078,
-      "epsGrowth5y": 17.4,
-      "peg": 1.38,
-      "detailsUrl": "stocks/MSFT-US.html"
-    },
-    {
       "ticker": "AMAT",
-      "pe": 24.11,
-      "relativePe": 1.082,
+      "pe": 23.9,
+      "relativePe": 1.067,
       "epsGrowth5y": 14.54,
-      "peg": 1.66,
+      "peg": 1.64,
       "detailsUrl": "stocks/AMAT-US.html"
     },
     {
       "ticker": "DIS",
-      "pe": 24.49,
-      "relativePe": 1.099,
+      "pe": 24.09,
+      "relativePe": 1.075,
       "epsGrowth5y": 38.87,
-      "peg": 0.63,
+      "peg": 0.62,
       "detailsUrl": "stocks/DIS-US.html"
     },
     {
+      "ticker": "MSFT",
+      "pe": 24.27,
+      "relativePe": 1.083,
+      "epsGrowth5y": 17.4,
+      "peg": 1.39,
+      "detailsUrl": "stocks/MSFT-US.html"
+    },
+    {
       "ticker": "ICE",
-      "pe": 24.56,
-      "relativePe": 1.102,
+      "pe": 24.85,
+      "relativePe": 1.109,
       "epsGrowth5y": 8.88,
-      "peg": 2.77,
+      "peg": 2.8,
       "detailsUrl": "stocks/ICE-US.html"
     },
     {
       "ticker": "META",
-      "pe": 24.91,
-      "relativePe": 1.118,
+      "pe": 24.93,
+      "relativePe": 1.112,
       "epsGrowth5y": 18.41,
       "peg": 1.35,
       "detailsUrl": "stocks/META-US.html"
     },
     {
       "ticker": "FIX",
-      "pe": 26.09,
-      "relativePe": 1.171,
+      "pe": 25.59,
+      "relativePe": 1.142,
       "epsGrowth5y": 47.83,
-      "peg": 0.55,
+      "peg": 0.54,
       "detailsUrl": "stocks/FIX-US.html"
     },
     {
       "ticker": "PRY.MI",
-      "pe": 26.13,
-      "relativePe": 1.173,
+      "pe": 26.41,
+      "relativePe": 1.178,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": null
     },
     {
-      "ticker": "ADP",
-      "pe": 27.7,
-      "relativePe": 1.243,
-      "epsGrowth5y": 12.5,
-      "peg": 2.22,
-      "detailsUrl": "stocks/ADP-US.html"
-    },
-    {
       "ticker": "SPGI",
-      "pe": 28.0,
+      "pe": 28.17,
       "relativePe": 1.257,
       "epsGrowth5y": 8.7,
-      "peg": 3.22,
+      "peg": 3.24,
       "detailsUrl": "stocks/SPGI-US.html"
     },
     {
+      "ticker": "ADP",
+      "pe": 28.37,
+      "relativePe": 1.266,
+      "epsGrowth5y": 12.5,
+      "peg": 2.27,
+      "detailsUrl": "stocks/ADP-US.html"
+    },
+    {
+      "ticker": "MCO",
+      "pe": 29.7,
+      "relativePe": 1.325,
+      "epsGrowth5y": 7.8,
+      "peg": 3.81,
+      "detailsUrl": "stocks/MCO-US.html"
+    },
+    {
       "ticker": "JCI",
-      "pe": 30.22,
-      "relativePe": 1.357,
+      "pe": 30.12,
+      "relativePe": 1.344,
       "epsGrowth5y": 15.57,
-      "peg": 1.94,
+      "peg": 1.93,
       "detailsUrl": "stocks/JCI-US.html"
     },
     {
       "ticker": "IBKR",
-      "pe": 30.88,
-      "relativePe": 1.386,
-      "epsGrowth5y": -1.71,
-      "peg": null,
+      "pe": 31.15,
+      "relativePe": 1.39,
+      "epsGrowth5y": 29.69,
+      "peg": 1.05,
       "detailsUrl": "stocks/IBKR-US.html"
     },
     {
-      "ticker": "MCO",
-      "pe": 31.1,
-      "relativePe": 1.396,
-      "epsGrowth5y": 7.8,
-      "peg": 3.99,
-      "detailsUrl": "stocks/MCO-US.html"
-    },
-    {
       "ticker": "WM",
-      "pe": 31.35,
-      "relativePe": 1.407,
+      "pe": 31.93,
+      "relativePe": 1.425,
       "epsGrowth5y": 13.74,
-      "peg": 2.28,
+      "peg": 2.32,
       "detailsUrl": "stocks/WM-US.html"
     },
     {
-      "ticker": "LIN",
-      "pe": 33.38,
-      "relativePe": 1.498,
-      "epsGrowth5y": 25.41,
-      "peg": 1.31,
-      "detailsUrl": "stocks/LIN-US.html"
-    },
-    {
       "ticker": "APP",
-      "pe": 33.43,
-      "relativePe": 1.501,
+      "pe": 33.6,
+      "relativePe": 1.499,
       "epsGrowth5y": 222.62,
       "peg": 0.15,
       "detailsUrl": "stocks/APP-US.html"
     },
     {
+      "ticker": "LIN",
+      "pe": 33.95,
+      "relativePe": 1.515,
+      "epsGrowth5y": 25.41,
+      "peg": 1.34,
+      "detailsUrl": "stocks/LIN-US.html"
+    },
+    {
       "ticker": "ASML",
-      "pe": 33.96,
+      "pe": 34.15,
       "relativePe": 1.524,
       "epsGrowth5y": 23.85,
-      "peg": 1.42,
+      "peg": 1.43,
       "detailsUrl": "stocks/ASML-US.html"
     },
     {
+      "ticker": "APH",
+      "pe": 34.19,
+      "relativePe": 1.526,
+      "epsGrowth5y": 27.79,
+      "peg": 1.23,
+      "detailsUrl": "stocks/APH-US.html"
+    },
+    {
       "ticker": "ABNB",
-      "pe": 34.58,
-      "relativePe": 1.552,
+      "pe": 34.23,
+      "relativePe": 1.527,
       "epsGrowth5y": 13.13,
-      "peg": 2.63,
+      "peg": 2.61,
       "detailsUrl": "stocks/ABNB-US.html"
     },
     {
       "ticker": "VRT",
-      "pe": 34.95,
-      "relativePe": 1.569,
+      "pe": 34.72,
+      "relativePe": 1.55,
       "epsGrowth5y": 79.29,
       "peg": 0.44,
       "detailsUrl": "stocks/VRT-US.html"
     },
     {
-      "ticker": "MA",
-      "pe": 35.24,
-      "relativePe": 1.582,
-      "epsGrowth5y": 21.0,
-      "peg": 1.68,
-      "detailsUrl": "stocks/MA-US.html"
-    },
-    {
       "ticker": "KLAC",
-      "pe": 35.32,
-      "relativePe": 1.585,
-      "epsGrowth5y": -22.83,
-      "peg": null,
+      "pe": 35.19,
+      "relativePe": 1.57,
+      "epsGrowth5y": 22.31,
+      "peg": 1.58,
       "detailsUrl": "stocks/KLAC-US.html"
     },
     {
-      "ticker": "V",
-      "pe": 35.4,
-      "relativePe": 1.589,
-      "epsGrowth5y": 16.95,
-      "peg": 2.09,
-      "detailsUrl": "stocks/V-US.html"
-    },
-    {
-      "ticker": "ROL",
-      "pe": 35.46,
-      "relativePe": 1.592,
-      "epsGrowth5y": 15.08,
-      "peg": 2.35,
-      "detailsUrl": "stocks/ROL-US.html"
-    },
-    {
       "ticker": "SAF.PA",
-      "pe": 35.52,
-      "relativePe": 1.594,
+      "pe": 35.53,
+      "relativePe": 1.586,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": null
     },
     {
+      "ticker": "ROL",
+      "pe": 35.63,
+      "relativePe": 1.59,
+      "epsGrowth5y": 15.08,
+      "peg": 2.36,
+      "detailsUrl": "stocks/ROL-US.html"
+    },
+    {
+      "ticker": "MA",
+      "pe": 35.81,
+      "relativePe": 1.598,
+      "epsGrowth5y": 21.0,
+      "peg": 1.71,
+      "detailsUrl": "stocks/MA-US.html"
+    },
+    {
       "ticker": "UBER",
-      "pe": 36.01,
-      "relativePe": 1.616,
+      "pe": 35.93,
+      "relativePe": 1.603,
       "epsGrowth5y": 133.17,
       "peg": 0.27,
       "detailsUrl": "stocks/UBER-US.html"
     },
     {
+      "ticker": "V",
+      "pe": 36.32,
+      "relativePe": 1.621,
+      "epsGrowth5y": 16.95,
+      "peg": 2.14,
+      "detailsUrl": "stocks/V-US.html"
+    },
+    {
       "ticker": "TDG",
-      "pe": 36.39,
-      "relativePe": 1.633,
+      "pe": 36.72,
+      "relativePe": 1.639,
       "epsGrowth5y": 27.81,
-      "peg": 1.31,
+      "peg": 1.32,
       "detailsUrl": "stocks/TDG-US.html"
     },
     {
       "ticker": "ASML.AS",
-      "pe": 36.76,
-      "relativePe": 1.65,
+      "pe": 37.11,
+      "relativePe": 1.656,
       "epsGrowth5y": 23.85,
-      "peg": 1.54,
+      "peg": 1.56,
       "detailsUrl": "stocks/ASML-US.html"
     },
     {
       "ticker": "AAPL",
-      "pe": 38.13,
-      "relativePe": 1.712,
+      "pe": 38.39,
+      "relativePe": 1.713,
       "epsGrowth5y": 9.87,
-      "peg": 3.86,
+      "peg": 3.89,
       "detailsUrl": "stocks/AAPL-US.html"
     },
     {
       "ticker": "CVNA",
-      "pe": 38.26,
-      "relativePe": 1.717,
+      "pe": 38.41,
+      "relativePe": 1.714,
       "epsGrowth5y": 235.66,
       "peg": 0.16,
       "detailsUrl": "stocks/CVNA-US.html"
     },
     {
       "ticker": "DHR",
-      "pe": 39.05,
-      "relativePe": 1.753,
+      "pe": 39.58,
+      "relativePe": 1.766,
       "epsGrowth5y": 0.65,
-      "peg": 60.08,
+      "peg": 60.9,
       "detailsUrl": "stocks/DHR-US.html"
     },
     {
+      "ticker": "GE",
+      "pe": 41.14,
+      "relativePe": 1.836,
+      "epsGrowth5y": 11.95,
+      "peg": 3.44,
+      "detailsUrl": "stocks/GE-US.html"
+    },
+    {
       "ticker": "ON",
-      "pe": 41.02,
-      "relativePe": 1.841,
+      "pe": 41.82,
+      "relativePe": 1.866,
       "epsGrowth5y": -12.33,
       "peg": null,
       "detailsUrl": "stocks/ON-US.html"
     },
     {
+      "ticker": "MLM",
+      "pe": 42.29,
+      "relativePe": 1.887,
+      "epsGrowth5y": 10.22,
+      "peg": 4.14,
+      "detailsUrl": "stocks/MLM-US.html"
+    },
+    {
       "ticker": "BDX",
-      "pe": 41.63,
-      "relativePe": 1.868,
+      "pe": 42.3,
+      "relativePe": 1.888,
       "epsGrowth5y": -9.8,
       "peg": null,
       "detailsUrl": "stocks/BDX-US.html"
     },
     {
-      "ticker": "GE",
-      "pe": 41.65,
-      "relativePe": 1.869,
-      "epsGrowth5y": 11.95,
-      "peg": 3.48,
-      "detailsUrl": "stocks/GE-US.html"
-    },
-    {
       "ticker": "BN",
-      "pe": 41.97,
-      "relativePe": 1.884,
+      "pe": 42.71,
+      "relativePe": 1.906,
       "epsGrowth5y": -29.52,
       "peg": null,
       "detailsUrl": "stocks/BN-US.html"
     },
     {
       "ticker": "VEEV",
-      "pe": 42.02,
-      "relativePe": 1.886,
+      "pe": 42.82,
+      "relativePe": 1.911,
       "epsGrowth5y": 18.18,
-      "peg": 2.31,
+      "peg": 2.36,
       "detailsUrl": "stocks/VEEV-US.html"
     },
     {
-      "ticker": "MLM",
-      "pe": 42.07,
-      "relativePe": 1.888,
-      "epsGrowth5y": 10.22,
-      "peg": 4.12,
-      "detailsUrl": "stocks/MLM-US.html"
-    },
-    {
       "ticker": "AVGO",
-      "pe": 42.93,
-      "relativePe": 1.927,
-      "epsGrowth5y": -9.1,
-      "peg": null,
+      "pe": 43.11,
+      "relativePe": 1.924,
+      "epsGrowth5y": 44.07,
+      "peg": 0.98,
       "detailsUrl": "stocks/AVGO-US.html"
     },
     {
-      "ticker": "RPRX",
-      "pe": 43.82,
-      "relativePe": 1.967,
-      "epsGrowth5y": 6.16,
-      "peg": 7.11,
-      "detailsUrl": "stocks/RPRX-US.html"
-    },
-    {
       "ticker": "WMT",
-      "pe": 44.69,
-      "relativePe": 2.006,
-      "epsGrowth5y": -10.49,
-      "peg": null,
+      "pe": 47.59,
+      "relativePe": 2.124,
+      "epsGrowth5y": 11.51,
+      "peg": 4.13,
       "detailsUrl": "stocks/WMT-US.html"
     },
     {
       "ticker": "COST",
-      "pe": 47.74,
-      "relativePe": 2.143,
+      "pe": 48.16,
+      "relativePe": 2.149,
       "epsGrowth5y": 13.0,
-      "peg": 3.67,
+      "peg": 3.7,
       "detailsUrl": "stocks/COST-US.html"
     },
     {
-      "ticker": "CDNS",
-      "pe": 55.4,
-      "relativePe": 2.487,
-      "epsGrowth5y": 13.96,
-      "peg": 3.97,
-      "detailsUrl": "stocks/CDNS-US.html"
-    },
-    {
-      "ticker": "INCY",
-      "pe": 57.43,
-      "relativePe": 2.578,
-      "epsGrowth5y": 10.69,
-      "peg": 5.37,
-      "detailsUrl": "stocks/INCY-US.html"
-    },
-    {
       "ticker": "HEI",
-      "pe": 57.73,
-      "relativePe": 2.591,
+      "pe": 54.04,
+      "relativePe": 2.412,
       "epsGrowth5y": 23.89,
-      "peg": 2.42,
+      "peg": 2.26,
       "detailsUrl": "stocks/HEI-US.html"
     },
     {
-      "ticker": "CORT",
-      "pe": 60.2,
-      "relativePe": 2.702,
-      "epsGrowth5y": -0.72,
-      "peg": null,
-      "detailsUrl": "stocks/CORT-US.html"
+      "ticker": "CDNS",
+      "pe": 55.07,
+      "relativePe": 2.457,
+      "epsGrowth5y": 13.96,
+      "peg": 3.94,
+      "detailsUrl": "stocks/CDNS-US.html"
     },
     {
       "ticker": "FTNT",
-      "pe": 65.17,
-      "relativePe": 2.925,
+      "pe": 62.66,
+      "relativePe": 2.796,
       "epsGrowth5y": 33.07,
-      "peg": 1.97,
+      "peg": 1.89,
       "detailsUrl": "stocks/FTNT-US.html"
     },
     {
       "ticker": "ICLR",
-      "pe": 85.5,
-      "relativePe": 3.837,
+      "pe": 86.16,
+      "relativePe": 3.845,
       "epsGrowth5y": -13.96,
       "peg": null,
       "detailsUrl": "stocks/ICLR-US.html"
     },
     {
+      "ticker": "AMD",
+      "pe": 101.91,
+      "relativePe": 4.548,
+      "epsGrowth5y": 5.17,
+      "peg": 19.71,
+      "detailsUrl": "stocks/AMD-US.html"
+    },
+    {
       "ticker": "SNPS",
-      "pe": 102.78,
-      "relativePe": 4.613,
+      "pe": 102.22,
+      "relativePe": 4.562,
       "epsGrowth5y": -3.1,
       "peg": null,
       "detailsUrl": "stocks/SNPS-US.html"
     },
     {
-      "ticker": "AMD",
-      "pe": 104.19,
-      "relativePe": 4.677,
-      "epsGrowth5y": 5.17,
-      "peg": 20.15,
-      "detailsUrl": "stocks/AMD-US.html"
+      "ticker": "OKTA",
+      "pe": 105.11,
+      "relativePe": 4.691,
+      "epsGrowth5y": null,
+      "peg": null,
+      "detailsUrl": "stocks/OKTA-US.html"
     },
     {
       "ticker": "SHOP",
-      "pe": 109.5,
-      "relativePe": 4.915,
+      "pe": 106.56,
+      "relativePe": 4.755,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": "stocks/SHOP-US.html"
     },
     {
       "ticker": "FWONK",
-      "pe": 109.56,
-      "relativePe": 4.917,
+      "pe": 110.33,
+      "relativePe": 4.924,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": "stocks/FWONK-US.html"
     },
     {
-      "ticker": "OKTA",
-      "pe": 125.58,
-      "relativePe": 5.637,
-      "epsGrowth5y": null,
-      "peg": null,
-      "detailsUrl": "stocks/OKTA-US.html"
-    },
-    {
       "ticker": "PLTR",
-      "pe": 139.48,
-      "relativePe": 6.261,
+      "pe": 141.15,
+      "relativePe": 6.299,
       "epsGrowth5y": 164.58,
-      "peg": 0.85,
+      "peg": 0.86,
       "detailsUrl": "stocks/PLTR-US.html"
     },
     {
       "ticker": "IFF",
-      "pe": 224.31,
-      "relativePe": 10.068,
+      "pe": 224.2,
+      "relativePe": 10.005,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": "stocks/IFF-US.html"
     },
     {
       "ticker": "CRL",
-      "pe": 383.4,
-      "relativePe": 17.208,
+      "pe": 391.88,
+      "relativePe": 17.488,
       "epsGrowth5y": null,
       "peg": null,
       "detailsUrl": "stocks/CRL-US.html"
     },
     {
       "ticker": "TSLA",
-      "pe": 432.99,
-      "relativePe": 19.434,
+      "pe": 422.11,
+      "relativePe": 18.837,
       "epsGrowth5y": 38.75,
-      "peg": 11.17,
+      "peg": 10.89,
       "detailsUrl": "stocks/TSLA-US.html"
     },
     {
       "ticker": "PANW",
-      "pe": 871.23,
-      "relativePe": 39.104,
+      "pe": 876.42,
+      "relativePe": 39.111,
       "epsGrowth5y": -14.5,
       "peg": null,
       "detailsUrl": "stocks/PANW-US.html"

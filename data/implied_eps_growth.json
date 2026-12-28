@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-28",
   "assumptions": {
     "requiredReturn": 0.15,
     "growthMultiplier": 0.75,
@@ -15,7 +15,7 @@
   "companies": [
     {
       "ticker": "PDD",
-      "currentPe": 9.94,
+      "currentPe": 9.82,
       "medianPe": 100.9,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -26,30 +26,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.7143,
+          "reqNormalized": -0.7177,
           "currentGap": -0.25,
-          "normalizedGap": -1.1143,
-          "reversionBurden": -0.7516
+          "normalizedGap": -1.1177,
+          "reversionBurden": -0.7545
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.2771,
+          "reqNormalized": -0.28,
           "currentGap": -0.25,
-          "normalizedGap": -0.6771,
-          "reversionBurden": -0.3714
+          "normalizedGap": -0.68,
+          "reversionBurden": -0.3739
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.1296,
+          "reqNormalized": -0.1317,
           "currentGap": -0.25,
-          "normalizedGap": -0.5296,
-          "reversionBurden": -0.2431
+          "normalizedGap": -0.5317,
+          "reversionBurden": -0.2449
         }
       }
     },
     {
       "ticker": "NVDA",
-      "currentPe": 15.23,
+      "currentPe": 15.14,
       "medianPe": 51.14,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -60,30 +60,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.562,
+          "reqNormalized": -0.5647,
           "currentGap": -0.25,
-          "normalizedGap": -0.962,
-          "reversionBurden": -0.6191
+          "normalizedGap": -0.9647,
+          "reversionBurden": -0.6214
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.1664,
+          "reqNormalized": -0.1681,
           "currentGap": -0.25,
-          "normalizedGap": -0.5664,
-          "reversionBurden": -0.2751
+          "normalizedGap": -0.5681,
+          "reversionBurden": -0.2766
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0519,
+          "reqNormalized": -0.0531,
           "currentGap": -0.25,
-          "normalizedGap": -0.4519,
-          "reversionBurden": -0.1756
+          "normalizedGap": -0.4531,
+          "reversionBurden": -0.1766
         }
       }
     },
     {
       "ticker": "LULU",
-      "currentPe": 8.5,
+      "currentPe": 8.66,
       "medianPe": 39.18,
       "normalizedPe": 39.18,
       "peCapApplied": false,
@@ -94,30 +94,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.7504,
+          "reqNormalized": -0.7458,
           "currentGap": -0.031,
-          "normalizedGap": -0.9314,
-          "reversionBurden": -0.783
+          "normalizedGap": -0.9267,
+          "reversionBurden": -0.7789
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.3089,
+          "reqNormalized": -0.3046,
           "currentGap": -0.031,
-          "normalizedGap": -0.4899,
-          "reversionBurden": -0.399
+          "normalizedGap": -0.4856,
+          "reversionBurden": -0.3953
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.1528,
+          "reqNormalized": -0.1496,
           "currentGap": -0.031,
-          "normalizedGap": -0.3337,
-          "reversionBurden": -0.2633
+          "normalizedGap": -0.3306,
+          "reversionBurden": -0.2606
         }
       }
     },
     {
       "ticker": "APP",
-      "currentPe": 34.05,
+      "currentPe": 33.59,
       "medianPe": 70.3,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -128,30 +128,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.021,
+          "reqNormalized": -0.0344,
           "currentGap": -0.25,
-          "normalizedGap": -0.421,
-          "reversionBurden": -0.1487
+          "normalizedGap": -0.4344,
+          "reversionBurden": -0.1603
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0899,
+          "reqNormalized": 0.0849,
           "currentGap": -0.25,
-          "normalizedGap": -0.3101,
-          "reversionBurden": -0.0523
+          "normalizedGap": -0.3151,
+          "reversionBurden": -0.0566
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1136,
+          "reqNormalized": 0.1105,
           "currentGap": -0.25,
-          "normalizedGap": -0.2864,
-          "reversionBurden": -0.0317
+          "normalizedGap": -0.2895,
+          "reversionBurden": -0.0343
         }
       }
     },
     {
       "ticker": "VRT",
-      "currentPe": 34.68,
+      "currentPe": 34.72,
       "medianPe": 61.36,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -162,30 +162,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0029,
+          "reqNormalized": -0.0017,
           "currentGap": -0.25,
-          "normalizedGap": -0.4029,
-          "reversionBurden": -0.1329
+          "normalizedGap": -0.4017,
+          "reversionBurden": -0.1319
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0966,
+          "reqNormalized": 0.097,
           "currentGap": -0.25,
-          "normalizedGap": -0.3034,
-          "reversionBurden": -0.0464
+          "normalizedGap": -0.303,
+          "reversionBurden": -0.0461
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1177,
+          "reqNormalized": 0.1179,
           "currentGap": -0.25,
-          "normalizedGap": -0.2823,
-          "reversionBurden": -0.0281
+          "normalizedGap": -0.2821,
+          "reversionBurden": -0.0279
         }
       }
     },
     {
       "ticker": "NVO",
-      "currentPe": 10.03,
+      "currentPe": 10.22,
       "medianPe": 35.65,
       "normalizedPe": 35.65,
       "peCapApplied": false,
@@ -196,30 +196,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.6765,
+          "reqNormalized": -0.6702,
           "currentGap": -0.0093,
-          "normalizedGap": -0.8359,
-          "reversionBurden": -0.7187
+          "normalizedGap": -0.8295,
+          "reversionBurden": -0.7132
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.2465,
+          "reqNormalized": -0.2417,
           "currentGap": -0.0093,
-          "normalizedGap": -0.4058,
-          "reversionBurden": -0.3448
+          "normalizedGap": -0.401,
+          "reversionBurden": -0.3406
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.1077,
+          "reqNormalized": -0.1042,
           "currentGap": -0.0093,
-          "normalizedGap": -0.267,
-          "reversionBurden": -0.2241
+          "normalizedGap": -0.2635,
+          "reversionBurden": -0.2211
         }
       }
     },
     {
       "ticker": "KNSL",
-      "currentPe": 17.41,
+      "currentPe": 17.92,
       "medianPe": 26.06,
       "normalizedPe": 26.06,
       "peCapApplied": false,
@@ -230,30 +230,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.2319,
+          "reqNormalized": -0.2094,
           "currentGap": -0.1583,
-          "normalizedGap": -0.5402,
-          "reversionBurden": -0.3321
+          "normalizedGap": -0.5177,
+          "reversionBurden": -0.3125
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0053,
+          "reqNormalized": 0.015,
           "currentGap": -0.1583,
-          "normalizedGap": -0.303,
-          "reversionBurden": -0.1259
+          "normalizedGap": -0.2933,
+          "reversionBurden": -0.1174
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0608,
+          "reqNormalized": 0.067,
           "currentGap": -0.1583,
-          "normalizedGap": -0.2475,
-          "reversionBurden": -0.0775
+          "normalizedGap": -0.2413,
+          "reversionBurden": -0.0722
         }
       }
     },
     {
       "ticker": "FIX",
-      "currentPe": 25.73,
+      "currentPe": 25.59,
       "medianPe": 24.68,
       "normalizedPe": 24.68,
       "peCapApplied": false,
@@ -264,30 +264,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.199,
+          "reqNormalized": 0.1925,
           "currentGap": -0.2088,
-          "normalizedGap": -0.1597,
-          "reversionBurden": 0.0426
+          "normalizedGap": -0.1663,
+          "reversionBurden": 0.0369
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1661,
+          "reqNormalized": 0.164,
           "currentGap": -0.2088,
-          "normalizedGap": -0.1926,
-          "reversionBurden": 0.014
+          "normalizedGap": -0.1948,
+          "reversionBurden": 0.0122
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1596,
+          "reqNormalized": 0.1584,
           "currentGap": -0.2088,
-          "normalizedGap": -0.1991,
-          "reversionBurden": 0.0084
+          "normalizedGap": -0.2004,
+          "reversionBurden": 0.0073
         }
       }
     },
     {
       "ticker": "FICO",
-      "currentPe": 17.13,
+      "currentPe": 17.58,
       "medianPe": 51.3,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -298,24 +298,24 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.5074,
+          "reqNormalized": -0.4945,
           "currentGap": -0.0155,
-          "normalizedGap": -0.6729,
-          "reversionBurden": -0.5716
+          "normalizedGap": -0.66,
+          "reversionBurden": -0.5604
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.1331,
+          "reqNormalized": -0.1256,
           "currentGap": -0.0155,
-          "normalizedGap": -0.2986,
-          "reversionBurden": -0.2462
+          "normalizedGap": -0.2911,
+          "reversionBurden": -0.2397
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0294,
+          "reqNormalized": -0.0243,
           "currentGap": -0.0155,
-          "normalizedGap": -0.1949,
-          "reversionBurden": -0.156
+          "normalizedGap": -0.1899,
+          "reversionBurden": -0.1516
         }
       }
     },
@@ -355,7 +355,7 @@
     },
     {
       "ticker": "GOOGL",
-      "currentPe": 15.3,
+      "currentPe": 15.18,
       "medianPe": 23.86,
       "normalizedPe": 23.86,
       "peCapApplied": false,
@@ -366,30 +366,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.2627,
+          "reqNormalized": -0.2681,
           "currentGap": -0.0738,
-          "normalizedGap": -0.4865,
-          "reversionBurden": -0.3589
+          "normalizedGap": -0.4918,
+          "reversionBurden": -0.3635
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0084,
+          "reqNormalized": -0.0108,
           "currentGap": -0.0738,
-          "normalizedGap": -0.2321,
-          "reversionBurden": -0.1377
+          "normalizedGap": -0.2345,
+          "reversionBurden": -0.1398
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0522,
+          "reqNormalized": 0.0506,
           "currentGap": -0.0738,
-          "normalizedGap": -0.1716,
-          "reversionBurden": -0.0851
+          "normalizedGap": -0.1731,
+          "reversionBurden": -0.0864
         }
       }
     },
     {
       "ticker": "INTU",
-      "currentPe": 16.19,
+      "currentPe": 15.78,
       "medianPe": 59.08,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -400,30 +400,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.5346,
+          "reqNormalized": -0.5462,
           "currentGap": 0.0237,
-          "normalizedGap": -0.6609,
-          "reversionBurden": -0.5953
+          "normalizedGap": -0.6725,
+          "reversionBurden": -0.6054
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.1494,
+          "reqNormalized": -0.1565,
           "currentGap": 0.0237,
-          "normalizedGap": -0.2757,
-          "reversionBurden": -0.2603
+          "normalizedGap": -0.2828,
+          "reversionBurden": -0.2665
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0403,
+          "reqNormalized": -0.0452,
           "currentGap": 0.0237,
-          "normalizedGap": -0.1666,
-          "reversionBurden": -0.1655
+          "normalizedGap": -0.1715,
+          "reversionBurden": -0.1697
         }
       }
     },
     {
       "ticker": "AVGO",
-      "currentPe": 42.79,
+      "currentPe": 43.11,
       "medianPe": 35.02,
       "normalizedPe": 35.02,
       "peCapApplied": false,
@@ -434,30 +434,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.405,
+          "reqNormalized": 0.4153,
           "currentGap": -0.1805,
-          "normalizedGap": 0.0745,
-          "reversionBurden": 0.2217
+          "normalizedGap": 0.0848,
+          "reversionBurden": 0.2307
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2294,
+          "reqNormalized": 0.2324,
           "currentGap": -0.1805,
-          "normalizedGap": -0.1011,
-          "reversionBurden": 0.069
+          "normalizedGap": -0.0981,
+          "reversionBurden": 0.0716
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.197,
+          "reqNormalized": 0.1988,
           "currentGap": -0.1805,
-          "normalizedGap": -0.1335,
-          "reversionBurden": 0.0409
+          "normalizedGap": -0.1318,
+          "reversionBurden": 0.0424
         }
       }
     },
     {
       "ticker": "CROX",
-      "currentPe": 10.77,
+      "currentPe": 10.71,
       "medianPe": 9.28,
       "normalizedPe": 9.28,
       "peCapApplied": false,
@@ -468,30 +468,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3342,
+          "reqNormalized": 0.3272,
           "currentGap": -0.1245,
-          "normalizedGap": 0.0596,
-          "reversionBurden": 0.1602
+          "normalizedGap": 0.0527,
+          "reversionBurden": 0.1541
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2084,
+          "reqNormalized": 0.2063,
           "currentGap": -0.1245,
-          "normalizedGap": -0.0662,
-          "reversionBurden": 0.0508
+          "normalizedGap": -0.0683,
+          "reversionBurden": 0.0489
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1847,
+          "reqNormalized": 0.1834,
           "currentGap": -0.1245,
-          "normalizedGap": -0.0899,
-          "reversionBurden": 0.0302
+          "normalizedGap": -0.0911,
+          "reversionBurden": 0.0291
         }
       }
     },
     {
       "ticker": "PYPL",
-      "currentPe": 10.91,
+      "currentPe": 10.86,
       "medianPe": 21.16,
       "normalizedPe": 21.16,
       "peCapApplied": false,
@@ -502,64 +502,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.4069,
+          "reqNormalized": -0.4098,
           "currentGap": 0.0836,
-          "normalizedGap": -0.4733,
-          "reversionBurden": -0.4843
+          "normalizedGap": -0.4762,
+          "reversionBurden": -0.4868
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0778,
+          "reqNormalized": -0.0793,
           "currentGap": 0.0836,
-          "normalizedGap": -0.1442,
-          "reversionBurden": -0.1981
+          "normalizedGap": -0.1457,
+          "reversionBurden": -0.1994
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0074,
+          "reqNormalized": 0.0064,
           "currentGap": 0.0836,
-          "normalizedGap": -0.059,
-          "reversionBurden": -0.124
-        }
-      }
-    },
-    {
-      "ticker": "TSM",
-      "currentPe": 22.56,
-      "medianPe": 24.07,
-      "normalizedPe": 24.07,
-      "peCapApplied": false,
-      "growthBenchmark": 0.1932,
-      "growthStatus": "Strict 5Y CAGR (FY2019-FY2024)",
-      "isFallback": false,
-      "detailsUrl": "stocks/TSM-US.html",
-      "horizons": {
-        "1": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.0778,
-          "currentGap": -0.0432,
-          "normalizedGap": -0.1153,
-          "reversionBurden": -0.0628
-        },
-        "3": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1254,
-          "currentGap": -0.0432,
-          "normalizedGap": -0.0677,
-          "reversionBurden": -0.0214
-        },
-        "5": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1352,
-          "currentGap": -0.0432,
-          "normalizedGap": -0.058,
-          "reversionBurden": -0.0129
+          "normalizedGap": -0.06,
+          "reversionBurden": -0.1249
         }
       }
     },
     {
       "ticker": "MSFT",
-      "currentPe": 24.35,
+      "currentPe": 24.27,
       "medianPe": 34.24,
       "normalizedPe": 34.24,
       "peCapApplied": false,
@@ -570,30 +536,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.1819,
+          "reqNormalized": -0.1849,
           "currentGap": 0.0195,
-          "normalizedGap": -0.3124,
-          "reversionBurden": -0.2886
+          "normalizedGap": -0.3153,
+          "reversionBurden": -0.2912
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0266,
+          "reqNormalized": 0.0254,
           "currentGap": 0.0195,
-          "normalizedGap": -0.1039,
-          "reversionBurden": -0.1073
+          "normalizedGap": -0.1051,
+          "reversionBurden": -0.1084
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0743,
+          "reqNormalized": 0.0735,
           "currentGap": 0.0195,
-          "normalizedGap": -0.0562,
-          "reversionBurden": -0.0658
+          "normalizedGap": -0.057,
+          "reversionBurden": -0.0665
         }
       }
     },
     {
       "ticker": "GMWKF",
-      "currentPe": 23.85,
+      "currentPe": 23.09,
       "medianPe": 23.54,
       "normalizedPe": 23.54,
       "peCapApplied": false,
@@ -604,30 +570,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1656,
+          "reqNormalized": 0.128,
           "currentGap": -0.0322,
-          "normalizedGap": -0.0166,
-          "reversionBurden": 0.0135
+          "normalizedGap": -0.0542,
+          "reversionBurden": -0.0191
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1552,
+          "reqNormalized": 0.1426,
           "currentGap": -0.0322,
-          "normalizedGap": -0.027,
-          "reversionBurden": 0.0045
+          "normalizedGap": -0.0396,
+          "reversionBurden": -0.0064
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1531,
+          "reqNormalized": 0.1456,
           "currentGap": -0.0322,
-          "normalizedGap": -0.0291,
-          "reversionBurden": 0.0027
+          "normalizedGap": -0.0366,
+          "reversionBurden": -0.0039
         }
       }
     },
     {
       "ticker": "LIN",
-      "currentPe": 33.75,
+      "currentPe": 33.95,
       "medianPe": 31.49,
       "normalizedPe": 31.49,
       "peCapApplied": false,
@@ -638,30 +604,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2325,
+          "reqNormalized": 0.24,
           "currentGap": -0.0406,
-          "normalizedGap": 0.0419,
-          "reversionBurden": 0.0717
+          "normalizedGap": 0.0494,
+          "reversionBurden": 0.0782
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1769,
+          "reqNormalized": 0.1792,
           "currentGap": -0.0406,
-          "normalizedGap": -0.0137,
-          "reversionBurden": 0.0233
+          "normalizedGap": -0.0113,
+          "reversionBurden": 0.0254
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.166,
+          "reqNormalized": 0.1675,
           "currentGap": -0.0406,
-          "normalizedGap": -0.0245,
-          "reversionBurden": 0.0139
+          "normalizedGap": -0.0231,
+          "reversionBurden": 0.0152
         }
       }
     },
     {
       "ticker": "SCCO",
-      "currentPe": 19.0,
+      "currentPe": 19.04,
       "medianPe": 19.35,
       "normalizedPe": 19.35,
       "peCapApplied": false,
@@ -672,64 +638,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.129,
+          "reqNormalized": 0.1311,
           "currentGap": -0.0066,
-          "normalizedGap": -0.0276,
-          "reversionBurden": -0.0182
+          "normalizedGap": -0.0255,
+          "reversionBurden": -0.0164
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.143,
+          "reqNormalized": 0.1437,
           "currentGap": -0.0066,
-          "normalizedGap": -0.0137,
-          "reversionBurden": -0.0061
+          "normalizedGap": -0.013,
+          "reversionBurden": -0.0055
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1458,
+          "reqNormalized": 0.1462,
           "currentGap": -0.0066,
-          "normalizedGap": -0.0109,
-          "reversionBurden": -0.0037
-        }
-      }
-    },
-    {
-      "ticker": "V",
-      "currentPe": 35.94,
-      "medianPe": 111.06,
-      "normalizedPe": 40.0,
-      "peCapApplied": true,
-      "growthBenchmark": 0.1271,
-      "growthStatus": "Strict 5Y CAGR (FY2021-FY2026)",
-      "isFallback": false,
-      "detailsUrl": "stocks/V-US.html",
-      "horizons": {
-        "1": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.0332,
-          "currentGap": 0.0229,
-          "normalizedGap": -0.094,
-          "reversionBurden": -0.1016
-        },
-        "3": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1097,
-          "currentGap": 0.0229,
-          "normalizedGap": -0.0175,
-          "reversionBurden": -0.0351
-        },
-        "5": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1256,
-          "currentGap": 0.0229,
-          "normalizedGap": -0.0015,
-          "reversionBurden": -0.0212
+          "normalizedGap": -0.0104,
+          "reversionBurden": -0.0033
         }
       }
     },
     {
       "ticker": "GS",
-      "currentPe": 11.78,
+      "currentPe": 11.88,
       "medianPe": 13.64,
       "normalizedPe": 13.64,
       "peCapApplied": false,
@@ -740,64 +672,64 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0071,
+          "reqNormalized": 0.0015,
           "currentGap": 0.0322,
-          "normalizedGap": -0.125,
-          "reversionBurden": -0.1366
+          "normalizedGap": -0.1163,
+          "reversionBurden": -0.1291
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.095,
+          "reqNormalized": 0.0982,
           "currentGap": 0.0322,
-          "normalizedGap": -0.0228,
-          "reversionBurden": -0.0478
+          "normalizedGap": -0.0196,
+          "reversionBurden": -0.045
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1167,
+          "reqNormalized": 0.1186,
           "currentGap": 0.0322,
-          "normalizedGap": -0.0011,
-          "reversionBurden": -0.029
+          "normalizedGap": 0.0008,
+          "reversionBurden": -0.0273
         }
       }
     },
     {
-      "ticker": "LEU",
-      "currentPe": 22.89,
-      "medianPe": 10.0,
-      "normalizedPe": 10.0,
-      "peCapApplied": false,
-      "growthBenchmark": 0.3518,
-      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
+      "ticker": "V",
+      "currentPe": 36.32,
+      "medianPe": 111.06,
+      "normalizedPe": 40.0,
+      "peCapApplied": true,
+      "growthBenchmark": 0.1271,
+      "growthStatus": "Strict 5Y CAGR (FY2021-FY2026)",
       "isFallback": false,
-      "detailsUrl": "stocks/LEU-US.html",
+      "detailsUrl": "stocks/V-US.html",
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 1.6323,
-          "currentGap": -0.2018,
-          "normalizedGap": 1.2805,
-          "reversionBurden": 1.2889
+          "reqNormalized": 0.0441,
+          "currentGap": 0.0229,
+          "normalizedGap": -0.083,
+          "reversionBurden": -0.092
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.5156,
-          "currentGap": -0.2018,
-          "normalizedGap": 0.1638,
-          "reversionBurden": 0.3179
+          "reqNormalized": 0.1136,
+          "currentGap": 0.0229,
+          "normalizedGap": -0.0136,
+          "reversionBurden": -0.0317
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3571,
-          "currentGap": -0.2018,
-          "normalizedGap": 0.0054,
-          "reversionBurden": 0.1801
+          "reqNormalized": 0.128,
+          "currentGap": 0.0229,
+          "normalizedGap": 0.0009,
+          "reversionBurden": -0.0191
         }
       }
     },
     {
       "ticker": "ORCL",
-      "currentPe": 20.48,
+      "currentPe": 20.04,
       "medianPe": 33.07,
       "normalizedPe": 33.07,
       "peCapApplied": false,
@@ -808,132 +740,64 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.2877,
+          "reqNormalized": -0.3032,
           "currentGap": 0.1119,
-          "normalizedGap": -0.3258,
-          "reversionBurden": -0.3806
+          "normalizedGap": -0.3414,
+          "reversionBurden": -0.3941
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0197,
+          "reqNormalized": -0.0269,
           "currentGap": 0.1119,
-          "normalizedGap": -0.0578,
-          "reversionBurden": -0.1476
+          "normalizedGap": -0.065,
+          "reversionBurden": -0.1538
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0449,
+          "reqNormalized": 0.0403,
           "currentGap": 0.1119,
-          "normalizedGap": 0.0068,
-          "reversionBurden": -0.0914
+          "normalizedGap": 0.0022,
+          "reversionBurden": -0.0954
         }
       }
     },
     {
-      "ticker": "ROL",
-      "currentPe": 35.15,
-      "medianPe": 46.92,
-      "normalizedPe": 40.0,
-      "peCapApplied": true,
-      "growthBenchmark": 0.1131,
-      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
-      "isFallback": false,
-      "detailsUrl": "stocks/ROL-US.html",
-      "horizons": {
-        "1": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.0107,
-          "currentGap": 0.0369,
-          "normalizedGap": -0.1024,
-          "reversionBurden": -0.1211
-        },
-        "3": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1016,
-          "currentGap": 0.0369,
-          "normalizedGap": -0.0116,
-          "reversionBurden": -0.0421
-        },
-        "5": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1207,
-          "currentGap": 0.0369,
-          "normalizedGap": 0.0076,
-          "reversionBurden": -0.0255
-        }
-      }
-    },
-    {
-      "ticker": "THG",
-      "currentPe": 10.89,
-      "medianPe": 12.76,
-      "normalizedPe": 12.76,
+      "ticker": "LEU",
+      "currentPe": 23.23,
+      "medianPe": 10.0,
+      "normalizedPe": 10.0,
       "peCapApplied": false,
-      "growthBenchmark": 0.1052,
+      "growthBenchmark": 0.3518,
       "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
       "isFallback": false,
-      "detailsUrl": "stocks/THG-US.html",
+      "detailsUrl": "stocks/LEU-US.html",
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0184,
-          "currentGap": 0.0448,
-          "normalizedGap": -0.1236,
-          "reversionBurden": -0.1464
+          "reqNormalized": 1.6715,
+          "currentGap": -0.2018,
+          "normalizedGap": 1.3197,
+          "reversionBurden": 1.323
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0909,
-          "currentGap": 0.0448,
-          "normalizedGap": -0.0143,
-          "reversionBurden": -0.0514
+          "reqNormalized": 0.5231,
+          "currentGap": -0.2018,
+          "normalizedGap": 0.1713,
+          "reversionBurden": 0.3244
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1142,
-          "currentGap": 0.0448,
-          "normalizedGap": 0.0089,
-          "reversionBurden": -0.0312
-        }
-      }
-    },
-    {
-      "ticker": "META",
-      "currentPe": 25.14,
-      "medianPe": 24.19,
-      "normalizedPe": 24.19,
-      "peCapApplied": false,
-      "growthBenchmark": 0.1381,
-      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
-      "isFallback": false,
-      "detailsUrl": "stocks/META-US.html",
-      "horizons": {
-        "1": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.195,
-          "currentGap": 0.0119,
-          "normalizedGap": 0.0569,
-          "reversionBurden": 0.0391
-        },
-        "3": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1648,
-          "currentGap": 0.0119,
-          "normalizedGap": 0.0267,
-          "reversionBurden": 0.0129
-        },
-        "5": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1589,
-          "currentGap": 0.0119,
-          "normalizedGap": 0.0208,
-          "reversionBurden": 0.0077
+          "reqNormalized": 0.3612,
+          "currentGap": -0.2018,
+          "normalizedGap": 0.0094,
+          "reversionBurden": 0.1836
         }
       }
     },
     {
       "ticker": "FTNT",
-      "currentPe": 66.06,
+      "currentPe": 62.67,
       "medianPe": 41.81,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -944,64 +808,132 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.8992,
+          "reqNormalized": 0.8018,
           "currentGap": -0.098,
-          "normalizedGap": 0.6512,
-          "reversionBurden": 0.6515
+          "normalizedGap": 0.5537,
+          "reversionBurden": 0.5667
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3593,
+          "reqNormalized": 0.3357,
           "currentGap": -0.098,
-          "normalizedGap": 0.1113,
-          "reversionBurden": 0.182
+          "normalizedGap": 0.0876,
+          "reversionBurden": 0.1614
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2714,
+          "reqNormalized": 0.258,
           "currentGap": -0.098,
-          "normalizedGap": 0.0234,
-          "reversionBurden": 0.1055
+          "normalizedGap": 0.01,
+          "reversionBurden": 0.094
         }
       }
     },
     {
-      "ticker": "KLAC",
-      "currentPe": 34.82,
-      "medianPe": 29.2,
-      "normalizedPe": 29.2,
+      "ticker": "THG",
+      "currentPe": 10.94,
+      "medianPe": 12.76,
+      "normalizedPe": 12.76,
       "peCapApplied": false,
-      "growthBenchmark": 0.1673,
-      "growthStatus": "Strict 5Y CAGR (FY2021-FY2026)",
+      "growthBenchmark": 0.1052,
+      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
       "isFallback": false,
-      "detailsUrl": "stocks/KLAC-US.html",
+      "detailsUrl": "stocks/THG-US.html",
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3715,
-          "currentGap": -0.0173,
-          "normalizedGap": 0.2042,
-          "reversionBurden": 0.1926
+          "reqNormalized": -0.0139,
+          "currentGap": 0.0448,
+          "normalizedGap": -0.1191,
+          "reversionBurden": -0.1425
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2196,
-          "currentGap": -0.0173,
-          "normalizedGap": 0.0522,
-          "reversionBurden": 0.0605
+          "reqNormalized": 0.0926,
+          "currentGap": 0.0448,
+          "normalizedGap": -0.0127,
+          "reversionBurden": -0.05
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1912,
-          "currentGap": -0.0173,
-          "normalizedGap": 0.0239,
-          "reversionBurden": 0.0359
+          "reqNormalized": 0.1152,
+          "currentGap": 0.0448,
+          "normalizedGap": 0.01,
+          "reversionBurden": -0.0303
+        }
+      }
+    },
+    {
+      "ticker": "ROL",
+      "currentPe": 35.63,
+      "medianPe": 46.92,
+      "normalizedPe": 40.0,
+      "peCapApplied": true,
+      "growthBenchmark": 0.1131,
+      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
+      "isFallback": false,
+      "detailsUrl": "stocks/ROL-US.html",
+      "horizons": {
+        "1": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.0243,
+          "currentGap": 0.0369,
+          "normalizedGap": -0.0888,
+          "reversionBurden": -0.1093
+        },
+        "3": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1065,
+          "currentGap": 0.0369,
+          "normalizedGap": -0.0066,
+          "reversionBurden": -0.0378
+        },
+        "5": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1237,
+          "currentGap": 0.0369,
+          "normalizedGap": 0.0106,
+          "reversionBurden": -0.0229
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "currentPe": 24.92,
+      "medianPe": 24.19,
+      "normalizedPe": 24.19,
+      "peCapApplied": false,
+      "growthBenchmark": 0.1381,
+      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
+      "isFallback": false,
+      "detailsUrl": "stocks/META-US.html",
+      "horizons": {
+        "1": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1846,
+          "currentGap": 0.0119,
+          "normalizedGap": 0.0465,
+          "reversionBurden": 0.0301
+        },
+        "3": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1614,
+          "currentGap": 0.0119,
+          "normalizedGap": 0.0233,
+          "reversionBurden": 0.0099
+        },
+        "5": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1568,
+          "currentGap": 0.0119,
+          "normalizedGap": 0.0187,
+          "reversionBurden": 0.0059
         }
       }
     },
     {
       "ticker": "CPRT",
-      "currentPe": 22.91,
+      "currentPe": 22.82,
       "medianPe": 28.51,
       "normalizedPe": 28.51,
       "peCapApplied": false,
@@ -1012,30 +944,64 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0758,
+          "reqNormalized": -0.0797,
           "currentGap": 0.0763,
-          "normalizedGap": -0.1495,
-          "reversionBurden": -0.1963
+          "normalizedGap": -0.1534,
+          "reversionBurden": -0.1997
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0692,
+          "reqNormalized": 0.0677,
           "currentGap": 0.0763,
-          "normalizedGap": -0.0045,
-          "reversionBurden": -0.0703
+          "normalizedGap": -0.006,
+          "reversionBurden": -0.0716
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1008,
+          "reqNormalized": 0.0999,
           "currentGap": 0.0763,
-          "normalizedGap": 0.0271,
-          "reversionBurden": -0.0428
+          "normalizedGap": 0.0262,
+          "reversionBurden": -0.0436
+        }
+      }
+    },
+    {
+      "ticker": "KLAC",
+      "currentPe": 35.18,
+      "medianPe": 29.2,
+      "normalizedPe": 29.2,
+      "peCapApplied": false,
+      "growthBenchmark": 0.1673,
+      "growthStatus": "Strict 5Y CAGR (FY2021-FY2026)",
+      "isFallback": false,
+      "detailsUrl": "stocks/KLAC-US.html",
+      "horizons": {
+        "1": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.3855,
+          "currentGap": -0.0173,
+          "normalizedGap": 0.2181,
+          "reversionBurden": 0.2048
+        },
+        "3": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.2237,
+          "currentGap": -0.0173,
+          "normalizedGap": 0.0563,
+          "reversionBurden": 0.0641
+        },
+        "5": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1937,
+          "currentGap": -0.0173,
+          "normalizedGap": 0.0263,
+          "reversionBurden": 0.038
         }
       }
     },
     {
       "ticker": "QCOM",
-      "currentPe": 12.98,
+      "currentPe": 12.85,
       "medianPe": 15.9,
       "normalizedPe": 15.9,
       "peCapApplied": false,
@@ -1046,30 +1012,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0613,
+          "reqNormalized": -0.0705,
           "currentGap": 0.0747,
-          "normalizedGap": -0.1366,
-          "reversionBurden": -0.1837
+          "normalizedGap": -0.1459,
+          "reversionBurden": -0.1918
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0747,
+          "reqNormalized": 0.0712,
           "currentGap": 0.0747,
-          "normalizedGap": -0.0006,
-          "reversionBurden": -0.0654
+          "normalizedGap": -0.0041,
+          "reversionBurden": -0.0685
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1042,
+          "reqNormalized": 0.1021,
           "currentGap": 0.0747,
-          "normalizedGap": 0.0289,
-          "reversionBurden": -0.0398
+          "normalizedGap": 0.0267,
+          "reversionBurden": -0.0417
         }
       }
     },
     {
       "ticker": "HRB",
-      "currentPe": 8.8,
+      "currentPe": 8.72,
       "medianPe": 9.57,
       "normalizedPe": 9.57,
       "peCapApplied": false,
@@ -1080,30 +1046,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0569,
+          "reqNormalized": 0.048,
           "currentGap": 0.0529,
-          "normalizedGap": -0.0402,
-          "reversionBurden": -0.081
+          "normalizedGap": -0.0491,
+          "reversionBurden": -0.0887
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1181,
+          "reqNormalized": 0.1149,
           "currentGap": 0.0529,
-          "normalizedGap": 0.021,
-          "reversionBurden": -0.0278
+          "normalizedGap": 0.0179,
+          "reversionBurden": -0.0305
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1307,
+          "reqNormalized": 0.1288,
           "currentGap": 0.0529,
-          "normalizedGap": 0.0337,
-          "reversionBurden": -0.0167
+          "normalizedGap": 0.0318,
+          "reversionBurden": -0.0184
         }
       }
     },
     {
       "ticker": "SPGI",
-      "currentPe": 28.09,
+      "currentPe": 28.17,
       "medianPe": 34.19,
       "normalizedPe": 34.19,
       "peCapApplied": false,
@@ -1114,30 +1080,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0555,
+          "reqNormalized": -0.0528,
           "currentGap": 0.0847,
-          "normalizedGap": -0.1207,
-          "reversionBurden": -0.1787
+          "normalizedGap": -0.118,
+          "reversionBurden": -0.1763
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.077,
+          "reqNormalized": 0.078,
           "currentGap": 0.0847,
-          "normalizedGap": 0.0117,
-          "reversionBurden": -0.0635
+          "normalizedGap": 0.0127,
+          "reversionBurden": -0.0626
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1056,
+          "reqNormalized": 0.1062,
           "currentGap": 0.0847,
-          "normalizedGap": 0.0404,
-          "reversionBurden": -0.0386
+          "normalizedGap": 0.041,
+          "reversionBurden": -0.0381
         }
       }
     },
     {
       "ticker": "MCO",
-      "currentPe": 31.32,
+      "currentPe": 29.7,
       "medianPe": 37.04,
       "normalizedPe": 37.04,
       "peCapApplied": false,
@@ -1148,98 +1114,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.0275,
+          "reqNormalized": -0.0779,
           "currentGap": 0.0915,
-          "normalizedGap": -0.086,
-          "reversionBurden": -0.1544
+          "normalizedGap": -0.1364,
+          "reversionBurden": -0.1982
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0875,
+          "reqNormalized": 0.0684,
           "currentGap": 0.0915,
-          "normalizedGap": 0.029,
-          "reversionBurden": -0.0544
+          "normalizedGap": 0.0099,
+          "reversionBurden": -0.071
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1121,
+          "reqNormalized": 0.1003,
           "currentGap": 0.0915,
-          "normalizedGap": 0.0536,
-          "reversionBurden": -0.033
-        }
-      }
-    },
-    {
-      "ticker": "MKL",
-      "currentPe": 13.42,
-      "medianPe": 9.16,
-      "normalizedPe": 9.16,
-      "peCapApplied": false,
-      "growthBenchmark": 0.1869,
-      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
-      "isFallback": false,
-      "detailsUrl": "stocks/MKL-US.html",
-      "horizons": {
-        "1": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.6848,
-          "currentGap": -0.0369,
-          "normalizedGap": 0.4979,
-          "reversionBurden": 0.4651
-        },
-        "3": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.3061,
-          "currentGap": -0.0369,
-          "normalizedGap": 0.1192,
-          "reversionBurden": 0.1358
-        },
-        "5": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.2413,
-          "currentGap": -0.0369,
-          "normalizedGap": 0.0544,
-          "reversionBurden": 0.0794
-        }
-      }
-    },
-    {
-      "ticker": "WM",
-      "currentPe": 31.7,
-      "medianPe": 30.35,
-      "normalizedPe": 30.35,
-      "peCapApplied": false,
-      "growthBenchmark": 0.103,
-      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
-      "isFallback": false,
-      "detailsUrl": "stocks/WM-US.html",
-      "horizons": {
-        "1": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.201,
-          "currentGap": 0.047,
-          "normalizedGap": 0.0979,
-          "reversionBurden": 0.0443
-        },
-        "3": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1667,
-          "currentGap": 0.047,
-          "normalizedGap": 0.0637,
-          "reversionBurden": 0.0146
-        },
-        "5": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.16,
-          "currentGap": 0.047,
-          "normalizedGap": 0.057,
-          "reversionBurden": 0.0087
+          "normalizedGap": 0.0418,
+          "reversionBurden": -0.0432
         }
       }
     },
     {
       "ticker": "HEI",
-      "currentPe": 58.02,
+      "currentPe": 54.04,
       "medianPe": 63.54,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -1250,30 +1148,98 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.6682,
+          "reqNormalized": 0.5536,
           "currentGap": -0.0292,
-          "normalizedGap": 0.489,
-          "reversionBurden": 0.4506
+          "normalizedGap": 0.3744,
+          "reversionBurden": 0.351
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3018,
+          "reqNormalized": 0.2713,
           "currentGap": -0.0292,
-          "normalizedGap": 0.1226,
-          "reversionBurden": 0.132
+          "normalizedGap": 0.0921,
+          "reversionBurden": 0.1055
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2388,
+          "reqNormalized": 0.2213,
           "currentGap": -0.0292,
-          "normalizedGap": 0.0596,
-          "reversionBurden": 0.0772
+          "normalizedGap": 0.0421,
+          "reversionBurden": 0.062
+        }
+      }
+    },
+    {
+      "ticker": "MKL",
+      "currentPe": 13.47,
+      "medianPe": 9.16,
+      "normalizedPe": 9.16,
+      "peCapApplied": false,
+      "growthBenchmark": 0.1869,
+      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
+      "isFallback": false,
+      "detailsUrl": "stocks/MKL-US.html",
+      "horizons": {
+        "1": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.6905,
+          "currentGap": -0.0369,
+          "normalizedGap": 0.5036,
+          "reversionBurden": 0.47
+        },
+        "3": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.3076,
+          "currentGap": -0.0369,
+          "normalizedGap": 0.1207,
+          "reversionBurden": 0.137
+        },
+        "5": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.2421,
+          "currentGap": -0.0369,
+          "normalizedGap": 0.0552,
+          "reversionBurden": 0.0801
+        }
+      }
+    },
+    {
+      "ticker": "WM",
+      "currentPe": 31.93,
+      "medianPe": 30.35,
+      "normalizedPe": 30.35,
+      "peCapApplied": false,
+      "growthBenchmark": 0.103,
+      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
+      "isFallback": false,
+      "detailsUrl": "stocks/WM-US.html",
+      "horizons": {
+        "1": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.2099,
+          "currentGap": 0.047,
+          "normalizedGap": 0.1069,
+          "reversionBurden": 0.0521
+        },
+        "3": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1696,
+          "currentGap": 0.047,
+          "normalizedGap": 0.0666,
+          "reversionBurden": 0.0171
+        },
+        "5": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1617,
+          "currentGap": 0.047,
+          "normalizedGap": 0.0587,
+          "reversionBurden": 0.0102
         }
       }
     },
     {
       "ticker": "OXY",
-      "currentPe": 11.7,
+      "currentPe": 11.79,
       "medianPe": 17.07,
       "normalizedPe": 17.07,
       "peCapApplied": false,
@@ -1284,64 +1250,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": -0.2119,
+          "reqNormalized": -0.206,
           "currentGap": 0.1465,
-          "normalizedGap": -0.2154,
-          "reversionBurden": -0.3147
+          "normalizedGap": -0.2096,
+          "reversionBurden": -0.3096
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0139,
+          "reqNormalized": 0.0164,
           "currentGap": 0.1465,
-          "normalizedGap": 0.0104,
-          "reversionBurden": -0.1183
+          "normalizedGap": 0.0129,
+          "reversionBurden": -0.1162
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.0663,
+          "reqNormalized": 0.0679,
           "currentGap": 0.1465,
-          "normalizedGap": 0.0628,
-          "reversionBurden": -0.0728
-        }
-      }
-    },
-    {
-      "ticker": "AMAT",
-      "currentPe": 23.58,
-      "medianPe": 21.29,
-      "normalizedPe": 21.29,
-      "peCapApplied": false,
-      "growthBenchmark": 0.1091,
-      "growthStatus": "Strict 5Y CAGR (FY2021-FY2026)",
-      "isFallback": false,
-      "detailsUrl": "stocks/AMAT-US.html",
-      "horizons": {
-        "1": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.2734,
-          "currentGap": 0.0409,
-          "normalizedGap": 0.1643,
-          "reversionBurden": 0.1073
-        },
-        "3": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1898,
-          "currentGap": 0.0409,
-          "normalizedGap": 0.0807,
-          "reversionBurden": 0.0346
-        },
-        "5": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1737,
-          "currentGap": 0.0409,
-          "normalizedGap": 0.0646,
-          "reversionBurden": 0.0206
+          "normalizedGap": 0.0643,
+          "reversionBurden": -0.0714
         }
       }
     },
     {
       "ticker": "DELL",
-      "currentPe": 15.39,
+      "currentPe": 14.97,
       "medianPe": 13.1,
       "normalizedPe": 13.1,
       "peCapApplied": false,
@@ -1352,64 +1284,64 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3508,
+          "reqNormalized": 0.314,
           "currentGap": 0.0336,
-          "normalizedGap": 0.2344,
-          "reversionBurden": 0.1746
+          "normalizedGap": 0.1977,
+          "reversionBurden": 0.1426
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2134,
+          "reqNormalized": 0.2023,
           "currentGap": 0.0336,
-          "normalizedGap": 0.097,
-          "reversionBurden": 0.0551
+          "normalizedGap": 0.0859,
+          "reversionBurden": 0.0455
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1876,
+          "reqNormalized": 0.1811,
           "currentGap": 0.0336,
-          "normalizedGap": 0.0712,
-          "reversionBurden": 0.0327
+          "normalizedGap": 0.0647,
+          "reversionBurden": 0.027
         }
       }
     },
     {
-      "ticker": "VST",
-      "currentPe": 20.1,
-      "medianPe": 19.5,
-      "normalizedPe": 19.5,
+      "ticker": "AMAT",
+      "currentPe": 23.9,
+      "medianPe": 21.29,
+      "normalizedPe": 21.29,
       "peCapApplied": false,
-      "growthBenchmark": 0.0817,
-      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
+      "growthBenchmark": 0.1091,
+      "growthStatus": "Strict 5Y CAGR (FY2021-FY2026)",
       "isFallback": false,
-      "detailsUrl": "stocks/VST-US.html",
+      "detailsUrl": "stocks/AMAT-US.html",
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1852,
-          "currentGap": 0.0683,
-          "normalizedGap": 0.1035,
-          "reversionBurden": 0.0306
+          "reqNormalized": 0.291,
+          "currentGap": 0.0409,
+          "normalizedGap": 0.1819,
+          "reversionBurden": 0.1226
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1616,
-          "currentGap": 0.0683,
-          "normalizedGap": 0.0799,
-          "reversionBurden": 0.0101
+          "reqNormalized": 0.1952,
+          "currentGap": 0.0409,
+          "normalizedGap": 0.0861,
+          "reversionBurden": 0.0393
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.157,
-          "currentGap": 0.0683,
-          "normalizedGap": 0.0753,
-          "reversionBurden": 0.0061
+          "reqNormalized": 0.1769,
+          "currentGap": 0.0409,
+          "normalizedGap": 0.0678,
+          "reversionBurden": 0.0234
         }
       }
     },
     {
       "ticker": "ABNB",
-      "currentPe": 34.77,
+      "currentPe": 34.22,
       "medianPe": 31.36,
       "normalizedPe": 31.36,
       "peCapApplied": false,
@@ -1420,30 +1352,64 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2749,
+          "reqNormalized": 0.255,
           "currentGap": 0.0515,
-          "normalizedGap": 0.1765,
-          "reversionBurden": 0.1086
+          "normalizedGap": 0.1565,
+          "reversionBurden": 0.0913
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1902,
+          "reqNormalized": 0.184,
           "currentGap": 0.0515,
-          "normalizedGap": 0.0918,
-          "reversionBurden": 0.035
+          "normalizedGap": 0.0855,
+          "reversionBurden": 0.0295
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.174,
+          "reqNormalized": 0.1703,
           "currentGap": 0.0515,
-          "normalizedGap": 0.0755,
-          "reversionBurden": 0.0208
+          "normalizedGap": 0.0718,
+          "reversionBurden": 0.0176
+        }
+      }
+    },
+    {
+      "ticker": "VST",
+      "currentPe": 19.93,
+      "medianPe": 19.5,
+      "normalizedPe": 19.5,
+      "peCapApplied": false,
+      "growthBenchmark": 0.0817,
+      "growthStatus": "Strict 5Y CAGR (FY2020-FY2025)",
+      "isFallback": false,
+      "detailsUrl": "stocks/VST-US.html",
+      "horizons": {
+        "1": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1752,
+          "currentGap": 0.0683,
+          "normalizedGap": 0.0935,
+          "reversionBurden": 0.0219
+        },
+        "3": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1583,
+          "currentGap": 0.0683,
+          "normalizedGap": 0.0766,
+          "reversionBurden": 0.0073
+        },
+        "5": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.155,
+          "currentGap": 0.0683,
+          "normalizedGap": 0.0733,
+          "reversionBurden": 0.0043
         }
       }
     },
     {
       "ticker": "ADP",
-      "currentPe": 28.16,
+      "currentPe": 28.37,
       "medianPe": 24.84,
       "normalizedPe": 24.84,
       "peCapApplied": false,
@@ -1454,30 +1420,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3033,
+          "reqNormalized": 0.3133,
           "currentGap": 0.0562,
-          "normalizedGap": 0.2095,
-          "reversionBurden": 0.1333
+          "normalizedGap": 0.2195,
+          "reversionBurden": 0.142
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.199,
+          "reqNormalized": 0.202,
           "currentGap": 0.0562,
-          "normalizedGap": 0.1052,
-          "reversionBurden": 0.0426
+          "normalizedGap": 0.1083,
+          "reversionBurden": 0.0452
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1791,
+          "reqNormalized": 0.1809,
           "currentGap": 0.0562,
-          "normalizedGap": 0.0854,
-          "reversionBurden": 0.0253
+          "normalizedGap": 0.0872,
+          "reversionBurden": 0.0269
         }
       }
     },
     {
       "ticker": "COST",
-      "currentPe": 47.98,
+      "currentPe": 48.16,
       "medianPe": 44.23,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -1488,30 +1454,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3795,
+          "reqNormalized": 0.3846,
           "currentGap": 0.0525,
-          "normalizedGap": 0.2821,
-          "reversionBurden": 0.1996
+          "normalizedGap": 0.2871,
+          "reversionBurden": 0.204
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2219,
+          "reqNormalized": 0.2234,
           "currentGap": 0.0525,
-          "normalizedGap": 0.1245,
-          "reversionBurden": 0.0625
+          "normalizedGap": 0.1259,
+          "reversionBurden": 0.0638
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1926,
+          "reqNormalized": 0.1935,
           "currentGap": 0.0525,
-          "normalizedGap": 0.0952,
-          "reversionBurden": 0.0371
+          "normalizedGap": 0.096,
+          "reversionBurden": 0.0378
         }
       }
     },
     {
       "ticker": "AAPL",
-      "currentPe": 38.49,
+      "currentPe": 38.39,
       "medianPe": 34.09,
       "normalizedPe": 34.09,
       "peCapApplied": false,
@@ -1522,30 +1488,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2985,
+          "reqNormalized": 0.2948,
           "currentGap": 0.076,
-          "normalizedGap": 0.2245,
-          "reversionBurden": 0.1291
+          "normalizedGap": 0.2208,
+          "reversionBurden": 0.1259
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1975,
+          "reqNormalized": 0.1964,
           "currentGap": 0.076,
-          "normalizedGap": 0.1235,
-          "reversionBurden": 0.0413
+          "normalizedGap": 0.1224,
+          "reversionBurden": 0.0403
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1783,
+          "reqNormalized": 0.1776,
           "currentGap": 0.076,
-          "normalizedGap": 0.1043,
-          "reversionBurden": 0.0246
+          "normalizedGap": 0.1036,
+          "reversionBurden": 0.024
         }
       }
     },
     {
       "ticker": "JCI",
-      "currentPe": 30.16,
+      "currentPe": 30.12,
       "medianPe": 21.67,
       "normalizedPe": 21.67,
       "peCapApplied": false,
@@ -1556,30 +1522,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.6007,
+          "reqNormalized": 0.5984,
           "currentGap": 0.0332,
-          "normalizedGap": 0.4839,
-          "reversionBurden": 0.3919
+          "normalizedGap": 0.4816,
+          "reversionBurden": 0.3899
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.284,
+          "reqNormalized": 0.2834,
           "currentGap": 0.0332,
-          "normalizedGap": 0.1672,
-          "reversionBurden": 0.1165
+          "normalizedGap": 0.1666,
+          "reversionBurden": 0.116
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2286,
+          "reqNormalized": 0.2283,
           "currentGap": 0.0332,
-          "normalizedGap": 0.1118,
-          "reversionBurden": 0.0684
+          "normalizedGap": 0.1115,
+          "reversionBurden": 0.0681
         }
       }
     },
     {
       "ticker": "CDNS",
-      "currentPe": 55.59,
+      "currentPe": 55.06,
       "medianPe": 71.3,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -1590,64 +1556,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.5982,
+          "reqNormalized": 0.5831,
           "currentGap": 0.0453,
-          "normalizedGap": 0.4935,
-          "reversionBurden": 0.3898
+          "normalizedGap": 0.4784,
+          "reversionBurden": 0.3766
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2833,
+          "reqNormalized": 0.2793,
           "currentGap": 0.0453,
-          "normalizedGap": 0.1786,
-          "reversionBurden": 0.116
+          "normalizedGap": 0.1746,
+          "reversionBurden": 0.1124
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2282,
+          "reqNormalized": 0.2259,
           "currentGap": 0.0453,
-          "normalizedGap": 0.1235,
-          "reversionBurden": 0.068
-        }
-      }
-    },
-    {
-      "ticker": "EOG",
-      "currentPe": 9.36,
-      "medianPe": 8.96,
-      "normalizedPe": 8.96,
-      "peCapApplied": false,
-      "growthBenchmark": 0.0252,
-      "growthStatus": "Fallback 4Y positive-EPS CAGR (FY2021-FY2025); strict 5Y unavailable: base EPS is non-positive",
-      "isFallback": true,
-      "detailsUrl": "stocks/EOG-US.html",
-      "horizons": {
-        "1": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.2001,
-          "currentGap": 0.1248,
-          "normalizedGap": 0.1749,
-          "reversionBurden": 0.0436
-        },
-        "3": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1665,
-          "currentGap": 0.1248,
-          "normalizedGap": 0.1413,
-          "reversionBurden": 0.0143
-        },
-        "5": {
-          "reqCurrent": 0.15,
-          "reqNormalized": 0.1599,
-          "currentGap": 0.1248,
-          "normalizedGap": 0.1346,
-          "reversionBurden": 0.0086
+          "normalizedGap": 0.1212,
+          "reversionBurden": 0.066
         }
       }
     },
     {
       "ticker": "CNI",
-      "currentPe": 21.53,
+      "currentPe": 21.69,
       "medianPe": 21.17,
       "normalizedPe": 21.17,
       "peCapApplied": false,
@@ -1658,30 +1590,64 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1692,
+          "reqNormalized": 0.1778,
           "currentGap": 0.1338,
-          "normalizedGap": 0.1529,
-          "reversionBurden": 0.0167
+          "normalizedGap": 0.1616,
+          "reversionBurden": 0.0242
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1564,
+          "reqNormalized": 0.1592,
           "currentGap": 0.1338,
-          "normalizedGap": 0.1401,
-          "reversionBurden": 0.0055
+          "normalizedGap": 0.143,
+          "reversionBurden": 0.008
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1538,
+          "reqNormalized": 0.1555,
           "currentGap": 0.1338,
-          "normalizedGap": 0.1376,
-          "reversionBurden": 0.0033
+          "normalizedGap": 0.1393,
+          "reversionBurden": 0.0048
+        }
+      }
+    },
+    {
+      "ticker": "EOG",
+      "currentPe": 9.57,
+      "medianPe": 8.96,
+      "normalizedPe": 8.96,
+      "peCapApplied": false,
+      "growthBenchmark": 0.0252,
+      "growthStatus": "Fallback 4Y positive-EPS CAGR (FY2021-FY2025); strict 5Y unavailable: base EPS is non-positive",
+      "isFallback": true,
+      "detailsUrl": "stocks/EOG-US.html",
+      "horizons": {
+        "1": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.2272,
+          "currentGap": 0.1248,
+          "normalizedGap": 0.2019,
+          "reversionBurden": 0.0671
+        },
+        "3": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.1752,
+          "currentGap": 0.1248,
+          "normalizedGap": 0.1499,
+          "reversionBurden": 0.0219
+        },
+        "5": {
+          "reqCurrent": 0.15,
+          "reqNormalized": 0.165,
+          "currentGap": 0.1248,
+          "normalizedGap": 0.1398,
+          "reversionBurden": 0.0131
         }
       }
     },
     {
       "ticker": "WMT",
-      "currentPe": 45.18,
+      "currentPe": 47.59,
       "medianPe": 32.35,
       "normalizedPe": 32.35,
       "peCapApplied": false,
@@ -1692,30 +1658,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.6061,
+          "reqNormalized": 0.6915,
           "currentGap": 0.0637,
-          "normalizedGap": 0.5198,
-          "reversionBurden": 0.3966
+          "normalizedGap": 0.6052,
+          "reversionBurden": 0.4709
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2855,
+          "reqNormalized": 0.3078,
           "currentGap": 0.0637,
-          "normalizedGap": 0.1991,
-          "reversionBurden": 0.1178
+          "normalizedGap": 0.2215,
+          "reversionBurden": 0.1373
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2295,
+          "reqNormalized": 0.2423,
           "currentGap": 0.0637,
-          "normalizedGap": 0.1431,
-          "reversionBurden": 0.0691
+          "normalizedGap": 0.1559,
+          "reversionBurden": 0.0802
         }
       }
     },
     {
       "ticker": "MLM",
-      "currentPe": 42.24,
+      "currentPe": 42.29,
       "medianPe": 26.1,
       "normalizedPe": 26.1,
       "peCapApplied": false,
@@ -1726,30 +1692,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.8609,
+          "reqNormalized": 0.863,
           "currentGap": 0.0734,
-          "normalizedGap": 0.7843,
-          "reversionBurden": 0.6182
+          "normalizedGap": 0.7864,
+          "reversionBurden": 0.62
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3501,
+          "reqNormalized": 0.3506,
           "currentGap": 0.0734,
-          "normalizedGap": 0.2735,
-          "reversionBurden": 0.174
+          "normalizedGap": 0.274,
+          "reversionBurden": 0.1745
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2662,
+          "reqNormalized": 0.2665,
           "currentGap": 0.0734,
-          "normalizedGap": 0.1896,
-          "reversionBurden": 0.101
+          "normalizedGap": 0.1899,
+          "reversionBurden": 0.1013
         }
       }
     },
     {
       "ticker": "CCSI",
-      "currentPe": 7.22,
+      "currentPe": 7.11,
       "medianPe": 6.65,
       "normalizedPe": 6.65,
       "peCapApplied": false,
@@ -1760,30 +1726,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2486,
+          "reqNormalized": 0.2285,
           "currentGap": 0.2296,
-          "normalizedGap": 0.3282,
-          "reversionBurden": 0.0857
+          "normalizedGap": 0.3081,
+          "reversionBurden": 0.0682
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.182,
+          "reqNormalized": 0.1756,
           "currentGap": 0.2296,
-          "normalizedGap": 0.2616,
-          "reversionBurden": 0.0278
+          "normalizedGap": 0.2552,
+          "reversionBurden": 0.0222
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.1691,
+          "reqNormalized": 0.1653,
           "currentGap": 0.2296,
-          "normalizedGap": 0.2487,
-          "reversionBurden": 0.0166
+          "normalizedGap": 0.2449,
+          "reversionBurden": 0.0133
         }
       }
     },
     {
       "ticker": "GCT",
-      "currentPe": 13.67,
+      "currentPe": 13.86,
       "medianPe": 7.95,
       "normalizedPe": 7.95,
       "peCapApplied": false,
@@ -1794,30 +1760,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.9757,
+          "reqNormalized": 1.0041,
           "currentGap": 0.1634,
-          "normalizedGap": 0.989,
-          "reversionBurden": 0.718
+          "normalizedGap": 1.0175,
+          "reversionBurden": 0.7427
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3773,
+          "reqNormalized": 0.3839,
           "currentGap": 0.1634,
-          "normalizedGap": 0.3907,
-          "reversionBurden": 0.1977
+          "normalizedGap": 0.3973,
+          "reversionBurden": 0.2034
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.2814,
+          "reqNormalized": 0.2851,
           "currentGap": 0.1634,
-          "normalizedGap": 0.2948,
-          "reversionBurden": 0.1143
+          "normalizedGap": 0.2985,
+          "reversionBurden": 0.1175
         }
       }
     },
     {
       "ticker": "AMD",
-      "currentPe": 102.8,
+      "currentPe": 101.91,
       "medianPe": 81.13,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -1828,30 +1794,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 1.9555,
+          "reqNormalized": 1.9299,
           "currentGap": 0.1113,
-          "normalizedGap": 1.9167,
-          "reversionBurden": 1.57
+          "normalizedGap": 1.8911,
+          "reversionBurden": 1.5477
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.5752,
+          "reqNormalized": 0.5707,
           "currentGap": 0.1113,
-          "normalizedGap": 0.5365,
-          "reversionBurden": 0.3698
+          "normalizedGap": 0.5319,
+          "reversionBurden": 0.3658
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3889,
+          "reqNormalized": 0.3865,
           "currentGap": 0.1113,
-          "normalizedGap": 0.3502,
-          "reversionBurden": 0.2078
+          "normalizedGap": 0.3478,
+          "reversionBurden": 0.2057
         }
       }
     },
     {
       "ticker": "SNPS",
-      "currentPe": 103.58,
+      "currentPe": 102.22,
       "medianPe": 56.45,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -1862,30 +1828,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 1.978,
+          "reqNormalized": 1.9389,
           "currentGap": 0.1732,
-          "normalizedGap": 2.0013,
-          "reversionBurden": 1.5896
+          "normalizedGap": 1.9622,
+          "reversionBurden": 1.5556
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.5792,
+          "reqNormalized": 0.5723,
           "currentGap": 0.1732,
-          "normalizedGap": 0.6024,
-          "reversionBurden": 0.3732
+          "normalizedGap": 0.5955,
+          "reversionBurden": 0.3672
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3911,
+          "reqNormalized": 0.3874,
           "currentGap": 0.1732,
-          "normalizedGap": 0.4143,
-          "reversionBurden": 0.2096
+          "normalizedGap": 0.4106,
+          "reversionBurden": 0.2064
         }
       }
     },
     {
       "ticker": "ON",
-      "currentPe": 40.82,
+      "currentPe": 41.82,
       "medianPe": 17.37,
       "normalizedPe": 17.37,
       "peCapApplied": false,
@@ -1896,30 +1862,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 1.7028,
+          "reqNormalized": 1.7691,
           "currentGap": 0.2425,
-          "normalizedGap": 1.7953,
-          "reversionBurden": 1.3503
+          "normalizedGap": 1.8616,
+          "reversionBurden": 1.4079
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.529,
+          "reqNormalized": 0.5414,
           "currentGap": 0.2425,
-          "normalizedGap": 0.6215,
-          "reversionBurden": 0.3296
+          "normalizedGap": 0.6339,
+          "reversionBurden": 0.3403
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.3643,
+          "reqNormalized": 0.371,
           "currentGap": 0.2425,
-          "normalizedGap": 0.4568,
-          "reversionBurden": 0.1864
+          "normalizedGap": 0.4635,
+          "reversionBurden": 0.1921
         }
       }
     },
     {
       "ticker": "TSLA",
-      "currentPe": 432.44,
+      "currentPe": 422.09,
       "medianPe": 197.96,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -1930,30 +1896,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 11.4326,
+          "reqNormalized": 11.135,
           "currentGap": -0.1406,
-          "normalizedGap": 11.142,
-          "reversionBurden": 9.811
+          "normalizedGap": 10.8444,
+          "reversionBurden": 9.5522
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 1.5428,
+          "reqNormalized": 1.5224,
           "currentGap": -0.1406,
-          "normalizedGap": 1.2522,
-          "reversionBurden": 1.2112
+          "normalizedGap": 1.2317,
+          "reversionBurden": 1.1934
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.8513,
+          "reqNormalized": 0.8423,
           "currentGap": -0.1406,
-          "normalizedGap": 0.5606,
-          "reversionBurden": 0.6098
+          "normalizedGap": 0.5517,
+          "reversionBurden": 0.602
         }
       }
     },
     {
       "ticker": "PANW",
-      "currentPe": 878.86,
+      "currentPe": 876.42,
       "medianPe": 151.89,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -1964,30 +1930,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 24.2672,
+          "reqNormalized": 24.1971,
           "currentGap": 0.2588,
-          "normalizedGap": 24.376,
-          "reversionBurden": 20.9715
+          "normalizedGap": 24.3059,
+          "reversionBurden": 20.9105
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 2.221,
+          "reqNormalized": 2.218,
           "currentGap": 0.2588,
-          "normalizedGap": 2.3297,
-          "reversionBurden": 1.8008
+          "normalizedGap": 2.3267,
+          "reversionBurden": 1.7982
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 1.1334,
+          "reqNormalized": 1.1322,
           "currentGap": 0.2588,
-          "normalizedGap": 1.2421,
-          "reversionBurden": 0.8551
+          "normalizedGap": 1.241,
+          "reversionBurden": 0.8541
         }
       }
     },
     {
       "ticker": "CRL",
-      "currentPe": 391.61,
+      "currentPe": 391.87,
       "medianPe": 37.11,
       "normalizedPe": 37.11,
       "peCapApplied": false,
@@ -1998,30 +1964,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 11.1357,
+          "reqNormalized": 11.144,
           "currentGap": 0.5938,
-          "normalizedGap": 11.5795,
-          "reversionBurden": 9.5528
+          "normalizedGap": 11.5878,
+          "reversionBurden": 9.56
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 1.5224,
+          "reqNormalized": 1.523,
           "currentGap": 0.5938,
-          "normalizedGap": 1.9663,
-          "reversionBurden": 1.1934
+          "normalizedGap": 1.9668,
+          "reversionBurden": 1.1939
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.8423,
+          "reqNormalized": 0.8426,
           "currentGap": 0.5938,
-          "normalizedGap": 1.2862,
-          "reversionBurden": 0.602
+          "normalizedGap": 1.2864,
+          "reversionBurden": 0.6023
         }
       }
     },
     {
       "ticker": "BRK-B",
-      "currentPe": 16.45,
+      "currentPe": 16.53,
       "medianPe": null,
       "normalizedPe": null,
       "peCapApplied": false,
@@ -2055,7 +2021,7 @@
     },
     {
       "ticker": "OKTA",
-      "currentPe": 125.26,
+      "currentPe": 105.11,
       "medianPe": 817.41,
       "normalizedPe": null,
       "peCapApplied": false,
@@ -2089,7 +2055,7 @@
     },
     {
       "ticker": "PLTR",
-      "currentPe": 139.7,
+      "currentPe": 141.15,
       "medianPe": 282.14,
       "normalizedPe": 40.0,
       "peCapApplied": true,
@@ -2100,30 +2066,30 @@
       "horizons": {
         "1": {
           "reqCurrent": 0.15,
-          "reqNormalized": 3.0165,
+          "reqNormalized": 3.0581,
           "currentGap": null,
           "normalizedGap": null,
-          "reversionBurden": 2.4926
+          "reversionBurden": 2.5287
         },
         "3": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.7448,
+          "reqNormalized": 0.7508,
           "currentGap": null,
           "normalizedGap": null,
-          "reversionBurden": 0.5172
+          "reversionBurden": 0.5224
         },
         "5": {
           "reqCurrent": 0.15,
-          "reqNormalized": 0.4768,
+          "reqNormalized": 0.4799,
           "currentGap": null,
           "normalizedGap": null,
-          "reversionBurden": 0.2842
+          "reversionBurden": 0.2868
         }
       }
     },
     {
       "ticker": "RIG",
-      "currentPe": 11.12,
+      "currentPe": 11.21,
       "medianPe": null,
       "normalizedPe": null,
       "peCapApplied": false,
@@ -2157,7 +2123,7 @@
     },
     {
       "ticker": "SHOP",
-      "currentPe": 110.42,
+      "currentPe": 106.48,
       "medianPe": 119.92,
       "normalizedPe": null,
       "peCapApplied": false,
@@ -2191,7 +2157,7 @@
     },
     {
       "ticker": "SNDK",
-      "currentPe": 5.85,
+      "currentPe": 5.59,
       "medianPe": 20.91,
       "normalizedPe": null,
       "peCapApplied": false,

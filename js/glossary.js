@@ -121,7 +121,8 @@
   ]);
   const SKIP_SELECTOR = [
     "svg", "button", "a", "abbr", "summary", "script", "style",
-    ".glossary-popover", ".chart-readout", ".dossier-opt-sym",
+    ".glossary-popover", ".chart-readout", ".sp500-readout", ".sp500-kpi-label",
+    ".sp500-chart-card h3", ".dossier-opt-sym",
     ".si-bar-ticker", ".market-movers-symbol", "td[data-symbol]",
     ".tax-drag-controls", ".tax-drag-tabs", ".tax-drag-visual",
   ].join(",");
