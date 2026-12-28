@@ -1308,7 +1308,7 @@
       {
         title: "Workspace",
         rows: [
-          ["o", "Toggle page outline drawer"],
+          ["o", "Page outline drawer (↑↓, 1–9, Tab, Enter)"],
           ["d", "Toggle compact density"],
           ["f", "Toggle wide focus (≥1280px)"],
           ["?", "Toggle this shortcut guide"],
@@ -1671,7 +1671,10 @@
       const activeLink =
         secDrawerList?.querySelector(".sec-drawer-link.is-active") ||
         secDrawerList?.querySelector(".sec-drawer-link");
-      if (activeLink && typeof activeLink.focus === "function") activeLink.focus();
+      if (activeLink && typeof activeLink.focus === "function") {
+        activeLink.focus();
+        activeLink.scrollIntoView?.({ block: "nearest" });
+      }
     };
 
     const toggleSectionDrawer = () => {
@@ -1744,7 +1747,11 @@
 
         secDrawerList = document.createElement("ol");
         secDrawerList.className = "sec-drawer-list";
-        secDrawer.append(head, secDrawerList);
+        const footHint = document.createElement("div");
+        footHint.className = "sec-drawer-foot";
+        footHint.setAttribute("aria-hidden", "true");
+        footHint.textContent = "↑↓ / Tab · 1–9 · Enter";
+        secDrawer.append(head, secDrawerList, footHint);
 
         document.body.append(secDrawerToggle, secDrawer);
 
@@ -2017,6 +2024,64 @@
         if (event.key === "?") {
           event.preventDefault();
           closeKeys();
+        }
+        return;
+      }
+
+      if (secDrawer && !secDrawer.hidden) {
+        const links = Array.from(secDrawerList?.querySelectorAll(".sec-drawer-link") || []);
+        const moveFocus = (nextIdx) => {
+          if (!links.length) return;
+          const wrapped = ((nextIdx % links.length) + links.length) % links.length;
+          links[wrapped].focus();
+          links[wrapped].scrollIntoView?.({ block: "nearest" });
+        };
+        const curIdx = links.indexOf(document.activeElement);
+        const activeIdxNow = links.findIndex((a) => a.classList.contains("is-active"));
+        const baseIdx = curIdx >= 0 ? curIdx : (activeIdxNow >= 0 ? activeIdxNow : 0);
+
+        if (event.key === "Tab") {
+          event.preventDefault();
+          moveFocus(curIdx >= 0 ? curIdx + (event.shiftKey ? -1 : 1) : (event.shiftKey ? links.length - 1 : baseIdx));
+          return;
+        }
+        if (event.key === "ArrowDown" || event.key === "j") {
+          event.preventDefault();
+          moveFocus(baseIdx + 1);
+          return;
+        }
+        if (event.key === "ArrowUp" || event.key === "k") {
+          event.preventDefault();
+          moveFocus(baseIdx - 1);
+          return;
+        }
+        if (event.key === "Home") {
+          event.preventDefault();
+          moveFocus(0);
+          return;
+        }
+        if (event.key === "End") {
+          event.preventDefault();
+          moveFocus(links.length - 1);
+          return;
+        }
+        if (event.key === " " && curIdx >= 0) {
+          event.preventDefault();
+          links[curIdx].click();
+          return;
+        }
+        if (event.key === "o") {
+          event.preventDefault();
+          closeSectionDrawer(true);
+          return;
+        }
+        if (/^[0-9]$/.test(event.key)) {
+          const numIdx = event.key === "0" ? 9 : Number(event.key) - 1;
+          if (numIdx >= 0 && numIdx < links.length) {
+            event.preventDefault();
+            links[numIdx].click();
+          }
+          return;
         }
         return;
       }

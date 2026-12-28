@@ -7174,6 +7174,15 @@ html[data-density="compact"] .stock-copy-bar {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.sec-drawer-foot {
+  flex-shrink: 0;
+  padding: 0.45rem 0.85rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg-deep);
+  color: var(--text-muted);
+  font: 500 0.68rem/1.2 var(--font-mono);
+  letter-spacing: 0.02em;
+}
 
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
   .sec-drawer-toggle {
@@ -7182,7 +7191,8 @@ html[data-density="compact"] .stock-copy-bar {
     min-height: 44px;
     max-width: calc(100vw - 5.75rem);
   }
-  .sec-drawer-kbd {
+  .sec-drawer-kbd,
+  .sec-drawer-foot {
     display: none;
   }
   .sec-drawer {
