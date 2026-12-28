@@ -2028,6 +2028,8 @@
         return;
       }
 
+      if (document.querySelector(".sp500-fs-backdrop:not([hidden])")) return;
+
       if (secDrawer && !secDrawer.hidden) {
         const links = Array.from(secDrawerList?.querySelectorAll(".sec-drawer-link") || []);
         const moveFocus = (nextIdx) => {

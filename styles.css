@@ -6285,12 +6285,35 @@ html.cmdk-open body {
   font-variant-numeric: tabular-nums;
 }
 
+.sp500-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
 .sp500-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 0.55rem;
+}
+
+.sp500-toolbar-primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sp500-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
 }
 
 .sp500-toolbar-right {
@@ -6298,6 +6321,181 @@ html.cmdk-open body {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
+}
+
+.sp500-pill.sp500-options-toggle {
+  display: none;
+  border-color: var(--line-strong);
+  background: var(--bg-deep);
+}
+
+.sp500-expand-btn {
+  border-color: var(--line-strong);
+  background: var(--bg-deep);
+  color: var(--accent);
+}
+
+.sp500-expand-btn:hover,
+.sp500-expand-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-hover);
+}
+
+.sp500-readout-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--bg-deep);
+}
+
+.sp500-readout-bar .sp500-readout {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.sp500-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.sp500-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 0.48rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 1rem/1 var(--font-mono);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.sp500-step-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.sp500-step-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.sp500-step-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sp500-svg .sp500-inset-tick {
+  font-size: 10px;
+  paint-order: stroke;
+  stroke: var(--bg-deep);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.sp500-svg .sp500-inset-badge {
+  paint-order: stroke;
+  stroke: var(--bg-deep);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+/* Fullscreen / landscape chart modal */
+.sp500-fs-backdrop {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: 2050;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+  background: rgba(5, 10, 13, 0.94);
+}
+
+.sp500-fs-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.sp500-fs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+  flex-shrink: 0;
+}
+
+.sp500-fs-title {
+  margin: 0;
+  font-size: 1rem;
+  font-family: var(--font-display);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp500-fs-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.8rem/1 var(--font-mono);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sp500-fs-close:hover,
+.sp500-fs-close:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sp500-fs-body {
+  flex: 1 1 auto;
+  padding: 0.75rem;
+  min-width: 0;
+}
+
+.sp500-stage.is-fullscreen {
+  gap: 0.55rem;
+}
+
+.sp500-stage.is-fullscreen .sp500-expand-btn {
+  display: none;
 }
 
 .sp500-btn-group {
@@ -6598,6 +6796,48 @@ html.cmdk-open body {
 }
 
 @media (max-width: 600px) {
+  .sp500-chart-card {
+    padding: 0.95rem 0.75rem;
+  }
+  .sp500-plot {
+    margin-inline: -0.75rem;
+    border-left: 0;
+    border-right: 0;
+  }
+  .sp500-fs-backdrop {
+    padding-inline: 0;
+  }
+  .sp500-fs-dialog {
+    border-left: 0;
+    border-right: 0;
+  }
+  .sp500-fs-body {
+    padding: 0.6rem 0.65rem;
+  }
+  .sp500-stage.is-fullscreen .sp500-plot {
+    margin-inline: -0.65rem;
+    border-left: 0;
+    border-right: 0;
+  }
+  .sp500-pill.sp500-options-toggle {
+    display: inline-flex;
+  }
+  .sp500-toolbar-right {
+    display: none;
+    width: 100%;
+  }
+  .sp500-toolbar-right.is-open {
+    display: flex;
+  }
+  .sp500-toolbar-actions {
+    margin-left: 0;
+  }
+  .sp500-readout {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
   .sp500-pill,
   .sp500-jump-bar a {
     min-height: 44px;
@@ -6606,8 +6846,21 @@ html.cmdk-open body {
   .sp500-pill {
     min-width: 44px;
   }
-  .sp500-readout {
-    font-size: 0.76rem;
+  .sp500-step-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-height: 500px) {
+  .sp500-fs-head {
+    padding: 0.35rem 0.7rem;
+  }
+  .sp500-fs-body {
+    padding: 0.45rem 0.65rem;
+  }
+  .sp500-stage.is-fullscreen {
+    gap: 0.38rem;
   }
 }
 
@@ -7240,6 +7493,8 @@ html[data-density="compact"] .stock-copy-bar {
 [hidden],
 .sp500-charts [hidden],
 .sp500-clear-ep[hidden],
+.sp500-fs-backdrop[hidden],
+.sp500-expand-btn[hidden],
 .cmdk-backdrop[hidden],
 .cmdk-keys-backdrop[hidden],
 .cmdk-osd[hidden],

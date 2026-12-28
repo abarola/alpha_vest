@@ -455,6 +455,255 @@
     return obs;
   }
 
+  function isCompactViewport() {
+    if (typeof window === "undefined") return false;
+    if (typeof window.matchMedia === "function") {
+      return window.matchMedia("(max-width: 600px)").matches;
+    }
+    return (window.innerWidth || 1024) <= 600;
+  }
+
+  function computePlotHeight(baseCompact, baseDesktop, stageEl, compact, dualPanel = false) {
+    if (stageEl && stageEl.classList.contains("is-fullscreen") && typeof window !== "undefined") {
+      const vh = window.innerHeight || 600;
+      const head = typeof document !== "undefined" ? document.querySelector(".sp500-fs-head") : null;
+      const headH = head ? head.getBoundingClientRect().height : 56;
+      const used = stageEl.querySelectorAll(".sp500-toolbar, .sp500-legend, .sp500-readout-bar");
+      let ctrlH = 0;
+      used.forEach((node) => {
+        ctrlH += node.getBoundingClientRect().height;
+      });
+      // Keep enough vertical height for dual-panel charts so sub-panels stay legible.
+      const chromeH = headH + ctrlH + 46;
+      const minH = dualPanel ? 320 : 185;
+      return Math.max(minH, Math.min(baseDesktop + 60, Math.floor(vh - chromeH)));
+    }
+    return compact ? baseCompact : baseDesktop;
+  }
+
+  function insetTickY(py, panelTop, hasTitle) {
+    return hasTitle && py - panelTop < 14 ? py + 11 : py - 4;
+  }
+
+  function appendDeferredInsetTicks(svg, items) {
+    let lastY = -Infinity;
+    const sorted = [...items].sort((a, b) => a.y - b.y);
+    sorted.forEach((tk) => {
+      if (tk.y - lastY < 11) return;
+      lastY = tk.y;
+      svg.append(
+        svgNode("text", { x: tk.x, y: tk.y, "text-anchor": tk.anchor || "start", class: tk.cls || "sp500-inset-tick" }, tk.text)
+      );
+    });
+  }
+
+  // Shared lazily-mounted fullscreen modal so rotating to landscape gives ~750–850px plot width.
+  let fsState = null;
+  function ensureFullscreenModal() {
+    if (fsState) return fsState;
+    const backdrop = el("div", "sp500-fs-backdrop");
+    backdrop.hidden = true;
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "Expanded interactive chart");
+
+    const dialog = el("div", "sp500-fs-dialog");
+    const head = el("div", "sp500-fs-head");
+    const titleEl = el("h3", "sp500-fs-title", "");
+    const closeBtn = el("button", "sp500-fs-close", "Close ×");
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Close fullscreen chart");
+    head.append(titleEl, closeBtn);
+
+    const body = el("div", "sp500-fs-body");
+    dialog.append(head, body);
+    backdrop.append(dialog);
+    document.body.append(backdrop);
+
+    const state = {
+      backdrop,
+      titleEl,
+      closeBtn,
+      body,
+      active: null,
+      close() {
+        if (!state.active) return;
+        const { stageEl, placeholder, openerBtn, onResize, prevOverflow } = state.active;
+        state.active = null;
+        stageEl.classList.remove("is-fullscreen");
+        if (placeholder.parentNode) {
+          placeholder.parentNode.insertBefore(stageEl, placeholder);
+          placeholder.remove();
+        }
+        backdrop.hidden = true;
+        document.body.style.overflow = prevOverflow;
+        openerBtn?.focus({ preventScroll: true });
+        if (typeof requestAnimationFrame === "function") {
+          requestAnimationFrame(() => onResize());
+        } else {
+          onResize();
+        }
+      },
+      open(title, stageEl, openerBtn, onResize) {
+        if (state.active) state.close();
+        const placeholder = document.createComment("sp500-fs-anchor");
+        stageEl.parentNode.insertBefore(placeholder, stageEl);
+        const prevOverflow = document.body.style.overflow;
+        state.active = { stageEl, placeholder, openerBtn, onResize, prevOverflow };
+        titleEl.textContent = title;
+        stageEl.classList.add("is-fullscreen");
+        body.append(stageEl);
+        backdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+        closeBtn.focus({ preventScroll: true });
+        if (typeof requestAnimationFrame === "function") {
+          requestAnimationFrame(() => onResize());
+        } else {
+          onResize();
+        }
+      },
+    };
+
+    closeBtn.addEventListener("click", () => state.close());
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) state.close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!state.active) return;
+      const higherOpen = document.querySelector(".cmdk-keys-backdrop:not([hidden]), .cmdk-backdrop:not([hidden])");
+      if (higherOpen) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        state.close();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = Array.from(
+          dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+        ).filter((n) => !n.disabled && !n.hidden && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== "hidden");
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }, true);
+    window.addEventListener("hashchange", () => {
+      if (state.active) state.close();
+    });
+    const onWinResize = () => {
+      if (state.active) state.active.onResize();
+    };
+    window.addEventListener("resize", onWinResize);
+    window.addEventListener("orientationchange", () => setTimeout(onWinResize, 120));
+
+    fsState = state;
+    return state;
+  }
+
+  function makeExpandButton(title, stageEl, onResize) {
+    const btn = el("button", "sp500-pill sp500-expand-btn", "Expand ⤢");
+    btn.type = "button";
+    btn.setAttribute("aria-label", `Expand ${title} fullscreen`);
+    btn.addEventListener("click", () => {
+      const modal = ensureFullscreenModal();
+      if (modal.active && modal.active.stageEl === stageEl) {
+        modal.close();
+      } else {
+        modal.open(title, stageEl, btn, onResize);
+      }
+    });
+    return btn;
+  }
+
+  function makeOptionsToggle(panelEl, onToggle) {
+    const btn = el("button", "sp500-pill sp500-options-toggle", "Options ▾");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => {
+      const open = panelEl.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Options ▴" : "Options ▾";
+      if (typeof onToggle === "function") onToggle(open);
+    });
+    return btn;
+  }
+
+  function makeReadoutBar(onStep, stepUnitLabel) {
+    const bar = el("div", "sp500-readout-bar");
+    const readout = el("p", "sp500-readout");
+    readout.setAttribute("aria-live", "polite");
+    const stepper = el("div", "sp500-stepper");
+    const prevBtn = el("button", "sp500-step-btn", "‹");
+    prevBtn.type = "button";
+    prevBtn.setAttribute("aria-label", `Previous ${stepUnitLabel}`);
+    prevBtn.addEventListener("click", () => onStep(-1));
+    const nextBtn = el("button", "sp500-step-btn", "›");
+    nextBtn.type = "button";
+    nextBtn.setAttribute("aria-label", `Next ${stepUnitLabel}`);
+    nextBtn.addEventListener("click", () => onStep(1));
+    stepper.append(prevBtn, nextBtn);
+    bar.append(readout, stepper);
+    const setBounds = (atStart, atEnd) => {
+      prevBtn.disabled = Boolean(atStart);
+      nextBtn.disabled = Boolean(atEnd);
+    };
+    return { bar, readout, setBounds };
+  }
+
+  function attachScrubHandlers(svg, idxFromX, onSelect, onKeyDown) {
+    let touchStart = null;
+    let touchScrubbing = false;
+    let touchCancelled = false;
+    svg.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") {
+        touchStart = { x: e.clientX, y: e.clientY };
+        touchScrubbing = false;
+        touchCancelled = false;
+        return;
+      }
+      onSelect(idxFromX(e.clientX));
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") {
+        if (!touchStart || touchCancelled) return;
+        const dx = Math.abs(e.clientX - touchStart.x);
+        const dy = Math.abs(e.clientY - touchStart.y);
+        if (!touchScrubbing) {
+          if (dx < 6 && dy < 6) return;
+          if (dy > dx * 1.25) {
+            touchCancelled = true;
+            return;
+          }
+          touchScrubbing = true;
+        }
+      }
+      onSelect(idxFromX(e.clientX));
+    });
+    svg.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch" && touchStart && !touchCancelled && !touchScrubbing) {
+        onSelect(idxFromX(e.clientX));
+      }
+      touchStart = null;
+      touchScrubbing = false;
+      touchCancelled = false;
+    });
+    svg.addEventListener("pointercancel", () => {
+      touchStart = null;
+      touchScrubbing = false;
+      touchCancelled = false;
+    });
+    svg.addEventListener("keydown", onKeyDown);
+  }
+
   function makeToggleGroup(ariaLabel, items, getActive, onSelect, extraClass = "") {
     const group = el("div", `sp500-btn-group ${extraClass}`.trim());
     group.setAttribute("role", "group");
@@ -483,12 +732,14 @@
   // 1. Price & 100/200 SMA + Drawdown Explorer
   // =========================================================================
   function mountPriceMa(host, pm) {
-    let range = "all";
+    const mobileInit = isCompactViewport();
+    let range = mobileInit ? "3y" : "all";
     let logScale = false;
     let showSma100 = true;
     let showSma200 = true;
-    let showDd = true;
+    let showDd = !mobileInit;
     let cursorDate = pm.as_of;
+    let stepBy = () => {};
 
     const lt = pm.latest;
     const kpis = el("div", "sp500-kpis");
@@ -521,7 +772,9 @@
       )
     );
 
+    const stage = el("div", "sp500-stage");
     const toolbar = el("div", "sp500-toolbar");
+    const primaryRow = el("div", "sp500-toolbar-primary");
     const rangeCtrl = makeToggleGroup(
       "Price timeframe",
       PRICE_RANGES.map(([id, label]) => [id, label]),
@@ -571,7 +824,14 @@
     makeOverlayBtn("Drawdown", () => showDd, () => { showDd = !showDd; });
 
     rightWrap.append(scaleCtrl.group, overlayGroup);
-    toolbar.append(rangeCtrl.group, rightWrap);
+    const actionsWrap = el("div", "sp500-toolbar-actions");
+    const optionsBtn = makeOptionsToggle(rightWrap, () => {
+      if (stage.classList.contains("is-fullscreen")) renderChart();
+    });
+    const expandBtn = makeExpandButton(`${pm.symbol} Price & Moving Averages`, stage, () => renderChart());
+    actionsWrap.append(optionsBtn, expandBtn);
+    primaryRow.append(rangeCtrl.group, actionsWrap);
+    toolbar.append(primaryRow, rightWrap);
 
     const legend = el("div", "sp500-legend");
     const updateLegend = () => {
@@ -583,11 +843,10 @@
     };
     updateLegend();
 
+    const { bar: readoutBar, readout, setBounds } = makeReadoutBar((dir) => stepBy(dir), "observation");
     const plotWrap = el("div", "sp500-plot");
-    const readout = el("p", "sp500-readout");
-    readout.setAttribute("aria-live", "polite");
-
-    host.replaceChildren(kpis, toolbar, legend, plotWrap, readout);
+    stage.append(toolbar, legend, readoutBar, plotWrap);
+    host.replaceChildren(kpis, stage);
 
     function renderChart() {
       const sliced = filterPriceRange(pm, range);
@@ -600,15 +859,17 @@
       const times = dates.map((d) => Date.parse(`${d}T00:00:00Z`));
       const spanT = Math.max(86400000, times[last] - times[0]);
 
-      const width = Math.max(300, plotWrap.clientWidth || 920);
+      const width = Math.max(280, plotWrap.clientWidth || 920);
       const compact = width < 600;
-      const height = showDd ? (compact ? 330 : 410) : (compact ? 255 : 320);
-      const left = compact ? 52 : 66;
-      const right = compact ? width - 12 : width - 20;
-      const pTop = showDd ? 24 : 20;
-      const pBot = showDd ? (compact ? 200 : 254) : height - 30;
+      const height = computePlotHeight(showDd ? 440 : 305, showDd ? 410 : 320, stage, compact, showDd);
+      const left = compact ? 6 : 66;
+      const right = compact ? width - 6 : width - 20;
+      const pTop = showDd ? 24 : (compact ? 22 : 20);
+      const pBot = showDd ? Math.round((height - 62) * 0.64) + pTop : height - 30;
       const ddTop = showDd ? pBot + 32 : 0;
       const ddBot = showDd ? height - 28 : 0;
+      const pH = pBot - pTop;
+      const ddH = showDd ? ddBot - ddTop : 0;
 
       const xPos = (t) => left + ((t - times[0]) / spanT) * (right - left);
       const xs = times.map(xPos);
@@ -636,7 +897,8 @@
         const pad = (maxV - minV) * 0.08;
         yMin = Math.max(0, minV - pad);
         yMax = maxV + pad;
-        yTicks = computeLinearTicks(yMin, yMax, compact ? 4 : 5);
+        const pTickTarget = pH < 130 ? 3 : (compact ? 4 : 5);
+        yTicks = computeLinearTicks(yMin, yMax, pTickTarget);
         yMin = Math.min(yMin, yTicks[0] ?? yMin);
         yMax = Math.max(yMax, yTicks[yTicks.length - 1] ?? yMax);
         yPrice = (v) => pBot - ((v - yMin) / (yMax - yMin || 1)) * (pBot - pTop);
@@ -672,14 +934,20 @@
         svg.append(svgNode("text", { x: left, y: pTop - 9, class: "sp500-panel-title" }, `Price (EUR${logScale ? ", log scale" : ""})`));
       }
 
-      // Price grid & ticks
+      // Price gridlines behind paths; defer inset Y-ticks until after data paths
+      const priceInsetTicks = [];
+      let lastPriceDeskY = Infinity;
       yTicks.forEach((tv) => {
         const py = yPrice(tv);
         if (py < pTop - 4 || py > pBot + 4) return;
+        if (!compact && Math.abs(lastPriceDeskY - py) < 14) return;
+        lastPriceDeskY = py;
         svg.append(svgNode("line", { x1: left, x2: right, y1: py, y2: py, class: "sp500-grid" }));
-        svg.append(
-          svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, `€${Math.round(tv)}`)
-        );
+        if (compact) {
+          priceInsetTicks.push({ x: left + 4, y: insetTickY(py, pTop, showDd), text: `€${Math.round(tv)}` });
+        } else {
+          svg.append(svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, `€${Math.round(tv)}`));
+        }
       });
 
       const pxLine = buildLinePath(xs, prices, yPrice);
@@ -719,25 +987,33 @@
 
       // Optional drawdown sub-panel
       let yDd = null;
+      const ddInsetTicks = [];
       if (showDd) {
         const minDd = Math.min(...dds, -5);
         const step = minDd <= -25 ? 10 : 5;
         const yMinDd = Math.max(-100, Math.floor(minDd / step) * step);
         yDd = (v) => ddTop + (Math.min(0, v) / yMinDd) * (ddBot - ddTop);
         svg.append(svgNode("text", { x: left, y: ddTop - 9, class: "sp500-panel-title" }, "Drawdown from running high (%)"));
-        const ddTicks = [0, yMinDd / 2, yMinDd];
+        const ddTicks = ddH < 70 ? [0, yMinDd] : [0, yMinDd / 2, yMinDd];
         ddTicks.forEach((tv, i) => {
           const py = yDd(tv);
           svg.append(svgNode("line", { x1: left, x2: right, y1: py, y2: py, class: i === 0 ? "sp500-zero-line" : "sp500-grid" }));
-          svg.append(
-            svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, `${Math.abs(tv) < 0.05 ? "0" : tv.toFixed(0)}%`)
-          );
+          const ddLbl = `${Math.abs(tv) < 0.05 ? "0" : tv.toFixed(0)}%`;
+          if (compact) {
+            ddInsetTicks.push({ x: left + 4, y: insetTickY(py, ddTop, true), text: ddLbl });
+          } else {
+            svg.append(svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, ddLbl));
+          }
         });
         const ddLine = buildLinePath(xs, dds, yDd);
         const ddArea = `${ddLine}L${xs[last].toFixed(1)},${ddTop.toFixed(1)}L${xs[0].toFixed(1)},${ddTop.toFixed(1)}Z`;
         svg.append(svgNode("path", { d: ddArea, fill: "url(#sp500-grad-dd)" }));
         svg.append(svgNode("path", { d: ddLine, class: "sp500-line-dd" }));
       }
+
+      // Draw deferred inset Y-axis ticks on top of fills/paths
+      if (priceInsetTicks.length) appendDeferredInsetTicks(svg, priceInsetTicks);
+      if (ddInsetTicks.length) appendDeferredInsetTicks(svg, ddInsetTicks);
 
       // X ticks
       const xTicks = compact ? 3 : 6;
@@ -802,6 +1078,7 @@
         if (showSma200 && isFiniteNum(sma200[selIdx])) parts.push(`200 MA ${formatEur(sma200[selIdx], 2)}`);
         parts.push(`DD ${formatDrawdownPct(dds[selIdx], 2)}`);
         readout.textContent = parts.join(" · ");
+        setBounds(selIdx <= 0, selIdx >= last);
       };
 
       const idxFromX = (clientX) => {
@@ -818,9 +1095,12 @@
         return lo && Math.abs(times[lo - 1] - targetT) < Math.abs(times[lo] - targetT) ? lo - 1 : lo;
       };
 
-      svg.addEventListener("pointermove", (e) => showAt(idxFromX(e.clientX)));
-      svg.addEventListener("pointerdown", (e) => showAt(idxFromX(e.clientX)));
-      svg.addEventListener("keydown", (e) => {
+      stepBy = (dir) => {
+        const delta = range === "1y" ? 1 : 5;
+        showAt(selIdx + dir * delta);
+      };
+
+      attachScrubHandlers(svg, idxFromX, showAt, (e) => {
         const step = e.shiftKey ? 20 : 1;
         const next = { ArrowLeft: selIdx - step, ArrowRight: selIdx + step, Home: 0, End: last }[e.key];
         if (next !== undefined) { e.preventDefault(); showAt(next); }
@@ -842,9 +1122,12 @@
     let hurdle = HURDLES.includes(cg.benchmark_pct) ? cg.benchmark_pct : 12.5;
     let showMean = true;
     let selectedIdx = cg.rows.length - 1;
+    let stepBy = () => {};
 
     const kpis = el("div", "sp500-kpis");
+    const stage = el("div", "sp500-stage");
     const toolbar = el("div", "sp500-toolbar");
+    const primaryRow = el("div", "sp500-toolbar-primary");
     const metricCtrl = makeToggleGroup(
       "Return metric",
       [
@@ -891,14 +1174,20 @@
     });
 
     rightWrap.append(hurdleCtrl.group, meanBtn);
-    toolbar.append(metricCtrl.group, rightWrap);
+    const actionsWrap = el("div", "sp500-toolbar-actions");
+    const optionsBtn = makeOptionsToggle(rightWrap, () => {
+      if (stage.classList.contains("is-fullscreen")) renderChart();
+    });
+    const expandBtn = makeExpandButton(`${cg.symbol} Entry-Year Returns`, stage, () => renderChart());
+    actionsWrap.append(optionsBtn, expandBtn);
+    primaryRow.append(metricCtrl.group, actionsWrap);
+    toolbar.append(primaryRow, rightWrap);
 
     const legend = el("div", "sp500-legend");
+    const { bar: readoutBar, readout, setBounds } = makeReadoutBar((dir) => stepBy(dir), "entry year");
     const plotWrap = el("div", "sp500-plot");
-    const readout = el("p", "sp500-readout");
-    readout.setAttribute("aria-live", "polite");
-
-    host.replaceChildren(kpis, toolbar, legend, plotWrap, readout);
+    stage.append(toolbar, legend, readoutBar, plotWrap);
+    host.replaceChildren(kpis, stage);
 
     function renderKpis() {
       if (metric === "total") {
@@ -954,11 +1243,11 @@
       const vals = rows.map((r) => (metric === "cagr" ? r.cagr_pct : r.total_return_pct));
       const meanVal = vals.reduce((a, b) => a + b, 0) / vals.length;
 
-      const width = Math.max(300, plotWrap.clientWidth || 920);
+      const width = Math.max(280, plotWrap.clientWidth || 920);
       const compact = width < 600;
-      const height = compact ? 275 : 335;
-      const left = compact ? 48 : 58;
-      const right = compact ? width - 12 : width - 88;
+      const height = computePlotHeight(295, 335, stage, compact);
+      const left = compact ? 6 : 58;
+      const right = compact ? width - 6 : width - 88;
       const top = 26;
       const bottom = height - 42;
       const plotW = right - left;
@@ -985,14 +1274,17 @@
         svgNode("desc", {}, `Entry-year returns through ${cg.as_of}.`)
       );
 
-      // Horizontal grid & ticks
+      // Horizontal gridlines behind bars; save inset Y-ticks to draw on top of bars on mobile
+      const insetTicks = [];
       ticks.forEach((tv) => {
         const py = yPos(tv);
         if (py < top - 4 || py > bottom + 4) return;
         svg.append(svgNode("line", { x1: left, x2: right, y1: py, y2: py, class: tv === 0 ? "sp500-zero-line" : "sp500-grid" }));
-        svg.append(
-          svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, `${tv.toFixed(0)}%`)
-        );
+        if (compact) {
+          insetTicks.push({ y: py - 4, text: `${tv.toFixed(0)}%` });
+        } else {
+          svg.append(svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, `${tv.toFixed(0)}%`));
+        }
       });
 
       const slotW = plotW / rows.length;
@@ -1063,8 +1355,12 @@
           fill: "transparent",
           class: "sp500-bar-hit",
         });
-        hit.addEventListener("pointerenter", () => selectBar(i));
-        hit.addEventListener("pointerdown", () => selectBar(i));
+        hit.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "touch") selectBar(i);
+        });
+        hit.addEventListener("pointerdown", (e) => {
+          if (e.pointerType !== "touch") selectBar(i);
+        });
         hit.addEventListener("click", () => selectBar(i));
         svg.append(hit);
       });
@@ -1095,7 +1391,12 @@
           )
         );
       });
-      if (!compact && refLabels.length) {
+      insetTicks.forEach((tk) => {
+        svg.append(
+          svgNode("text", { x: left + 4, y: tk.y, "text-anchor": "start", class: "sp500-inset-tick" }, tk.text)
+        );
+      });
+      if (refLabels.length) {
         refLabels.sort((a, b) => a.y - b.y);
         for (let i = 1; i < refLabels.length; i++) {
           if (refLabels[i].y - refLabels[i - 1].y < 14) {
@@ -1103,7 +1404,13 @@
           }
         }
         refLabels.forEach((rl) => {
-          svg.append(svgNode("text", { x: right + 6, y: rl.y + 3.5, class: rl.cls }, rl.text));
+          if (compact) {
+            svg.append(
+              svgNode("text", { x: right - 4, y: rl.y - 4, "text-anchor": "end", class: `${rl.cls} sp500-inset-badge` }, rl.text)
+            );
+          } else {
+            svg.append(svgNode("text", { x: right + 6, y: rl.y + 3.5, class: rl.cls }, rl.text));
+          }
         });
       }
 
@@ -1125,8 +1432,10 @@
           parts.push(`${formatSignedPct(diff, 2)} vs ${hurdle}% hurdle`);
         }
         readout.textContent = parts.join(" · ");
+        setBounds(selectedIdx <= 0, selectedIdx >= rows.length - 1);
       };
 
+      stepBy = (dir) => selectBar(selectedIdx + dir);
       svg.addEventListener("keydown", (e) => {
         const next = {
           ArrowLeft: selectedIdx - 1,
@@ -1151,13 +1460,15 @@
   // 3. Real S&P 500 & Grantham 2-Sigma Bubble Indicator
   // =========================================================================
   function mountBubble(host, bb) {
-    let range = "all";
-    let view = "both"; // "both" | "price" | "z"
+    const mobileInit = isCompactViewport();
+    let range = mobileInit ? "25y" : "all";
+    let view = mobileInit ? "price" : "both"; // "both" | "price" | "z"
     let showFullZ = true;
     let showExpZ = true;
     let showBands = true;
     let selectedEp = null;
     let cursorDate = bb.as_of;
+    let stepBy = () => {};
 
     const lt = bb.latest;
     const zTone = lt.in_extreme_bubble || lt.in_bubble ? "bad" : isFiniteNum(lt.expanding_z) && lt.expanding_z >= 1 ? "warn" : "good";
@@ -1188,12 +1499,14 @@
       )
     );
 
+    const stage = el("div", "sp500-stage");
     const toolbar = el("div", "sp500-toolbar");
+    const primaryRow = el("div", "sp500-toolbar-primary");
     const viewCtrl = makeToggleGroup(
       "Bubble chart panels",
       [
-        ["both", "Both panels"],
-        ["price", "Real price (log)"],
+        ["both", "Both"],
+        ["price", "Real price"],
         ["z", "Z-score"],
       ],
       () => view,
@@ -1281,8 +1594,15 @@
       renderChart();
     });
 
-    rightWrap.append(rangeCtrl.group, overlayGroup, clearEpBtn);
-    toolbar.append(viewCtrl.group, rightWrap);
+    rightWrap.append(overlayGroup);
+    const actionsWrap = el("div", "sp500-toolbar-actions");
+    const optionsBtn = makeOptionsToggle(rightWrap, () => {
+      if (stage.classList.contains("is-fullscreen")) renderChart();
+    });
+    const expandBtn = makeExpandButton("Real S&P 500 & 2σ Bubble Indicator", stage, () => renderChart());
+    actionsWrap.append(clearEpBtn, optionsBtn, expandBtn);
+    primaryRow.append(viewCtrl.group, rangeCtrl.group, actionsWrap);
+    toolbar.append(primaryRow, rightWrap);
 
     const legend = el("div", "sp500-legend");
     const updateLegend = () => {
@@ -1324,9 +1644,9 @@
     };
     updateLegend();
 
+    const { bar: readoutBar, readout, setBounds } = makeReadoutBar((dir) => stepBy(dir), "month");
     const plotWrap = el("div", "sp500-plot");
-    const readout = el("p", "sp500-readout");
-    readout.setAttribute("aria-live", "polite");
+    stage.append(toolbar, legend, readoutBar, plotWrap);
 
     // Historical Bubble Episodes Table
     const epSection = el("section", "sp500-episodes-section");
@@ -1353,7 +1673,7 @@
 
     const sourceNote = el("p", "sp500-source-note", `Sources: ${bb.sources}. Shading uses a ${bb.min_expanding_years}-year minimum recursive trend.`);
 
-    host.replaceChildren(kpis, toolbar, legend, plotWrap, readout, epSection, sourceNote);
+    host.replaceChildren(kpis, stage, epSection, sourceNote);
 
     function renderEpisodes() {
       epTbody.replaceChildren();
@@ -1461,11 +1781,11 @@
       const showP = view === "both" || view === "price";
       const showZ = view === "both" || view === "z";
 
-      const width = Math.max(300, plotWrap.clientWidth || 920);
+      const width = Math.max(280, plotWrap.clientWidth || 920);
       const compact = width < 600;
-      const height = view === "both" ? (compact ? 375 : 465) : (compact ? 255 : 320);
-      const left = compact ? 48 : 62;
-      const right = compact ? width - 12 : width - 48;
+      const height = computePlotHeight(view === "both" ? 460 : 310, view === "both" ? 465 : 320, stage, compact, view === "both");
+      const left = compact ? 6 : 62;
+      const right = compact ? width - 6 : width - 48;
 
       let pTop = 0;
       let pBot = 0;
@@ -1473,7 +1793,7 @@
       let zBot = 0;
       if (view === "both") {
         pTop = 24;
-        pBot = compact ? 205 : 272;
+        pBot = Math.round((height - 62) * 0.57) + pTop;
         zTop = pBot + 36;
         zBot = height - 28;
       } else if (showP) {
@@ -1483,6 +1803,8 @@
         zTop = 24;
         zBot = height - 30;
       }
+      const pH = showP ? pBot - pTop : 0;
+      const zH = showZ ? zBot - zTop : 0;
 
       const xPos = (t) => left + ((t - times[0]) / spanT) * (right - left);
       const xs = times.map(xPos);
@@ -1514,6 +1836,7 @@
 
       // Upper log-scale real price panel
       let yPrice = null;
+      const priceInsetTicks = [];
       if (showP) {
         const vals = [...s.real_price];
         s.expanding_trend.forEach((v) => { if (isFiniteNum(v)) vals.push(v); });
@@ -1527,11 +1850,18 @@
         yPrice = (v) => pBot - ((Math.log10(Math.max(1e-6, v)) - lMin) / (lMax - lMin || 1)) * (pBot - pTop);
 
         svg.append(svgNode("text", { x: left, y: pTop - 9, class: "sp500-panel-title" }, "Real S&P 500 price (log scale)"));
+        let lastDeskY = Infinity;
         computeLogTicks(minV, maxV).forEach((tv) => {
           const py = yPrice(tv);
           if (py < pTop - 3 || py > pBot + 3) return;
+          if (!compact && pH < 140 && Math.abs(lastDeskY - py) < 15) return;
+          lastDeskY = py;
           svg.append(svgNode("line", { x1: left, x2: right, y1: py, y2: py, class: "sp500-grid" }));
-          svg.append(svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, formatCompactNumber(tv)));
+          if (compact) {
+            priceInsetTicks.push({ x: left + 4, y: insetTickY(py, pTop, true), text: formatCompactNumber(tv) });
+          } else {
+            svg.append(svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, formatCompactNumber(tv)));
+          }
         });
 
         // Bubble territory fill polygons (real_price >= expanding_sigma2)
@@ -1563,6 +1893,8 @@
 
       // Lower Z-score panel
       let yZ = null;
+      const zInsetTicks = [];
+      const zInsetBadges = [];
       if (showZ) {
         const zVals = [-2, 0, bb.bubble_threshold, bb.extreme_threshold];
         if (showFullZ) s.full_sample_z.forEach((v) => { if (isFiniteNum(v)) zVals.push(v); });
@@ -1572,21 +1904,38 @@
         yZ = (v) => zBot - ((v - zMin) / (zMax - zMin || 1)) * (zBot - zTop);
 
         svg.append(svgNode("text", { x: left, y: zTop - 9, class: "sp500-panel-title" }, "Standard deviations from trend (z-score)"));
-        computeLinearTicks(zMin, zMax, compact ? 4 : 6).forEach((tv) => {
+        const zTickTarget = zH < 110 ? 3 : (compact ? 4 : 6);
+        computeLinearTicks(zMin, zMax, zTickTarget).forEach((tv) => {
           const py = yZ(tv);
           if (py < zTop - 3 || py > zBot + 3) return;
           svg.append(svgNode("line", { x1: left, x2: right, y1: py, y2: py, class: tv === 0 ? "sp500-zero-line" : "sp500-grid" }));
-          svg.append(svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, `${tv > 0 ? "+" : ""}${tv.toFixed(0)}σ`));
+          const zLbl = `${tv > 0 ? "+" : ""}${tv.toFixed(0)}σ`;
+          if (compact) {
+            zInsetTicks.push({ x: left + 4, y: insetTickY(py, zTop, true), text: zLbl });
+          } else {
+            svg.append(svgNode("text", { x: left - 7, y: py + 3.5, "text-anchor": "end" }, zLbl));
+          }
         });
 
-        // Threshold lines
+        // Threshold lines & nudge +2σ/+3σ labels apart by >= 12px when panel height is tight
         const py2 = yZ(bb.bubble_threshold);
         const py3 = yZ(bb.extreme_threshold);
         svg.append(svgNode("line", { x1: left, x2: right, y1: py2, y2: py2, class: "sp500-ref-s2" }));
         svg.append(svgNode("line", { x1: left, x2: right, y1: py3, y2: py3, class: "sp500-ref-s3" }));
-        if (!compact) {
-          svg.append(svgNode("text", { x: right + 5, y: py2 + 3.5, class: "sp500-label-bad" }, `+${bb.bubble_threshold}σ`));
-          svg.append(svgNode("text", { x: right + 5, y: py3 + 3.5, class: "sp500-label-s3" }, `+${bb.extreme_threshold}σ`));
+        let lbl2Y = compact ? insetTickY(py2, zTop, true) : py2 + 3.5;
+        let lbl3Y = compact ? insetTickY(py3, zTop, true) : py3 + 3.5;
+        if (lbl2Y - lbl3Y < 12) {
+          if (lbl3Y - 12 >= zTop + 10) lbl3Y = lbl2Y - 12;
+          else lbl2Y = lbl3Y + 12;
+        }
+        if (compact) {
+          zInsetBadges.push(
+            { x: right - 4, y: lbl2Y, anchor: "end", cls: "sp500-label-bad sp500-inset-badge", text: `+${bb.bubble_threshold}σ` },
+            { x: right - 4, y: lbl3Y, anchor: "end", cls: "sp500-label-s3 sp500-inset-badge", text: `+${bb.extreme_threshold}σ` }
+          );
+        } else {
+          svg.append(svgNode("text", { x: right + 5, y: lbl2Y, class: "sp500-label-bad" }, `+${bb.bubble_threshold}σ`));
+          svg.append(svgNode("text", { x: right + 5, y: lbl3Y, class: "sp500-label-s3" }, `+${bb.extreme_threshold}σ`));
         }
 
         // Fill above +2σ
@@ -1613,6 +1962,13 @@
           if (ez) svg.append(svgNode("path", { d: ez, class: "sp500-line-expz" }));
         }
       }
+
+      // Draw deferred inset ticks and badges on top of fills/paths
+      if (priceInsetTicks.length) appendDeferredInsetTicks(svg, priceInsetTicks);
+      if (zInsetTicks.length) appendDeferredInsetTicks(svg, zInsetTicks);
+      zInsetBadges.forEach((b) => {
+        svg.append(svgNode("text", { x: b.x, y: b.y, "text-anchor": b.anchor, class: b.cls }, b.text));
+      });
 
       // X year ticks
       const xTicks = compact ? 4 : 7;
@@ -1670,6 +2026,7 @@
         if (isFiniteNum(s.expanding_z[selIdx])) parts.push(`Exp ${formatSigma(s.expanding_z[selIdx], 2)}`);
         if (isFiniteNum(s.full_sample_z[selIdx])) parts.push(`Full ${formatSigma(s.full_sample_z[selIdx], 2)}`);
         readout.textContent = parts.join(" · ");
+        setBounds(selIdx <= 0, selIdx >= last);
       };
 
       const idxFromX = (clientX) => {
@@ -1686,9 +2043,8 @@
         return lo && Math.abs(times[lo - 1] - targetT) < Math.abs(times[lo] - targetT) ? lo - 1 : lo;
       };
 
-      svg.addEventListener("pointermove", (e) => showAt(idxFromX(e.clientX)));
-      svg.addEventListener("pointerdown", (e) => showAt(idxFromX(e.clientX)));
-      svg.addEventListener("keydown", (e) => {
+      stepBy = (dir) => showAt(selIdx + dir);
+      attachScrubHandlers(svg, idxFromX, showAt, (e) => {
         const step = e.shiftKey ? 12 : 1;
         const next = { ArrowLeft: selIdx - step, ArrowRight: selIdx + step, Home: 0, End: last }[e.key];
         if (next !== undefined) { e.preventDefault(); showAt(next); }
@@ -1797,6 +2153,8 @@
       formatSigma,
       formatDateLabel,
       formatMonthLabel,
+      isCompactViewport,
+      computePlotHeight,
     };
   }
   if (typeof document === "undefined") return;
