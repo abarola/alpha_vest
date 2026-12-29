@@ -1,4 +1,4 @@
-/* Zero-dependency interactive SVG explorer for S&P 500 benchmark charts (schema v1). */
+/* Zero-dependency interactive SVG explorer for S&P 500 benchmark charts (schema v1, mobile & fullscreen). */
 (() => {
   "use strict";
 

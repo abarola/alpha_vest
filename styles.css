@@ -6160,7 +6160,7 @@ html.cmdk-open body {
   color: var(--warn);
 }
 
-/* === 15b. S&P 500 Interactive Benchmark Explorer === */
+/* === 15b. S&P 500 Interactive Benchmark Explorer (desktop & mobile fullscreen) === */
 .sp500-charts {
   display: flex;
   flex-direction: column;
