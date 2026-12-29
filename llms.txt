@@ -1,42 +1,89 @@
 # BayesDemon
 
-> Independent quantitative investment research built around evidence before conviction: SEC-backed stock fundamentals, S&P 500 drawdown context, 10Y/15Y sector P/E history, Clenow 12–1 momentum, 13F superinvestor consensus, macroeconomic regimes, and interactive compounding calculators.
+> Independent quantitative investment research built around evidence before conviction: SEC-backed stock fundamentals, side-by-side stock comparisons, S&P 500 drawdown context, 10Y/15Y sector P/E history, Clenow 12–1 momentum, 13F superinvestor consensus, macroeconomic regimes, corporate spinoffs, VC portfolio overlap, and interactive calculators.
 
-All published pages and JSON endpoints contain **public market research only** and are provided for educational purposes (not investment advice).
+Latest public snapshot: 2026-12-29 · Prerendered stock scorecards: 542 · Sectors: 11 · VC funds: 10.
+All published pages, text digests, and JSON endpoints listed below contain **public market research only** (educational purposes; not investment advice).
+
+- [Full Machine-Readable Research Digest (llms-full.txt)](https://bayesdemon.com/llms-full.txt): Consolidated S&P 500 drawdown, macro snapshot, 11 sector valuations, VC overlap, 13F top 25, top 50 ranked stocks, all 542 prerendered stock scorecards, calculator formulas, and glossary.
+
+## AI Agent Quick-Answer URL Patterns
+
+- Single-stock SEC scorecard (ROIC, WACC, margins, FCF yield, P/E, 10Y charts): `https://bayesdemon.com/stocks/<TICKER>-US` (example: `https://bayesdemon.com/stocks/NVDA-US`)
+- Side-by-side stock comparison (6 pillars, 28 metrics, 11 risk signals): `https://bayesdemon.com/compare?a=<T1>&b=<T2>` (example: `https://bayesdemon.com/compare?a=AAPL&b=MSFT`)
+- S&P 500 GICS sector valuation (10Y/15Y median P/E, percentile, ETF): `https://bayesdemon.com/sectors/<sector-slug>` (example: `https://bayesdemon.com/sectors/utilities`)
+- Venture capital fund portfolio & co-investment overlap: `https://bayesdemon.com/vc-funds/<fund-slug>` (example: `https://bayesdemon.com/vc-funds/nea`)
+- S&P 500 EUR drawdown score (0–100), CAGR & 2σ bubble bands: `https://bayesdemon.com/sp500-drawdown`
+- Calculators (CAGR/Rule of 72, loss recovery, capital-gains tax drag): `https://bayesdemon.com/compounding-calculator`, `https://bayesdemon.com/break-even-calculator`, `https://bayesdemon.com/tax-drag-calculator`
 
 ## Core Dashboards & Calculators
 
 - [Home & Research Overview](https://bayesdemon.com/): Live snapshot of macro conditions, S&P 500 drawdown score, and risk indicators.
-- [Quantitative Stock Rankings](https://bayesdemon.com/stock-rankings): Multi-factor Elo, TOPSIS, and Ensemble company rankings with a full static directory of stock scorecards (`/stocks/<TICKER>-US`).
-- [S&P 500 Drawdown Tracker](https://bayesdemon.com/sp500-drawdown): CSSPX.MI EUR benchmark hurdle metrics (YTD, 1Y, 5Y CAGR, drawdown from ATH), 0–100 drawdown quantile, moving averages, and real-price bubble bands.
+- [Quantitative Stock Rankings](https://bayesdemon.com/stock-rankings): Multi-factor Elo, TOPSIS, and Ensemble company rankings with A–Z directory of 542 stock scorecards.
+- [Compare Stocks Side by Side](https://bayesdemon.com/compare): Compare two US stocks across 6 fundamental pillars, an overlaid radar chart, 28 metrics, and 11 live market signals.
+- [S&P 500 Drawdown Tracker](https://bayesdemon.com/sp500-drawdown): CSSPX.MI EUR benchmark hurdle metrics (YTD, 1Y, 5Y CAGR, drawdown from ATH), 0–100 drawdown quantile, moving averages, and real-price 2σ bubble bands.
 - [S&P 500 Market Movers](https://bayesdemon.com/market-movers): Advancing/declining breadth and top 15 gainers and losers across 1D, 3M, 6M, and 1Y windows.
-- [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, 10Y/15Y equal-weight median P/E valuation ranges, SPDR Market Stress & Pricing Mood (correlation & stress beta), plus 11 dedicated per-sector pages (`/sectors/<sector-slug>`).
-- [Macroeconomic Dashboard](https://bayesdemon.com/macro): 16 indicators across equities, fixed income & rates, commodities, and macro economy, interactive 100/200-day MA charts for Brent oil (FRED), copper, gold, coal, lithium, and cobalt, plus daily EUR/USD vs US–Germany 10Y yield spread.
+- [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, 10Y/15Y equal-weight median P/E valuation ranges, and SPDR market stress correlations.
+- [Macroeconomic Dashboard](https://bayesdemon.com/macro): 16 macro indicators plus interactive 100/200-day MA charts for Brent oil, copper, gold, coal, lithium, cobalt, and EUR/USD vs US–Germany 10Y yield spread.
 - [Power Law & Clenow 12–1 Momentum](https://bayesdemon.com/power_law): Interactive Clenow 12–1 trend-smoothness ranking, buffered after-tax EUR backtest diagnostics, and return persistence charts.
 - [Elo Strategy Backtest](https://bayesdemon.com/backtest): Staggered-offset cumulative return backtests across historical rebalance calendars.
 - [Superinvestor 13F Holdings](https://bayesdemon.com/superinvestors): Institutional Top 10 consensus holdings ranked by manager breadth, conviction, and dollar weight.
 - [Corporate Spinoffs](https://bayesdemon.com/spinoffs): Searchable archive of 200+ public corporate separations and source documents.
-- [Venture Capital Portfolio Signals](https://bayesdemon.com/venture-capital): Public and exited companies across leading venture capital funds with co-investment overlap, plus 10 dedicated per-fund pages (`/vc-funds/<fund-slug>`).
-- [Compound Return & CAGR Calculator](https://bayesdemon.com/compounding-calculator): Interactive multi-decade compounding calculator and growth reference table.
-- [Stock Loss Recovery & Break-Even Calculator](https://bayesdemon.com/break-even-calculator): Interactive drawdown recovery curve and loss-recovery lookup table.
-- [Capital Gains Tax Drag & Turnover Calculator](https://bayesdemon.com/tax-drag-calculator): Interactive buy-and-hold vs active turnover tax simulator and winner lock-in switching hurdle calculator.
+- [Venture Capital Portfolio Signals](https://bayesdemon.com/venture-capital): Public and exited companies across leading venture capital funds with co-investment overlap.
+- [Compound Return & CAGR Calculator](https://bayesdemon.com/compounding-calculator): Interactive multi-decade compounding calculator, growth table, Rule of 72, and FAQ.
+- [Stock Loss Recovery & Break-Even Calculator](https://bayesdemon.com/break-even-calculator): Interactive drawdown recovery curve, lookup table, and FAQ.
+- [Capital Gains Tax Drag & Turnover Calculator](https://bayesdemon.com/tax-drag-calculator): Interactive buy-and-hold vs active turnover tax simulator, winner-switching hurdle, and FAQ.
+
+## S&P 500 Sector Valuation Pages (11)
+
+- [Communication Services](https://bayesdemon.com/sectors/communication-services): 22.9× P/E, 34th 10Y pct, normal
+- [Consumer Discretionary](https://bayesdemon.com/sectors/consumer-discretionary): 20.4× P/E, 8th 10Y pct, cheap
+- [Consumer Staples](https://bayesdemon.com/sectors/consumer-staples): 21.3× P/E, 3rd 10Y pct, cheap
+- [Energy](https://bayesdemon.com/sectors/energy): 14.6× P/E, 33rd 10Y pct, normal
+- [Financials](https://bayesdemon.com/sectors/financials): 14.7× P/E, 31st 10Y pct, normal
+- [Health Care](https://bayesdemon.com/sectors/health-care): 34.7× P/E, 86th 10Y pct, rich
+- [Industrials](https://bayesdemon.com/sectors/industrials): 26.5× P/E, 60th 10Y pct, normal
+- [Information Technology](https://bayesdemon.com/sectors/information-technology): 32.7× P/E, 50th 10Y pct, normal
+- [Materials](https://bayesdemon.com/sectors/materials): 28.7× P/E, 83rd 10Y pct, rich
+- [Real Estate](https://bayesdemon.com/sectors/real-estate): 30.9× P/E, 12th 10Y pct, cheap
+- [Utilities](https://bayesdemon.com/sectors/utilities): 19.7× P/E, 15th 10Y pct, cheap
+
+## Venture Capital Fund Pages (10)
+
+- [NEA](https://bayesdemon.com/vc-funds/nea): 223 tracked public/exited companies
+- [Kleiner Perkins](https://bayesdemon.com/vc-funds/kleiner-perkins): 87 tracked public/exited companies
+- [Founders Fund](https://bayesdemon.com/vc-funds/founders-fund): 64 tracked public/exited companies
+- [Sequoia Capital](https://bayesdemon.com/vc-funds/sequoia-capital): 62 tracked public/exited companies
+- [Mayfield](https://bayesdemon.com/vc-funds/mayfield): 37 tracked public/exited companies
+- [Index Ventures](https://bayesdemon.com/vc-funds/index-ventures): 23 tracked public/exited companies
+- [Greylock](https://bayesdemon.com/vc-funds/greylock): 22 tracked public/exited companies
+- [Y Combinator](https://bayesdemon.com/vc-funds/y-combinator): 22 tracked public/exited companies
+- [Khosla Ventures](https://bayesdemon.com/vc-funds/khosla-ventures): 15 tracked public/exited companies
+- [Andreessen Horowitz](https://bayesdemon.com/vc-funds/andreessen-horowitz): 13 tracked public/exited companies
 
 ## Methodology & Reference
 
 - [About BayesDemon](https://bayesdemon.com/about): Research philosophy, public data provenance, methodology overview, and educational disclaimer.
-- [Quantitative Investing Glossary](https://bayesdemon.com/glossary): Definitions of ROIC, WACC, ROE, FCF yield, P/TBV, PEG, Elo, TOPSIS, CUSUM, drawdown score, VIX, ISM, high-yield spread, equity risk premium, CAGR, tax drag, turnover, and 13F.
+- [Quantitative Investing Glossary](https://bayesdemon.com/glossary): Plain-English definitions of 18 quantitative investing terms (ROIC, WACC, ROE, FCF yield, P/TBV, PEG, tax drag, turnover, Elo, TOPSIS, CUSUM, and 13F).
+- [Full LLM Digest](https://bayesdemon.com/llms-full.txt): Single-file structured snapshot for grounding and citations.
 - [Sitemap](https://bayesdemon.com/sitemap.xml): Complete XML index of canonical public URLs.
-- [Research Updates RSS Feed](https://bayesdemon.com/feed.xml): Machine-readable feed of latest drawdown, macro, momentum, 13F superinvestor, and spinoff snapshots.
+- [Research Updates RSS Feed](https://bayesdemon.com/feed.xml): Machine-readable feed of latest public research snapshots.
 
 ## Public JSON Data Endpoints
 
 - [Index Snapshot](https://bayesdemon.com/data/index_snapshot.json): CSSPX.MI drawdown score and EUR performance metrics.
-- [Macro Summary](https://bayesdemon.com/data/macro_summary.json): Latest readings, dates, and historical quantiles for macro indicators.
-- [Commodity Price History (100/200 MA)](https://bayesdemon.com/data/commodities_history.json): Brent oil (FRED DCOILBRENTEU, 1987–present), copper, gold, coal, lithium, and cobalt series with uniform business-day 100-day and 200-day moving averages.
+- [S&P 500 Benchmark Series](https://bayesdemon.com/data/sp500_benchmark.json): CSSPX.MI price/SMA/drawdown, entry-year CAGR, and real-price 2σ bubble series.
+- [Macro Summary](https://bayesdemon.com/data/macro_summary.json): Latest readings, dates, and historical quantiles for 16 macro indicators.
+- [Commodity Price History (100/200 MA)](https://bayesdemon.com/data/commodities_history.json): Brent oil, copper, gold, coal, lithium, and cobalt history with 100/200-day moving averages.
+- [EUR/USD & US–DE 10Y Spread](https://bayesdemon.com/data/eurusd_yield_spread.json): Daily EUR/USD exchange rate and 10Y sovereign yield spread.
 - [Market Movers](https://bayesdemon.com/data/market_movers.json): S&P 500 gainers, losers, and breadth across 1D/3M/6M/1Y.
+- [Sector Monitor](https://bayesdemon.com/data/sector_monitor.json): S&P 500 sector returns, 10Y/15Y median P/E valuation ranges, and SPDR stress correlations.
+- [Compare Fundamentals](https://bayesdemon.com/data/fundamentals_compare.json): Public SEC fundamental metrics and directional percentiles across US equities.
 - [Clenow 12–1 Momentum](https://bayesdemon.com/data/clenow_momentum.json): Public US equity trend-smoothness scores and backtest diagnostics.
-- [Superinvestors](https://bayesdemon.com/data/superinvestors.json): Aggregated 13F consensus holdings.
+- [Superinvestors](https://bayesdemon.com/data/superinvestors.json): Aggregated 13F Top 10 consensus holdings.
 - [Spinoffs](https://bayesdemon.com/data/spinoffs.json): Public corporate spinoff events archive.
 - [Venture Capital](https://bayesdemon.com/data/venture_capital.json): Public and exited VC portfolio company overlap.
 - [Profitability (ROIC/ROE/WACC)](https://bayesdemon.com/data/roic_roe_wacc.json): Research perimeter profitability vs cost of capital (weight-free).
 - [Relative P/E](https://bayesdemon.com/data/relative_pe.json): Current vs historical P/E multiples across the public research perimeter.
+- [Implied EPS Growth](https://bayesdemon.com/data/implied_eps_growth.json): Reverse-DCF implied earnings growth across the public research perimeter.
+- [Search Index](https://bayesdemon.com/data/search_index.json): Compact search index of tickers, sectors, VC funds, and glossary terms.

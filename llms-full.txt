@@ -1,0 +1,757 @@
+# BayesDemon — Full Public Research Digest (llms-full.txt)
+
+Snapshot date: 2026-12-29 · Canonical site: https://bayesdemon.com/ · Compact index: https://bayesdemon.com/llms.txt
+Public market research only. Educational purposes only; not investment advice.
+
+## 1. S&P 500 Drawdown & EUR Benchmark Hurdle
+
+Source: https://bayesdemon.com/sp500-drawdown · Symbol: CSSPX.MI (EUR)
+- Analysis date: 2026-12-29 (price date: 2026-12-28)
+- Drawdown quantile score (0–100, lower = deeper drawdown): 74.5
+- Drawdown from ATH: -0.65%
+- YTD (EUR): +19.11%
+- 1Y CAGR (EUR): +19.21%
+- 5Y CAGR (EUR): +11.64%
+
+## 2. Macroeconomic & Commodities Snapshot
+
+Source: https://bayesdemon.com/macro · As of: 2026-12-29
+
+| Indicator | Value | Date | Hist. Pct |
+| --- | --- | --- | --- |
+| Current Fed Rate | 4.14% | 2026-12-25 | 49th |
+| Bank Prime Loan Rate | 7.25% | 2026-12-14 | 78th |
+| Yearly Inflation Rate | 3.73% | 2026-11-01 | 67th |
+| US Unemployment Rate | 4.0% | 2026-11-01 | 18th |
+| ISM Manufacturing PMI | 55.4 | 2026-12-01 | 70th |
+| VIX | 15.43 | 2026-12-28 | 35th |
+| Brent Oil Price | 93.05$ | 2026-12-22 | 84th |
+| 10Y-3M Treasury Spread | 0.54% | 2026-12-28 | 24th |
+| NYSE Advance/Decline Volume Ratio | 0.78× | 2026-12-28 | 37th |
+| Equity risk premium | -0.08% | 2026-12-28 | 4th |
+| High-yield spread | 352 bp | 2026-12-28 | 91st |
+| Coal price | 158.35$/t | 2026-12-28 | 87th |
+| Lithium price | 87,250CNY/t | 2026-12-29 | 23rd |
+| Cobalt price | 49,585$/t | 2026-12-24 | 52nd |
+| Copper price | 5.38$/lb | 2026-12-29 | 45th |
+| Gold price | 3,544$/oz | 2026-12-29 | 41st |
+
+EUR/USD & Yield Spread (2026-12-28): EUR/USD 1.0677, US 10Y 5.04%, Germany 10Y 3.27%, US–DE 10Y spread 177 bps.
+
+## 3. S&P 500 Sector Valuations (11 Sectors)
+
+Source: https://bayesdemon.com/sector-monitor · As of: 2026-12-28
+
+| Sector | Stocks | Median P/E | 10Y Median | 10Y Pct | Regime | ETF (P/E) | URL |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Communication Services | 19 | 22.9× | 25.1× | 34th | normal | XLC (16.8×) | https://bayesdemon.com/sectors/communication-services |
+| Consumer Discretionary | 48 | 20.4× | 23.3× | 8th | cheap | XLY (24.7×) | https://bayesdemon.com/sectors/consumer-discretionary |
+| Consumer Staples | 33 | 21.3× | 25.7× | 3rd | cheap | XLP (25.6×) | https://bayesdemon.com/sectors/consumer-staples |
+| Energy | 22 | 14.6× | 19.0× | 33rd | normal | XLE (13.9×) | https://bayesdemon.com/sectors/energy |
+| Financials | 77 | 14.7× | 16.2× | 31st | normal | XLF (15.9×) | https://bayesdemon.com/sectors/financials |
+| Health Care | 60 | 34.7× | 30.3× | 86th | rich | XLV (31.1×) | https://bayesdemon.com/sectors/health-care |
+| Industrials | 83 | 26.5× | 25.4× | 60th | normal | XLI (26.6×) | https://bayesdemon.com/sectors/industrials |
+| Information Technology | 76 | 32.7× | 32.5× | 50th | normal | XLK (25.5×) | https://bayesdemon.com/sectors/information-technology |
+| Materials | 23 | 28.7× | 23.9× | 83rd | rich | XLB (22.6×) | https://bayesdemon.com/sectors/materials |
+| Real Estate | 29 | 30.9× | 38.2× | 12th | cheap | XLRE (31.3×) | https://bayesdemon.com/sectors/real-estate |
+| Utilities | 30 | 19.7× | 21.4× | 15th | cheap | XLU (18.1×) | https://bayesdemon.com/sectors/utilities |
+
+## 4. Venture Capital Portfolio Signals
+
+Source: https://bayesdemon.com/venture-capital · As of: 2026-12-29 · 499 companies, 10 funds, 46 co-invested.
+
+| Fund | Tracked Companies | URL |
+| --- | --- | --- |
+| NEA | 223 | https://bayesdemon.com/vc-funds/nea |
+| Kleiner Perkins | 87 | https://bayesdemon.com/vc-funds/kleiner-perkins |
+| Founders Fund | 64 | https://bayesdemon.com/vc-funds/founders-fund |
+| Sequoia Capital | 62 | https://bayesdemon.com/vc-funds/sequoia-capital |
+| Mayfield | 37 | https://bayesdemon.com/vc-funds/mayfield |
+| Index Ventures | 23 | https://bayesdemon.com/vc-funds/index-ventures |
+| Greylock | 22 | https://bayesdemon.com/vc-funds/greylock |
+| Y Combinator | 22 | https://bayesdemon.com/vc-funds/y-combinator |
+| Khosla Ventures | 15 | https://bayesdemon.com/vc-funds/khosla-ventures |
+| Andreessen Horowitz | 13 | https://bayesdemon.com/vc-funds/andreessen-horowitz |
+
+Top 15 co-invested VC companies:
+
+- Airbnb (6 funds): Founders Fund, Andreessen Horowitz, Y Combinator, Kleiner Perkins, Greylock, Sequoia Capital
+- Figma (5 funds): Founders Fund, Andreessen Horowitz, Kleiner Perkins, Greylock, Sequoia Capital
+- Instacart (5 funds): Khosla Ventures, Andreessen Horowitz, Y Combinator, Kleiner Perkins, Sequoia Capital
+- DoorDash (4 funds): Khosla Ventures, Y Combinator, Kleiner Perkins, Sequoia Capital
+- Facebook (4 funds): Founders Fund, Andreessen Horowitz, Kleiner Perkins, Greylock
+- Okta (4 funds): Khosla Ventures, Andreessen Horowitz, Greylock, Sequoia Capital
+- Robinhood (4 funds): NEA, Kleiner Perkins, Sequoia Capital, Index Ventures
+- Coinbase (3 funds): Andreessen Horowitz, Y Combinator, Greylock
+- Dropbox (3 funds): Y Combinator, Greylock, Sequoia Capital
+- Lyft (3 funds): Founders Fund, Andreessen Horowitz, Mayfield
+- Roblox (3 funds): Andreessen Horowitz, Greylock, Index Ventures
+- Upstart (3 funds): Khosla Ventures, NEA, Kleiner Perkins
+- Affirm (2 funds): Founders Fund, Khosla Ventures
+- Amplitude (2 funds): Y Combinator, Sequoia Capital
+- Ascend Communications (2 funds): NEA, Kleiner Perkins
+
+## 5. Superinvestor 13F Consensus (Top 25)
+
+Source: https://bayesdemon.com/superinvestors · As of: 2026-12-29 · Investors tracked: 83
+
+| Ticker | Company | Managers | #1 Positions | URL |
+| --- | --- | --- | --- | --- |
+| AMZN | Amazon.com Inc. | 26 | 2 | https://bayesdemon.com/stocks/AMZN-US |
+| GOOG | Alphabet Inc. CL C | 26 | 2 | https://bayesdemon.com/stocks/GOOG-US |
+| MSFT | Microsoft Corp. | 23 | 5 | https://bayesdemon.com/stocks/MSFT-US |
+| META | Meta Platforms Inc. | 22 | 3 | https://bayesdemon.com/stocks/META-US |
+| V | Visa Inc. | 18 | 2 | https://bayesdemon.com/stocks/V-US |
+| GOOGL | Alphabet Inc. | 17 | 1 | https://bayesdemon.com/stocks/GOOGL-US |
+| BRK.B | Berkshire Hathaway CL B | 14 | 5 | https://bayesdemon.com/stocks/BRK.B-US |
+| MA | Mastercard Inc. | 13 | 1 | https://bayesdemon.com/stocks/MA-US |
+| NVDA | NVIDIA Corp. | 12 | 3 | https://bayesdemon.com/stocks/NVDA-US |
+| AAPL | Apple Inc. | 11 | 2 | https://bayesdemon.com/stocks/AAPL-US |
+| TSM | Taiwan Semiconductor S.A. | 11 | 3 | https://bayesdemon.com/stocks/TSM-US |
+| BRK.A | Berkshire Hathaway CL A | 9 | 3 | https://bayesdemon.com/stocks/BRK.A-US |
+| MCO | Moody's Corp. | 9 | 0 | https://bayesdemon.com/stocks/MCO-US |
+| COF | Capital One Financial | 6 | 1 | https://bayesdemon.com/stocks/COF-US |
+| ELV | Elevance Health Inc. | 6 | 1 | https://bayesdemon.com/stocks/ELV-US |
+| SUNB | Sunbelt Rentals Holdings Inc | 6 | 0 | https://bayesdemon.com/stocks/SUNB-US |
+| BN | Brookfield Corp. | 5 | 0 | https://bayesdemon.com/stocks/BN-US |
+| SCHW | Charles Schwab Corp. | 5 | 0 | https://bayesdemon.com/stocks/SCHW-US |
+| SPGI | S&P Global Inc. | 5 | 1 | https://bayesdemon.com/stocks/SPGI-US |
+| ASML | ASML Holding NV | 4 | 1 | https://bayesdemon.com/stocks/ASML-US |
+| AVGO | Broadcom Inc. | 4 | 1 | https://bayesdemon.com/stocks/AVGO-US |
+| CRM | Salesforce.com | 4 | 1 | https://bayesdemon.com/stocks/CRM-US |
+| DIS | Walt Disney Co. | 4 | 0 | https://bayesdemon.com/stocks/DIS-US |
+| TDG | TransDigm Group Inc. | 4 | 0 | https://bayesdemon.com/stocks/TDG-US |
+| UBER | Uber Technologies Inc. | 4 | 0 | https://bayesdemon.com/stocks/UBER-US |
+
+## 6. Top 50 Quantitative Ranked Stocks (Elo / TOPSIS / Ensemble)
+
+Source: https://bayesdemon.com/stock-rankings · Generated: 2026-12-27
+
+| Elo | TOPSIS | Ensemble | Ticker | ROIC/WACC | FCF Yield | P/E | URL |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 3 | 1 | NVDA | 4.53× | 2.1% | 38.2× | https://bayesdemon.com/stocks/NVDA-US |
+| 2 | 9 | 3 | BKNG | — | 131.3% | 1.3× | https://bayesdemon.com/stocks/BKNG-US |
+| 3 | 5 | 2 | SMCI | 1.26× | -39.1% | 9.0× | https://bayesdemon.com/stocks/SMCI-US |
+| 4 | 25 | 12 | CIVI | 1.36× | 20.7% | 5.1× | https://bayesdemon.com/stock-rankings |
+| 5 | 20 | 10 | MLI | 4.06× | 5.3% | 17.2× | https://bayesdemon.com/stocks/MLI-US |
+| 6 | 4 | 4 | ACGL | 2.91× | 12.5% | 8.3× | https://bayesdemon.com/stocks/ACGL-US |
+| 7 | 24 | 13 | APP | 7.31× | 1.4% | 69.1× | https://bayesdemon.com/stocks/APP-US |
+| 8 | 17 | 11 | PDD | 5.46× | 2.2% | 48.0× | https://bayesdemon.com/stocks/PDD-US |
+| 9 | 41 | 25 | VIRT | 3.77× | 25.3% | 6.5× | https://bayesdemon.com/stocks/VIRT-US |
+| 10 | 7 | 6 | THG | 3.38× | 16.5% | 9.9× | https://bayesdemon.com/stocks/THG-US |
+| 11 | 45 | 27 | FIX | 2.88× | 6.0% | 32.2× | https://bayesdemon.com/stocks/FIX-US |
+| 12 | 28 | 18 | DECK | 10.41× | 7.1% | 14.3× | https://bayesdemon.com/stocks/DECK-US |
+| 13 | 30 | 20 | GMWKF | 7.47× | 4.2% | 27.0× | https://bayesdemon.com/stocks/GMWKF-US |
+| 14 | 18 | 14 | MU | 5.14× | 3.8% | 12.9× | https://bayesdemon.com/stocks/MU-US |
+| 15 | 66 | 37 | APH | 2.40× | 3.2% | 20.1× | https://bayesdemon.com/stocks/APH-US |
+| 16 | 69 | 38 | CF | 2.80× | 12.2% | 8.5× | https://bayesdemon.com/stocks/CF-US |
+| 17 | 29 | 24 | WBS | 1.24× | 7.8% | 10.6× | https://bayesdemon.com/stocks/WBS-US |
+| 18 | 2 | 5 | NVR | 7.03× | 6.0% | 16.7× | https://bayesdemon.com/stocks/NVR-US |
+| 19 | 11 | 9 | MTG | 1.97× | 10.9% | 9.2× | https://bayesdemon.com/stocks/MTG-US |
+| 20 | 61 | 36 | KNSL | 2.98× | 5.5% | 18.0× | https://bayesdemon.com/stocks/KNSL-US |
+| 21 | 42 | 30 | LULU | 3.90× | 5.4% | 13.2× | https://bayesdemon.com/stocks/LULU-US |
+| 22 | 6 | 8 | VICI | 0.87× | 9.7% | 10.4× | https://bayesdemon.com/stocks/VICI-US |
+| 23 | 27 | 26 | PGR | 5.17× | 9.0% | 11.1× | https://bayesdemon.com/stocks/PGR-US |
+| 24 | 39 | 31 | FTNT | 7.71× | 2.8% | 32.8× | https://bayesdemon.com/stocks/FTNT-US |
+| 25 | 53 | 34 | ANET | 2.12× | 2.9% | 47.6× | https://bayesdemon.com/stocks/ANET-US |
+| 26 | 34 | 29 | TPL | 4.38× | 2.9% | 41.0× | https://bayesdemon.com/stocks/TPL-US |
+| 27 | 59 | 39 | INCY | 6.51× | 6.5% | 15.4× | https://bayesdemon.com/stocks/INCY-US |
+| 28 | 32 | 28 | ADP | 7.21× | 6.5% | 20.3× | https://bayesdemon.com/stocks/ADP-US |
+| 29 | 21 | 22 | EXEL | 5.58× | 6.3% | 15.7× | https://bayesdemon.com/stocks/EXEL-US |
+| 30 | 65 | 46 | CWEN | 0.13× | 171.7% | 6.8× | https://bayesdemon.com/stocks/CWEN-US |
+| 31 | 1 | 7 | MOH | 2.16× | 10.4% | 19.5× | https://bayesdemon.com/stocks/MOH-US |
+| 32 | 15 | 16 | RLI | 3.63× | 6.9% | 14.6× | https://bayesdemon.com/stocks/RLI-US |
+| 33 | 54 | 42 | NVO | 8.23× | 2.7% | 26.9× | https://bayesdemon.com/stocks/NVO-US |
+| 34 | 63 | 48 | PHM | 1.96× | 9.6% | 10.5× | https://bayesdemon.com/stocks/PHM-US |
+| 35 | 57 | 47 | COP | 1.72× | 22.4% | 14.3× | https://bayesdemon.com/stocks/COP-US |
+| 36 | 71 | 52 | LNG | 3.81× | 5.1% | 8.0× | https://bayesdemon.com/stocks/LNG-US |
+| 37 | 87 | 60 | PRI | 4.95× | 9.2% | 11.2× | https://bayesdemon.com/stocks/PRI-US |
+| 38 | 99 | 67 | PAYC | 3.37× | 3.7% | 19.7× | https://bayesdemon.com/stocks/PAYC-US |
+| 39 | 62 | 51 | MTDR | 1.40× | 6.0% | 6.9× | https://bayesdemon.com/stocks/MTDR-US |
+| 40 | 146 | 85 | EIX | 1.61× | 27.5% | 4.9× | https://bayesdemon.com/stocks/EIX-US |
+| 41 | 73 | 55 | WTM | 2.79× | 26.0% | 4.8× | https://bayesdemon.com/stocks/WTM-US |
+| 42 | 14 | 21 | CACC | 1.63× | 8.2% | 12.2× | https://bayesdemon.com/stocks/CACC-US |
+| 43 | 103 | 73 | WAL | 0.87× | 8.0% | 9.5× | https://bayesdemon.com/stocks/WAL-US |
+| 44 | 74 | 57 | EME | 3.02× | 4.1% | 21.7× | https://bayesdemon.com/stocks/EME-US |
+| 45 | 97 | 70 | BYD | 1.45× | 7.1% | 3.8× | https://bayesdemon.com/stocks/BYD-US |
+| 46 | 121 | 79 | RMD | 2.98× | 5.2% | 18.6× | https://bayesdemon.com/stocks/RMD-US |
+| 47 | 100 | 74 | LLY | 4.86× | 1.3% | 46.6× | https://bayesdemon.com/stocks/LLY-US |
+| 48 | 141 | 88 | MRK | 3.69× | 10.6% | 14.3× | https://bayesdemon.com/stocks/MRK-US |
+| 49 | 23 | 32 | CVNA | 1.15× | 0.0% | 10.0× | https://bayesdemon.com/stocks/CVNA-US |
+| 50 | 119 | 81 | UTHR | 2.89× | 3.4% | 17.5× | https://bayesdemon.com/stocks/UTHR-US |
+
+## 7. Complete Stock Scorecard Index (542 Stocks)
+
+| Ticker | Company | FY | ROIC | OpM | FCF Yld | P/E | URL |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A | Agilent Technologies, Inc. | FY26 | 13.7% | 22.6% | 3.2% | 34.0× | https://bayesdemon.com/stocks/A-US |
+| AAPL | Apple Inc. | FY26 | 72.9% | 33.0% | 2.4% | 38.0× | https://bayesdemon.com/stocks/AAPL-US |
+| ABBV | AbbVie Inc. | FY25 | 14.8% | 24.6% | 0.5% | 94.6× | https://bayesdemon.com/stocks/ABBV-US |
+| ABNB | Airbnb Inc. | FY25 | 36.0% | 20.8% | 3.3% | 33.7× | https://bayesdemon.com/stocks/ABNB-US |
+| ABT | Abbott Laboratories | FY25 | 10.6% | 18.2% | 1.5% | 33.1× | https://bayesdemon.com/stocks/ABT-US |
+| ACGL | Arch Capital Group Ltd. | FY25 | 16.9% | 25.9% | 12.5% | 8.3× | https://bayesdemon.com/stocks/ACGL-US |
+| ACN | Accenture plc | FY26 | 21.3% | 15.4% | 6.5% | 14.0× | https://bayesdemon.com/stocks/ACN-US |
+| ADBE | Adobe Inc. | FY25 | 38.9% | 36.6% | 6.5% | 19.2× | https://bayesdemon.com/stocks/ADBE-US |
+| ADI | Analog Devices Inc. | FY26 | 12.3% | 38.6% | 3.6% | 40.9× | https://bayesdemon.com/stocks/ADI-US |
+| ADM | Archer-Daniels-Midland Co | FY25 | 3.3% | 1.6% | 2.3% | 25.3× | https://bayesdemon.com/stocks/ADM-US |
+| ADP | Automatic Data Processing I… | FY26 | 59.3% | 26.1% | 6.5% | 20.3× | https://bayesdemon.com/stocks/ADP-US |
+| ADSK | Autodesk, Inc. | FY26 | 19.1% | 21.9% | 3.4% | 48.3× | https://bayesdemon.com/stocks/ADSK-US |
+| AEE | Ameren Corp. | FY25 | 5.6% | 23.0% | 0.4% | 18.3× | https://bayesdemon.com/stocks/AEE-US |
+| AEP | American Electric Power Co… | FY25 | 6.3% | 24.3% | 10.9% | 16.9× | https://bayesdemon.com/stocks/AEP-US |
+| AER | AerCap Holdings N.V. | FY25 | 5.8% | 48.0% | 18.6% | 6.7× | https://bayesdemon.com/stocks/AER-US |
+| AFL | Aflac Inc. | FY25 | 15.6% | 26.4% | 6.3% | 15.9× | https://bayesdemon.com/stocks/AFL-US |
+| AIG | American International Grou… | FY25 | 6.2% | 14.5% | 14.2% | 15.6× | https://bayesdemon.com/stocks/AIG-US |
+| AIZ | Assurant, Inc. | FY25 | 21.2% | 8.5% | 6.5% | 14.1× | https://bayesdemon.com/stocks/AIZ-US |
+| AJG | Arthur J. Gallagher & Co. | FY25 | 4.2% | 13.4% | 0.4% | 44.7× | https://bayesdemon.com/stocks/AJG-US |
+| AKAM | Akamai Technologies Inc. | FY25 | 4.3% | 13.5% | 4.5% | 28.4× | https://bayesdemon.com/stocks/AKAM-US |
+| ALB | Albemarle Corp. | FY25 | -2.6% | -7.1% | -1.6% | — | https://bayesdemon.com/stocks/ALB-US |
+| ALGN | Align Technology Inc. | FY25 | 9.2% | 13.5% | 3.6% | 27.6× | https://bayesdemon.com/stocks/ALGN-US |
+| ALL | Allstate Corp. | FY25 | 27.3% | 19.4% | 17.5% | 5.4× | https://bayesdemon.com/stocks/ALL-US |
+| ALLE | Allegion plc | FY25 | 18.6% | 21.1% | 4.0% | 21.2× | https://bayesdemon.com/stocks/ALLE-US |
+| AMAT | Applied Materials Inc. | FY26 | 31.3% | 32.2% | 1.7% | 29.8× | https://bayesdemon.com/stocks/AMAT-US |
+| AMCR | Amcor plc | FY26 | 6.3% | 8.1% | 10.1% | 18.0× | https://bayesdemon.com/stocks/AMCR-US |
+| AMD | Advanced Micro Devices Inc. | FY25 | 5.1% | 10.7% | 1.4% | 81.1× | https://bayesdemon.com/stocks/AMD-US |
+| AME | Ametek Inc. | FY25 | 12.0% | 25.8% | 3.9% | 32.0× | https://bayesdemon.com/stocks/AME-US |
+| AMGN | Amgen Inc. | FY25 | 14.2% | 24.7% | 2.3% | 22.5× | https://bayesdemon.com/stocks/AMGN-US |
+| AMP | Ameriprise Financial Inc. | FY25 | — | 23.8% | 7.4% | 13.4× | https://bayesdemon.com/stocks/AMP-US |
+| AMR | Alpha Metallurgical Resourc… | FY25 | -4.8% | -2.9% | 0.7% | — | https://bayesdemon.com/stocks/AMR-US |
+| AMT | American Tower Corp. | FY25 | 7.7% | 45.5% | 2.0% | 31.9× | https://bayesdemon.com/stocks/AMT-US |
+| AMZN | Amazon.com Inc. | FY25 | 12.5% | 11.2% | 1.5% | 32.2× | https://bayesdemon.com/stocks/AMZN-US |
+| ANET | Arista Networks, Inc. | FY25 | 25.8% | 42.8% | 2.9% | 47.6× | https://bayesdemon.com/stocks/ANET-US |
+| AON | Aon plc | FY25 | 13.9% | 25.3% | 1.8% | 20.6× | https://bayesdemon.com/stocks/AON-US |
+| AOS | Smith A O Corp. | FY25 | 29.0% | 19.0% | 6.4% | 17.1× | https://bayesdemon.com/stocks/AOS-US |
+| APA | APA Corp | FY25 | 18.0% | — | 52.6% | 6.0× | https://bayesdemon.com/stocks/APA-US |
+| APD | Air Products & Chemicals, I… | FY26 | 0.1% | 0.2% | -2.5% | 122.9× | https://bayesdemon.com/stocks/APD-US |
+| APH | Amphenol Corp. | FY25 | 24.6% | 25.4% | 3.2% | 20.1× | https://bayesdemon.com/stocks/APH-US |
+| APO | Apollo Global Management, I… | FY25 | 15.3% | 20.8% | 8.5% | 25.8× | https://bayesdemon.com/stocks/APO-US |
+| APP | AppLovin Corp | FY25 | 107.2% | 75.8% | 1.4% | 69.1× | https://bayesdemon.com/stocks/APP-US |
+| APTV | Aptiv PLC | FY25 | 6.6% | 5.8% | -3.0% | 101.5× | https://bayesdemon.com/stocks/APTV-US |
+| ARES | Ares Management Corp | FY25 | 12.3% | 27.1% | — | — | https://bayesdemon.com/stocks/ARES-US |
+| ASML | ASML Holding NV | FY25 | 39.9% | 34.6% | 3.2% | 43.0× | https://bayesdemon.com/stocks/ASML-US |
+| ASTS | AST SpaceMobile, Inc. | FY25 | -15.6% | -644.6% | 3.8% | — | https://bayesdemon.com/stocks/ASTS-US |
+| ATO | Atmos Energy Corp. | FY26 | 5.7% | 37.3% | -6.4% | 19.4× | https://bayesdemon.com/stocks/ATO-US |
+| AVGO | Broadcom Inc. | FY26 | 31.3% | 51.4% | 1.6% | 35.0× | https://bayesdemon.com/stocks/AVGO-US |
+| AVY | Avery Dennison Corp | FY25 | 11.5% | 10.4% | 9.4% | 20.3× | https://bayesdemon.com/stocks/AVY-US |
+| AWK | American Water Works Compan… | FY25 | 5.5% | 36.7% | -1.5% | 22.5× | https://bayesdemon.com/stocks/AWK-US |
+| AXON | Axon Enterprise, Inc. | FY25 | -0.9% | -2.2% | 2.8% | 376.1× | https://bayesdemon.com/stocks/AXON-US |
+| AXP | American Express | FY25 | 11.7% | 33.4% | 6.5% | 23.8× | https://bayesdemon.com/stocks/AXP-US |
+| AZO | Autozone Inc. | FY26 | 28.5% | 18.3% | 3.8% | 19.4× | https://bayesdemon.com/stocks/AZO-US |
+| BA | Boeing Co. | FY25 | 5.2% | 4.8% | 4.7% | 87.5× | https://bayesdemon.com/stocks/BA-US |
+| BAC | Bank of America Corp. | FY25 | 4.7% | 33.3% | 14.7% | 14.2× | https://bayesdemon.com/stocks/BAC-US |
+| BALL | BALL Corp | FY25 | 7.6% | 8.6% | 6.4% | 15.9× | https://bayesdemon.com/stocks/BALL-US |
+| BAX | Baxter International Inc. | FY25 | -1.9% | -2.7% | -68.4% | — | https://bayesdemon.com/stocks/BAX-US |
+| BBY | Best Buy Co. Inc. | FY26 | 19.7% | 3.3% | -2.5% | 12.6× | https://bayesdemon.com/stocks/BBY-US |
+| BDX | Becton Dickinson | FY26 | 4.3% | 11.6% | 1.1% | 43.8× | https://bayesdemon.com/stocks/BDX-US |
+| BE | Bloom Energy Corp | FY25 | 5.3% | 3.6% | 6.2% | — | https://bayesdemon.com/stocks/BE-US |
+| BEN | Franklin Templeton Inc. | FY26 | 6.7% | 12.5% | 7.8% | 17.1× | https://bayesdemon.com/stocks/BEN-US |
+| BF.B | Brown Forman Corp. | FY26 | 12.8% | 25.5% | 1.6% | 16.6× | https://bayesdemon.com/stocks/BF.B-US |
+| BG | Bunge Global SA | FY25 | 2.7% | 1.6% | 11.0% | 17.8× | https://bayesdemon.com/stocks/BG-US |
+| BIIB | Biogen Inc. | FY25 | 5.9% | 15.7% | 2.0% | 20.0× | https://bayesdemon.com/stocks/BIIB-US |
+| BKNG | Booking Holdings Inc. | FY25 | — | 32.8% | 131.3% | 1.3× | https://bayesdemon.com/stocks/BKNG-US |
+| BKR | Baker Hughes Co | FY25 | 10.3% | 10.4% | — | — | https://bayesdemon.com/stocks/BKR-US |
+| BLK | BlackRock, Inc. | FY25 | 8.4% | 29.1% | 3.6% | 29.8× | https://bayesdemon.com/stocks/BLK-US |
+| BMY | Bristol Myers Squibb Co. | FY25 | 12.7% | 19.4% | 4.2% | 15.1× | https://bayesdemon.com/stocks/BMY-US |
+| BN | Brookfield Corp. | FY24 | 0.1% | 20.9% | -1.0% | 135.0× | https://bayesdemon.com/stocks/BN-US |
+| BNY | Bank of New York Mellon Corp | FY25 | 7.4% | 35.1% | 10.0% | 15.5× | https://bayesdemon.com/stocks/BNY-US |
+| BR | Broadridge Financial Soluti… | FY26 | 16.2% | 17.4% | 7.2% | 14.2× | https://bayesdemon.com/stocks/BR-US |
+| BRK.A | Berkshire Hathaway CL A | FY25 | 10.0% | 22.2% | — | — | https://bayesdemon.com/stocks/BRK.A-US |
+| BRK.B | Berkshire Hathaway CL B | FY25 | 10.0% | 22.2% | — | — | https://bayesdemon.com/stocks/BRK.B-US |
+| BRO | Brown & Brown, Inc. | FY25 | 5.0% | 23.2% | 20.8% | 25.0× | https://bayesdemon.com/stocks/BRO-US |
+| BSX | Boston Scientific Corp. | FY25 | 8.9% | 18.0% | 1.4% | 49.1× | https://bayesdemon.com/stocks/BSX-US |
+| BX | Blackstone Inc. | FY25 | 17.1% | 49.6% | 3.5% | 38.6× | https://bayesdemon.com/stocks/BX-US |
+| BXP | BXP, Inc. | FY25 | 3.6% | 7.9% | 13.7% | 37.9× | https://bayesdemon.com/stocks/BXP-US |
+| BYD | Boyd Gaming Corp. | FY25 | 11.9% | 18.3% | 7.1% | 3.8× | https://bayesdemon.com/stocks/BYD-US |
+| C | Citigroup Inc. | FY25 | 2.5% | 23.3% | 15.0% | 16.4× | https://bayesdemon.com/stocks/C-US |
+| CACC | Credit Acceptance Corp. | FY25 | 16.4% | 24.4% | 8.2% | 12.2× | https://bayesdemon.com/stocks/CACC-US |
+| CAH | Cardinal Health Inc. | FY26 | 92.8% | 1.0% | 8.1% | 32.8× | https://bayesdemon.com/stocks/CAH-US |
+| CARR | CARRIER GLOBAL Corp | FY25 | 7.3% | 10.0% | 29.2% | 30.4× | https://bayesdemon.com/stocks/CARR-US |
+| CASY | Caseys General Stores Inc. | FY26 | 11.1% | 5.3% | 1.8% | 42.8× | https://bayesdemon.com/stocks/CASY-US |
+| CAT | Caterpillar Inc. | FY25 | 16.4% | 16.5% | 4.5% | 30.3× | https://bayesdemon.com/stocks/CAT-US |
+| CB | Chubb Ltd | FY25 | 11.1% | 22.0% | 10.2% | 12.0× | https://bayesdemon.com/stocks/CB-US |
+| CBOE | Cboe Global Markets, Inc. | FY25 | 22.8% | 31.1% | 4.6% | 23.9× | https://bayesdemon.com/stocks/CBOE-US |
+| CBRE | CBRE Group, Inc. | FY25 | 7.6% | 4.3% | 7.7% | 41.8× | https://bayesdemon.com/stocks/CBRE-US |
+| CCI | Crown Castle Inc. | FY25 | 6.7% | 48.7% | 8.1% | 85.9× | https://bayesdemon.com/stocks/CCI-US |
+| CCL | Carnival Corp Ltd. | FY25 | 11.1% | 16.8% | 4.4% | 12.6× | https://bayesdemon.com/stocks/CCL-US |
+| CCSI | Consensus Cloud Solutions… | FY25 | 21.0% | 43.0% | 9.2% | 5.0× | https://bayesdemon.com/stocks/CCSI-US |
+| CDNS | Cadence Design Systems Inc. | FY25 | 18.4% | 28.2% | 1.3% | 77.0× | https://bayesdemon.com/stocks/CDNS-US |
+| CDW | CDW Corp | FY25 | 14.8% | 7.4% | -0.3% | 16.6× | https://bayesdemon.com/stocks/CDW-US |
+| CEG | Constellation Energy Corp | FY25 | 9.9% | 12.1% | -1.4% | 47.5× | https://bayesdemon.com/stocks/CEG-US |
+| CF | CF Industries Holdings, Inc. | FY25 | 19.6% | 32.5% | 12.2% | 8.5× | https://bayesdemon.com/stocks/CF-US |
+| CFG | Citizens Financial Group In… | FY25 | 4.7% | 28.2% | 3.1% | 14.8× | https://bayesdemon.com/stocks/CFG-US |
+| CHD | Church & Dwight Co. Inc. | FY25 | 13.9% | 17.4% | 4.8% | 27.5× | https://bayesdemon.com/stocks/CHD-US |
+| CHRW | C. H. Robinson Worldwide, I… | FY25 | 21.0% | 4.9% | 2.3% | 32.9× | https://bayesdemon.com/stocks/CHRW-US |
+| CHTR | Charter Communications, Inc. | FY25 | 8.4% | 23.6% | 8.7% | 5.8× | https://bayesdemon.com/stocks/CHTR-US |
+| CI | Cigna Group | FY25 | 11.4% | 3.3% | 3.4% | 12.2× | https://bayesdemon.com/stocks/CI-US |
+| CIEN | Ciena Corp. | FY26 | 18.5% | 14.9% | 5.1% | 55.2× | https://bayesdemon.com/stocks/CIEN-US |
+| CINF | Cincinnati Financial Corp. | FY25 | 15.7% | 23.6% | 9.5% | 10.6× | https://bayesdemon.com/stocks/CINF-US |
+| CL | Colgate Palmolive Co. | FY25 | 32.0% | 16.2% | 3.7% | 29.5× | https://bayesdemon.com/stocks/CL-US |
+| CLX | Clorox Co. | FY25 | 25.8% | 15.2% | 4.9% | 17.4× | https://bayesdemon.com/stocks/CLX-US |
+| CMCSA | Comcast Corp. | FY25 | 8.0% | 16.7% | 25.6% | 5.0× | https://bayesdemon.com/stocks/CMCSA-US |
+| CME | CME Group Inc. | FY25 | 11.7% | 64.9% | 3.4% | 23.7× | https://bayesdemon.com/stocks/CME-US |
+| CMG | Chipotle Mexican Grill Inc. | FY25 | 19.0% | 16.2% | 2.5% | 32.5× | https://bayesdemon.com/stocks/CMG-US |
+| CMI | Cummins Inc. | FY25 | 15.0% | 12.0% | 1.9% | 24.6× | https://bayesdemon.com/stocks/CMI-US |
+| CMS | CMS Energy Corp. | FY25 | 5.0% | 20.2% | 22.9% | 19.4× | https://bayesdemon.com/stocks/CMS-US |
+| CNC | Centene Corp. | FY25 | -26.8% | -3.9% | -32.6% | — | https://bayesdemon.com/stocks/CNC-US |
+| CNI | Canadian Natl Railway Co. | FY24 | 10.6% | 37.1% | 3.5% | 20.4× | https://bayesdemon.com/stocks/CNI-US |
+| CNP | Centerpoint Energy Inc. | FY25 | 5.2% | 22.5% | -1.5% | 23.6× | https://bayesdemon.com/stocks/CNP-US |
+| COF | Capital One Financial | FY25 | 1.1% | 4.3% | 4.6% | 59.2× | https://bayesdemon.com/stocks/COF-US |
+| COHR | Coherent Corp. | FY26 | 5.8% | 11.9% | -0.9% | 95.7× | https://bayesdemon.com/stocks/COHR-US |
+| COIN | Coinbase Global, Inc. | FY25 | 10.5% | 20.0% | 7.6% | 50.8× | https://bayesdemon.com/stocks/COIN-US |
+| COO | Cooper Companies, Inc. | FY26 | 3.7% | 13.8% | 7.4% | 19.3× | https://bayesdemon.com/stocks/COO-US |
+| COP | Conocophillips | FY25 | 9.7% | 21.5% | 22.4% | 14.3× | https://bayesdemon.com/stocks/COP-US |
+| COR | Cencora, Inc. | FY26 | 24.9% | 1.2% | 13.7% | 17.9× | https://bayesdemon.com/stocks/COR-US |
+| CORT | Corcept Therapeutics Inc. | FY25 | 7.3% | 5.9% | 2.8% | 42.4× | https://bayesdemon.com/stocks/CORT-US |
+| COST | Costco Wholesale Corp. | FY26 | 30.6% | 3.9% | 1.7% | 44.2× | https://bayesdemon.com/stocks/COST-US |
+| CPAY | Corpay, Inc. | FY25 | 7.8% | 44.0% | 40.3% | 20.0× | https://bayesdemon.com/stocks/CPAY-US |
+| CPRT | Copart Inc. | FY26 | 18.2% | 35.4% | 4.9% | 18.8× | https://bayesdemon.com/stocks/CPRT-US |
+| CPT | Camden Property Trust | FY25 | 4.7% | 25.4% | 12.0% | 30.5× | https://bayesdemon.com/stocks/CPT-US |
+| CRH | CRH plc | FY25 | 10.4% | 14.5% | 7.7% | 22.3× | https://bayesdemon.com/stocks/CRH-US |
+| CRL | Charles River Laboratories… | FY25 | 0.4% | 0.6% | 0.0% | — | https://bayesdemon.com/stocks/CRL-US |
+| CRM | Salesforce.com | FY26 | 8.5% | 20.1% | 7.6% | 27.1× | https://bayesdemon.com/stocks/CRM-US |
+| CROX | Crocs, Inc. | FY25 | 4.4% | 3.7% | -4.4% | — | https://bayesdemon.com/stocks/CROX-US |
+| CRWD | CrowdStrike Holdings, Inc. | FY26 | -6.3% | -6.1% | 0.0% | — | https://bayesdemon.com/stocks/CRWD-US |
+| CSCO | Cisco Systems, Inc. | FY26 | 15.6% | 24.3% | 2.7% | 34.3× | https://bayesdemon.com/stocks/CSCO-US |
+| CSGP | Costar Group, Inc. | FY25 | -0.7% | -2.2% | -0.1% | 3362.0× | https://bayesdemon.com/stocks/CSGP-US |
+| CSX | CSX Corp. | FY25 | 10.9% | 32.1% | 2.3% | 23.3× | https://bayesdemon.com/stocks/CSX-US |
+| CTAS | Cintas Corp. | FY26 | 27.5% | 23.1% | 2.8% | 34.8× | https://bayesdemon.com/stocks/CTAS-US |
+| CTSH | Cognizant Technology Soluti… | FY25 | 14.6% | 16.1% | 4.5% | 17.9× | https://bayesdemon.com/stocks/CTSH-US |
+| CVNA | Carvana Co. | FY25 | 23.3% | 9.3% | 0.0% | 10.0× | https://bayesdemon.com/stocks/CVNA-US |
+| CVS | CVS Health Corp. | FY25 | 2.6% | 1.2% | -5.3% | 55.4× | https://bayesdemon.com/stocks/CVS-US |
+| CVX | Chevron Corp. | FY25 | 5.2% | 10.4% | 4.5% | 22.4× | https://bayesdemon.com/stocks/CVX-US |
+| CWEN | Clearway Energy, Inc. | FY25 | 0.9% | 11.2% | 171.7% | 6.8× | https://bayesdemon.com/stocks/CWEN-US |
+| D | Dominion Energy, Inc. | FY25 | 4.4% | 26.7% | 24.7% | 16.5× | https://bayesdemon.com/stocks/D-US |
+| DAL | Delta Air Lines, Inc. | FY25 | 12.8% | 9.2% | 4.1% | 9.0× | https://bayesdemon.com/stocks/DAL-US |
+| DASH | DoorDash, Inc. | FY25 | 7.6% | 5.3% | 1.3% | 106.3× | https://bayesdemon.com/stocks/DASH-US |
+| DD | DuPont de Nemours, Inc. | FY25 | 0.9% | 2.9% | -2.8% | — | https://bayesdemon.com/stocks/DD-US |
+| DDOG | Datadog, Inc. | FY25 | -0.8% | -1.3% | 0.5% | 438.7× | https://bayesdemon.com/stocks/DDOG-US |
+| DE | Deere & Co. | FY26 | — | 13.4% | — | 37.6× | https://bayesdemon.com/stocks/DE-US |
+| DECK | Deckers Outdoor Corp. | FY26 | 100.8% | 23.1% | 7.1% | 14.3× | https://bayesdemon.com/stocks/DECK-US |
+| DELL | Dell Technologies Inc. | FY26 | 22.4% | 7.2% | 18.9% | 13.1× | https://bayesdemon.com/stocks/DELL-US |
+| DG | Dollar General Corp. | FY26 | 7.3% | 5.2% | 6.1% | 20.7× | https://bayesdemon.com/stocks/DG-US |
+| DGX | Quest Diagnostics Inc. | FY25 | 8.9% | 14.1% | 3.0% | 19.6× | https://bayesdemon.com/stocks/DGX-US |
+| DHI | Horton D R Inc. | FY26 | 13.5% | 11.8% | 7.3% | 13.4× | https://bayesdemon.com/stocks/DHI-US |
+| DHR | Danaher Corp. | FY25 | 5.8% | 19.1% | 3.2% | 45.1× | https://bayesdemon.com/stocks/DHR-US |
+| DIS | Walt Disney Co. | FY26 | 9.3% | 19.3% | 5.8% | 18.2× | https://bayesdemon.com/stocks/DIS-US |
+| DLR | Digital Realty Trust, Inc. | FY25 | 2.8% | 10.8% | 5.7% | 42.6× | https://bayesdemon.com/stocks/DLR-US |
+| DLTR | Dollar Tree, Inc. | FY26 | 12.3% | 8.5% | 2.6% | 18.9× | https://bayesdemon.com/stocks/DLTR-US |
+| DOC | Healthpeak Properties, Inc. | FY25 | 1.5% | 10.1% | 12.4% | 153.9× | https://bayesdemon.com/stocks/DOC-US |
+| DOV | DOVER Corp | FY25 | 10.8% | 17.0% | 6.7% | 24.4× | https://bayesdemon.com/stocks/DOV-US |
+| DOW | Dow Inc. | FY25 | -6.0% | -6.3% | -14.5% | — | https://bayesdemon.com/stocks/DOW-US |
+| DPZ | Dominos Pizza Inc. | FY25 | — | 19.3% | 4.3% | 24.0× | https://bayesdemon.com/stocks/DPZ-US |
+| DRI | Darden Restaurants Inc. | FY26 | 13.8% | 12.0% | 5.0% | 19.5× | https://bayesdemon.com/stocks/DRI-US |
+| DTE | DTE Energy Co. | FY25 | 5.6% | 15.0% | 23.9% | 18.1× | https://bayesdemon.com/stocks/DTE-US |
+| DUK | Duke Energy CORP | FY25 | 5.3% | 26.8% | 6.5% | 18.1× | https://bayesdemon.com/stocks/DUK-US |
+| DVA | Davita Inc. | FY25 | 12.0% | 15.0% | 8.5% | 11.5× | https://bayesdemon.com/stocks/DVA-US |
+| DVN | Devon Energy Corp. | FY25 | 11.3% | 20.2% | 12.2% | 8.7× | https://bayesdemon.com/stocks/DVN-US |
+| DXCM | Dexcom Inc. | FY25 | 21.7% | 19.6% | 1.6% | 31.8× | https://bayesdemon.com/stocks/DXCM-US |
+| EBAY | Ebay Inc. | FY25 | 19.8% | 20.5% | 2.4% | 20.0× | https://bayesdemon.com/stocks/EBAY-US |
+| ECHO | EchoStar CORP | FY25 | -35.3% | -118.1% | -45.1% | — | https://bayesdemon.com/stocks/ECHO-US |
+| ECL | Ecolab Inc. | FY25 | 12.4% | 17.0% | 2.4% | 35.9× | https://bayesdemon.com/stocks/ECL-US |
+| ED | Consolidated Edison Inc. | FY25 | 4.7% | 17.3% | 9.8% | 17.2× | https://bayesdemon.com/stocks/ED-US |
+| EFX | Equifax Inc. | FY25 | 8.3% | 18.0% | 3.7% | 40.4× | https://bayesdemon.com/stocks/EFX-US |
+| EG | Everest Group, Ltd. | FY25 | 11.1% | 10.8% | 4.0% | 8.8× | https://bayesdemon.com/stocks/EG-US |
+| EIX | Edison International | FY25 | 9.2% | 36.7% | 27.5% | 4.9× | https://bayesdemon.com/stocks/EIX-US |
+| EL | Estee Lauder Companies Inc. | FY26 | 6.2% | 5.2% | 3.8% | 157.4× | https://bayesdemon.com/stocks/EL-US |
+| ELV | Elevance Health Inc. | FY25 | 9.1% | 3.6% | 7.5% | 13.7× | https://bayesdemon.com/stocks/ELV-US |
+| EME | EMCOR Group, Inc. | FY25 | 30.5% | 10.1% | 4.1% | 21.7× | https://bayesdemon.com/stocks/EME-US |
+| EMR | Emerson Electric Co. | FY26 | 8.2% | 18.4% | 3.2% | 31.0× | https://bayesdemon.com/stocks/EMR-US |
+| EOG | EOG Resources Inc. | FY25 | 14.0% | 28.2% | 11.5% | 11.2× | https://bayesdemon.com/stocks/EOG-US |
+| EQIX | Equinix Inc. | FY25 | 4.7% | 20.0% | -21.9% | 54.8× | https://bayesdemon.com/stocks/EQIX-US |
+| EQT | EQT Corp | FY25 | 7.2% | 37.6% | 2.1% | 16.1× | https://bayesdemon.com/stocks/EQT-US |
+| ERIE | Erie Indemnity Co. | FY25 | 28.4% | 17.6% | — | — | https://bayesdemon.com/stocks/ERIE-US |
+| ES | Eversource Energy | FY25 | 6.2% | 22.1% | 5.8% | 14.4× | https://bayesdemon.com/stocks/ES-US |
+| ESS | Essex Property Trust, Inc. | FY25 | 15.7% | 47.6% | 7.6% | 24.4× | https://bayesdemon.com/stocks/ESS-US |
+| ETN | Eaton Corp plc | FY25 | 13.1% | 18.0% | 3.6% | 30.2× | https://bayesdemon.com/stocks/ETN-US |
+| ETR | Entergy Corp. | FY25 | 5.4% | 24.7% | -2.3% | 23.2× | https://bayesdemon.com/stocks/ETR-US |
+| EVRG | Evergy, Inc. | FY25 | 5.9% | 25.7% | 2.6% | 19.3× | https://bayesdemon.com/stocks/EVRG-US |
+| EW | Edwards Lifesciences Corp | FY25 | 12.9% | 20.8% | 1.8% | 46.6× | https://bayesdemon.com/stocks/EW-US |
+| EXC | Exelon Corp. | FY25 | 5.4% | 21.2% | 1.0% | 15.5× | https://bayesdemon.com/stocks/EXC-US |
+| EXE | EXPAND ENERGY Corp | FY25 | 8.5% | 20.4% | 3.8% | 14.3× | https://bayesdemon.com/stocks/EXE-US |
+| EXEL | Exelixis, Inc. | FY26 | 38.6% | 37.6% | 6.3% | 15.7× | https://bayesdemon.com/stocks/EXEL-US |
+| EXPD | Expeditors International of… | FY25 | 39.6% | 9.5% | 3.9% | 24.9× | https://bayesdemon.com/stocks/EXPD-US |
+| EXPE | Expedia Group, Inc. | FY25 | 40.6% | 12.7% | 0.9% | 28.7× | https://bayesdemon.com/stocks/EXPE-US |
+| EXR | Extra Space Storage Inc. | FY25 | 9.0% | 41.8% | 2.3% | 27.7× | https://bayesdemon.com/stocks/EXR-US |
+| F | Ford Motor Co. | FY25 | -36.7% | -4.9% | 1.6% | — | https://bayesdemon.com/stocks/F-US |
+| FANG | Diamondback Energy, Inc. | FY25 | 1.8% | 8.4% | 19.7% | 25.6× | https://bayesdemon.com/stocks/FANG-US |
+| FAST | Fastenal Co. | FY25 | 30.6% | 20.2% | 2.0% | 36.2× | https://bayesdemon.com/stocks/FAST-US |
+| FCX | Freeport-Mcmoran Inc. | FY25 | 11.3% | 25.2% | 2.9% | 17.5× | https://bayesdemon.com/stocks/FCX-US |
+| FDS | Factset Research Systems In… | FY26 | 16.5% | 28.3% | 5.1% | 21.5× | https://bayesdemon.com/stocks/FDS-US |
+| FDX | Fedex Corp. | FY26 | 6.7% | 5.8% | 11.7% | 17.8× | https://bayesdemon.com/stocks/FDX-US |
+| FE | Firstenergy Corp. | FY25 | 4.4% | 14.6% | -9.1% | 24.7× | https://bayesdemon.com/stocks/FE-US |
+| FERG | Ferguson Enterprises Inc. | FY25 | 17.9% | 8.5% | 3.8% | 23.4× | https://bayesdemon.com/stocks/FERG-US |
+| FFIV | F5, Inc. | FY26 | 17.3% | 23.9% | 2.6% | 31.8× | https://bayesdemon.com/stocks/FFIV-US |
+| FICO | Fair Isaac Corp. | FY26 | 67.8% | 49.9% | 22.1% | 16.3× | https://bayesdemon.com/stocks/FICO-US |
+| FIS | Fidelity National Informati… | FY25 | 5.0% | 16.3% | 12.0% | 88.2× | https://bayesdemon.com/stocks/FIS-US |
+| FITB | Fifth Third Bancorp | FY25 | 6.8% | 35.6% | 6.6% | 13.0× | https://bayesdemon.com/stocks/FITB-US |
+| FIX | Comfort Systems USA Inc. | FY25 | 35.4% | 14.4% | 6.0% | 32.2× | https://bayesdemon.com/stocks/FIX-US |
+| FLEX | Flex Ltd. | FY26 | 14.6% | 4.9% | 7.6% | 28.1× | https://bayesdemon.com/stocks/FLEX-US |
+| FOX | Fox Corp | FY26 | 11.3% | 13.3% | 1.6% | 12.1× | https://bayesdemon.com/stocks/FOX-US |
+| FOXA | Fox Corp | FY26 | 11.3% | 13.3% | 1.5% | 13.5× | https://bayesdemon.com/stocks/FOXA-US |
+| FRT | Federal Realty Investment T… | FY25 | 7.1% | 47.1% | 14.5% | 20.9× | https://bayesdemon.com/stocks/FRT-US |
+| FSLR | First Solar, Inc. | FY25 | 18.4% | 30.6% | 5.8% | 18.4× | https://bayesdemon.com/stocks/FSLR-US |
+| FTNT | Fortinet, Inc. | FY25 | 73.2% | 30.7% | 2.8% | 32.8× | https://bayesdemon.com/stocks/FTNT-US |
+| FTV | Fortive Corp | FY25 | 6.5% | 17.3% | 4.4% | 31.8× | https://bayesdemon.com/stocks/FTV-US |
+| FWONK | Liberty Media Corp | FY25 | 3.7% | 12.9% | — | — | https://bayesdemon.com/stocks/FWONK-US |
+| GCT | GigaCloud Technology Inc | FY25 | 21.2% | 11.2% | 9.5% | 10.9× | https://bayesdemon.com/stocks/GCT-US |
+| GD | General Dynamics Corp. | FY25 | 12.5% | 10.2% | 4.4% | 21.5× | https://bayesdemon.com/stocks/GD-US |
+| GDDY | GoDaddy Inc. | FY25 | 23.7% | 22.8% | 6.4% | 19.9× | https://bayesdemon.com/stocks/GDDY-US |
+| GE | GE Aerospace | FY25 | 21.5% | 21.8% | 2.4% | 37.7× | https://bayesdemon.com/stocks/GE-US |
+| GEHC | GE HealthCare Technologies… | FY25 | 11.2% | 13.4% | 5.4% | 18.0× | https://bayesdemon.com/stocks/GEHC-US |
+| GEN | Gen Digital Inc. | FY26 | 12.6% | 42.4% | 10.8% | 11.9× | https://bayesdemon.com/stocks/GEN-US |
+| GEV | GE Vernova Inc. | FY25 | 6.4% | 3.6% | 0.4% | 36.9× | https://bayesdemon.com/stocks/GEV-US |
+| GILD | Gilead Sciences, Inc. | FY25 | 21.4% | 34.0% | 3.9% | 17.9× | https://bayesdemon.com/stocks/GILD-US |
+| GIS | General Mills Inc. | FY26 | 3.4% | 4.8% | 69.5% | — | https://bayesdemon.com/stocks/GIS-US |
+| GL | Globe Life Inc. | FY25 | 13.7% | 24.0% | 8.1% | 9.9× | https://bayesdemon.com/stocks/GL-US |
+| GLW | Corning Inc. | FY25 | 9.5% | 14.6% | 2.0% | 47.6× | https://bayesdemon.com/stocks/GLW-US |
+| GM | General Motors Co | FY25 | 5.5% | 1.6% | 6.1% | 24.7× | https://bayesdemon.com/stocks/GM-US |
+| GMWKF | GMWKF | FY25 | 66.7% | 42.3% | 4.2% | 27.0× | https://bayesdemon.com/stocks/GMWKF-US |
+| GNRC | Generac Holdings Inc. | FY25 | 6.4% | 6.9% | -1.4% | 50.7× | https://bayesdemon.com/stocks/GNRC-US |
+| GOOG | Alphabet Inc. CL C | FY25 | 23.4% | 32.0% | 2.4% | 29.0× | https://bayesdemon.com/stocks/GOOG-US |
+| GOOGL | Alphabet Inc. | FY25 | 23.4% | 32.0% | 2.4% | 28.9× | https://bayesdemon.com/stocks/GOOGL-US |
+| GPC | Genuine Parts Co. | FY25 | 0.4% | 0.2% | 2.6% | 254.5× | https://bayesdemon.com/stocks/GPC-US |
+| GPN | Global Payments Inc. | FY25 | 3.5% | 22.8% | 38.0% | 13.3× | https://bayesdemon.com/stocks/GPN-US |
+| GRMN | Garmin Ltd. | FY25 | 22.2% | 25.9% | 2.4% | 23.6× | https://bayesdemon.com/stocks/GRMN-US |
+| GS | Goldman Sachs Group Inc. | FY25 | 4.1% | 51.2% | -18.1% | 16.9× | https://bayesdemon.com/stocks/GS-US |
+| GWW | W.w. Grainger, Inc. | FY25 | 28.9% | 13.9% | 1.8% | 28.3× | https://bayesdemon.com/stocks/GWW-US |
+| HAL | Halliburton Co. | FY25 | 9.9% | 10.2% | 2.5% | 18.5× | https://bayesdemon.com/stocks/HAL-US |
+| HAS | Hasbro, Inc. | FY25 | 0.3% | 0.2% | -3.5% | — | https://bayesdemon.com/stocks/HAS-US |
+| HBAN | Huntington Bancshares Inc. | FY25 | 5.1% | 32.9% | 17.0% | 12.2× | https://bayesdemon.com/stocks/HBAN-US |
+| HCA | HCA Healthcare Inc. | FY25 | 17.0% | 13.0% | 8.2% | 16.4× | https://bayesdemon.com/stocks/HCA-US |
+| HCC | Warrior Met Coal Inc. | FY25 | 1.8% | 3.5% | -2.6% | 79.4× | https://bayesdemon.com/stocks/HCC-US |
+| HD | Home Depot, Inc. | FY26 | 19.6% | 12.7% | 3.5% | 25.8× | https://bayesdemon.com/stocks/HD-US |
+| HEI | Heico Corp. | FY26 | 12.9% | 24.7% | 2.4% | 49.8× | https://bayesdemon.com/stocks/HEI-US |
+| HIG | Hartford Insurance Group, I… | FY25 | 16.4% | 16.8% | 9.9% | 10.2× | https://bayesdemon.com/stocks/HIG-US |
+| HII | Huntington Ingalls Industri… | FY25 | 6.4% | 5.3% | 6.1% | 21.8× | https://bayesdemon.com/stocks/HII-US |
+| HLT | Hilton Worldwide Holdings I… | FY25 | 24.3% | 22.4% | 2.3% | 46.9× | https://bayesdemon.com/stocks/HLT-US |
+| HON | Honeywell International Inc. | FY25 | 15.1% | 21.7% | 6.8% | 27.4× | https://bayesdemon.com/stocks/HON-US |
+| HOOD | Robinhood Markets, Inc. | FY25 | 20.1% | 47.1% | 6.3% | 55.2× | https://bayesdemon.com/stocks/HOOD-US |
+| HPE | Hewlett Packard Enterprise… | FY26 | 8.6% | 9.8% | 2.2% | 17.9× | https://bayesdemon.com/stocks/HPE-US |
+| HPQ | HP Inc. | FY26 | 33.1% | 5.1% | 6.6% | 11.0× | https://bayesdemon.com/stocks/HPQ-US |
+| HRB | H&R Block Inc. | FY26 | 58.4% | 21.6% | 16.1% | 6.7× | https://bayesdemon.com/stocks/HRB-US |
+| HRL | Hormel Foods Corp. | FY26 | 5.6% | 6.2% | 10.8% | 22.9× | https://bayesdemon.com/stocks/HRL-US |
+| HSIC | Henry Schein Inc. | FY25 | 6.2% | 5.0% | 4.7% | 23.3× | https://bayesdemon.com/stocks/HSIC-US |
+| HST | Host Hotels & Resorts, Inc. | FY25 | 10.4% | 14.0% | 16.5% | 15.4× | https://bayesdemon.com/stocks/HST-US |
+| HSY | Hershey Co. | FY25 | 11.1% | 12.3% | — | — | https://bayesdemon.com/stocks/HSY-US |
+| HUBB | Hubbell Inc. | FY25 | 16.0% | 20.7% | 6.0% | 26.6× | https://bayesdemon.com/stocks/HUBB-US |
+| HUM | Humana Inc. | FY25 | 8.4% | 2.1% | 6.4% | 25.8× | https://bayesdemon.com/stocks/HUM-US |
+| HWM | Howmet Aerospace Inc. | FY25 | 21.0% | 24.8% | 1.2% | 55.2× | https://bayesdemon.com/stocks/HWM-US |
+| IBKR | Interactive Brokers Group I… | FY25 | 21.1% | 76.9% | 3.5% | 28.9× | https://bayesdemon.com/stocks/IBKR-US |
+| IBM | International Business Mach… | FY25 | 9.2% | 15.3% | 7.2% | 26.0× | https://bayesdemon.com/stocks/IBM-US |
+| ICE | Intercontinental Exchange I… | FY25 | 7.7% | 39.0% | 2.4% | 27.8× | https://bayesdemon.com/stocks/ICE-US |
+| ICLR | ICON plc | FY25 | 3.2% | 5.4% | -1.4% | 62.8× | https://bayesdemon.com/stocks/ICLR-US |
+| IDXX | Idexx Laboratories Inc. | FY25 | 44.7% | 31.6% | 1.5% | 51.7× | https://bayesdemon.com/stocks/IDXX-US |
+| IEX | Idex Corp. | FY25 | 9.8% | 20.2% | 1.9% | 27.5× | https://bayesdemon.com/stocks/IEX-US |
+| IFF | International Flavors & Fra… | FY25 | -1.6% | -3.5% | -18.9% | — | https://bayesdemon.com/stocks/IFF-US |
+| ILMN | Illumina, Inc. | FY25 | 15.3% | 18.6% | 4.1% | 24.8× | https://bayesdemon.com/stocks/ILMN-US |
+| INCY | Incyte Corp. | FY25 | 55.1% | 29.5% | 6.5% | 15.4× | https://bayesdemon.com/stocks/INCY-US |
+| INTC | Intel Corp. | FY25 | -1.2% | -4.2% | -6.2% | — | https://bayesdemon.com/stocks/INTC-US |
+| INTU | Intuit Inc. | FY26 | 18.8% | 27.4% | 7.2% | 19.1× | https://bayesdemon.com/stocks/INTU-US |
+| INVH | Invitation Homes Inc. | FY25 | 0.0% | 0.0% | 9.1% | 28.3× | https://bayesdemon.com/stocks/INVH-US |
+| IP | International Paper Co. | FY25 | -10.4% | -14.3% | 15.6% | — | https://bayesdemon.com/stocks/IP-US |
+| IQV | IQVIA Holdings Inc. | FY25 | 8.0% | 13.4% | 9.7% | 28.8× | https://bayesdemon.com/stocks/IQV-US |
+| IR | Ingersoll Rand Inc. | FY25 | 6.2% | 15.0% | 2.6% | 54.6× | https://bayesdemon.com/stocks/IR-US |
+| IRM | Iron Mountain Inc. | FY25 | 4.4% | 16.9% | 6.2% | 166.8× | https://bayesdemon.com/stocks/IRM-US |
+| ISRG | Intuitive Surgical Inc. | FY25 | 16.9% | 29.3% | 1.1% | 72.0× | https://bayesdemon.com/stocks/ISRG-US |
+| IT | Gartner Inc. | FY25 | 21.1% | 15.8% | 7.9% | 26.1× | https://bayesdemon.com/stocks/IT-US |
+| ITW | Illinois Tool Works Inc. | FY25 | 28.1% | 26.3% | 5.3% | 23.2× | https://bayesdemon.com/stocks/ITW-US |
+| IVZ | Invesco Ltd. | FY25 | -3.7% | -10.9% | 29.6% | — | https://bayesdemon.com/stocks/IVZ-US |
+| J | Jacobs Solutions Inc. | FY26 | 9.8% | 4.9% | 9.5% | 42.1× | https://bayesdemon.com/stocks/J-US |
+| JBHT | Hunt J B Transport Services… | FY25 | 12.4% | 7.2% | 3.4% | 31.6× | https://bayesdemon.com/stocks/JBHT-US |
+| JBL | Jabil Inc. | FY26 | 23.7% | 4.7% | 16.7% | 31.3× | https://bayesdemon.com/stocks/JBL-US |
+| JCI | Johnson Controls Intl. plc | FY26 | 11.4% | 13.3% | 3.2% | 31.8× | https://bayesdemon.com/stocks/JCI-US |
+| JKHY | Jack Henry & Associates Inc. | FY26 | 23.0% | 25.0% | 5.0% | 19.7× | https://bayesdemon.com/stocks/JKHY-US |
+| JNJ | Johnson & Johnson | FY25 | 24.1% | 34.6% | 7.7% | 18.5× | https://bayesdemon.com/stocks/JNJ-US |
+| JPM | JPMorgan Chase & Co. | FY25 | 13.1% | 39.8% | 8.6% | 15.9× | https://bayesdemon.com/stocks/JPM-US |
+| KDP | Keurig Dr Pepper Inc. | FY25 | 6.5% | 21.5% | 5.5% | 17.9× | https://bayesdemon.com/stocks/KDP-US |
+| KEY | Keycorp | FY25 | 5.7% | 30.7% | -1.6% | 13.2× | https://bayesdemon.com/stocks/KEY-US |
+| KEYS | Keysight Technologies, Inc. | FY26 | 20.5% | 23.8% | 2.3% | 35.1× | https://bayesdemon.com/stocks/KEYS-US |
+| KHC | Kraft Heinz Co. | FY25 | -5.6% | 18.6% | -20.5% | — | https://bayesdemon.com/stocks/KHC-US |
+| KIM | Kimco Realty Corp. | FY25 | 4.2% | 36.0% | 7.2% | 22.6× | https://bayesdemon.com/stocks/KIM-US |
+| KKR | KKR & Co. Inc. | FY25 | 9.5% | 36.5% | 2.0% | 47.6× | https://bayesdemon.com/stocks/KKR-US |
+| KLAC | Kla Corp. | FY26 | 39.0% | 41.3% | 1.4% | 82.2× | https://bayesdemon.com/stocks/KLAC-US |
+| KMB | Kimberly Clark Corp. | FY25 | 19.6% | 14.3% | 6.0% | 16.0× | https://bayesdemon.com/stocks/KMB-US |
+| KMI | Kinder Morgan, Inc. | FY25 | 5.8% | 27.9% | 4.3% | 19.5× | https://bayesdemon.com/stocks/KMI-US |
+| KNSL | Kinsale Capital Group, Inc. | FY25 | 24.9% | 33.8% | 5.5% | 18.0× | https://bayesdemon.com/stocks/KNSL-US |
+| KO | Coca Cola Co. | FY25 | 15.9% | 28.7% | 2.1% | 22.7× | https://bayesdemon.com/stocks/KO-US |
+| KR | Kroger Co. | FY26 | 5.9% | 1.3% | 2.0% | 40.1× | https://bayesdemon.com/stocks/KR-US |
+| L | Loews Corp. | FY25 | 6.1% | 12.4% | 7.7% | 13.2× | https://bayesdemon.com/stocks/L-US |
+| LDOS | Leidos Holdings, Inc. | FY26 | 17.0% | 12.3% | 3.6% | 16.4× | https://bayesdemon.com/stocks/LDOS-US |
+| LEN | Lennar Corp. | FY25 | 8.7% | 8.2% | — | — | https://bayesdemon.com/stocks/LEN-US |
+| LEU | Centrus Energy Corp. | FY25 | — | 11.2% | 11.8% | 62.2× | https://bayesdemon.com/stocks/LEU-US |
+| LH | Labcorp Holdings Inc. | FY25 | 7.3% | 9.9% | 0.9% | 23.8× | https://bayesdemon.com/stocks/LH-US |
+| LHX | L3harris Technologies, Inc. | FY26 | 5.5% | — | 2.9% | 35.3× | https://bayesdemon.com/stocks/LHX-US |
+| LII | Lennox International Inc. | FY25 | 28.9% | 20.0% | 1.9% | 21.2× | https://bayesdemon.com/stocks/LII-US |
+| LIN | Linde plc | FY25 | 10.8% | 26.3% | 5.5% | 28.9× | https://bayesdemon.com/stocks/LIN-US |
+| LITE | Lumentum Holdings Inc. | FY26 | 7.7% | 17.4% | -10.6% | — | https://bayesdemon.com/stocks/LITE-US |
+| LLY | Eli Lilly & Co. | FY25 | 32.7% | 39.5% | 1.3% | 46.6× | https://bayesdemon.com/stocks/LLY-US |
+| LMT | Lockheed Martin Corp. | FY25 | 22.2% | 10.3% | 7.2% | 22.1× | https://bayesdemon.com/stocks/LMT-US |
+| LNG | Cheniere Energy, Inc. | FY25 | 19.4% | 45.6% | 5.1% | 8.0× | https://bayesdemon.com/stocks/LNG-US |
+| LNT | Alliant Energy Corp. | FY25 | 4.9% | 23.5% | 6.1% | 20.2× | https://bayesdemon.com/stocks/LNT-US |
+| LOW | Lowes Companies Inc. | FY26 | 20.8% | 11.8% | 7.2% | 22.3× | https://bayesdemon.com/stocks/LOW-US |
+| LRCX | Lam Research Corp. | FY26 | 54.3% | 35.3% | 0.9% | 65.8× | https://bayesdemon.com/stocks/LRCX-US |
+| LULU | lululemon athletica inc. | FY26 | 31.5% | 19.9% | 5.4% | 13.2× | https://bayesdemon.com/stocks/LULU-US |
+| LUV | Southwest Airlines Co. | FY25 | 2.3% | 1.5% | -11.9% | 51.6× | https://bayesdemon.com/stocks/LUV-US |
+| LVS | Las Vegas Sands Corp. | FY25 | 16.9% | 21.6% | 3.7% | 27.2× | https://bayesdemon.com/stocks/LVS-US |
+| LYB | LyondellBasell Industries N… | FY25 | -1.6% | -1.4% | 0.1% | — | https://bayesdemon.com/stocks/LYB-US |
+| LYV | Live Nation Entertainment… | FY25 | 8.7% | 5.0% | -0.2% | — | https://bayesdemon.com/stocks/LYV-US |
+| MA | Mastercard Inc. | FY25 | 89.5% | 57.6% | 3.0% | 34.3× | https://bayesdemon.com/stocks/MA-US |
+| MAA | Mid America Apartment Commu… | FY25 | 7.8% | 20.8% | 6.7% | 35.5× | https://bayesdemon.com/stocks/MAA-US |
+| MAR | Marriott International Inc. | FY25 | — | 15.8% | 2.5% | 32.4× | https://bayesdemon.com/stocks/MAR-US |
+| MAS | Masco Corp. | FY25 | 35.5% | 16.5% | 5.5% | 16.2× | https://bayesdemon.com/stocks/MAS-US |
+| MCD | Mcdonalds Corp. | FY25 | 23.6% | 46.1% | 4.1% | 25.1× | https://bayesdemon.com/stocks/MCD-US |
+| MCHP | Microchip Technology Inc. | FY26 | 3.4% | 10.4% | 1.1% | 290.5× | https://bayesdemon.com/stocks/MCHP-US |
+| MCK | Mckesson Corp. | FY26 | 136.8% | 1.5% | 6.1% | 22.5× | https://bayesdemon.com/stocks/MCK-US |
+| MCO | Moody | FY25 | 24.5% | 43.4% | 2.3% | 37.0× | https://bayesdemon.com/stocks/MCO-US |
+| MDLZ | Mondelez International, Inc. | FY25 | 5.8% | 9.2% | 7.6% | 28.0× | https://bayesdemon.com/stocks/MDLZ-US |
+| MDT | Medtronic plc | FY26 | 6.6% | 17.8% | 4.1% | 22.1× | https://bayesdemon.com/stocks/MDT-US |
+| MET | Metlife Inc. | FY25 | 19.6% | 8.0% | 6.1% | 16.3× | https://bayesdemon.com/stocks/MET-US |
+| META | Meta Platforms Inc. | FY25 | 22.0% | 41.4% | 2.1% | 28.0× | https://bayesdemon.com/stocks/META-US |
+| MGM | MGM Resorts International | FY25 | 2.7% | 5.7% | 0.0% | 48.0× | https://bayesdemon.com/stocks/MGM-US |
+| MKC | McCormick & Co. Inc. | FY25 | 8.4% | 15.7% | 1.7% | 22.5× | https://bayesdemon.com/stocks/MKC-US |
+| MKL | Markel Group Inc. | FY25 | 12.5% | 20.6% | 8.0% | 12.7× | https://bayesdemon.com/stocks/MKL-US |
+| MLI | Mueller Industries Inc. | FY25 | 38.7% | 22.9% | 5.3% | 17.2× | https://bayesdemon.com/stocks/MLI-US |
+| MLM | Martin Marietta Materials I… | FY25 | 7.3% | 23.4% | 2.4% | 33.0× | https://bayesdemon.com/stocks/MLM-US |
+| MMM | 3m Co. | FY25 | 28.0% | 18.6% | 3.4% | 26.3× | https://bayesdemon.com/stocks/MMM-US |
+| MNST | Monster Beverage Corp | FY25 | 29.9% | 29.2% | 3.1% | 19.8× | https://bayesdemon.com/stocks/MNST-US |
+| MO | Altria Group, Inc. | FY25 | 41.2% | 42.5% | 8.2% | 13.6× | https://bayesdemon.com/stocks/MO-US |
+| MOH | Molina Healthcare, Inc. | FY25 | 15.9% | 1.7% | 10.4% | 19.5× | https://bayesdemon.com/stocks/MOH-US |
+| MPC | Marathon Petroleum Corp | FY25 | 12.7% | 6.2% | 5.0% | 12.2× | https://bayesdemon.com/stocks/MPC-US |
+| MPWR | Monolithic Power Systems, I… | FY25 | 24.1% | 26.1% | 0.5% | 96.4× | https://bayesdemon.com/stocks/MPWR-US |
+| MRK | Merck & Co., Inc. | FY25 | 20.6% | 32.4% | 10.6% | 14.3× | https://bayesdemon.com/stocks/MRK-US |
+| MRNA | Moderna, Inc. | FY25 | -36.9% | -158.1% | -19.3% | — | https://bayesdemon.com/stocks/MRNA-US |
+| MRSH | Marsh & Mclennan Companies… | FY25 | 14.0% | 23.1% | 4.0% | 21.7× | https://bayesdemon.com/stocks/MRSH-US |
+| MRVL | Marvell Technology, Inc. | FY26 | 7.0% | 16.1% | 2.8% | 25.7× | https://bayesdemon.com/stocks/MRVL-US |
+| MS | Morgan Stanley | FY25 | 3.7% | 31.1% | 27.4% | 17.1× | https://bayesdemon.com/stocks/MS-US |
+| MSCI | MSCI Inc. | FY25 | 37.4% | 54.7% | 6.9% | 36.2× | https://bayesdemon.com/stocks/MSCI-US |
+| MSFT | Microsoft Corp. | FY26 | 21.9% | 46.8% | 2.2% | 20.7× | https://bayesdemon.com/stocks/MSFT-US |
+| MSI | Motorola Solutions, Inc. | FY25 | 18.9% | 25.6% | 8.3% | 29.9× | https://bayesdemon.com/stocks/MSI-US |
+| MTB | M&T Bank Corp. | FY25 | 6.6% | 38.1% | 7.8% | 11.6× | https://bayesdemon.com/stocks/MTB-US |
+| MTD | Mettler Toledo Internationa… | FY25 | 39.7% | 26.1% | 3.0% | 33.2× | https://bayesdemon.com/stocks/MTD-US |
+| MTDR | Matador Resources Co | FY25 | 10.7% | 33.2% | 6.0% | 6.9× | https://bayesdemon.com/stocks/MTDR-US |
+| MTG | Mgic Investment Corp. | FY25 | 15.5% | 76.5% | 10.9% | 9.2× | https://bayesdemon.com/stocks/MTG-US |
+| MU | Micron Technology Inc. | FY26 | 81.9% | 74.6% | 3.8% | 12.9× | https://bayesdemon.com/stocks/MU-US |
+| NCLH | Norwegian Cruise Line Holdi… | FY25 | 8.7% | 15.9% | -16.0% | 24.3× | https://bayesdemon.com/stocks/NCLH-US |
+| NDAQ | Nasdaq, Inc. | FY25 | 8.9% | 28.2% | 2.4% | 31.1× | https://bayesdemon.com/stocks/NDAQ-US |
+| NDSN | Nordson Corp. | FY26 | 13.4% | 26.9% | 1.8% | 31.0× | https://bayesdemon.com/stocks/NDSN-US |
+| NEE | Nextera Energy Inc. | FY25 | 4.5% | 30.2% | 15.6% | 23.8× | https://bayesdemon.com/stocks/NEE-US |
+| NEM | NEWMONT Corp | FY25 | 26.2% | 50.0% | 2.9% | 15.5× | https://bayesdemon.com/stocks/NEM-US |
+| NFLX | Netflix Inc. | FY25 | 31.7% | 29.5% | 2.4% | 37.1× | https://bayesdemon.com/stocks/NFLX-US |
+| NI | Nisource Inc. | FY25 | 5.5% | 28.1% | -8.4% | 21.0× | https://bayesdemon.com/stocks/NI-US |
+| NKE | NIKE, Inc. | FY26 | 17.0% | 8.4% | 3.0% | 21.6× | https://bayesdemon.com/stocks/NKE-US |
+| NOC | Northrop Grumman Corp. | FY25 | 10.9% | 10.8% | 5.3% | 19.4× | https://bayesdemon.com/stocks/NOC-US |
+| NOW | ServiceNow, Inc. | FY25 | 9.2% | 13.7% | 1.8% | 91.7× | https://bayesdemon.com/stocks/NOW-US |
+| NRG | NRG Energy, Inc. | FY25 | 9.8% | 6.0% | -29.3% | 39.3× | https://bayesdemon.com/stocks/NRG-US |
+| NSC | Norfolk Southern Corp. | FY25 | 10.9% | 35.8% | 3.7% | 22.4× | https://bayesdemon.com/stocks/NSC-US |
+| NTAP | NetApp, Inc. | FY26 | 31.7% | 26.8% | 2.5% | 17.1× | https://bayesdemon.com/stocks/NTAP-US |
+| NTRS | Northern Trust Corp. | FY25 | 12.8% | 28.9% | 9.1% | 15.4× | https://bayesdemon.com/stocks/NTRS-US |
+| NUE | Nucor Corp. | FY25 | 7.4% | 7.9% | -5.8% | 21.6× | https://bayesdemon.com/stocks/NUE-US |
+| NVDA | NVIDIA Corp. | FY26 | 69.4% | 60.4% | 2.1% | 38.2× | https://bayesdemon.com/stocks/NVDA-US |
+| NVO | NVO | FY24 | 52.7% | 44.2% | 2.7% | 26.9× | https://bayesdemon.com/stocks/NVO-US |
+| NVR | Nvr Inc. | FY25 | 64.0% | 17.1% | 6.0% | 16.7× | https://bayesdemon.com/stocks/NVR-US |
+| NWS | News Corp. | FY26 | 7.5% | 11.6% | 3.9% | 27.2× | https://bayesdemon.com/stocks/NWS-US |
+| NWSA | News Corp. | FY26 | 7.5% | 11.6% | 4.4% | 24.0× | https://bayesdemon.com/stocks/NWSA-US |
+| NXPI | NXP Semiconductors N.V. | FY25 | 12.4% | 24.8% | 6.5% | 27.1× | https://bayesdemon.com/stocks/NXPI-US |
+| O | Realty Income Corp. | FY25 | 2.6% | 20.1% | 8.2% | 46.5× | https://bayesdemon.com/stocks/O-US |
+| ODFL | Old Dominion Freight Line… | FY25 | 23.6% | 25.4% | 2.9% | 32.3× | https://bayesdemon.com/stocks/ODFL-US |
+| OKE | Oneok Inc. | FY25 | 8.0% | 17.1% | 7.0% | 13.1× | https://bayesdemon.com/stocks/OKE-US |
+| OKTA | Okta, Inc. | FY26 | 1.9% | 5.1% | 2.3% | 64.5× | https://bayesdemon.com/stocks/OKTA-US |
+| OMC | Omnicom Group Inc. | FY25 | 1.6% | 2.6% | 42.1% | — | https://bayesdemon.com/stocks/OMC-US |
+| ON | On Semiconductor Corp. | FY25 | 0.9% | 1.4% | 2.5% | 186.7× | https://bayesdemon.com/stocks/ON-US |
+| ORCL | Oracle Corp. | FY26 | 9.5% | 30.6% | -4.0% | 38.5× | https://bayesdemon.com/stocks/ORCL-US |
+| ORLY | O Reilly Automotive Inc. | FY25 | 36.0% | 19.5% | 2.9% | 30.7× | https://bayesdemon.com/stocks/ORLY-US |
+| OTIS | Otis Worldwide Corp | FY25 | 49.5% | 14.8% | 2.8% | 24.5× | https://bayesdemon.com/stocks/OTIS-US |
+| OXY | Occidental Petroleum | FY25 | 3.6% | 14.5% | 0.5% | 25.2× | https://bayesdemon.com/stocks/OXY-US |
+| P | Everpure, Inc. | FY26 | 5.8% | 3.1% | -0.3% | 126.4× | https://bayesdemon.com/stocks/P-US |
+| PANW | Palo Alto Networks Inc | FY26 | 1.8% | 6.1% | 0.6% | 829.6× | https://bayesdemon.com/stocks/PANW-US |
+| PAYC | Paycom Software, Inc. | FY25 | 28.1% | 27.6% | 3.7% | 19.7× | https://bayesdemon.com/stocks/PAYC-US |
+| PAYX | Paychex Inc. | FY26 | 26.0% | 38.6% | 4.6% | 19.6× | https://bayesdemon.com/stocks/PAYX-US |
+| PCAR | Paccar Inc. | FY25 | 12.3% | 10.6% | 3.6% | 24.1× | https://bayesdemon.com/stocks/PCAR-US |
+| PCG | PG&E Corp | FY25 | 3.3% | 19.0% | — | 13.5× | https://bayesdemon.com/stocks/PCG-US |
+| PDD | Pinduoduo Inc. | FY25 | 24.6% | 21.6% | 2.2% | 48.0× | https://bayesdemon.com/stocks/PDD-US |
+| PEG | Public Service Enterprise G… | FY25 | 6.5% | 24.5% | 0.7% | 18.5× | https://bayesdemon.com/stocks/PEG-US |
+| PEP | Pepsico Inc. | FY25 | 14.5% | 12.2% | 6.4% | 23.3× | https://bayesdemon.com/stocks/PEP-US |
+| PFE | Pfizer Inc. | FY25 | 4.5% | 12.0% | 8.1% | 17.2× | https://bayesdemon.com/stocks/PFE-US |
+| PFG | Principal Financial Group I… | FY25 | 10.4% | 9.1% | 6.6% | 16.4× | https://bayesdemon.com/stocks/PFG-US |
+| PG | PROCTER & GAMBLE Co | FY26 | 19.7% | 22.7% | 4.3% | 22.0× | https://bayesdemon.com/stocks/PG-US |
+| PGR | Progressive Corp. | FY25 | 30.3% | 16.2% | 9.0% | 11.1× | https://bayesdemon.com/stocks/PGR-US |
+| PH | Parker-Hannifin Corp | FY26 | 17.3% | 23.6% | 3.1% | 34.3× | https://bayesdemon.com/stocks/PH-US |
+| PHM | Pultegroup Inc. | FY25 | 19.8% | 16.8% | 9.6% | 10.5× | https://bayesdemon.com/stocks/PHM-US |
+| PKG | Packaging Corp. of America | FY25 | 9.9% | 12.3% | 10.4% | 23.7× | https://bayesdemon.com/stocks/PKG-US |
+| PLD | Prologis, Inc. | FY25 | 4.5% | 49.6% | 8.6% | 35.3× | https://bayesdemon.com/stocks/PLD-US |
+| PLTR | Palantir Technologies Inc. | FY25 | 20.8% | 31.6% | 0.3% | 282.1× | https://bayesdemon.com/stocks/PLTR-US |
+| PM | Philip Morris International… | FY25 | 32.6% | 36.6% | 3.8% | 21.7× | https://bayesdemon.com/stocks/PM-US |
+| PNC | Pnc Financial Services Grou… | FY25 | 5.8% | 36.7% | 3.3% | 12.3× | https://bayesdemon.com/stocks/PNC-US |
+| PNR | PENTAIR plc | FY25 | 13.2% | 20.5% | 3.8% | 26.0× | https://bayesdemon.com/stocks/PNR-US |
+| PNW | Pinnacle West Capital Corp. | FY25 | 4.3% | 20.0% | 3.0% | 17.1× | https://bayesdemon.com/stocks/PNW-US |
+| PODD | Insulet Corp. | FY25 | 19.0% | 17.5% | 0.6% | 81.7× | https://bayesdemon.com/stocks/PODD-US |
+| PPG | PPG Industries Inc. | FY25 | 11.5% | 12.9% | 11.3% | 14.5× | https://bayesdemon.com/stocks/PPG-US |
+| PPL | PPL Corp | FY25 | 5.2% | 23.5% | 4.7% | 21.5× | https://bayesdemon.com/stocks/PPL-US |
+| PRI | Primerica, Inc. | FY25 | 42.8% | 29.6% | 9.2% | 11.2× | https://bayesdemon.com/stocks/PRI-US |
+| PRU | Prudential Financial Inc. | FY25 | 9.9% | 7.7% | 9.9% | 10.9× | https://bayesdemon.com/stocks/PRU-US |
+| PSA | Public Storage | FY25 | 9.3% | 37.1% | 7.6% | 28.2× | https://bayesdemon.com/stocks/PSA-US |
+| PSX | Phillips 66 | FY25 | 8.9% | 4.1% | 13.7% | 11.7× | https://bayesdemon.com/stocks/PSX-US |
+| PTC | Ptc Inc. | FY26 | 13.7% | 32.8% | 9.7% | 14.4× | https://bayesdemon.com/stocks/PTC-US |
+| PWR | Quanta Services, Inc. | FY25 | 7.8% | 5.7% | 2.7% | 62.0× | https://bayesdemon.com/stocks/PWR-US |
+| PYPL | PayPal Holdings Inc. | FY25 | 22.0% | 18.3% | 10.0% | 10.7× | https://bayesdemon.com/stocks/PYPL-US |
+| QCOM | QUALCOMM Inc. | FY26 | 18.8% | 20.1% | 5.2% | 15.9× | https://bayesdemon.com/stocks/QCOM-US |
+| RCL | Royal Caribbean Cruises Ltd. | FY25 | 14.9% | 27.4% | 3.5% | 17.7× | https://bayesdemon.com/stocks/RCL-US |
+| RDDT | Reddit, Inc. | FY25 | 17.3% | 20.1% | 0.7% | 87.7× | https://bayesdemon.com/stocks/RDDT-US |
+| REG | Regency Centers Corp. | FY25 | 9.3% | 72.3% | 10.6% | 22.7× | https://bayesdemon.com/stocks/REG-US |
+| REGN | Regeneron Pharmaceuticals… | FY25 | 9.7% | 24.9% | 5.5% | 18.5× | https://bayesdemon.com/stocks/REGN-US |
+| RF | Regions Financial Corp. | FY25 | 0.2% | 36.4% | 2.6% | 11.4× | https://bayesdemon.com/stocks/RF-US |
+| RIG | Transocean Ltd. | FY25 | -14.7% | -58.9% | -66.8% | — | https://bayesdemon.com/stocks/RIG-US |
+| RJF | Raymond James Financial Inc. | FY26 | 17.1% | 17.5% | 6.4% | 14.6× | https://bayesdemon.com/stocks/RJF-US |
+| RKT | Rocket Companies, Inc. | FY25 | -0.9% | -22.8% | -0.2% | — | https://bayesdemon.com/stocks/RKT-US |
+| RL | Ralph Lauren Corp. | FY26 | 24.3% | 14.5% | 3.8% | 21.6× | https://bayesdemon.com/stocks/RL-US |
+| RLI | Rli Corp. | FY25 | 21.9% | 26.9% | 6.9% | 14.6× | https://bayesdemon.com/stocks/RLI-US |
+| RMD | Resmed Inc. | FY26 | 24.5% | 33.4% | 5.2% | 18.6× | https://bayesdemon.com/stocks/RMD-US |
+| ROIV | Roivant Sciences Ltd. | FY26 | -12.9% | -6235.7% | -2.0% | — | https://bayesdemon.com/stocks/ROIV-US |
+| ROK | Rockwell Automation, Inc. | FY26 | 19.6% | 18.7% | 3.3% | 33.6× | https://bayesdemon.com/stocks/ROK-US |
+| ROL | Rollins Inc. | FY25 | 22.6% | 19.3% | 4.3% | 54.2× | https://bayesdemon.com/stocks/ROL-US |
+| ROP | Roper Technologies Inc. | FY25 | 6.0% | 28.3% | 8.6% | 31.1× | https://bayesdemon.com/stocks/ROP-US |
+| ROST | Ross Stores, Inc. | FY26 | 30.0% | 11.9% | 1.9% | 28.4× | https://bayesdemon.com/stocks/ROST-US |
+| RPRX | Royalty Pharma plc | FY25 | 8.6% | 65.6% | 12.9% | 21.3× | https://bayesdemon.com/stocks/RPRX-US |
+| RSG | Republic Services, Inc. | FY25 | 10.3% | 17.4% | 4.4% | 30.7× | https://bayesdemon.com/stocks/RSG-US |
+| RTX | RTX Corp | FY25 | 7.0% | 10.5% | -12.5% | 36.6× | https://bayesdemon.com/stocks/RTX-US |
+| RVTY | Revvity, Inc. | FY25 | 3.2% | 12.5% | 4.9% | 46.6× | https://bayesdemon.com/stocks/RVTY-US |
+| SBAC | Sba Communications Corp. | FY25 | 11.1% | 47.7% | 1.2% | 19.4× | https://bayesdemon.com/stocks/SBAC-US |
+| SBUX | Starbucks Corp. | FY26 | 18.9% | 9.7% | 0.0% | 44.9× | https://bayesdemon.com/stocks/SBUX-US |
+| SCCO | Southern Copper Corp. | FY25 | 31.5% | 52.2% | 3.4% | 25.9× | https://bayesdemon.com/stocks/SCCO-US |
+| SCHW | Charles Schwab Corp. | FY25 | 11.9% | 47.9% | 5.7% | 21.2× | https://bayesdemon.com/stocks/SCHW-US |
+| SHOP | Shopify Inc. | FY25 | 9.6% | 12.7% | 0.7% | 171.2× | https://bayesdemon.com/stocks/SHOP-US |
+| SHW | Sherwin Williams Co. | FY25 | 14.5% | 14.2% | 3.5% | 31.4× | https://bayesdemon.com/stocks/SHW-US |
+| SJM | J M SMUCKER Co | FY26 | 2.1% | 4.0% | -8.7% | — | https://bayesdemon.com/stocks/SJM-US |
+| SLB | Slb Limited | FY25 | 9.1% | 12.0% | 5.2% | 16.1× | https://bayesdemon.com/stocks/SLB-US |
+| SMCI | Super Micro Computer, Inc. | FY26 | 16.1% | 7.1% | -39.1% | 9.0× | https://bayesdemon.com/stocks/SMCI-US |
+| SN | SharkNinja, Inc. | FY25 | 25.6% | 14.4% | — | 22.7× | https://bayesdemon.com/stocks/SN-US |
+| SNA | Snap-on Inc | FY26 | 18.3% | 25.8% | 4.7% | 17.9× | https://bayesdemon.com/stocks/SNA-US |
+| SNPS | Synopsys Inc. | FY26 | 2.0% | 10.5% | -1.8% | 113.8× | https://bayesdemon.com/stocks/SNPS-US |
+| SNX | SYNNEX Corp. | FY25 | 10.0% | 2.3% | 15.2% | 15.2× | https://bayesdemon.com/stocks/SNX-US |
+| SO | Southern Co. | FY25 | 5.5% | 24.7% | -3.2% | 21.7× | https://bayesdemon.com/stocks/SO-US |
+| SOLV | Solventum Corp | FY25 | 19.7% | 26.2% | -9.2% | 8.9× | https://bayesdemon.com/stocks/SOLV-US |
+| SPG | Simon Property Group Inc. | FY25 | 9.0% | 49.9% | 14.8% | 12.6× | https://bayesdemon.com/stocks/SPG-US |
+| SPGI | S&P Global Inc. | FY25 | 10.1% | 42.2% | 4.8% | 33.4× | https://bayesdemon.com/stocks/SPGI-US |
+| SRE | Sempra | FY25 | 1.4% | 13.1% | -6.6% | 31.7× | https://bayesdemon.com/stocks/SRE-US |
+| STE | STERIS plc | FY26 | 9.4% | 18.6% | 3.4% | 27.7× | https://bayesdemon.com/stocks/STE-US |
+| STLD | Steel Dynamics Inc. | FY25 | 9.3% | 8.1% | 3.5% | 21.1× | https://bayesdemon.com/stocks/STLD-US |
+| STT | State Street Corp. | FY25 | 9.0% | 26.8% | 5.3% | 13.5× | https://bayesdemon.com/stocks/STT-US |
+| STX | Seagate Technology Holdings… | FY26 | 81.0% | 33.6% | 0.5% | 59.0× | https://bayesdemon.com/stocks/STX-US |
+| STZ | Constellation Brands, Inc. | FY26 | 10.3% | 29.8% | — | — | https://bayesdemon.com/stocks/STZ-US |
+| SUNB | Sunbelt Rentals Holdings Inc | FY26 | 8.9% | 19.6% | — | 23.9× | https://bayesdemon.com/stocks/SUNB-US |
+| SW | Smurfit Westrock plc | FY25 | 3.9% | 5.5% | 2.7% | 28.2× | https://bayesdemon.com/stocks/SW-US |
+| SWK | Stanley Black & Decker, Inc. | FY26 | 2.7% | 2.8% | 3.1% | 28.0× | https://bayesdemon.com/stocks/SWK-US |
+| SWKS | Skyworks Solutions, Inc. | FY26 | 3.0% | 5.5% | 11.5% | 74.6× | https://bayesdemon.com/stocks/SWKS-US |
+| SYF | Synchrony Financial | FY25 | 11.1% | 45.7% | 12.0% | 8.9× | https://bayesdemon.com/stocks/SYF-US |
+| SYK | Stryker Corp. | FY25 | 10.1% | 19.5% | 4.2% | 41.6× | https://bayesdemon.com/stocks/SYK-US |
+| SYY | Sysco Corp. | FY26 | 271.5% | 3.7% | 4.7% | 22.5× | https://bayesdemon.com/stocks/SYY-US |
+| T | AT&T Inc. | FY25 | 7.5% | 19.2% | 24.2% | 7.9× | https://bayesdemon.com/stocks/T-US |
+| TDG | TransDigm Group Inc. | FY26 | 16.6% | 45.6% | 9.4% | 30.5× | https://bayesdemon.com/stocks/TDG-US |
+| TDY | Teledyne Technologies Inc. | FY25 | 7.2% | 18.8% | 3.5% | 27.4× | https://bayesdemon.com/stocks/TDY-US |
+| TEL | TE Connectivity plc | FY26 | 17.9% | 20.1% | 4.7% | 18.5× | https://bayesdemon.com/stocks/TEL-US |
+| TER | Teradyne, Inc. | FY25 | 20.5% | 20.4% | 1.3% | 55.7× | https://bayesdemon.com/stocks/TER-US |
+| TFC | Truist Financial Corp. | FY25 | 3.9% | 31.2% | 16.9% | 12.5× | https://bayesdemon.com/stocks/TFC-US |
+| TGT | Target Corp. | FY26 | 12.8% | 4.9% | 7.7% | 12.6× | https://bayesdemon.com/stocks/TGT-US |
+| THG | Hanover Insurance Group, In… | FY25 | 19.9% | 14.1% | 16.5% | 9.9× | https://bayesdemon.com/stocks/THG-US |
+| TJX | Tjx Companies Inc. | FY26 | 31.5% | 12.1% | 2.5% | 30.5× | https://bayesdemon.com/stocks/TJX-US |
+| TKO | TKO Group Holdings, Inc. | FY25 | 5.6% | 17.6% | 11.4% | 91.7× | https://bayesdemon.com/stocks/TKO-US |
+| TMO | Thermo Fisher Scientific In… | FY25 | 7.9% | 17.4% | 6.8% | 32.6× | https://bayesdemon.com/stocks/TMO-US |
+| TMUS | T-Mobile US, Inc. | FY25 | 8.1% | 20.7% | 10.3% | 20.6× | https://bayesdemon.com/stocks/TMUS-US |
+| TPL | Texas Pacific Land Corp | FY25 | 34.5% | 74.2% | 2.9% | 41.0× | https://bayesdemon.com/stocks/TPL-US |
+| TPR | Tapestry, Inc. | FY26 | 42.2% | 23.9% | 5.5% | 20.0× | https://bayesdemon.com/stocks/TPR-US |
+| TRGP | Targa Resources Corp. | FY25 | 12.7% | 19.6% | 7.9% | 21.4× | https://bayesdemon.com/stocks/TRGP-US |
+| TRMB | Trimble Inc. | FY26 | 6.7% | 16.5% | 3.1% | 44.5× | https://bayesdemon.com/stocks/TRMB-US |
+| TROW | Price T Rowe Group Inc. | FY25 | 18.4% | 29.9% | 8.2% | 10.7× | https://bayesdemon.com/stocks/TROW-US |
+| TRV | Travelers Companies, Inc. | FY25 | 15.1% | 16.0% | 10.9% | 10.5× | https://bayesdemon.com/stocks/TRV-US |
+| TSCO | Tractor Supply Co. | FY25 | 13.8% | 9.5% | 2.0% | 24.5× | https://bayesdemon.com/stocks/TSCO-US |
+| TSLA | Tesla, Inc. | FY25 | 3.8% | 4.6% | 0.1% | 416.4× | https://bayesdemon.com/stocks/TSLA-US |
+| TSM | Taiwan Semiconductor S.A. | FY24 | 21.7% | 45.7% | 2.4% | 28.4× | https://bayesdemon.com/stocks/TSM-US |
+| TSN | Tyson Foods, Inc. | FY26 | 3.1% | 1.9% | 8.1% | 41.0× | https://bayesdemon.com/stocks/TSN-US |
+| TT | Trane Technologies plc | FY25 | 26.2% | 18.6% | 2.7% | 29.8× | https://bayesdemon.com/stocks/TT-US |
+| TTWO | Take Two Interactive Softwa… | FY26 | -1.5% | -1.6% | -3.5% | — | https://bayesdemon.com/stocks/TTWO-US |
+| TWLO | Twilio Inc. | FY25 | 1.2% | 3.1% | 0.7% | 677.3× | https://bayesdemon.com/stocks/TWLO-US |
+| TXN | Texas Instruments Inc. | FY25 | 19.0% | 34.1% | 1.4% | 31.3× | https://bayesdemon.com/stocks/TXN-US |
+| TXT | Textron Inc. | FY26 | 14.5% | 7.7% | 4.7% | 17.0× | https://bayesdemon.com/stocks/TXT-US |
+| TYL | Tyler Technologies Inc. | FY25 | 7.0% | 15.3% | 2.4% | 63.0× | https://bayesdemon.com/stocks/TYL-US |
+| UAL | United Airlines Holdings, I… | FY25 | 9.8% | 8.0% | -7.7% | 11.0× | https://bayesdemon.com/stocks/UAL-US |
+| UBER | Uber Technologies Inc. | FY25 | 14.2% | 10.7% | 6.4% | 17.3× | https://bayesdemon.com/stocks/UBER-US |
+| UDR | UDR, Inc. | FY25 | 5.4% | 32.3% | 8.9% | 31.4× | https://bayesdemon.com/stocks/UDR-US |
+| UHS | Universal Health Services I… | FY25 | 11.3% | 11.5% | 7.4% | 9.4× | https://bayesdemon.com/stocks/UHS-US |
+| ULTA | Ulta Beauty, Inc. | FY26 | 23.2% | 12.4% | 4.2% | 25.2× | https://bayesdemon.com/stocks/ULTA-US |
+| UNH | Unitedhealth Group Inc. | FY25 | 10.1% | 4.2% | 6.0% | 24.6× | https://bayesdemon.com/stocks/UNH-US |
+| UNP | Union Pacific Corp. | FY25 | 14.9% | 40.2% | 4.7% | 19.0× | https://bayesdemon.com/stocks/UNP-US |
+| UPS | United Parcel Service Inc. | FY25 | 15.7% | 8.9% | 7.8% | 14.4× | https://bayesdemon.com/stocks/UPS-US |
+| URI | United Rentals, Inc. | FY25 | 11.4% | 24.7% | 7.7% | 20.8× | https://bayesdemon.com/stocks/URI-US |
+| USB | US Bancorp \de\ | FY25 | 9.0% | 33.2% | 11.3% | 11.3× | https://bayesdemon.com/stocks/USB-US |
+| UTHR | UNITED THERAPEUTICS Corp | FY25 | 21.0% | 46.9% | 3.4% | 17.5× | https://bayesdemon.com/stocks/UTHR-US |
+| V | Visa Inc. | FY26 | 51.0% | 61.2% | 0.7% | 116.4× | https://bayesdemon.com/stocks/V-US |
+| VEEV | Veeva Systems Inc. | FY26 | 9.5% | 28.7% | 2.6% | 37.5× | https://bayesdemon.com/stocks/VEEV-US |
+| VICI | Vici Properties Inc. | FY25 | 6.2% | 70.4% | 9.7% | 10.4× | https://bayesdemon.com/stocks/VICI-US |
+| VIRT | Virtu Financial, Inc. | FY25 | 28.1% | 30.1% | 25.3% | 6.5× | https://bayesdemon.com/stocks/VIRT-US |
+| VLO | Valero Energy Corp. | FY25 | 7.4% | -4.5% | 3.0% | 21.2× | https://bayesdemon.com/stocks/VLO-US |
+| VLTO | Veralto Corp | FY25 | 24.2% | 23.2% | 3.8% | 26.5× | https://bayesdemon.com/stocks/VLTO-US |
+| VMC | Vulcan Materials CO | FY25 | 9.5% | 20.4% | 0.5% | 35.0× | https://bayesdemon.com/stocks/VMC-US |
+| VMRK | Vivmark Residential | FY25 | 5.7% | 37.9% | 9.6% | 20.7× | https://bayesdemon.com/stocks/VMRK-US |
+| VRSK | Verisk Analytics, Inc. | FY25 | 20.8% | 43.7% | 11.8% | 34.3× | https://bayesdemon.com/stocks/VRSK-US |
+| VRSN | Verisign Inc. | FY25 | — | 67.7% | 4.1% | 27.3× | https://bayesdemon.com/stocks/VRSN-US |
+| VRT | Vertiv Holdings Co | FY25 | 19.5% | 17.9% | 2.6% | 47.5× | https://bayesdemon.com/stocks/VRT-US |
+| VRTX | Vertex Pharmaceuticals Inc. | FY25 | 22.8% | 34.8% | 2.4% | 29.6× | https://bayesdemon.com/stocks/VRTX-US |
+| VST | Vistra Corp. | FY25 | 6.5% | 10.7% | 5.0% | 73.7× | https://bayesdemon.com/stocks/VST-US |
+| VTR | Ventas, Inc. | FY25 | 0.8% | 3.5% | -4.8% | 141.6× | https://bayesdemon.com/stocks/VTR-US |
+| VTRS | Viatris Inc | FY25 | -8.8% | -18.6% | -4.8% | — | https://bayesdemon.com/stocks/VTRS-US |
+| VZ | Verizon Communications Inc. | FY25 | 8.2% | 21.2% | 9.9% | 9.4× | https://bayesdemon.com/stocks/VZ-US |
+| WAB | Westinghouse Air Brake Tech… | FY25 | 7.8% | 16.1% | 7.4% | 31.1× | https://bayesdemon.com/stocks/WAB-US |
+| WAL | Western Alliance Bancorpora… | FY25 | 7.4% | 34.1% | 8.0% | 9.5× | https://bayesdemon.com/stocks/WAL-US |
+| WAT | Waters Corp. | FY25 | 19.7% | 25.4% | -1.1% | 35.3× | https://bayesdemon.com/stocks/WAT-US |
+| WBS | Webster Financial Corp. | FY25 | 11.4% | 50.7% | 7.8% | 10.6× | https://bayesdemon.com/stocks/WBS-US |
+| WDAY | Workday, Inc. | FY26 | 4.3% | 7.5% | 2.1% | 67.8× | https://bayesdemon.com/stocks/WDAY-US |
+| WDC | Western Digital Corp. | FY26 | 50.0% | 34.5% | 2.6% | 22.2× | https://bayesdemon.com/stocks/WDC-US |
+| WEC | WEC Energy Group, Inc. | FY25 | 5.7% | 22.9% | 0.5% | 21.4× | https://bayesdemon.com/stocks/WEC-US |
+| WELL | Welltower Inc. | FY25 | 1.6% | 8.8% | 5.3% | 132.1× | https://bayesdemon.com/stocks/WELL-US |
+| WFC | Wells Fargo & Company | FY25 | 5.6% | 30.1% | -21.1% | 14.6× | https://bayesdemon.com/stocks/WFC-US |
+| WM | Waste Management Inc. | FY25 | 10.0% | 17.1% | 1.6% | 32.4× | https://bayesdemon.com/stocks/WM-US |
+| WMB | Williams Companies, Inc. | FY25 | 7.2% | 35.1% | 0.7% | 27.5× | https://bayesdemon.com/stocks/WMB-US |
+| WMT | Walmart Inc. | FY26 | 14.4% | 4.2% | 1.7% | 43.4× | https://bayesdemon.com/stocks/WMT-US |
+| WRB | Berkley W R Corp. | FY25 | 24.0% | 15.5% | 6.6% | 15.6× | https://bayesdemon.com/stocks/WRB-US |
+| WSM | Williams Sonoma Inc. | FY26 | 34.0% | 18.1% | 3.7% | 23.0× | https://bayesdemon.com/stocks/WSM-US |
+| WST | West Pharmaceutical Service… | FY25 | 16.9% | 19.0% | 1.5% | 40.4× | https://bayesdemon.com/stocks/WST-US |
+| WTM | White Mountains Insurance G… | FY25 | 17.3% | 35.6% | 26.0% | 4.8× | https://bayesdemon.com/stocks/WTM-US |
+| WTW | Willis Towers Watson plc | FY25 | 15.9% | 23.0% | 7.4% | 20.1× | https://bayesdemon.com/stocks/WTW-US |
+| WY | Weyerhaeuser Co. | FY25 | 4.1% | 10.6% | 8.2% | 51.3× | https://bayesdemon.com/stocks/WY-US |
+| WYNN | Wynn Resorts Ltd. | FY25 | 8.0% | 15.7% | 2.5% | 37.9× | https://bayesdemon.com/stocks/WYNN-US |
+| XEL | Xcel Energy Inc. | FY25 | 3.0% | 17.6% | 63.4% | 21.3× | https://bayesdemon.com/stocks/XEL-US |
+| XOM | Exxon Mobil Corp. | FY25 | 11.2% | 12.4% | 5.9% | 17.7× | https://bayesdemon.com/stocks/XOM-US |
+| XYL | Xylem Inc. | FY25 | 7.7% | 13.5% | 3.2% | 34.4× | https://bayesdemon.com/stocks/XYL-US |
+| XYZ | Block, Inc. | FY25 | 5.8% | 7.1% | 3.4% | 31.0× | https://bayesdemon.com/stocks/XYZ-US |
+| YUM | Yum Brands Inc. | FY25 | 37.5% | 31.3% | 3.9% | 26.9× | https://bayesdemon.com/stocks/YUM-US |
+| ZBH | Zimmer Biomet Holdings, Inc. | FY25 | 4.7% | 13.3% | 15.3% | 25.2× | https://bayesdemon.com/stocks/ZBH-US |
+| ZBRA | Zebra Technologies Corp. | FY25 | 8.3% | 13.0% | 6.1% | 29.7× | https://bayesdemon.com/stocks/ZBRA-US |
+| ZTS | Zoetis Inc. | FY25 | 25.9% | 35.5% | 8.5% | 20.6× | https://bayesdemon.com/stocks/ZTS-US |
+
+## 8. Calculator Reference Formulas
+
+- **CAGR & Rule of 72** (https://bayesdemon.com/compounding-calculator): `CAGR = (Ending Value / Starting Value)^(1 / years) - 1`; approximate doubling time `72 / CAGR (%)`.
+- **Break-Even Loss Recovery** (https://bayesdemon.com/break-even-calculator): `Gain Needed = Loss / (1 - Loss)` (e.g., -50% requires +100.0%, -20% requires +25.0%, -80% requires +400.0%).
+- **Tax Drag & Winner-Switching Hurdle** (https://bayesdemon.com/tax-drag-calculator): `V_1 = V_0*(1 - c) - tau*max(0, V_0*(1 - c) - B_0 - L_0)`, comparing hold vs switch on an identical fully liquidated after-tax basis.
+
+## 9. Quantitative Investing Glossary (18 Terms)
+
+Source: https://bayesdemon.com/glossary
+
+- **FCF yield** (https://bayesdemon.com/glossary#fcf-yield): Annual free cash flow divided by market value. Like an interest rate paid in real cash—higher usually means cheaper.
+- **P/TBV** (https://bayesdemon.com/glossary#ptbv): Price-to-Tangible-Book Value: stock price divided by hard net assets (excluding goodwill and intangibles). Lower means paying less above hard assets.
+- **PEG** (https://bayesdemon.com/glossary#peg): Price/Earnings-to-Growth ratio: P/E divided by annual earnings growth. Below 1.0 often signals growth at a reasonable price.
+- **ROIC** (https://bayesdemon.com/glossary#roic): Return on Invested Capital: how much profit a company earns on every dollar invested in the business. Above WACC means value creation.
+- **WACC** (https://bayesdemon.com/glossary#wacc): Weighted Average Cost of Capital: the minimum annual return a business must earn to satisfy both lenders and shareholders.
+- **ROE** (https://bayesdemon.com/glossary#roe): Return on Equity: net profit divided by shareholders' equity—measures how efficiently a company grows owners' capital.
+- **Elo rank** (https://bayesdemon.com/glossary#elo): Head-to-head tournament ranking across financial strength, profitability, growth, and valuation (#1 is strongest).
+- **TOPSIS** (https://bayesdemon.com/glossary#topsis): Multi-factor score measuring how close a company sits to the ideal financial profile and how far from the weakest (#1 is strongest).
+- **CAGR** (https://bayesdemon.com/glossary#cagr): Compound Annual Growth Rate: the steady yearly return rate needed to grow from a starting value to an ending value.
+- **Tax drag** (https://bayesdemon.com/glossary#tax-drag): The annual compounding return lost to realizing capital gains or receiving taxable dividends early instead of letting capital compound tax-deferred.
+- **Turnover** (https://bayesdemon.com/glossary#turnover): The percentage of a portfolio bought and sold in a year. Higher turnover accelerates capital-gains taxes and trading friction, raising the return needed to beat buy-and-hold.
+- **Drawdown score** (https://bayesdemon.com/glossary#drawdown-score): Where today's decline sits in history (0–100): lower scores mean a deeper-than-usual pullback; 100 means near record highs.
+- **CUSUM** (https://bayesdemon.com/glossary#cusum): Cumulative Sum detector: flags when a stock's recent decline breaks meaningfully below its normal downside volatility.
+- **VIX** (https://bayesdemon.com/glossary#vix): CBOE Volatility Index: measures how much S&P 500 price swing options traders expect over the next 30 days. Higher means more fear.
+- **ISM** (https://bayesdemon.com/glossary#ism): Institute for Supply Management Manufacturing PMI: monthly US factory survey. Above 50 signals expansion; below 50 signals contraction.
+- **High-yield spread** (https://bayesdemon.com/glossary#hy-spread): Extra interest rate riskier companies pay over US Treasuries. Widening spreads signal tighter credit and rising financial stress.
+- **Equity risk premium** (https://bayesdemon.com/glossary#erp): Extra return stocks offer over corporate bonds. A thin premium means investors receive less cushion for stock market risk.
+- **13F** (https://bayesdemon.com/glossary#13f): Quarterly SEC filing where institutional managers overseeing $100M+ disclose their US equity holdings.

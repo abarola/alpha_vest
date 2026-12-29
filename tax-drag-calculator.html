@@ -24,11 +24,11 @@
     <meta name="twitter:description" content="Compare buy-and-hold vs active turnover after capital-gains tax and fees, and calculate the return hurdle needed to switch out of a winning stock." />
     <meta name="twitter:image" content="https://bayesdemon.com/og-image.png" />
     <meta name="twitter:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
-    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Capital Gains Tax Drag & Turnover Calculator | BayesDemon","url":"https://bayesdemon.com/tax-drag-calculator","description":"Compare buy-and-hold vs active turnover after capital-gains tax and fees, and calculate the return hurdle needed to switch out of a winning stock.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Tax Drag Calculator","item":"https://bayesdemon.com/tax-drag-calculator"}]}]}</script>
+    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Capital Gains Tax Drag & Turnover Calculator | BayesDemon","url":"https://bayesdemon.com/tax-drag-calculator","description":"Compare buy-and-hold vs active turnover after capital-gains tax and fees, and calculate the return hurdle needed to switch out of a winning stock.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-29"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Tax Drag Calculator","item":"https://bayesdemon.com/tax-drag-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does high portfolio turnover create tax drag?","acceptedAnswer":{"@type":"Answer","text":"Every time you sell a winning position, capital-gains tax leaves your account immediately instead of continuing to compound. Over 20 years at 12%/yr and 26% CGT, 100% annual turnover loses roughly 29% of liquidated buy-and-hold wealth."}},{"@type":"Question","name":"How is the winner-switching hurdle calculated?","acceptedAnswer":{"@type":"Answer","text":"Selling a winner with embedded gains reduces working capital to V1 = V0(1 − c) − τ × max(0, V0(1 − c) − B0 − L0). The replacement investment must earn a higher annual pre-tax CAGR than holding the incumbent to close that upfront tax gap."}},{"@type":"Question","name":"How do holding period and tax rate affect the break-even hurdle?","acceptedAnswer":{"@type":"Answer","text":"Higher tax rates and larger embedded gains widen the upfront penalty, raising the minimum replacement CAGR. Longer remaining horizons amortize that upfront cost over more years, gradually lowering the annual hurdle."}}]}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=db9b4863" />
+    <link rel="stylesheet" href="styles.css?v=65a8b937" />
   </head>
   <body class="standalone-tool-page">
     <header class="main-header">
@@ -479,6 +479,24 @@
           <a href="/power_law">Power Law &amp; Buffered Momentum →</a>
           <a href="/backtest">Elo Strategy Backtest (Pre-Tax) →</a>
         </nav>
+      </section>
+
+      <section class="content-section seo-faq" aria-labelledby="tax-drag-faq-title">
+        <h2 id="tax-drag-faq-title">Frequently Asked Questions</h2>
+        <div class="seo-faq-list">
+          <details class="seo-faq-item" open>
+            <summary>Why does high portfolio turnover create tax drag?</summary>
+            <p>Every time you sell a winning position, capital-gains tax leaves your account immediately instead of continuing to compound. Over 20 years at 12%/yr and 26% CGT, 100% annual turnover loses roughly 29% of liquidated buy-and-hold wealth.</p>
+          </details>
+          <details class="seo-faq-item">
+            <summary>How is the winner-switching hurdle calculated?</summary>
+            <p>Selling a winner with embedded gains reduces working capital to V1 = V0(1 − c) − τ × max(0, V0(1 − c) − B0 − L0). The replacement investment must earn a higher annual pre-tax CAGR than holding the incumbent to close that upfront tax gap.</p>
+          </details>
+          <details class="seo-faq-item">
+            <summary>How do holding period and tax rate affect the break-even hurdle?</summary>
+            <p>Higher tax rates and larger embedded gains widen the upfront penalty, raising the minimum replacement CAGR. Longer remaining horizons amortize that upfront cost over more years, gradually lowering the annual hurdle.</p>
+          </details>
+        </div>
       </section>
     </main>
 

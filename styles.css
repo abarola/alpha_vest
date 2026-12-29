@@ -4738,6 +4738,38 @@ footer.site-footer {
   font-size: 0.92em;
 }
 
+.seo-faq {
+  margin-top: 1.8rem;
+}
+.seo-faq h2 {
+  margin-bottom: 0.85rem;
+}
+.seo-faq-list {
+  display: grid;
+  gap: 0.65rem;
+}
+.seo-faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface, #101e24);
+  padding: 0.85rem 1.15rem;
+}
+.seo-faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text, #f1f6f4);
+  line-height: 1.45;
+}
+.seo-faq-item summary:hover,
+.seo-faq-item summary:focus-visible {
+  color: var(--accent);
+}
+.seo-faq-item p {
+  margin: 0.6rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
 .related-links {
   display: flex;
   flex-wrap: wrap;
