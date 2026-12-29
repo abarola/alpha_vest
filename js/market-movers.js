@@ -49,10 +49,10 @@
       const candidates = [`${clean}-US`];
       if (clean.includes("-")) candidates.push(`${clean.replace(/-/g, ".")}-US`);
       for (const safe of candidates) {
-        if (prerenderedPages.has(safe)) return `stocks/${safe}.html`;
+        if (prerenderedPages.has(safe)) return `/stocks/${safe}`;
       }
     }
-    return `stock-details.html?symbol=${encodeURIComponent(`${clean}:US`)}`;
+    return `/stock-details?symbol=${encodeURIComponent(`${clean}:US`)}`;
   }
 
   function parseDate(value) {

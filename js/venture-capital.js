@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const card = createElement("article", "vc-fund-card");
       const heading = createElement("div", "vc-fund-heading");
       const label = createElement("a", "vc-fund-name vc-fund-link", fund.name);
-      label.href = `vc-funds/${slugifyFund(fund.name)}.html`;
+      label.href = `/vc-funds/${slugifyFund(fund.name)}`;
       const value = createElement(
         "strong",
         "vc-fund-count",
@@ -219,7 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const list = createElement("div", "vc-fund-list");
       company.funds.forEach((fundName) => {
         const tag = createElement("a", "vc-fund-tag vc-fund-tag-link", fundName);
-        tag.href = `vc-funds/${slugifyFund(fundName)}.html`;
+        tag.href = `/vc-funds/${slugifyFund(fundName)}`;
         list.appendChild(tag);
       });
       row.append(rank, name, overlap);

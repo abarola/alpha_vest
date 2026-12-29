@@ -62,7 +62,7 @@
     const slug = stockSlugMap?.get(upper) || stockSlugMap?.get(upper.replace(/\./g, "-"));
     if (slug) {
       const node = text("a", sym, "sp-ticker-internal");
-      node.href = `stocks/${slug}.html`;
+      node.href = `/stocks/${slug}`;
       node.title = `Open ${sym} SEC scorecard on BayesDemon`;
       return node;
     }

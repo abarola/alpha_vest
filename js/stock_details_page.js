@@ -680,8 +680,11 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
       if (!slug ||
           window.location.pathname.endsWith(`/stocks/${slug}.html`) ||
           window.location.pathname.endsWith(`/stocks/${slug}`)) return false;
-      const candidates = new Set(["stocks/", "../stocks/", "/stocks/"].map((directory) =>
-        new URL(`${directory}${slug}.html`, window.location.href).href));
+      const candidates = new Set([
+        new URL(`/stocks/${slug}`, window.location.href).href,
+        ...["stocks/", "../stocks/", "/stocks/"].map((directory) =>
+          new URL(`${directory}${slug}.html`, window.location.href).href),
+      ]);
       for (const url of candidates) {
         try {
           // The host can return the homepage with HTTP 200 for a missing file.
@@ -724,7 +727,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
   const signalsLink = document.getElementById("stock-signals-link");
   if (signalsLink) {
     const baseSym = symbol.split(":")[0];
-    signalsLink.href = `index.html?ticker=${encodeURIComponent(baseSym)}#portfolio`;
+    signalsLink.href = `/?ticker=${encodeURIComponent(baseSym)}#portfolio`;
   }
 
   if (params.get("no_prerender") !== "1") {

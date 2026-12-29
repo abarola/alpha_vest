@@ -5,56 +5,56 @@
     <link>https://bayesdemon.com/</link>
     <description>Latest public research snapshots from BayesDemon: S&amp;P 500 drawdown context, macroeconomic indicators, market movers, Clenow 12–1 momentum, 13F superinvestor consensus, oversold signals, corporate spinoffs, and SEC stock coverage.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://bayesdemon.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Superinvestor 13F Consensus (Q3 2026): 83 Managers Tracked</title>
       <link>https://bayesdemon.com/superinvestors</link>
-      <guid isPermaLink="false">bayesdemon:superinvestors:2026-12-28</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Top 10 conviction consensus across 83 institutional managers (activity period Q3 2026, as of 2026-12-28). Most widely held: AMZN (26), GOOG (26), MSFT (23), META (22), V (18).</description>
+      <guid isPermaLink="false">bayesdemon:superinvestors:2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Top 10 conviction consensus across 83 institutional managers (activity period Q3 2026, as of 2026-12-29). Most widely held: AMZN (26), GOOG (26), MSFT (23), META (22), V (18).</description>
     </item>
     <item>
-      <title>SEC Stock Report Coverage: 543 Company Pages (580 Total URLs)</title>
+      <title>SEC Stock Report Coverage: 542 Company Pages (580 Total URLs)</title>
       <link>https://bayesdemon.com/stock-rankings</link>
-      <guid isPermaLink="false">bayesdemon:stock-coverage:2026-12-28-580-543</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Canonical sitemap now indexes 580 public pages including 543 prerendered SEC-backed stock analysis scorecards (latest modification 2026-12-28).</description>
+      <guid isPermaLink="false">bayesdemon:stock-coverage:2026-12-29-580-542</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Canonical sitemap now indexes 580 public pages including 542 prerendered SEC-backed stock analysis scorecards (latest modification 2026-12-29).</description>
     </item>
     <item>
-      <title>CUSUM Left-Tail Oversold Signals (2026-12-28): 50 Recent</title>
+      <title>CUSUM Left-Tail Oversold Signals (2026-12-29): 50 Recent</title>
       <link>https://bayesdemon.com/#portfolio</link>
-      <guid isPermaLink="false">bayesdemon:oversold-signals:2026-12-28</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <description>50 recent CUSUM downside-deviation signals as of 2026-12-28. Most recent: MSFT (2026-12-15), NVR (2026-12-14), RIG (2026-12-11), AMAT (2026-12-10), ETH-USD (2026-12-05).</description>
+      <guid isPermaLink="false">bayesdemon:oversold-signals:2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>50 recent CUSUM downside-deviation signals as of 2026-12-29. Most recent: MSFT (2026-12-15), NVR (2026-12-14), RIG (2026-12-11), AMAT (2026-12-10), ETH-USD (2026-12-05).</description>
     </item>
     <item>
-      <title>Macroeconomic Dashboard Snapshot (2026-12-28): 16 Indicators</title>
+      <title>Macroeconomic Dashboard Snapshot (2026-12-29): 16 Indicators</title>
       <link>https://bayesdemon.com/macro</link>
-      <guid isPermaLink="false">bayesdemon:macro:2026-12-28</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <description>16 macroeconomic indicators updated; VIX 14.82; ISM 55.4; HY spread 353 bps; Brent $93.05; Copper $5.42/lb; Gold $3,589/oz; EUR/USD 1.0678 (US–DE 10Y spread 179 bps as of 2026-12-23).</description>
+      <guid isPermaLink="false">bayesdemon:macro:2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>16 macroeconomic indicators updated; VIX 15.43; ISM 55.4; HY spread 352 bps; Brent $93.05; Copper $5.38/lb; Gold $3,544/oz; EUR/USD 1.0677 (US–DE 10Y spread 177 bps as of 2026-12-28).</description>
     </item>
     <item>
-      <title>Clenow 12–1 Momentum Rankings (2026-12-28): 496 Public Stocks</title>
+      <title>Clenow 12–1 Momentum Rankings (2026-12-29): 496 Public Stocks</title>
       <link>https://bayesdemon.com/power_law</link>
-      <guid isPermaLink="false">bayesdemon:clenow-momentum:2026-12-28</guid>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Buffered Clenow 12–1 trend-smoothness ranking refreshed across 496 public US equities as of 2026-12-28. Top 5 ranked: MRNA, DELL, HPE, OKTA, AMD.</description>
+      <guid isPermaLink="false">bayesdemon:clenow-momentum:2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Buffered Clenow 12–1 trend-smoothness ranking refreshed across 496 public US equities as of 2026-12-29. Top 5 ranked: MRNA, DELL, HPE, OKTA, AMD.</description>
     </item>
     <item>
-      <title>S&amp;P 500 Market Movers (2026-12-24): Breadth &amp; Leaders</title>
-      <link>https://bayesdemon.com/market-movers</link>
-      <guid isPermaLink="false">bayesdemon:market-movers:2026-12-24</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
-      <description>S&amp;P 500 market movers (503 constituents) as of 2026-12-24: 1D leader GNRC (+6.4%), laggard TER (-2.7%); 1Y leader MRNA (+666.0%), laggard FICO (-63.3%).</description>
-    </item>
-    <item>
-      <title>S&amp;P 500 Drawdown Tracker (CSSPX.MI): Score 61.7/100 (2026-12-23)</title>
+      <title>S&amp;P 500 Drawdown Tracker (CSSPX.MI): Score 74.5/100 (2026-12-28)</title>
       <link>https://bayesdemon.com/sp500-drawdown</link>
-      <guid isPermaLink="false">bayesdemon:sp500-drawdown:2026-12-23</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
-      <description>CSSPX.MI EUR benchmark snapshot as of 2026-12-23: drawdown quantile 61.7/100, drawdown from ATH -1.55%, YTD +18.03%, 1Y CAGR +18.42%, 5Y CAGR +11.72%.</description>
+      <guid isPermaLink="false">bayesdemon:sp500-drawdown:2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <description>CSSPX.MI EUR benchmark snapshot as of 2026-12-28: drawdown quantile 74.5/100, drawdown from ATH -0.65%, YTD +19.11%, 1Y CAGR +19.21%, 5Y CAGR +11.64%.</description>
+    </item>
+    <item>
+      <title>S&amp;P 500 Market Movers (2026-12-28): Breadth &amp; Leaders</title>
+      <link>https://bayesdemon.com/market-movers</link>
+      <guid isPermaLink="false">bayesdemon:market-movers:2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <description>S&amp;P 500 market movers (503 constituents) as of 2026-12-28: 1D leader DLTR (+4.3%), laggard MRNA (-6.4%); 1Y leader MRNA (+652.6%), laggard FICO (-63.5%).</description>
     </item>
     <item>
       <title>Corporate Spinoffs Archive (233 Events, Updated 2026-12-07)</title>

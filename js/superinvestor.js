@@ -48,6 +48,24 @@
     },
   };
 
+  function safeDetailsUrl(url, ticker) {
+    if (
+      typeof url === "string" &&
+      (/^\/?stocks\/[A-Z0-9._-]+(?:\.html)?$/.test(url) ||
+        /^\/?stock-details(?:\.html)?\?symbol=[A-Z0-9._:-]+$/.test(url))
+    ) {
+      return `/${url.replace(/^\/+/, "").replace(/\.html(?=$|[?#])/, "")}`;
+    }
+    return `/stock-details?symbol=${encodeURIComponent(`${ticker}:US`)}`;
+  }
+
+  function safeSignalsUrl(url, ticker) {
+    if (typeof url === "string" && /^\/?(?:index\.html)?\?ticker=[A-Z0-9._-]+#portfolio$/.test(url)) {
+      return `/${url.replace(/^\/+/, "").replace(/^index\.html(?=\?)/, "")}`;
+    }
+    return `/?ticker=${encodeURIComponent(ticker)}#portfolio`;
+  }
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -504,9 +522,9 @@
       // Direct action links
       const actions = el("div", "si-detail-actions");
       const fundLink = el("a", "si-action-primary", "Fundamentals →");
-      fundLink.href = stock.detailsUrl;
+      fundLink.href = safeDetailsUrl(stock.detailsUrl, stock.ticker);
       const sigLink = el("a", "si-action-secondary", "Risk signals →");
-      sigLink.href = stock.signalsUrl;
+      sigLink.href = safeSignalsUrl(stock.signalsUrl, stock.ticker);
       actions.append(fundLink, sigLink);
 
       // Holders list
@@ -725,7 +743,7 @@
 
         const stockTd = el("td", "si-td-stock");
         const link = el("a", "si-ticker-link", stock.ticker);
-        link.href = stock.detailsUrl;
+        link.href = safeDetailsUrl(stock.detailsUrl, stock.ticker);
         stockTd.append(link);
         if (stock.inAllThreeTop15) {
           stockTd.append(el("span", "si-mini-badge", "All 3"));
@@ -751,7 +769,7 @@
 
         const sigTd = el("td");
         const sigLink = el("a", "rank-signals-link", "Signals →");
-        sigLink.href = stock.signalsUrl;
+        sigLink.href = safeSignalsUrl(stock.signalsUrl, stock.ticker);
         sigTd.append(sigLink);
 
         tr.append(rankTd, stockTd, countTd, convTd, pvTd, firstTd, actTd, sigTd);

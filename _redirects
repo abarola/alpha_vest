@@ -1,3 +1,37 @@
 # Legacy / non-canonical route redirects (Cloudflare Pages)
 /portfolio/strategies /backtest 301
 /portfolio/strategies/ /backtest 301
+
+# Removed / delisted stock scorecards -> live GICS sector valuation pages (clean + .html)
+/stocks/RGA-US /sectors/financials 301
+/stocks/RGA-US.html /sectors/financials 301
+/stocks/RNR-US /sectors/financials 301
+/stocks/RNR-US.html /sectors/financials 301
+/stocks/EVR-US /sectors/financials 301
+/stocks/EVR-US.html /sectors/financials 301
+/stocks/FI-US /sectors/financials 301
+/stocks/FI-US.html /sectors/financials 301
+/stocks/TW-US /sectors/financials 301
+/stocks/TW-US.html /sectors/financials 301
+/stocks/HOLX-US /sectors/health-care 301
+/stocks/HOLX-US.html /sectors/health-care 301
+/stocks/INGR-US /sectors/consumer-staples 301
+/stocks/INGR-US.html /sectors/consumer-staples 301
+/stocks/SAM-US /sectors/consumer-staples 301
+/stocks/SAM-US.html /sectors/consumer-staples 301
+/stocks/MSA-US /sectors/industrials 301
+/stocks/MSA-US.html /sectors/industrials 301
+/stocks/PCTY-US /sectors/industrials 301
+/stocks/PCTY-US.html /sectors/industrials 301
+/stocks/G-US /sectors/industrials 301
+/stocks/G-US.html /sectors/industrials 301
+/stocks/CNR-US /sectors/energy 301
+/stocks/CNR-US.html /sectors/energy 301
+/stocks/CIVI-US /sectors/energy 301
+/stocks/CIVI-US.html /sectors/energy 301
+/stocks/GME-US /sectors/consumer-discretionary 301
+/stocks/GME-US.html /sectors/consumer-discretionary 301
+/stocks/AU-US /sectors/materials 301
+/stocks/AU-US.html /sectors/materials 301
+/stocks/CRUS-US /sectors/information-technology 301
+/stocks/CRUS-US.html /sectors/information-technology 301

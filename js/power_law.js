@@ -105,17 +105,17 @@
   }
 
   function safeDetailsUrl(url, ticker) {
-    if (typeof url === "string" && (/^stocks\/[A-Z0-9._-]+\.html$/.test(url) || /^stock-details\.html\?symbol=[A-Z0-9._:-]+$/.test(url))) {
-      return url;
+    if (typeof url === "string" && (/^\/?stocks\/[A-Z0-9._-]+(?:\.html)?$/.test(url) || /^\/?stock-details(?:\.html)?\?symbol=[A-Z0-9._:-]+$/.test(url))) {
+      return `/${url.replace(/^\/+/, "").replace(/\.html(?=$|[?#])/, "")}`;
     }
-    return `stock-details.html?symbol=${encodeURIComponent(`${ticker}:US`)}`;
+    return `/stock-details?symbol=${encodeURIComponent(`${ticker}:US`)}`;
   }
 
   function safeSignalsUrl(url, ticker) {
-    if (typeof url === "string" && /^index\.html\?ticker=[A-Z0-9._-]+#portfolio$/.test(url)) {
-      return url;
+    if (typeof url === "string" && /^\/?(?:index\.html)?\?ticker=[A-Z0-9._-]+#portfolio$/.test(url)) {
+      return `/${url.replace(/^\/+/, "").replace(/^index\.html(?=\?)/, "")}`;
     }
-    return `index.html?ticker=${encodeURIComponent(ticker)}#portfolio`;
+    return `/?ticker=${encodeURIComponent(ticker)}#portfolio`;
   }
 
   function validatePayload(data) {

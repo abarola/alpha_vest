@@ -31,13 +31,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=78fcc0f2" />
+    <link rel="stylesheet" href="styles.css?v=db9b4863" />
   </head>
   <body class="homepage">
     <header class="main-header">
       <a class="skip-link" href="#main-content">Skip to main content</a>
       <nav class="navbar" aria-label="Main navigation">
-        <div class="brand"><a href="index.html">BayesDemon</a></div>
+        <div class="brand"><a href="/">BayesDemon</a></div>
         <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
         <ul id="primary-nav" class="nav-links">
@@ -45,18 +45,19 @@
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
             <ul id="stocks-nav" class="dropdown">
-              <li><a href="stock-rankings.html">Stock rankings</a></li>
-              <li><a href="superinvestors.html">Superinvestors 13F</a></li>
-              <li><a href="spinoffs.html">Spinoffs</a></li>
+              <li><a href="/stock-rankings">Stock rankings</a></li>
+              <li><a href="/compare">Compare stocks</a></li>
+              <li><a href="/superinvestors">Superinvestors 13F</a></li>
+              <li><a href="/spinoffs">Spinoffs</a></li>
             </ul>
           </li>
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
             <ul id="markets-nav" class="dropdown">
-              <li><a href="sp500-drawdown.html">S&P 500 drawdown</a></li>
-              <li><a href="market-movers.html">Market movers</a></li>
-              <li><a href="sector-monitor.html">Sector monitor</a></li>
-              <li><a href="macro.html">Macro dashboard</a></li>
+              <li><a href="/sp500-drawdown">S&P 500 drawdown</a></li>
+              <li><a href="/market-movers">Market movers</a></li>
+              <li><a href="/sector-monitor">Sector monitor</a></li>
+              <li><a href="/macro">Macro dashboard</a></li>
               <li><a href="#portfolio">Portfolio risk signals</a></li>
             </ul>
           </li>
@@ -64,19 +65,19 @@
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
             <ul id="strategy-nav" class="dropdown">
               <li><a href="#current-portfolio">Model portfolio targets</a></li>
-              <li><a href="backtest.html">Strategy backtest</a></li>
-              <li><a href="power_law.html">Power law</a></li>
+              <li><a href="/backtest">Strategy backtest</a></li>
+              <li><a href="/power_law">Power law</a></li>
             </ul>
           </li>
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
             <ul id="research-nav" class="dropdown">
-              <li><a href="venture-capital.html">Venture capital</a></li>
-              <li><a href="compounding-calculator.html">Compounding calculator</a></li>
-              <li><a href="break-even-calculator.html">Break-even calculator</a></li>
-              <li><a href="tax-drag-calculator.html">Tax drag calculator</a></li>
-              <li><a href="glossary.html">Glossary</a></li>
-              <li><a href="about.html">About & methodology</a></li>
+              <li><a href="/venture-capital">Venture capital</a></li>
+              <li><a href="/compounding-calculator">Compounding calculator</a></li>
+              <li><a href="/break-even-calculator">Break-even calculator</a></li>
+              <li><a href="/tax-drag-calculator">Tax drag calculator</a></li>
+              <li><a href="/glossary">Glossary</a></li>
+              <li><a href="/about">About & methodology</a></li>
               <li><a href="#links">Resources</a></li>
             </ul>
           </li>
@@ -93,7 +94,7 @@
           <p class="homepage-subtitle">545 SEC-backed stock scorecards, 10-year sector P/E history, S&amp;P 500 drawdowns, and macro regimes.</p>
           <div class="homepage-hero-actions">
             <button type="button" class="hero-search-btn" data-open-search>Search stocks &amp; sectors <kbd aria-hidden="true">⌘K</kbd></button>
-            <a class="hero-secondary-link" href="stock-rankings.html">Browse stock rankings →</a>
+            <a class="hero-secondary-link" href="/stock-rankings">Browse stock rankings →</a>
           </div>
         </div>
       </section>
@@ -101,32 +102,32 @@
       <section class="overview-grid" aria-label="Research overview">
         <article class="brief" id="macro-brief">
           <h2>Macro conditions</h2>
-          <p class="brief-date" id="brief-macro-date">Snapshot · 28 Dec 2026</p>
+          <p class="brief-date" id="brief-macro-date">Snapshot · 29 Dec 2026</p>
           <p class="brief-verdict" id="brief-macro-verdict" hidden></p>
           <dl class="brief-data">
             <div><dt>ISM manufacturing <small></small></dt><dd id="brief-ism">55.4</dd></div>
-            <div><dt>VIX <small></small></dt><dd id="brief-vix">14.82</dd></div>
+            <div><dt>VIX <small></small></dt><dd id="brief-vix">15.43</dd></div>
             <div><dt>Brent crude <small></small></dt><dd id="brief-oil">$93.05</dd></div>
           </dl>
-          <a class="brief-action" href="macro.html">Explore macro indicators <span>→</span></a>
+          <a class="brief-action" href="/macro">Explore macro indicators <span>→</span></a>
         </article>
         <article class="brief market-brief">
           <h2>S&amp;P 500 tracker</h2>
-          <p class="brief-date" id="brief-market-date">Last price · 23 Dec 2026</p>
+          <p class="brief-date" id="brief-market-date">Last price · 28 Dec 2026</p>
           <p class="brief-verdict" id="brief-market-verdict" hidden></p>
           <div class="brief-data">
-            <div class="brief-score"><strong id="brief-score">61.74</strong> / 100 &middot; Drawdown score</div>
+            <div class="brief-score"><strong id="brief-score">74.48</strong> / 100 &middot; Drawdown score</div>
             <div class="score-rule" aria-hidden="true"><i id="brief-marker" hidden></i></div>
             <dl class="brief-hurdle" id="brief-hurdle" aria-label="CSSPX.MI EUR benchmark hurdle">
-              <div><dt>YTD</dt><dd id="brief-ytd">+18.0%</dd></div>
-              <div><dt>1Y</dt><dd id="brief-1y">+18.4%</dd></div>
-              <div><dt>5Y CAGR</dt><dd id="brief-5y">+11.7%</dd></div>
-              <div><dt>vs ATH</dt><dd id="brief-ath-dd">-1.6%</dd></div>
+              <div><dt>YTD</dt><dd id="brief-ytd">+19.1%</dd></div>
+              <div><dt>1Y</dt><dd id="brief-1y">+19.2%</dd></div>
+              <div><dt>5Y CAGR</dt><dd id="brief-5y">+11.6%</dd></div>
+              <div><dt>vs ATH</dt><dd id="brief-ath-dd">-0.7%</dd></div>
             </dl>
             <p class="brief-hint" id="brief-hurdle-note">CSSPX.MI EUR · 0 = deepest discount, 100 = near highs.</p>
             <p class="brief-hint" id="brief-breadth">Loading market breadth…</p>
           </div>
-          <a class="brief-action" href="sp500-drawdown.html">See market context <span>→</span></a>
+          <a class="brief-action" href="/sp500-drawdown">See market context <span>→</span></a>
         </article>
         <article class="brief" id="risk-brief">
           <h2>Reference portfolio risk</h2>
@@ -142,9 +143,9 @@
       </section>
       <nav class="research-rail" aria-label="Explore research">
         <h2>Further analysis</h2>
-        <a href="stock-rankings.html">Stock rankings</a>
-        <a href="sector-monitor.html">Sector monitor</a>
-        <a href="market-movers.html">Market movers</a>
+        <a href="/stock-rankings">Stock rankings</a>
+        <a href="/sector-monitor">Sector monitor</a>
+        <a href="/market-movers">Market movers</a>
         <a href="#portfolio">All risk signals</a>
         <a href="#current-portfolio">Model targets</a>
       </nav>
@@ -1006,13 +1007,13 @@
             <a href="#chart-sp500_real_price_bubble_indicator">2σ Bubble Indicator</a>
           </nav>
 
-          <figure id="chart-CSSPX_Mi_price_moving_averages" class="image-card sp500-chart-card" data-chart-key="CSSPX_Mi_price_moving_averages" data-as-of="2026-12-23">
+          <figure id="chart-CSSPX_Mi_price_moving_averages" class="image-card sp500-chart-card" data-chart-key="CSSPX_Mi_price_moving_averages" data-as-of="2026-12-28">
             <figcaption class="chart-reader-caption">
               <h3>Index Price and Moving Averages</h3>
-              <div class="chart-freshness" data-freshness-state="fresh"><span class="chart-freshness-text">Data as of 23 Dec 2026</span></div>
+              <div class="chart-freshness" data-freshness-state="fresh"><span class="chart-freshness-text">Data as of 28 Dec 2026</span></div>
               <p>Daily EUR close of CSSPX.MI with 100- and 200-observation simple moving averages and running drawdown from peak.</p>
             </figcaption>
-            <div id="sp500-ma-app" class="sp500-app"><div class="ssr-snapshot"><dl class="sp500-ssr-kpis"><div><dt>Latest close (EUR)</dt><dd>€742.87</dd></div><div><dt>100-day SMA</dt><dd>€725.97</dd></div><div><dt>200-day SMA</dt><dd>€699.97</dd></div><div><dt>Drawdown from ATH</dt><dd>-1.55%</dd></div></dl><svg class="sp500-ssr-svg" viewBox="0 0 760 230" role="img" aria-label="CSSPX.MI EUR price with 100 and 200 moving averages from 2010-05-20 to 2026-12-23"><title>CSSPX.MI Price and Moving Averages (2010-05-20 to 2026-12-23)</title><path d="M90.7,189.2L95.8,189.0L100.7,188.7L105.6,188.5L110.7,188.5L115.6,188.7L120.5,188.9L125.6,188.8L130.5,188.4L135.4,188.0L140.5,187.5L145.4,186.8L150.3,186.0L155.2,185.3L160.3,184.9L165.2,184.7L170.1,184.5L175.2,184.0L180.1,183.6L185.0,183.1L190.1,182.6L195.0,182.0L199.9,181.5L205.0,180.8L209.9,180.3L214.8,180.0L219.9,179.6L224.8,179.2L229.7,178.5L234.8,177.8L239.7,177.1L244.6,176.2L249.7,175.0L254.6,173.5L259.5,171.8L264.6,170.2L269.5,169.0L274.4,167.7L279.5,167.4L284.4,166.9L289.3,166.7L294.3,167.2L299.3,167.5L304.2,167.6L309.2,167.5L314.2,166.8L319.1,166.7L324.0,166.3L329.1,165.2L334.0,164.0L338.9,162.8L344.0,161.5L348.9,160.7L353.8,159.8L358.8,159.2L363.8,159.1L368.7,158.8L373.7,158.6L378.7,158.4L383.6,158.2L388.6,157.8L393.6,156.8L398.5,155.9L403.5,154.8L408.4,154.1L413.4,153.5L418.4,153.1L423.3,152.4L428.3,151.6L433.3,151.1L438.2,150.5L443.2,149.6L448.2,148.0L453.1,146.4L458.0,144.8L463.1,143.3L468.0,143.8L472.9,143.6L478.0,143.1L482.9,142.6L487.8,142.3L492.8,142.3L497.8,141.0L502.7,138.5L507.7,136.5L512.7,133.9L517.6,131.7L522.5,128.7L527.6,125.6L532.5,122.8L537.4,119.4L542.5,116.7L547.4,114.9L552.3,113.1L557.4,112.6L562.3,112.8L567.2,112.3L572.3,113.1L577.2,113.6L582.1,114.3L587.2,115.1L592.1,115.0L597.0,115.1L602.1,115.3L607.0,114.1L611.9,112.8L617.0,111.2L621.9,109.5L626.8,106.8L631.9,103.5L636.8,100.5L641.7,97.5L646.8,93.5L651.7,90.1L656.6,86.5L661.5,82.6L666.6,78.6L671.5,74.8L676.4,74.4L681.5,74.2L686.4,73.2L691.3,72.4L696.4,72.5L701.3,72.2L706.2,70.8L711.3,66.9L716.2,64.7L721.1,61.5L726.2,57.5L731.1,54.1L736.0,50.9L741.1,46.9L746.0,43.6" fill="none" stroke="#6cd6c4" stroke-width="1.4" /><path d="M75.8,190.1L80.9,189.7L85.8,189.0L90.7,188.4L95.8,188.1L100.7,188.2L105.6,188.5L110.7,189.0L115.6,189.3L120.5,189.3L125.6,188.7L130.5,187.6L135.4,186.7L140.5,185.9L145.4,185.5L150.3,185.0L155.2,184.6L160.3,184.1L165.2,184.2L170.1,184.2L175.2,183.8L180.1,183.0L185.0,182.0L190.1,181.2L195.0,180.8L199.9,180.8L205.0,180.3L209.9,179.7L214.8,179.2L219.9,178.8L224.8,178.4L229.7,177.7L234.8,176.7L239.7,175.6L244.6,174.4L249.7,172.9L254.6,171.1L259.5,168.7L264.6,166.9L269.5,166.2L274.4,166.1L279.5,167.3L284.4,167.5L289.3,167.4L294.3,167.4L299.3,167.4L304.2,168.0L309.2,167.6L314.2,166.3L319.1,165.5L324.0,164.8L329.1,163.8L334.0,162.3L338.9,160.6L344.0,158.9L348.9,158.6L353.8,158.4L358.8,159.1L363.8,159.6L368.7,159.3L373.7,158.4L378.7,157.1L383.6,156.9L388.6,156.9L393.6,156.3L398.5,154.9L403.5,152.6L408.4,151.7L413.4,151.6L418.4,152.9L423.3,152.9L428.3,151.6L433.3,149.6L438.2,147.9L443.2,147.0L448.2,145.9L453.1,144.4L458.0,142.4L463.1,140.3L468.0,142.8L472.9,144.0L478.0,145.6L482.9,143.0L487.8,141.1L492.8,139.6L497.8,137.8L502.7,135.5L507.7,132.8L512.7,129.6L517.6,126.9L522.5,123.6L527.6,120.7L532.5,117.8L537.4,114.4L542.5,112.0L547.4,111.0L552.3,110.9L557.4,112.9L562.3,114.3L567.2,113.9L572.3,113.9L577.2,112.8L582.1,114.7L587.2,116.2L592.1,116.7L597.0,116.6L602.1,114.2L607.0,111.7L611.9,108.7L617.0,107.6L621.9,106.3L626.8,104.0L631.9,99.3L636.8,94.3L641.7,90.1L646.8,86.2L651.7,84.6L656.6,81.6L661.5,77.9L666.6,72.0L671.5,66.8L676.4,69.6L681.5,74.7L686.4,78.5L691.3,77.3L696.4,71.6L701.3,67.0L706.2,63.5L711.3,61.1L716.2,61.1L721.1,58.5L726.2,53.6L731.1,47.4L736.0,42.1L741.1,38.7L746.0,37.5" fill="none" stroke="#e6c38f" stroke-width="1.3" stroke-dasharray="4 3" /><path d="M56.0,190.0L60.9,190.7L66.0,190.1L70.9,190.1L75.8,189.6L80.9,188.0L85.8,188.1L90.7,188.8L95.8,188.4L100.7,189.2L105.6,188.3L110.7,190.1L115.6,189.1L120.5,188.4L125.6,186.4L130.5,186.3L135.4,185.5L140.5,185.5L145.4,184.3L150.3,183.3L155.2,184.0L160.3,184.6L165.2,184.8L170.1,183.6L175.2,181.8L180.1,180.9L185.0,181.7L190.1,180.1L195.0,180.3L199.9,180.1L205.0,179.7L209.9,179.5L214.8,178.8L219.9,178.5L224.8,176.6L229.7,175.9L234.8,174.0L239.7,176.0L244.6,171.6L249.7,169.9L254.6,166.7L259.5,165.0L264.6,165.3L269.5,166.7L274.4,167.4L279.5,170.3L284.4,166.0L289.3,165.7L294.3,172.2L299.3,167.4L304.2,167.6L309.2,166.4L314.2,164.9L319.1,165.4L324.0,163.7L329.1,160.3L334.0,159.9L338.9,157.0L344.0,158.2L348.9,159.0L353.8,159.1L358.8,161.4L363.8,158.4L368.7,157.7L373.7,155.9L378.7,157.3L383.6,159.3L388.6,154.7L393.6,154.0L398.5,150.9L403.5,150.6L408.4,152.5L413.4,154.8L418.4,152.2L423.3,149.5L428.3,146.7L433.3,147.7L438.2,144.5L443.2,145.1L448.2,144.5L453.1,141.8L458.0,137.2L463.1,143.1L468.0,145.6L472.9,143.0L478.0,140.9L482.9,138.4L487.8,139.0L492.8,135.3L497.8,134.6L502.7,130.4L507.7,126.8L512.7,126.1L517.6,122.0L522.5,117.5L527.6,118.2L532.5,111.9L537.4,109.3L542.5,113.7L547.4,114.3L552.3,112.4L557.4,114.2L562.3,113.7L567.2,112.1L572.3,117.5L577.2,113.5L582.1,118.3L587.2,115.9L592.1,116.2L597.0,112.9L602.1,107.7L607.0,107.1L611.9,108.1L617.0,107.2L621.9,100.5L626.8,94.4L631.9,90.3L636.8,90.3L641.7,82.3L646.8,82.9L651.7,84.4L656.6,73.5L661.5,64.7L666.6,62.0L671.5,74.6L676.4,89.8L681.5,76.7L686.4,72.4L691.3,67.9L696.4,61.8L701.3,64.2L706.2,57.4L711.3,61.7L716.2,61.3L721.1,44.8L726.2,41.1L731.1,38.2L736.0,36.9L741.1,37.5L746.0,33.6" fill="none" stroke="#84bdf2" stroke-width="1.6" /><text x="50" y="24" text-anchor="end">€810</text><text x="50" y="204" text-anchor="end">€13</text><text x="56" y="223">2010</text><text x="746" y="223" text-anchor="end">2026</text></svg></div></div>
+            <div id="sp500-ma-app" class="sp500-app"><div class="ssr-snapshot"><dl class="sp500-ssr-kpis"><div><dt>Latest close (EUR)</dt><dd>€749.66</dd></div><div><dt>100-day SMA</dt><dd>€726.24</dd></div><div><dt>200-day SMA</dt><dd>€700.59</dd></div><div><dt>Drawdown from ATH</dt><dd>-0.65%</dd></div></dl><svg class="sp500-ssr-svg" viewBox="0 0 760 230" role="img" aria-label="CSSPX.MI EUR price with 100 and 200 moving averages from 2010-05-20 to 2026-12-28"><title>CSSPX.MI Price and Moving Averages (2010-05-20 to 2026-12-28)</title><path d="M90.7,189.2L95.8,189.0L100.7,188.7L105.6,188.5L110.7,188.5L115.6,188.7L120.5,188.9L125.6,188.8L130.5,188.4L135.4,188.0L140.4,187.5L145.4,186.8L150.3,186.0L155.3,185.3L160.3,184.9L165.2,184.7L170.2,184.5L175.1,184.0L180.1,183.6L185.1,183.1L190.0,182.6L194.9,182.0L200.0,181.5L204.9,180.8L209.8,180.3L214.9,180.0L219.8,179.6L224.7,179.2L229.8,178.5L234.7,177.8L239.6,177.1L244.7,176.1L249.6,175.0L254.5,173.5L259.6,171.7L264.5,170.2L269.4,169.0L274.5,167.7L279.4,167.4L284.3,166.9L289.4,166.7L294.3,167.2L299.2,167.5L304.3,167.6L309.2,167.5L314.1,166.8L319.2,166.7L324.1,166.3L329.0,165.2L334.1,164.0L339.0,162.7L343.9,161.5L349.0,160.6L353.9,159.8L358.8,159.2L363.8,159.1L368.8,158.8L373.7,158.6L378.7,158.4L383.7,158.2L388.6,157.8L393.6,156.8L398.5,155.8L403.5,154.8L408.4,154.1L413.4,153.5L418.3,153.1L423.3,152.4L428.3,151.5L433.2,151.1L438.2,150.5L443.2,149.5L448.1,148.0L453.0,146.4L458.1,144.8L463.0,143.3L467.9,143.8L473.0,143.6L477.9,143.1L482.8,142.6L487.9,142.3L492.8,142.3L497.7,141.0L502.8,138.5L507.7,136.4L512.6,133.9L517.7,131.6L522.6,128.6L527.5,125.6L532.6,122.7L537.5,119.3L542.4,116.7L547.5,114.9L552.4,113.0L557.3,112.6L562.4,112.8L567.3,112.3L572.2,113.1L577.3,113.6L582.2,114.3L587.1,115.1L592.2,115.0L597.1,115.1L602.0,115.3L607.1,114.0L612.0,112.8L616.9,111.2L621.9,109.4L626.9,106.7L631.8,103.5L636.8,100.4L641.7,97.4L646.7,93.5L651.7,90.0L656.6,86.4L661.6,82.4L666.6,78.4L671.5,74.7L676.4,74.5L681.5,74.1L686.4,73.2L691.3,72.4L696.4,72.5L701.3,72.2L706.2,70.7L711.3,66.8L716.2,64.6L721.1,61.4L726.2,57.4L731.1,54.0L736.0,50.8L741.1,46.8L746.0,43.4" fill="none" stroke="#6cd6c4" stroke-width="1.4" /><path d="M75.8,190.1L80.9,189.7L85.8,189.0L90.7,188.4L95.8,188.1L100.7,188.2L105.6,188.5L110.7,189.0L115.6,189.3L120.5,189.3L125.6,188.7L130.5,187.6L135.4,186.7L140.4,185.9L145.4,185.5L150.3,185.0L155.3,184.5L160.3,184.1L165.2,184.2L170.2,184.2L175.1,183.8L180.1,183.0L185.1,182.0L190.0,181.2L194.9,180.8L200.0,180.7L204.9,180.3L209.8,179.7L214.9,179.2L219.8,178.8L224.7,178.4L229.8,177.6L234.7,176.7L239.6,175.6L244.7,174.4L249.6,172.9L254.5,171.1L259.6,168.6L264.5,166.9L269.4,166.2L274.5,166.2L279.4,167.3L284.3,167.5L289.4,167.4L294.3,167.4L299.2,167.4L304.3,168.0L309.2,167.6L314.1,166.3L319.2,165.5L324.1,164.7L329.0,163.8L334.1,162.3L339.0,160.5L343.9,158.9L349.0,158.6L353.9,158.4L358.8,159.1L363.8,159.6L368.8,159.3L373.7,158.4L378.7,157.1L383.7,156.9L388.6,156.9L393.6,156.3L398.5,154.8L403.5,152.6L408.4,151.7L413.4,151.7L418.3,152.9L423.3,152.9L428.3,151.6L433.2,149.6L438.2,147.9L443.2,147.0L448.1,145.9L453.0,144.4L458.1,142.3L463.0,140.3L467.9,142.8L473.0,144.0L477.9,145.6L482.8,143.0L487.9,141.0L492.8,139.5L497.7,137.8L502.8,135.4L507.7,132.7L512.6,129.6L517.7,126.8L522.6,123.4L527.5,120.7L532.6,117.7L537.5,114.3L542.4,112.0L547.5,111.1L552.4,110.9L557.3,112.9L562.4,114.3L567.3,113.9L572.2,113.9L577.3,112.8L582.2,114.8L587.1,116.2L592.2,116.7L597.1,116.5L602.0,114.2L607.1,111.6L612.0,108.6L616.9,107.6L621.9,106.3L626.9,103.9L631.8,99.3L636.8,94.2L641.7,90.0L646.7,86.2L651.7,84.5L656.6,81.4L661.6,77.8L666.6,71.8L671.5,66.8L676.4,69.9L681.5,74.8L686.4,78.6L691.3,77.1L696.4,71.5L701.3,66.9L706.2,63.4L711.3,61.0L716.2,61.2L721.1,58.3L726.2,53.4L731.1,47.2L736.0,42.0L741.1,38.6L746.0,37.4" fill="none" stroke="#e6c38f" stroke-width="1.3" stroke-dasharray="4 3" /><path d="M56.0,190.0L60.9,190.7L66.0,190.1L70.9,190.1L75.8,189.6L80.9,188.0L85.8,188.1L90.7,188.8L95.8,188.4L100.7,189.2L105.6,188.3L110.7,190.1L115.6,189.1L120.5,188.4L125.6,186.4L130.5,186.3L135.4,185.5L140.4,185.5L145.4,184.3L150.3,183.3L155.3,183.8L160.3,184.6L165.2,184.8L170.2,183.6L175.1,181.8L180.1,180.9L185.1,182.1L190.0,180.1L194.9,180.3L200.0,180.1L204.9,179.7L209.8,179.5L214.9,178.7L219.8,178.5L224.7,176.6L229.8,175.7L234.7,174.0L239.6,176.0L244.7,171.4L249.6,169.9L254.5,166.7L259.6,164.4L264.5,165.3L269.4,166.7L274.5,169.0L279.4,170.3L284.3,166.0L289.4,165.7L294.3,172.2L299.2,167.4L304.3,167.2L309.2,166.4L314.1,164.9L319.2,165.0L324.1,163.9L329.0,160.3L334.1,160.4L339.0,157.3L343.9,158.2L349.0,158.9L353.9,159.2L358.8,161.4L363.8,158.7L368.8,157.3L373.7,155.9L378.7,157.4L383.7,159.2L388.6,154.7L393.6,153.8L398.5,150.5L403.5,150.6L408.4,152.5L413.4,155.6L418.3,152.2L423.3,149.5L428.3,147.2L433.2,147.7L438.2,144.5L443.2,144.1L448.1,144.5L453.0,141.8L458.1,137.4L463.0,143.1L467.9,145.6L473.0,142.1L477.9,140.9L482.8,138.4L487.9,138.4L492.8,136.2L497.7,134.6L502.8,130.8L507.7,126.5L512.6,126.1L517.7,121.5L522.6,117.2L527.5,118.2L532.6,111.9L537.5,109.3L542.4,113.7L547.5,115.6L552.4,111.3L557.3,114.2L562.4,113.6L567.3,110.8L572.2,117.5L577.3,114.3L582.2,119.4L587.1,115.9L592.2,116.3L597.1,112.6L602.0,107.7L607.1,107.7L612.0,107.8L616.9,107.2L621.9,101.5L626.9,94.2L631.8,90.3L636.8,89.4L641.7,82.0L646.7,82.9L651.7,85.2L656.6,73.9L661.6,64.3L666.6,61.9L671.5,74.1L676.4,91.4L681.5,76.8L686.4,74.7L691.3,68.5L696.4,64.6L701.3,61.9L706.2,57.6L711.3,60.9L716.2,60.9L721.1,44.4L726.2,42.3L731.1,39.7L736.0,36.6L741.1,34.1L746.0,32.0" fill="none" stroke="#84bdf2" stroke-width="1.6" /><text x="50" y="24" text-anchor="end">€810</text><text x="50" y="204" text-anchor="end">€13</text><text x="56" y="223">2010</text><text x="746" y="223" text-anchor="end">2026</text></svg></div></div>
             <details class="chart-explainer">
               <summary>How to read this</summary>
               <div class="explainer-grid">
@@ -1048,13 +1049,13 @@
             </details>
           </figure>
 
-          <figure id="chart-CSSPX_Mi_CAGR" class="image-card sp500-chart-card" data-chart-key="CSSPX_Mi_CAGR" data-as-of="2026-12-23">
+          <figure id="chart-CSSPX_Mi_CAGR" class="image-card sp500-chart-card" data-chart-key="CSSPX_Mi_CAGR" data-as-of="2026-12-28">
             <figcaption class="chart-reader-caption">
               <h3>S&amp;P 500 EUR (CSSPX.MI) CAGR</h3>
-              <div class="chart-freshness" data-freshness-state="fresh"><span class="chart-freshness-text">Data as of 23 Dec 2026</span></div>
+              <div class="chart-freshness" data-freshness-state="fresh"><span class="chart-freshness-text">Data as of 28 Dec 2026</span></div>
               <p>Annualized compound return and cumulative gain from the start of each calendar year to the latest close, measured against a selectable hurdle rate.</p>
             </figcaption>
-            <div id="sp500-cagr-app" class="sp500-app"><div class="ssr-snapshot"><dl class="sp500-ssr-kpis"><div><dt>Mean entry-year CAGR</dt><dd>+15.17%</dd></div><div><dt>Median entry-year CAGR</dt><dd>+15.02%</dd></div><div><dt>Beats 12.5% hurdle</dt><dd>15 / 17</dd></div><div><dt>Full-history (2010–)</dt><dd>+15.02%</dd></div></dl><svg class="sp500-ssr-svg" viewBox="0 0 760 230" role="img" aria-label="CSSPX.MI EUR annualized CAGR by entry year through 2026-12-23"><title>CSSPX.MI Entry-Year CAGR (2026-12-23)</title><line x1="48" x2="746" y1="94.6" y2="94.6" stroke="#e6c38f" stroke-width="1.2" stroke-dasharray="5 4" /><rect x="55.2" y="73.7" width="26.7" height="124.3" rx="1" fill="#7de0b7" /><text x="68.5" y="220" text-anchor="middle">2010</text><rect x="96.2" y="75.4" width="26.7" height="122.6" rx="1" fill="#7de0b7" /><rect x="137.3" y="69.1" width="26.7" height="128.9" rx="1" fill="#7de0b7" /><text x="150.6" y="220" text-anchor="middle">2012</text><rect x="178.4" y="68.3" width="26.7" height="129.7" rx="1" fill="#7de0b7" /><rect x="219.4" y="73.7" width="26.7" height="124.3" rx="1" fill="#7de0b7" /><text x="232.8" y="220" text-anchor="middle">2014</text><rect x="260.5" y="82.8" width="26.7" height="115.2" rx="1" fill="#7de0b7" /><rect x="301.5" y="79.9" width="26.7" height="118.1" rx="1" fill="#7de0b7" /><text x="314.9" y="220" text-anchor="middle">2016</text><rect x="342.6" y="83.4" width="26.7" height="114.6" rx="1" fill="#7de0b7" /><rect x="383.7" y="75.3" width="26.7" height="122.7" rx="1" fill="#7de0b7" /><text x="397.0" y="220" text-anchor="middle">2018</text><rect x="424.7" y="59.0" width="26.7" height="139.0" rx="1" fill="#7de0b7" /><rect x="465.8" y="77.5" width="26.7" height="120.5" rx="1" fill="#7de0b7" /><text x="479.1" y="220" text-anchor="middle">2020</text><rect x="506.8" y="64.6" width="26.7" height="133.4" rx="1" fill="#7de0b7" /><rect x="547.9" y="102.4" width="26.7" height="95.6" rx="1" fill="#84bdf2" /><text x="561.2" y="220" text-anchor="middle">2022</text><rect x="589.0" y="45.4" width="26.7" height="152.6" rx="1" fill="#7de0b7" /><rect x="630.0" y="49.1" width="26.7" height="148.9" rx="1" fill="#7de0b7" /><text x="643.4" y="220" text-anchor="middle">2024</text><rect x="671.1" y="111.3" width="26.7" height="86.7" rx="1" fill="#84bdf2" /><rect x="712.1" y="41.5" width="26.7" height="156.5" rx="1" fill="#7de0b7" /><text x="725.5" y="220" text-anchor="middle">2026</text><text x="42" y="24" text-anchor="end">22%</text><text x="42" y="198" text-anchor="end">0%</text></svg></div></div>
+            <div id="sp500-cagr-app" class="sp500-app"><div class="ssr-snapshot"><dl class="sp500-ssr-kpis"><div><dt>Mean entry-year CAGR</dt><dd>+15.36%</dd></div><div><dt>Median entry-year CAGR</dt><dd>+15.07%</dd></div><div><dt>Beats 12.5% hurdle</dt><dd>15 / 17</dd></div><div><dt>Full-history (2010–)</dt><dd>+15.07%</dd></div></dl><svg class="sp500-ssr-svg" viewBox="0 0 760 230" role="img" aria-label="CSSPX.MI EUR annualized CAGR by entry year through 2026-12-28"><title>CSSPX.MI Entry-Year CAGR (2026-12-28)</title><line x1="48" x2="746" y1="100.2" y2="100.2" stroke="#e6c38f" stroke-width="1.2" stroke-dasharray="5 4" /><rect x="55.2" y="80.1" width="26.7" height="117.9" rx="1" fill="#7de0b7" /><text x="68.5" y="220" text-anchor="middle">2010</text><rect x="96.2" y="81.7" width="26.7" height="116.3" rx="1" fill="#7de0b7" /><rect x="137.3" y="75.7" width="26.7" height="122.3" rx="1" fill="#7de0b7" /><text x="150.6" y="220" text-anchor="middle">2012</text><rect x="178.4" y="74.9" width="26.7" height="123.1" rx="1" fill="#7de0b7" /><rect x="219.4" y="80.0" width="26.7" height="118.0" rx="1" fill="#7de0b7" /><text x="232.8" y="220" text-anchor="middle">2014</text><rect x="260.5" y="88.5" width="26.7" height="109.5" rx="1" fill="#7de0b7" /><rect x="301.5" y="85.8" width="26.7" height="112.2" rx="1" fill="#7de0b7" /><text x="314.9" y="220" text-anchor="middle">2016</text><rect x="342.6" y="89.0" width="26.7" height="109.0" rx="1" fill="#7de0b7" /><rect x="383.7" y="81.3" width="26.7" height="116.7" rx="1" fill="#7de0b7" /><text x="397.0" y="220" text-anchor="middle">2018</text><rect x="424.7" y="65.8" width="26.7" height="132.2" rx="1" fill="#7de0b7" /><rect x="465.8" y="83.1" width="26.7" height="114.9" rx="1" fill="#7de0b7" /><text x="479.1" y="220" text-anchor="middle">2020</text><rect x="506.8" y="70.8" width="26.7" height="127.2" rx="1" fill="#7de0b7" /><rect x="547.9" y="106.2" width="26.7" height="91.8" rx="1" fill="#84bdf2" /><text x="561.2" y="220" text-anchor="middle">2022</text><rect x="589.0" y="52.1" width="26.7" height="145.9" rx="1" fill="#7de0b7" /><rect x="630.0" y="55.1" width="26.7" height="142.9" rx="1" fill="#7de0b7" /><text x="643.4" y="220" text-anchor="middle">2024</text><rect x="671.1" y="112.7" width="26.7" height="85.3" rx="1" fill="#84bdf2" /><rect x="712.1" y="41.5" width="26.7" height="156.5" rx="1" fill="#7de0b7" /><text x="725.5" y="220" text-anchor="middle">2026</text><text x="42" y="24" text-anchor="end">23%</text><text x="42" y="198" text-anchor="end">0%</text></svg></div></div>
             <details class="chart-explainer">
               <summary>How to read this</summary>
               <div class="explainer-grid">
@@ -1214,27 +1215,27 @@
     <button class="scroll-to-top" aria-label="Scroll to top">↑</button>
 
     <footer class="site-footer">
-      <nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About &amp; methodology</a><a href="glossary.html">Glossary</a><a href="stock-rankings.html">Stock rankings</a><a href="sector-monitor.html">Sector monitor</a><a href="macro.html">Macro dashboard</a><a href="compounding-calculator.html">Compounding</a><a href="break-even-calculator.html">Break-even</a><a href="tax-drag-calculator.html">Tax drag</a><a href="feed.xml">RSS feed</a></nav>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
       <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
     </footer>
 
     <script src="js/overview.js?v=55e05505" defer></script>
     <script src="js/index-snapshot.js?v=0c178932" defer></script>
     <script src="js/sp500-charts.js?v=891ad0cb" defer></script>
-    <script src="js/market-movers.js?v=d59afb42" defer></script>
+    <script src="js/market-movers.js?v=881d4b1a" defer></script>
     <script src="js/compounding.js?v=3ff5681a" defer></script>
     <script src="js/break-even.js?v=a99448b6" defer></script>
     <script src="js/chart-reader.js?v=109e0ece" defer></script>
     <script src="js/momentum.js?v=07b5be37" defer></script>
     <script src="js/portfolio-underwater.js?v=afe316c9" defer></script>
-    <script src="js/valuation-map.js?v=35e85936" defer></script>
-    <script src="js/relative-pe.js?v=12b67ce6" defer></script>
-    <script src="js/implied-eps.js?v=e4b9c824" defer></script>
-    <script src="js/cagr-drawdown.js?v=b3a8f923" defer></script>
-    <script src="js/portfolio-signals-extra.js?v=9ec758c6" defer></script>
-    <script src="js/ticker-dossier.js?v=5848f0aa" defer></script>
-    <script src="js/nav.js?v=3a53c378" defer></script>
+    <script src="js/valuation-map.js?v=24b418cc" defer></script>
+    <script src="js/relative-pe.js?v=83a5c250" defer></script>
+    <script src="js/implied-eps.js?v=6ae7d804" defer></script>
+    <script src="js/cagr-drawdown.js?v=78be00b3" defer></script>
+    <script src="js/portfolio-signals-extra.js?v=6dc77663" defer></script>
+    <script src="js/ticker-dossier.js?v=9bf170bb" defer></script>
+    <script src="js/nav.js?v=e61b6c07" defer></script>
     <script src="js/glossary.js?v=bcf114ab" defer></script>
-    <script src="js/script.js?v=2362ae76" defer></script>
+    <script src="js/script.js?v=f74ffed5" defer></script>
   </body>
 </html>

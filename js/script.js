@@ -422,8 +422,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const normalized = normalizeSymbol(symbol);
     const safe = sanitizeSymbolForPath(normalized);
     return pages.has(safe)
-      ? `stocks/${safe}.html`
-      : `stock-details.html?symbol=${encodeURIComponent(normalized)}`;
+      ? `/stocks/${safe}`
+      : `/stock-details?symbol=${encodeURIComponent(normalized)}`;
   }
 
   async function loadPolicyMetricsFallback(expectedPolicy) {
@@ -705,7 +705,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (baseSym) {
           const sigLink = document.createElement("a");
           sigLink.className = "rank-signals-link";
-          sigLink.href = `index.html?ticker=${encodeURIComponent(baseSym)}#portfolio`;
+          sigLink.href = `/?ticker=${encodeURIComponent(baseSym)}#portfolio`;
           sigLink.textContent = "Signals →";
           sigLink.setAttribute("aria-label", `View risk signals for ${baseSym}`);
           if (document.getElementById("portfolio")) {

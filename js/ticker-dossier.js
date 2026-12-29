@@ -340,7 +340,7 @@
         badge: "Data offline",
         tone: "muted",
         sub: "Clenow momentum JSON could not be loaded.",
-        href: "power_law.html#clenow_momentum",
+        href: "/power_law#clenow_momentum",
         jumpLabel: "View Power Law →",
         covered: false,
       });
@@ -357,7 +357,7 @@
         badge: isBuy ? `Buy Top ${clTargetN}` : isHold ? "Hold buffer" : "Below buffer",
         tone: isBuy ? "pos" : isHold ? "accent" : "muted",
         sub: `Score ${fmtNum(cl.clenowScore, 2)} · R² ${fmtNum(cl.rSquared, 2)} · 12–1M ${fmtPct(cl.mom12_1Pct)} · 1M ${fmtPct(cl.ret1mPct)}`,
-        href: `power_law.html?ticker=${encodeURIComponent(cl.ticker)}#clenow_momentum`,
+        href: `/power_law?ticker=${encodeURIComponent(cl.ticker)}#clenow_momentum`,
         jumpLabel: "Open in Power Law →",
         covered: true,
       });
@@ -368,7 +368,7 @@
         badge: "No data",
         tone: "muted",
         sub: "Not in the public Clenow 12–1 equity universe.",
-        href: "power_law.html#clenow_momentum",
+        href: "/power_law#clenow_momentum",
         jumpLabel: "View Power Law →",
         covered: false,
       });
@@ -382,7 +382,7 @@
         badge: "Data offline",
         tone: "muted",
         sub: "Superinvestors JSON could not be loaded.",
-        href: "superinvestors.html",
+        href: "/superinvestors",
         jumpLabel: "View Superinvestors →",
         covered: false,
       });
@@ -409,7 +409,7 @@
         badge,
         tone,
         sub: `Breadth #${si.countRank} · Conviction #${si.topPositionRank} · Value #${si.portfolioValueRank}${actSub}`,
-        href: `superinvestors.html?ticker=${encodeURIComponent(si.ticker)}`,
+        href: `/superinvestors?ticker=${encodeURIComponent(si.ticker)}`,
         jumpLabel: "Open in Superinvestors →",
         covered: true,
       });
@@ -420,7 +420,7 @@
         badge: "Outside Top 50",
         tone: "muted",
         sub: "Not ranked in the tracked Top-10 superinvestor consensus.",
-        href: "superinvestors.html",
+        href: "/superinvestors",
         jumpLabel: "View Superinvestors →",
         covered: false,
       });
@@ -437,10 +437,13 @@
       cl?.detailsUrl,
       si?.detailsUrl,
     ];
-    const detailsUrl =
-      candidateUrls.find((u) => typeof u === "string" && /^stocks\/[A-Z0-9._-]+\.html$/.test(u)) ||
-      candidateUrls.find((u) => typeof u === "string" && /^stock-details\.html\?symbol=[A-Z0-9._:-]+$/.test(u)) ||
+    const rawDetailsUrl =
+      candidateUrls.find((u) => typeof u === "string" && /^\/?stocks\/[A-Z0-9._-]+(?:\.html)?$/.test(u)) ||
+      candidateUrls.find((u) => typeof u === "string" && /^\/?stock-details(?:\.html)?\?symbol=[A-Z0-9._:-]+$/.test(u)) ||
       null;
+    const detailsUrl = rawDetailsUrl
+      ? `/${rawDetailsUrl.replace(/^\/+/, "").replace(/\.html(?=$|[?#])/, "")}`
+      : null;
 
     return { tiles, detailsUrl, coveredCount: tiles.filter((t) => t.covered).length };
   }
@@ -988,9 +991,23 @@
 
       const actions = document.createElement("div");
       actions.className = "dossier-panel-actions";
-      if (detailsUrl && (/^stocks\/[A-Z0-9._-]+\.html$/.test(detailsUrl) || /^stock-details\.html\?symbol=[A-Z0-9._:-]+$/.test(detailsUrl))) {
+      const validDetails = detailsUrl && (/^\/?stocks\/[A-Z0-9._-]+(?:\.html)?$/.test(detailsUrl) || /^\/?stock-details(?:\.html)?\?symbol=[A-Z0-9._:-]+$/.test(detailsUrl));
+      if (validDetails) {
+        const cleanDetails = `/${detailsUrl.replace(/^\/+/, "").replace(/\.html(?=$|[?#])/, "")}`;
+        let cmpSym = resolved;
+        const stockMatch = cleanDetails.match(/^\/stocks\/([A-Z0-9._-]+)-(?:US|MI)$/i);
+        const qMatch = cleanDetails.match(/[?&]symbol=([A-Z0-9._-]+)(?::(?:US|MI))?/i);
+        if (stockMatch) cmpSym = stockMatch[1].toUpperCase();
+        else if (qMatch) cmpSym = qMatch[1].toUpperCase();
+
+        const cmpLink = document.createElement("a");
+        cmpLink.href = `/compare?a=${encodeURIComponent(cmpSym)}`;
+        cmpLink.className = "dossier-compare-link";
+        cmpLink.textContent = "Compare →";
+        actions.append(cmpLink);
+
         const a = document.createElement("a");
-        a.href = detailsUrl;
+        a.href = cleanDetails;
         a.className = "dossier-fundamentals-link";
         a.textContent = "Explore full fundamentals →";
         actions.append(a);

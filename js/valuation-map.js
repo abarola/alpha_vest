@@ -292,9 +292,9 @@
         detail.append(period);
         const actions = document.createElement("div");
         actions.className = "vm-detail-actions";
-        if (selected.detailsUrl && /^stocks\/[A-Z0-9._-]+\.html$/.test(selected.detailsUrl)) {
+        if (selected.detailsUrl && /^\/?stocks\/[A-Z0-9._-]+(?:\.html)?$/.test(selected.detailsUrl)) {
           const link = document.createElement("a");
-          link.href = selected.detailsUrl;
+          link.href = `/${selected.detailsUrl.replace(/^\/+/, "").replace(/\.html$/, "")}`;
           link.textContent = "Explore fundamentals →";
           actions.append(link);
         }

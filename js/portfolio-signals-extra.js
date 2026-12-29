@@ -58,9 +58,9 @@
   }
 
   function makeDetailsLink(url) {
-    if (!url || !/^stocks\/[A-Z0-9._-]+\.html$/.test(url)) return null;
+    if (!url || !/^\/?stocks\/[A-Z0-9._-]+(?:\.html)?$/.test(url)) return null;
     const a = document.createElement("a");
-    a.href = url;
+    a.href = `/${url.replace(/^\/+/, "").replace(/\.html$/, "")}`;
     a.textContent = "Explore fundamentals →";
     return a;
   }

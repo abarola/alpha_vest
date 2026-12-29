@@ -149,9 +149,9 @@
         let rel = u.pathname;
         if (rel.startsWith(rootPath)) rel = rel.slice(rootPath.length);
         else rel = rel.replace(/^\/+/, "");
-        return rel || "index.html";
+        return rel ? `/${rel}` : "/";
       } catch {
-        return "index.html";
+        return "/";
       }
     };
 
@@ -174,7 +174,7 @@
     const recordCurrentVisit = () => {
       const rel = relativeToSiteRoot(location.href);
       const low = rel.toLowerCase();
-      const normPath = low.replace(/\/+$/, "").replace(/\.html$/, "");
+      const normPath = low.replace(/^\/+/, "").replace(/\/+$/, "").replace(/\.html$/, "");
       if (
         document.querySelector(".error-404-section") ||
         normPath === "404" ||
@@ -199,7 +199,7 @@
       } else if (vcFund) {
         entry = { kind: "VC", label: vcFund.trim(), sub: "VC portfolio", href: rel, ticker: "" };
       } else if (onHome) {
-        entry = { kind: "Tool", label: "Overview", sub: "Home dashboard", href: "index.html", ticker: "" };
+        entry = { kind: "Tool", label: "Overview", sub: "Home dashboard", href: "/", ticker: "" };
       } else {
         const cleanTitle = (document.title || "").split(" | ")[0].split(" — ")[0].trim();
         if (cleanTitle) {
@@ -207,7 +207,7 @@
         }
       }
       if (!entry) return;
-      const norm = (s) => s.replace(/(index)?\.html$/i, "").replace(/\/+$/, "");
+      const norm = (s) => s.replace(/^\/+/, "").replace(/(index)?\.html$/i, "").replace(/\/+$/, "");
       const existing = loadRecent().filter((r) => norm(r.href) !== norm(entry.href));
       existing.unshift(entry);
       saveRecent(existing);
@@ -532,7 +532,7 @@
       if (stockSym) {
         const baseSym = stockSym.split(":", 1)[0].trim().toUpperCase();
         const sigLink = document.getElementById("stock-signals-link");
-        const sigHref = sigLink?.getAttribute("href") || resolveSiteUrl(`index.html?ticker=${encodeURIComponent(baseSym)}#portfolio`);
+        const sigHref = sigLink?.getAttribute("href") || resolveSiteUrl(`/?ticker=${encodeURIComponent(baseSym)}#portfolio`);
         actions.push({
           kind: "Action",
           label: `Open live risk signals for ${baseSym}`,
@@ -540,6 +540,14 @@
           href: sigHref,
           ticker: baseSym,
           search: `risk signals dossier ${baseSym} portfolio`.toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: `Compare ${baseSym} with…`,
+          sub: "Side-by-side fundamentals, radar & risk signals",
+          href: resolveSiteUrl(`/compare?a=${encodeURIComponent(baseSym)}`),
+          ticker: baseSym,
+          search: `compare vs peer side by side ${baseSym}`.toLowerCase(),
         });
         const sectorLink = document.querySelector(".stock-sector-eyebrow a");
         if (sectorLink) {
@@ -747,7 +755,7 @@
                 label: ticker,
                 sub: [s.n, s.s].filter(Boolean).join(" · "),
                 href: resolveSiteUrl(s.u),
-                signalsHref: resolveSiteUrl(`index.html?ticker=${encodeURIComponent(ticker)}#portfolio`),
+                signalsHref: resolveSiteUrl(`/?ticker=${encodeURIComponent(ticker)}#portfolio`),
                 ticker,
                 search: `${s.t || ""} ${s.n || ""} ${s.s || ""}`.toLowerCase(),
               });
@@ -787,7 +795,7 @@
               label: g.t,
               sub: "",
               def: g.d || "",
-              href: resolveSiteUrl(g.u || `glossary.html#${g.id}`),
+              href: resolveSiteUrl(g.u || `/glossary#${g.id}`),
               ticker: "",
               search: `${g.t || ""} ${g.id || ""} ${g.d || ""}`.toLowerCase(),
             }));
@@ -952,7 +960,45 @@
       listEl.replaceChildren();
 
       const needsIndex = ["stocks", "sectors", "glossary"].includes(activeMode);
-      if (needsIndex && !searchItems) {
+      const vsMatch = (activeMode === "all" || activeMode === "stocks")
+        ? qRaw.match(/^([A-Za-z0-9._-]{1,10}(?::[A-Za-z]{2})?)\s+(vs\.?|versus|\/|&)\s+([A-Za-z0-9._-]{1,10}(?::[A-Za-z]{2})?)$/i)
+        : null;
+      const vsItem = vsMatch
+        ? (() => {
+            const t1 = vsMatch[1].split(":", 1)[0].toUpperCase();
+            const t2 = vsMatch[3].split(":", 1)[0].toUpperCase();
+            const sep = vsMatch[2].toLowerCase();
+            const t1Norm = t1.replace(/\./g, "-");
+            const t2Norm = t2.replace(/\./g, "-");
+            if (t1Norm === t2Norm) return null;
+            const isExplicitVs = sep.startsWith("vs") || sep === "versus";
+            if (searchItems && searchItems.length) {
+              const tickerSet = new Set();
+              for (const it of searchItems) {
+                if (it.kind === "Stock" && it.ticker) {
+                  const up = it.ticker.toUpperCase();
+                  tickerSet.add(up);
+                  tickerSet.add(up.replace(/\./g, "-"));
+                }
+              }
+              const h1 = tickerSet.has(t1) || tickerSet.has(t1Norm);
+              const h2 = tickerSet.has(t2) || tickerSet.has(t2Norm);
+              if (isExplicitVs ? (!h1 && !h2) : (!h1 || !h2)) return null;
+            } else if (!isExplicitVs) {
+              return null;
+            }
+            return {
+              kind: "Compare",
+              label: `${t1} vs ${t2}`,
+              sub: "Side-by-side fundamentals, radar & risk signals",
+              href: resolveSiteUrl(`/compare?a=${encodeURIComponent(t1)}&b=${encodeURIComponent(t2)}`),
+              ticker: t1,
+              search: `${t1} vs ${t2}`.toLowerCase(),
+            };
+          })()
+        : null;
+
+      if (needsIndex && !searchItems && !vsItem) {
         appendNotice(
           searchLoadFailed
             ? "Search index temporarily unavailable — reopen to retry. Local Actions & Page sections still work."
@@ -1014,6 +1060,7 @@
               .slice(0, 15)
               .map((x) => x.item)
           : pool.slice(0, wantKind === "Sector" ? 12 : 10);
+        if (vsItem) matches.unshift(vsItem);
         if (!matches.length) {
           const empty = document.createElement("li");
           empty.className = "cmdk-empty";
@@ -1044,7 +1091,7 @@
               sub: r.sub || "",
               href: resolveSiteUrl(r.href),
               signalsHref: r.kind === "Stock" && r.ticker
-                ? resolveSiteUrl(`index.html?ticker=${encodeURIComponent(r.ticker)}#portfolio`)
+                ? resolveSiteUrl(`/?ticker=${encodeURIComponent(r.ticker)}#portfolio`)
                 : "",
               ticker: r.ticker || "",
             });
@@ -1076,6 +1123,7 @@
         }
         scored.sort((a, b) => b.score - a.score || a.item.label.localeCompare(b.item.label));
         const top = scored.slice(0, 14).map((x) => x.item);
+        if (vsItem) top.unshift(vsItem);
         if (!top.length) {
           if (!searchItems && !searchLoadFailed) {
             appendNotice("Loading search index…");
@@ -1475,10 +1523,21 @@
     };
 
     const enhanceCopyUtilities = () => {
-      // A. Stock scorecard quick-copy bar (public metadata only)
+      // A. Stock scorecard quick-copy bar & Compare link (public metadata only)
       const stockSym = document.body.getAttribute("data-stock-symbol") || "";
       const templateNotice = document.getElementById("template-notice");
       const noticeHidden = !templateNotice || templateNotice.hidden || templateNotice.hasAttribute("hidden");
+      if (stockSym && noticeHidden) {
+        const headingActions = document.querySelector(".stock-heading-actions");
+        if (headingActions && !headingActions.querySelector(".stock-compare-link")) {
+          const baseSymLink = stockSym.split(":", 1)[0].trim().toUpperCase();
+          const cmpLink = document.createElement("a");
+          cmpLink.className = "stock-compare-link";
+          cmpLink.href = resolveSiteUrl(`/compare?a=${encodeURIComponent(baseSymLink)}`);
+          cmpLink.textContent = "Compare →";
+          headingActions.append(cmpLink);
+        }
+      }
       if (stockSym && noticeHidden && !document.querySelector(".stock-copy-bar")) {
         const heading = document.querySelector(".stock-heading");
         if (heading) {
@@ -1954,15 +2013,15 @@
     });
 
     const CHORD_ROUTES = {
-      h: "index.html",
-      r: "stock-rankings.html",
-      s: "sector-monitor.html",
-      m: "macro.html",
-      d: "sp500-drawdown.html",
-      p: "power_law.html",
-      i: "superinvestors.html",
-      t: "tax-drag-calculator.html",
-      g: "glossary.html",
+      h: "/",
+      r: "/stock-rankings",
+      s: "/sector-monitor",
+      m: "/macro",
+      d: "/sp500-drawdown",
+      p: "/power_law",
+      i: "/superinvestors",
+      t: "/tax-drag-calculator",
+      g: "/glossary",
     };
     let chordArmed = false;
     let chordTimer = null;
