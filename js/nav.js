@@ -809,6 +809,28 @@
         });
       }
 
+      if (document.getElementById("ec-view-tabs")) {
+        actions.push({
+          kind: "Action",
+          label: "Cycle Earnings Calendar view (Agenda / Month / Table)",
+          sub: "Switch between agenda, month grid, and all-stocks table",
+          run: () => {
+            const btns = Array.from(document.querySelectorAll("#ec-view-tabs .ec-view-btn"));
+            if (!btns.length) return;
+            const cur = btns.findIndex((b) => b.classList?.contains("is-active") || b.getAttribute?.("aria-selected") === "true");
+            btns[(cur + 1) % btns.length].click();
+          },
+          search: "earnings calendar view cycle agenda month grid table switch".toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: "Reset Earnings Calendar filters",
+          sub: "Restore 90D window and clear ticker/sector filters",
+          run: () => document.getElementById("ec-reset-btn")?.click(),
+          search: "reset earnings calendar filters clear".toLowerCase(),
+        });
+      }
+
       if (secDrawer && secDrawerSections.length >= 3) {
         actions.push({
           kind: "Action",
@@ -1607,6 +1629,7 @@
           ["g c", "Compare stocks"],
           ["g a", "Return anatomy"],
           ["g e", "Market expectations"],
+          ["g n", "Earnings calendar"],
           ["g v", "Market movers"],
           ["g s", "Sector monitor"],
           ["g m", "Macro dashboard"],
@@ -2744,6 +2767,7 @@
       c: "/compare",
       a: "/return-anatomy",
       e: "/expectations",
+      n: "/earnings-calendar",
       v: "/market-movers",
       s: "/sector-monitor",
       m: "/macro",

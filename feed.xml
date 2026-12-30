@@ -5,21 +5,21 @@
     <link>https://bayesdemon.com/</link>
     <description>Latest public research snapshots from BayesDemon: S&amp;P 500 drawdown context, macroeconomic indicators, market movers, Clenow 12–1 momentum, 13F superinvestor consensus, oversold signals, corporate spinoffs, and SEC stock coverage.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://bayesdemon.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SEC Stock Report Coverage: 542 Company Pages (583 Total URLs)</title>
+      <link>https://bayesdemon.com/stock-rankings</link>
+      <guid isPermaLink="false">bayesdemon:stock-coverage:2026-12-30-583-542</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Canonical sitemap now indexes 583 public pages including 542 prerendered SEC-backed stock analysis scorecards (latest modification 2026-12-30).</description>
+    </item>
     <item>
       <title>Superinvestor 13F Consensus (Q3 2026): 83 Managers Tracked</title>
       <link>https://bayesdemon.com/superinvestors</link>
       <guid isPermaLink="false">bayesdemon:superinvestors:2026-12-29</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
       <description>Top 10 conviction consensus across 83 institutional managers (activity period Q3 2026, as of 2026-12-29). Most widely held: AMZN (26), GOOG (26), MSFT (23), META (22), V (18).</description>
-    </item>
-    <item>
-      <title>SEC Stock Report Coverage: 542 Company Pages (582 Total URLs)</title>
-      <link>https://bayesdemon.com/stock-rankings</link>
-      <guid isPermaLink="false">bayesdemon:stock-coverage:2026-12-29-582-542</guid>
-      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Canonical sitemap now indexes 582 public pages including 542 prerendered SEC-backed stock analysis scorecards (latest modification 2026-12-29).</description>
     </item>
     <item>
       <title>CUSUM Left-Tail Oversold Signals (2026-12-29): 50 Recent</title>

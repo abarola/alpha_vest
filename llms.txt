@@ -25,6 +25,7 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 - [Compare Stocks Side by Side](https://bayesdemon.com/compare): Compare two US stocks across 6 fundamental pillars, an overlaid radar chart, 10Y/5Y/3Y Return Anatomy waterfalls, forward Market Expectations base rates, 28 metrics, and 11 live market signals.
 - [Return Anatomy (10Y Return Drivers)](https://bayesdemon.com/return-anatomy): Decompose 10Y/5Y/3Y stock total returns into Revenue, Net Margin, Buybacks/Dilution, Dividends, and P/E Multiple Shift; screen Pure Compounders, Derated Growers, Multiple-Driven winners, and Share Cannibals.
 - [Market Expectations (Reverse-DCF Base Rates)](https://bayesdemon.com/expectations): Reverse-engineer implied 10Y/5Y EPS growth for 500+ stocks and grade it against empirical 1995–2026 revenue-tier base-rate odds; screen Low-Bar Quality and Priced for Perfection.
+- [Earnings Calendar](https://bayesdemon.com/earnings-calendar): Upcoming reporting dates, BMO/AMC timing, confirmed vs estimated flags, consensus EPS, Elo ranks, and implied 10Y EPS growth across all covered stocks.
 - [S&P 500 Drawdown Tracker](https://bayesdemon.com/sp500-drawdown): CSSPX.MI EUR benchmark hurdle metrics (YTD, 1Y, 5Y CAGR, drawdown from ATH), 0–100 drawdown quantile, moving averages, and real-price 2σ bubble bands.
 - [S&P 500 Market Movers](https://bayesdemon.com/market-movers): Advancing/declining breadth and top 15 gainers and losers across 1D, 3M, 6M, and 1Y windows.
 - [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, 10Y/15Y equal-weight median P/E valuation ranges, and SPDR market stress correlations.
@@ -85,6 +86,7 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 - [Compare Fundamentals](https://bayesdemon.com/data/fundamentals_compare.json): Public SEC fundamental metrics and directional percentiles across US equities.
 - [Return Anatomy (5-Driver TSR Attribution)](https://bayesdemon.com/data/return_anatomy.json): FY-to-FY 10Y/5Y/3Y Total Return decomposition into Revenue, Margin, Buybacks/Dilution, Dividends, and P/E Shift.
 - [Market Expectations (Reverse-DCF & Base Rates)](https://bayesdemon.com/data/expectations.json): Per-stock implied 10Y/5Y EPS growth and empirical 1995–2026 revenue-tier survival curves.
+- [Earnings Calendar](https://bayesdemon.com/data/earnings_calendar.json): Upcoming earnings dates, BMO/AMC timing, confirmed vs estimated flags, consensus EPS, and expectations context across all covered stocks.
 - [Clenow 12–1 Momentum](https://bayesdemon.com/data/clenow_momentum.json): Public US equity trend-smoothness scores and backtest diagnostics.
 - [Superinvestors](https://bayesdemon.com/data/superinvestors.json): Aggregated 13F Top 10 consensus holdings.
 - [Spinoffs](https://bayesdemon.com/data/spinoffs.json): Public corporate spinoff events archive.

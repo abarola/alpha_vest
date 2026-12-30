@@ -805,6 +805,28 @@ Top 10Y Priced for Perfection (Odds ≤10%, default 10% target / own med ≤25×
 | DD | 53.5× | 8.0× | $5B–$25B | +29.3% | 1.1% | 0.9% | https://bayesdemon.com/expectations?ticker=DD&h=10y |
 | SOLV | 100.3× | 20.0× | $5B–$25B | +29.2% | 1.1% | 19.7% | https://bayesdemon.com/expectations?ticker=SOLV&h=10y |
 
+## 7d. Upcoming Earnings Calendar (Covered Stocks)
+
+Source: https://bayesdemon.com/earnings-calendar · As of: 2026-12-30 · Covered: 542 · Scheduled: 541 · Confirmed: 77 · Next 7D: 1 · Next 30D: 126
+
+| Date | Ticker | Time | Status | Est. EPS | Elo | Implied 10Y | URL |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- |
+| 2027-01-06 | STZ | AMC | Confirmed | $2.74 | — | +2.3%/yr | https://bayesdemon.com/earnings-calendar?ticker=STZ |
+| 2027-01-07 | SNX | BMO | Confirmed | $5.64 | — | +16.2%/yr | https://bayesdemon.com/earnings-calendar?ticker=SNX |
+| 2027-01-12 | GMWKF | BMO | Confirmed | — | #13 | +8.0%/yr | https://bayesdemon.com/earnings-calendar?ticker=GMWKF |
+| 2027-01-12 | DAL | BMO | Confirmed | $1.36 | — | +15.6%/yr | https://bayesdemon.com/earnings-calendar?ticker=DAL |
+| 2027-01-14 | C | BMO | Confirmed | $2.31 | — | +5.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=C |
+| 2027-01-14 | JPM | BMO | Confirmed | $5.92 | — | +8.8%/yr | https://bayesdemon.com/earnings-calendar?ticker=JPM |
+| 2027-01-14 | WFC | BMO | Confirmed | $1.85 | — | +5.6%/yr | https://bayesdemon.com/earnings-calendar?ticker=WFC |
+| 2027-01-15 | BAC | BMO | Confirmed | $1.10 | — | +5.5%/yr | https://bayesdemon.com/earnings-calendar?ticker=BAC |
+| 2027-01-15 | BNY | BMO | Confirmed | $2.36 | — | +9.6%/yr | https://bayesdemon.com/earnings-calendar?ticker=BNY |
+| 2027-01-15 | CFG | BMO | Confirmed | $1.48 | — | +5.0%/yr | https://bayesdemon.com/earnings-calendar?ticker=CFG |
+| 2027-01-15 | PNC | BMO | Confirmed | $5.08 | — | +4.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=PNC |
+| 2027-01-15 | STT | BMO | Confirmed | $3.64 | — | +6.2%/yr | https://bayesdemon.com/earnings-calendar?ticker=STT |
+| 2027-01-15 | UNH | BMO | Confirmed | $2.43 | — | +7.3%/yr | https://bayesdemon.com/earnings-calendar?ticker=UNH |
+| 2027-01-15 | USB | BMO | Confirmed | $1.41 | — | +3.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=USB |
+| 2027-01-19 | DHI | BMO | Confirmed | $1.33 | — | +9.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=DHI |
+
 ## 8. Calculator Reference Formulas
 
 - **CAGR & Rule of 72** (https://bayesdemon.com/compounding-calculator): `CAGR = (Ending Value / Starting Value)^(1 / years) - 1`; approximate doubling time `72 / CAGR (%)`.

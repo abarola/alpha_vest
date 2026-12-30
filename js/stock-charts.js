@@ -2734,6 +2734,212 @@
     container.append(card);
   }
 
+  let ecDataPromise = null;
+
+  function loadEarningsCalendarData() {
+    if (!ecDataPromise) {
+      ecDataPromise = (async () => {
+        const urls = ["/data/earnings_calendar.json", "../data/earnings_calendar.json", "data/earnings_calendar.json"];
+        for (const u of urls) {
+          try {
+            const resp = await fetch(u, { cache: "no-store" });
+            if (resp.ok) {
+              const json = await resp.json();
+              if (json && Array.isArray(json.stocks)) return json;
+            }
+          } catch {
+            // Try next candidate path.
+          }
+        }
+        return null;
+      })();
+    }
+    return ecDataPromise;
+  }
+
+  function computeDaysBetweenIso(fromIso, toIso) {
+    if (!fromIso || !toIso) return null;
+    const f = Date.parse(`${String(fromIso).slice(0, 10)}T00:00:00Z`);
+    const t = Date.parse(`${String(toIso).slice(0, 10)}T00:00:00Z`);
+    if (!Number.isFinite(f) || !Number.isFinite(t)) return null;
+    return Math.round((t - f) / DAY_MS);
+  }
+
+  function formatIsoDateShort(isoStr) {
+    if (!isoStr || typeof isoStr !== "string") return "—";
+    const ms = Date.parse(`${isoStr.slice(0, 10)}T00:00:00Z`);
+    if (!Number.isFinite(ms)) return "—";
+    return new Date(ms).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  }
+
+  function formatEarningsCalloutData(entry, todayIso, asOfIso) {
+    if (!entry || typeof entry !== "object") return null;
+    const ticker = String(entry.t || "").trim().toUpperCase();
+    const linkHref = `/earnings-calendar?ticker=${encodeURIComponent(ticker)}`;
+    const asOfText = asOfIso ? `As of ${formatIsoDateShort(asOfIso)}` : "";
+    const timingMap = {
+      bmo: "Before Open (BMO)",
+      amc: "After Close (AMC)",
+      tbd: "Time TBD",
+    };
+
+    if (!entry.date) {
+      const prevTxt = entry.prevDate ? ` · Last reported ${formatIsoDateShort(entry.prevDate)}` : "";
+      return {
+        state: "unscheduled",
+        dateLabel: "Date not yet announced",
+        countdown: null,
+        timingLabel: null,
+        statusLabel: null,
+        epsLabel: null,
+        quarterLabel: null,
+        primaryText: `Next earnings: Date not yet announced${prevTxt}`,
+        asOfText,
+        linkHref,
+      };
+    }
+
+    const daysAway = computeDaysBetweenIso(todayIso, entry.date);
+    const dateLabel = formatIsoDateShort(entry.date);
+    if (daysAway !== null && daysAway < 0) {
+      return {
+        state: "passed",
+        dateLabel,
+        countdown: null,
+        timingLabel: null,
+        statusLabel: "Refresh pending",
+        epsLabel: null,
+        quarterLabel: entry.quarter || null,
+        primaryText: `Last scheduled ${dateLabel} · Reported (refresh pending)`,
+        asOfText,
+        linkHref,
+      };
+    }
+
+    let countdown = null;
+    if (daysAway === 0) countdown = "Today";
+    else if (daysAway === 1) countdown = "Tomorrow";
+    else if (daysAway !== null && daysAway > 1) countdown = `In ${daysAway}d`;
+
+    const timingLabel = timingMap[entry.time] || "Time TBD";
+    const statusLabel = entry.status === "confirmed" ? "Confirmed" : "Estimated";
+    const epsLabel = isFiniteNum(entry.epsEst) ? `Est. EPS ${formatEps(entry.epsEst)}` : null;
+    const quarterLabel = entry.quarter ? String(entry.quarter) : null;
+
+    return {
+      state: "upcoming",
+      dateLabel,
+      countdown,
+      timingLabel,
+      statusLabel,
+      epsLabel,
+      quarterLabel,
+      primaryText: `Next earnings: ${dateLabel}`,
+      asOfText,
+      linkHref,
+    };
+  }
+
+  async function mountInlineEarningsCallout(rawSymbol) {
+    if (typeof document === "undefined" || typeof document.querySelector !== "function" || !rawSymbol) return;
+    const heading = document.querySelector(".stock-heading");
+    if (!heading) return;
+    const payload = await loadEarningsCalendarData();
+    if (!payload || !Array.isArray(payload.stocks)) return;
+
+    const symUp = String(rawSymbol).trim().toUpperCase();
+    const baseT = symUp.split(":", 1)[0];
+    const baseDot = baseT.replace(/-/g, ".");
+    const entry =
+      payload.stocks.find(s => String(s.sym || "").toUpperCase() === symUp) ||
+      payload.stocks.find(s => String(s.t || "").toUpperCase() === baseT) ||
+      payload.stocks.find(s => String(s.t || "").toUpperCase() === baseDot) ||
+      payload.stocks.find(s => String(s.slug || "").toUpperCase() === `${baseDot}-US`);
+    if (!entry) return;
+
+    const now = new Date();
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const info = formatEarningsCalloutData(entry, todayIso, payload.asOf);
+    if (!info) return;
+
+    const existing = document.getElementById("stock-earnings-callout");
+    if (existing) existing.remove();
+
+    const wrap = document.createElement("div");
+    wrap.id = "stock-earnings-callout";
+    wrap.className = `stock-earnings-callout stock-earnings-callout--${info.state}`;
+    wrap.setAttribute("role", "status");
+
+    const mainRow = document.createElement("div");
+    mainRow.className = "stock-ec-main";
+
+    const label = document.createElement("span");
+    label.className = "stock-ec-label";
+    label.textContent = info.primaryText;
+    mainRow.append(label);
+
+    if (info.countdown) {
+      const cd = document.createElement("span");
+      cd.className = "stock-ec-pill stock-ec-pill--countdown";
+      cd.textContent = info.countdown;
+      mainRow.append(cd);
+    }
+    if (info.timingLabel) {
+      const tm = document.createElement("span");
+      tm.className = "stock-ec-pill";
+      tm.textContent = info.timingLabel;
+      mainRow.append(tm);
+    }
+    if (info.statusLabel) {
+      const st = document.createElement("span");
+      const cls = info.statusLabel === "Confirmed"
+        ? "stock-ec-pill stock-ec-pill--confirmed"
+        : (info.state === "passed" ? "stock-ec-pill stock-ec-pill--pending" : "stock-ec-pill stock-ec-pill--est");
+      st.className = cls;
+      st.textContent = info.statusLabel;
+      mainRow.append(st);
+    }
+    if (info.quarterLabel) {
+      const qr = document.createElement("span");
+      qr.className = "stock-ec-meta";
+      qr.textContent = info.quarterLabel;
+      mainRow.append(qr);
+    }
+    if (info.epsLabel) {
+      const ep = document.createElement("span");
+      ep.className = "stock-ec-meta";
+      ep.textContent = info.epsLabel;
+      mainRow.append(ep);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "stock-ec-actions";
+    if (info.asOfText) {
+      const asof = document.createElement("span");
+      asof.className = "stock-ec-asof";
+      asof.textContent = info.asOfText;
+      actions.append(asof);
+    }
+    const calLink = document.createElement("a");
+    calLink.className = "stock-ec-link";
+    calLink.href = info.linkHref;
+    calLink.textContent = "Calendar →";
+    actions.append(calLink);
+
+    wrap.append(mainRow, actions);
+    const periodEl = heading.querySelector(".stock-period");
+    if (periodEl && typeof periodEl.after === "function") {
+      periodEl.after(wrap);
+    } else {
+      heading.append(wrap);
+    }
+  }
+
   if (typeof module !== "undefined") {
     module.exports = {
       dayToIso,
@@ -2760,6 +2966,8 @@
       writeSavedExpectationsAssumptions,
       isCustomExpectations,
       computeInlineExpectations,
+      computeDaysBetweenIso,
+      formatEarningsCalloutData,
     };
   }
   if (typeof document === "undefined") return;
@@ -2776,6 +2984,7 @@
       section.dataset.state = "unavailable";
       return;
     }
+    mountInlineEarningsCallout(symbol);
     let loaded = null;
     for (const url of candidateJsonUrls(symbol)) {
       try {
