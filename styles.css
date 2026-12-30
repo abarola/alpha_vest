@@ -10000,6 +10000,24 @@ html[data-density="compact"] .ra-table td {
   color: var(--accent-ink);
 }
 
+.exp-inline-reset {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-deep);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.exp-inline-reset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .exp-inline-meta {
   display: flex;
   flex-wrap: wrap;

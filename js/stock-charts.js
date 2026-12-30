@@ -2209,7 +2209,143 @@
 
   const EXP_HORIZONS = ["10y", "5y"];
   const EXP_HORIZON_LABELS = { "10y": "10Y", "5y": "5Y" };
+  const EXP_EXIT_MODES = ["med25", "mkt20", "cons15", "current", "custom"];
+  const EXP_STORAGE_KEY = "bayesdemon_exp_assumptions_v1";
   let expDataPromise = null;
+
+  function expDefaultAssumptions() {
+    return { horizon: "10y", targetReturn: 10, exitMode: "med25", customExitPe: 20 };
+  }
+
+  function readSavedExpectationsAssumptions() {
+    const def = expDefaultAssumptions();
+    try {
+      if (typeof localStorage === "undefined") return def;
+      const raw = localStorage.getItem(EXP_STORAGE_KEY);
+      if (!raw) return def;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object") return def;
+      const horizon = EXP_HORIZONS.includes(obj.horizon) ? obj.horizon : def.horizon;
+      const rNum = Number(obj.targetReturn);
+      const targetReturn = Number.isFinite(rNum) && rNum >= 6 && rNum <= 20
+        ? Math.round(rNum * 2) / 2
+        : def.targetReturn;
+      const exitMode = EXP_EXIT_MODES.includes(obj.exitMode) ? obj.exitMode : def.exitMode;
+      const ceNum = Number(obj.customExitPe);
+      const customExitPe = Number.isFinite(ceNum) && ceNum >= 8 && ceNum <= 40
+        ? Math.round(ceNum)
+        : def.customExitPe;
+      return { horizon, targetReturn, exitMode, customExitPe };
+    } catch {
+      return def;
+    }
+  }
+
+  function writeSavedExpectationsAssumptions(a) {
+    try {
+      if (typeof localStorage === "undefined" || !a) return;
+      const rRaw = Number(a.targetReturn);
+      const ceRaw = Number(a.customExitPe);
+      const payload = {
+        horizon: EXP_HORIZONS.includes(a.horizon) ? a.horizon : "10y",
+        targetReturn: Number.isFinite(rRaw) ? Math.min(20, Math.max(6, Math.round(rRaw * 2) / 2)) : 10,
+        exitMode: EXP_EXIT_MODES.includes(a.exitMode) ? a.exitMode : "med25",
+        customExitPe: Number.isFinite(ceRaw) ? Math.min(40, Math.max(8, Math.round(ceRaw))) : 20,
+      };
+      localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota / privacy mode errors.
+    }
+  }
+
+  function clearSavedExpectationsAssumptions() {
+    try {
+      if (typeof localStorage === "undefined") return;
+      localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(expDefaultAssumptions()));
+    } catch {
+      // Ignore storage quota / privacy mode errors.
+    }
+  }
+
+  function isCustomExpectations(a) {
+    return Boolean(a) && (a.horizon !== "10y" || a.targetReturn !== 10 || a.exitMode !== "med25");
+  }
+
+  function expExitModeLabel(exitMode, customExitPe) {
+    if (exitMode === "mkt20") return "Market 20×";
+    if (exitMode === "cons15") return "Conservative 15×";
+    if (exitMode === "current") return "No Rerating";
+    if (exitMode === "custom") return `Custom ${Math.round(Number(customExitPe) || 20)}×`;
+    return "Own 10Y Med ≤25×";
+  }
+
+  function expClampZero(v, dec) {
+    if (typeof v !== "number" || !Number.isFinite(v)) return 0;
+    return Math.abs(v) < 0.5 * Math.pow(10, -dec) ? 0 : v;
+  }
+
+  function expLookupBaseRate(dist, gImpPct) {
+    if (!dist || !Array.isArray(dist.surv) || !dist.surv.length) return 0;
+    const sMin = typeof dist.survMin === "number" && Number.isFinite(dist.survMin) ? dist.survMin : -30;
+    const sMax = typeof dist.survMax === "number" && Number.isFinite(dist.survMax) ? dist.survMax : 50;
+    const sStep = typeof dist.survStep === "number" && Number.isFinite(dist.survStep) ? dist.survStep : 1;
+    if (gImpPct <= sMin) return expClampZero(Math.round(dist.surv[0] * 10) / 10, 1);
+    if (gImpPct >= sMax) return expClampZero(Math.round(dist.surv[dist.surv.length - 1] * 10) / 10, 1);
+    const pos = (gImpPct - sMin) / sStep;
+    const lo = Math.floor(pos);
+    const hi = Math.min(dist.surv.length - 1, lo + 1);
+    const frac = pos - lo;
+    const val = dist.surv[lo] + frac * (dist.surv[hi] - dist.surv[lo]);
+    return expClampZero(Math.round(Math.max(0, Math.min(100, val)) * 10) / 10, 1);
+  }
+
+  function computeInlineExpectations(stock, baseRates, hKey, assumptions) {
+    const a = assumptions || expDefaultAssumptions();
+    const t = hKey === "5y" ? 5 : 10;
+    const exactPe = (isPosNum(stock.price) && isPosNum(stock.eps))
+      ? stock.price / stock.eps
+      : stock.pe;
+
+    let exitPe;
+    if (a.exitMode === "mkt20") exitPe = 20.0;
+    else if (a.exitMode === "cons15") exitPe = 15.0;
+    else if (a.exitMode === "current") exitPe = exactPe;
+    else if (a.exitMode === "custom") {
+      const n = Number(a.customExitPe);
+      exitPe = Number.isFinite(n) && n >= 4 && n <= 80 ? Math.round(n * 10) / 10 : 20.0;
+    } else if (isPosNum(stock.defExitPe)) exitPe = stock.defExitPe;
+    else if (isPosNum(stock.medPe)) exitPe = Math.min(25, Math.max(8, stock.medPe));
+    else exitPe = 20.0;
+
+    const r = Number(a.targetReturn) / 100;
+    const y = Math.max(0, Math.min(10, Number(stock.divYld) || 0)) / 100;
+    const ratio = Math.max(0.01, exactPe / exitPe);
+    const rawImp = (((1 + r) / (1 + y)) * Math.pow(ratio, 1 / t) - 1) * 100;
+    const imp = expClampZero(Math.round(rawImp * 10) / 10, 1);
+    const peDrag = expClampZero(Math.round((Math.pow(1 / ratio, 1 / t) - 1) * 100 * 10) / 10, 1);
+
+    const dist = baseRates && baseRates[hKey] && baseRates[hKey][stock.tier];
+    const odds = expLookupBaseRate(dist, rawImp);
+    const tags = [];
+    if (odds >= 50 && typeof stock.roic === "number" && Number.isFinite(stock.roic) && stock.roic >= 15) {
+      tags.push("lowbar");
+    }
+    if (odds <= 10) tags.push("perfection");
+    if (typeof stock.hist5 === "number" && Number.isFinite(stock.hist5) && rawImp <= stock.hist5 - 5 && odds >= 40) {
+      tags.push("discount");
+    }
+    if (typeof stock.medPe === "number" && Number.isFinite(stock.medPe) && stock.pe >= 1.4 * stock.medPe) {
+      tags.push("reversion");
+    }
+
+    let regime = "Moderate Bar";
+    if (odds <= 10) regime = "Priced for Perfection";
+    else if (odds < 25) regime = "High Bar";
+    else if (tags.includes("lowbar")) regime = "Low-Bar Quality";
+    else if (odds >= 50) regime = "Reasonable Bar";
+
+    return { exitPe, rawImp, imp, peDrag, odds, tags, regime };
+  }
 
   function loadExpectationsData() {
     if (!expDataPromise) {
@@ -2254,12 +2390,12 @@
     return `${c.toFixed(1)}%`;
   }
 
-  function buildCompactBaseRateSvg(dist, d, ticker, hKey, tierLabel) {
+  function buildCompactBaseRateSvg(dist, d, ticker, hKey, tierLabel, hist5) {
     const width = 620;
-    const height = 168;
+    const height = 188;
     const ml = 34;
     const mr = 14;
-    const mt = 28;
+    const mt = 48;
     const mb = 28;
     const plotW = width - ml - mr;
     const plotH = height - mt - mb;
@@ -2350,6 +2486,45 @@
       );
     }
 
+    if (typeof hist5 === "number" && Number.isFinite(hist5)) {
+      const hx = xToPx(hist5);
+      const hAlignRight = hx > width - 90;
+      const hAlignLeft = hx < ml + 65;
+      const hGroup = raSvgEl("g", { class: "exp-inline-hist5" });
+      hGroup.append(
+        raSvgEl("title", null, `Own trailing 5Y EPS CAGR: ${raFmtPct(hist5)}/yr`),
+        raSvgEl("line", {
+          x1: hx.toFixed(1),
+          x2: hx.toFixed(1),
+          y1: mt,
+          y2: (mt + plotH).toFixed(1),
+          stroke: "#a78bfa",
+          "stroke-width": "1.6",
+          "stroke-dasharray": "3,3",
+        }),
+        raSvgEl("circle", {
+          cx: hx.toFixed(1),
+          cy: mt,
+          r: "3",
+          fill: "#a78bfa",
+        }),
+        raSvgEl(
+          "text",
+          {
+            x: (hAlignRight ? hx - 4 : (hAlignLeft ? hx + 4 : hx)).toFixed(1),
+            y: (mt - 11).toFixed(1),
+            fill: "#a78bfa",
+            "font-size": "9.5",
+            "font-weight": "600",
+            "font-family": "JetBrains Mono, ui-monospace, monospace",
+            "text-anchor": hAlignRight ? "end" : (hAlignLeft ? "start" : "middle"),
+          },
+          `5Y ${raFmtPct(hist5)}`
+        )
+      );
+      svg.append(hGroup);
+    }
+
     const nx = xToPx(d.imp);
     const alignRight = nx > width - 150;
     const alignLeft = nx < ml + 105;
@@ -2357,14 +2532,14 @@
       raSvgEl("line", {
         x1: nx.toFixed(1),
         x2: nx.toFixed(1),
-        y1: mt - 4,
+        y1: mt,
         y2: (mt + plotH).toFixed(1),
         stroke: needleColor,
         "stroke-width": "2.2",
       }),
       raSvgEl("circle", {
         cx: nx.toFixed(1),
-        cy: (mt - 4).toFixed(1),
+        cy: mt,
         r: "3.5",
         fill: needleColor,
       }),
@@ -2372,7 +2547,7 @@
         "text",
         {
           x: (alignRight ? nx - 5 : (alignLeft ? nx + 5 : nx)).toFixed(1),
-          y: (mt - 11).toFixed(1),
+          y: (mt - 28).toFixed(1),
           fill: needleColor,
           "font-size": "10",
           "font-weight": "700",
@@ -2400,7 +2575,9 @@
 
     const avail = EXP_HORIZONS.filter(h => Boolean(stock.h[h]));
     if (!avail.length) return;
-    let activeH = avail[0];
+    let assumptions = readSavedExpectationsAssumptions();
+    let activeH = avail.includes(assumptions.horizon) ? assumptions.horizon : avail[0];
+    let lastSig = JSON.stringify(assumptions);
 
     const tierLabels = payload.tierLabels || {};
     const baseRates = payload.baseRates || {};
@@ -2414,9 +2591,13 @@
     card.id = "stock-expectations";
 
     const renderCard = () => {
-      const d = stock.h[activeH];
+      const d = computeInlineExpectations(stock, baseRates, activeH, assumptions);
       const dist = baseRates[activeH] && baseRates[activeH][stock.tier];
       const tierLabel = tierLabels[stock.tier] || stock.tier;
+      const customActive = isCustomExpectations(assumptions);
+      const exitParam = assumptions.exitMode === "custom"
+        ? String(Math.round(assumptions.customExitPe))
+        : assumptions.exitMode;
 
       const head = document.createElement("div");
       head.className = "exp-inline-head";
@@ -2426,7 +2607,7 @@
       h3.textContent = "Market Expectations (Reverse-DCF Base Rates)";
       const sub = document.createElement("p");
       sub.className = "exp-inline-sub";
-      sub.textContent = `10%/yr target return · ${tierLabel} peer base rates (${span})`;
+      sub.textContent = `${assumptions.targetReturn.toFixed(1)}%/yr target · ${expExitModeLabel(assumptions.exitMode, assumptions.customExitPe)} · ${tierLabel} peer base rates (${span})`;
       titleWrap.append(h3, sub);
 
       const ctrl = document.createElement("div");
@@ -2443,16 +2624,36 @@
         btn.textContent = EXP_HORIZON_LABELS[hk];
         btn.addEventListener("click", () => {
           activeH = hk;
+          assumptions = { ...assumptions, horizon: hk };
+          lastSig = JSON.stringify(assumptions);
+          writeSavedExpectationsAssumptions(assumptions);
           renderCard();
         });
         tabs.append(btn);
       }
 
+      ctrl.append(tabs);
+
+      if (customActive) {
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "exp-inline-reset";
+        resetBtn.textContent = "Reset defaults";
+        resetBtn.addEventListener("click", () => {
+          clearSavedExpectationsAssumptions();
+          assumptions = expDefaultAssumptions();
+          activeH = avail.includes(assumptions.horizon) ? assumptions.horizon : avail[0];
+          lastSig = JSON.stringify(assumptions);
+          renderCard();
+        });
+        ctrl.append(resetBtn);
+      }
+
       const fullLink = document.createElement("a");
       fullLink.className = "exp-inline-link";
-      fullLink.href = `/expectations?ticker=${encodeURIComponent(stock.t)}&h=${activeH}`;
+      fullLink.href = `/expectations?ticker=${encodeURIComponent(stock.t)}&h=${activeH}&r=${encodeURIComponent(String(assumptions.targetReturn))}&exit=${encodeURIComponent(exitParam)}`;
       fullLink.textContent = "Stress-test assumptions →";
-      ctrl.append(tabs, fullLink);
+      ctrl.append(fullLink);
       head.append(titleWrap, ctrl);
 
       const meta = document.createElement("div");
@@ -2462,11 +2663,14 @@
       badge.textContent = expShortRegime(d.regime);
       meta.append(badge);
       const pills = [
-        `P/E ${stock.pe.toFixed(1)}× (${stock.epsSrc}) → ${stock.defExitPe.toFixed(1)}×`,
+        `P/E ${stock.pe.toFixed(1)}× (${stock.epsSrc}) → ${d.exitPe.toFixed(1)}×`,
         `Tier ${tierLabel}`,
         `Implied ${raFmtPct(d.imp)}/yr`,
         `Odds ${expFmtOdds(d.odds)}`,
       ];
+      if (typeof stock.hist5 === "number" && Number.isFinite(stock.hist5)) {
+        pills.push(`5Y Hist ${raFmtPct(stock.hist5)}/yr`);
+      }
       for (const txt of pills) {
         const sp = document.createElement("span");
         sp.className = "exp-inline-pill";
@@ -2476,15 +2680,53 @@
 
       const wrap = document.createElement("div");
       wrap.className = "exp-chart-wrap";
-      wrap.append(buildCompactBaseRateSvg(dist, d, stock.t, activeH, tierLabel));
+      wrap.append(buildCompactBaseRateSvg(dist, d, stock.t, activeH, tierLabel, stock.hist5));
 
       const note = document.createElement("p");
       note.className = "exp-inline-note";
       const nPeers = dist && dist.n ? dist.n.toLocaleString("en-US") : "0";
-      note.textContent = `To return 10%/yr over ${activeH === "10y" ? "10" : "5"} years assuming exit P/E ${stock.defExitPe.toFixed(1)}×, ${stock.t} must grow EPS at ${raFmtPct(d.imp)}/yr — achieved by ${expFmtOdds(d.odds)} of ${nPeers} historical ${tierLabel} company-periods (tier median ${dist ? raFmtPct(dist.median) : "—"}/yr).`;
+      let noteTxt = `To return ${assumptions.targetReturn.toFixed(1)}%/yr over ${activeH === "10y" ? "10" : "5"} years assuming exit P/E ${d.exitPe.toFixed(1)}×, ${stock.t} must grow EPS at ${raFmtPct(d.imp)}/yr — achieved by ${expFmtOdds(d.odds)} of ${nPeers} historical ${tierLabel} company-periods (tier median ${dist ? raFmtPct(dist.median) : "—"}/yr).`;
+      if (typeof stock.hist5 === "number" && Number.isFinite(stock.hist5)) {
+        const diff = stock.hist5 - d.imp;
+        noteTxt += Math.abs(diff) < 0.05
+          ? ` Own 5Y EPS growth: ${raFmtPct(stock.hist5)}/yr (matching the bar).`
+          : ` Own 5Y EPS growth: ${raFmtPct(stock.hist5)}/yr (${diff > 0 ? "above" : "below"} the bar by ${Math.abs(diff).toFixed(1)} pp).`;
+      }
+      note.textContent = noteTxt;
 
       card.replaceChildren(head, meta, wrap, note);
     };
+
+    const syncFromStorage = () => {
+      if (!card.isConnected) return;
+      const next = readSavedExpectationsAssumptions();
+      const nextSig = JSON.stringify(next);
+      const needsHorizonSync = avail.includes(next.horizon) && next.horizon !== activeH;
+      if (nextSig === lastSig && !needsHorizonSync) return;
+      assumptions = next;
+      lastSig = nextSig;
+      if (avail.includes(next.horizon)) activeH = next.horizon;
+      renderCard();
+    };
+
+    if (container._expSyncAbort && typeof container._expSyncAbort.abort === "function") {
+      container._expSyncAbort.abort();
+    }
+    const syncAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
+    container._expSyncAbort = syncAbort;
+    const listenerOpts = syncAbort ? { signal: syncAbort.signal } : undefined;
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("pageshow", syncFromStorage, listenerOpts);
+      window.addEventListener("storage", ev => {
+        if (!ev.key || ev.key === EXP_STORAGE_KEY) syncFromStorage();
+      }, listenerOpts);
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") syncFromStorage();
+      }, listenerOpts);
+    }
 
     renderCard();
     container.append(card);
@@ -2511,6 +2753,11 @@
       computeCagrAttribution,
       buildCompactWaterfallSvg,
       buildCompactBaseRateSvg,
+      EXP_STORAGE_KEY,
+      readSavedExpectationsAssumptions,
+      writeSavedExpectationsAssumptions,
+      isCustomExpectations,
+      computeInlineExpectations,
     };
   }
   if (typeof document === "undefined") return;

@@ -6,6 +6,7 @@
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const DATA_URL = "data/expectations.json";
+  const STORAGE_KEY = "bayesdemon_exp_assumptions_v1";
   const HORIZONS = ["10y", "5y"];
   const HORIZON_YEARS = { "10y": 10, "5y": 5 };
   const HORIZON_LABEL = { "10y": "10-Year", "5y": "5-Year" };
@@ -848,9 +849,48 @@
     return svg;
   }
 
+  function loadSavedAssumptions() {
+    try {
+      if (typeof localStorage === "undefined") return null;
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object") return null;
+      const h = HORIZONS.includes(obj.horizon) ? obj.horizon : "10y";
+      const rNum = Number(obj.targetReturn);
+      const r = Number.isFinite(rNum) && rNum >= 6 && rNum <= 20 ? Math.round(rNum * 2) / 2 : 10;
+      const em = EXIT_MODES.includes(obj.exitMode) ? obj.exitMode : "med25";
+      const ceNum = Number(obj.customExitPe);
+      const ce = Number.isFinite(ceNum) && ceNum >= 8 && ceNum <= 40 ? Math.round(ceNum) : 20;
+      return { horizon: h, targetReturn: r, exitMode: em, customExitPe: ce };
+    } catch {
+      return null;
+    }
+  }
+
+  function saveAssumptions(st) {
+    try {
+      if (typeof localStorage === "undefined" || !st) return;
+      const rRaw = Number(st.targetReturn);
+      const ceRaw = Number(st.customExitPe);
+      const payload = {
+        horizon: HORIZONS.includes(st.horizon) ? st.horizon : "10y",
+        targetReturn: Number.isFinite(rRaw) ? Math.min(20, Math.max(6, Math.round(rRaw * 2) / 2)) : 10,
+        exitMode: EXIT_MODES.includes(st.exitMode) ? st.exitMode : "med25",
+        customExitPe: Number.isFinite(ceRaw) ? Math.min(40, Math.max(8, Math.round(ceRaw))) : 20,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota / privacy mode errors.
+    }
+  }
+
   // Export pure helpers for Node unit tests
   if (typeof module !== "undefined") {
     module.exports = {
+      STORAGE_KEY,
+      loadSavedAssumptions,
+      saveAssumptions,
       resolveExitPe,
       computeImpliedGrowth,
       lookupBaseRate,
@@ -948,18 +988,22 @@
       });
     }
 
-    // Parse URL state
+    // Parse URL state (explicit URL param wins; otherwise fall back to saved preferences)
     const params = new URLSearchParams(window.location.search);
-    const paramH = params.get("h");
-    const paramR = Number(params.get("r"));
+    const saved = loadSavedAssumptions();
+    const rawH = params.get("h");
+    const rawR = params.get("r");
+    const paramR = rawR !== null && rawR !== "" ? Number(rawR) : NaN;
     const paramExit = (params.get("exit") || "").trim();
     const paramTicker = (params.get("ticker") || "").trim().toUpperCase();
 
     const state = {
-      horizon: HORIZONS.includes(paramH) ? paramH : "10y",
-      targetReturn: Number.isFinite(paramR) && paramR >= 6 && paramR <= 20 ? Math.round(paramR * 2) / 2 : 10,
-      exitMode: "med25",
-      customExitPe: 20,
+      horizon: HORIZONS.includes(rawH) ? rawH : (saved ? saved.horizon : "10y"),
+      targetReturn: Number.isFinite(paramR) && paramR >= 6 && paramR <= 20
+        ? Math.round(paramR * 2) / 2
+        : (saved ? saved.targetReturn : 10),
+      exitMode: saved ? saved.exitMode : "med25",
+      customExitPe: saved ? saved.customExitPe : 20,
       ticker: "AAPL",
       yAxis: "odds",
       tab: "all",
@@ -970,13 +1014,15 @@
       showAll: false,
     };
 
-    if (EXIT_MODES.includes(paramExit)) {
-      state.exitMode = paramExit;
-    } else if (paramExit && Number.isFinite(Number(paramExit))) {
-      const n = Number(paramExit);
-      if (n >= 8 && n <= 40) {
-        state.exitMode = "custom";
-        state.customExitPe = Math.round(n);
+    if (paramExit) {
+      if (EXIT_MODES.includes(paramExit)) {
+        state.exitMode = paramExit;
+      } else if (Number.isFinite(Number(paramExit))) {
+        const n = Number(paramExit);
+        if (n >= 8 && n <= 40) {
+          state.exitMode = "custom";
+          state.customExitPe = Math.round(n);
+        }
       }
     }
 
@@ -1240,6 +1286,7 @@
         const nextH = btn.dataset.horizon;
         if (!HORIZONS.includes(nextH) || nextH === state.horizon) return;
         state.horizon = nextH;
+        saveAssumptions(state);
         recalcAndRender();
       });
     });
@@ -1248,12 +1295,14 @@
     document.querySelectorAll("#exp-r-presets .exp-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         state.targetReturn = Number(btn.dataset.r);
+        saveAssumptions(state);
         recalcAndRender();
       });
     });
     if (rSlider) {
       rSlider.addEventListener("input", () => {
         state.targetReturn = Number(rSlider.value);
+        saveAssumptions(state);
         recalcAndRender();
       });
     }
@@ -1268,6 +1317,7 @@
         else if (mode === "cons15") state.customExitPe = 15;
         else if (mode === "current" && currentRow) state.customExitPe = Math.min(40, Math.max(8, Math.round(currentRow.stock.pe)));
         else if (mode === "med25" && currentRow) state.customExitPe = Math.min(40, Math.max(8, Math.round(currentRow.stock.defExitPe)));
+        saveAssumptions(state);
         recalcAndRender();
       });
     });
@@ -1275,6 +1325,7 @@
       exitSlider.addEventListener("input", () => {
         state.exitMode = "custom";
         state.customExitPe = Number(exitSlider.value);
+        saveAssumptions(state);
         recalcAndRender();
       });
     }
@@ -1285,10 +1336,35 @@
         state.targetReturn = 10;
         state.exitMode = "med25";
         state.customExitPe = 20;
+        saveAssumptions(state);
         recalcAndRender();
         showNotice("Reset to 10Y · 10.0%/yr target · Own 10Y Med ≤25×.");
       });
     }
+
+    const syncFromStorage = () => {
+      const next = loadSavedAssumptions();
+      if (!next) return;
+      const changed = (
+        next.horizon !== state.horizon ||
+        next.targetReturn !== state.targetReturn ||
+        next.exitMode !== state.exitMode ||
+        (next.exitMode === "custom" && next.customExitPe !== state.customExitPe)
+      );
+      if (!changed) return;
+      state.horizon = next.horizon;
+      state.targetReturn = next.targetReturn;
+      state.exitMode = next.exitMode;
+      state.customExitPe = next.customExitPe;
+      recalcAndRender();
+    };
+
+    window.addEventListener("storage", ev => {
+      if (!ev.key || ev.key === STORAGE_KEY) syncFromStorage();
+    });
+    window.addEventListener("pageshow", ev => {
+      if (ev && ev.persisted) syncFromStorage();
+    });
 
     // Preset chips
     document.querySelectorAll(".exp-preset-btn").forEach(btn => {
