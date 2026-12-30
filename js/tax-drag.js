@@ -673,8 +673,8 @@
       const defs = svgEl("defs");
       const dragGrad = svgEl("linearGradient", { id: "td-drag-grad", x1: "0", y1: "0", x2: "0", y2: "1" });
       dragGrad.append(
-        svgEl("stop", { offset: "0%", "stop-color": "#f29b9b", "stop-opacity": "0.24" }),
-        svgEl("stop", { offset: "100%", "stop-color": "#f29b9b", "stop-opacity": "0.04" })
+        svgEl("stop", { offset: "0%", "stop-color": "var(--bad, #f29b9b)", "stop-opacity": "0.24" }),
+        svgEl("stop", { offset: "100%", "stop-color": "var(--bad, #f29b9b)", "stop-opacity": "0.04" })
       );
       defs.append(dragGrad);
       tPlot.append(defs);
@@ -783,8 +783,8 @@
       const defs = svgEl("defs");
       const winGrad = svgEl("linearGradient", { id: "td-win-grad", x1: "0", y1: "0", x2: "0", y2: "1" });
       winGrad.append(
-        svgEl("stop", { offset: "0%", "stop-color": "#e6c38f", "stop-opacity": "0.22" }),
-        svgEl("stop", { offset: "100%", "stop-color": "#e6c38f", "stop-opacity": "0.03" })
+        svgEl("stop", { offset: "0%", "stop-color": "var(--warn, #e6c38f)", "stop-opacity": "0.22" }),
+        svgEl("stop", { offset: "100%", "stop-color": "var(--warn, #e6c38f)", "stop-opacity": "0.03" })
       );
       defs.append(winGrad);
       sPlot.append(defs);

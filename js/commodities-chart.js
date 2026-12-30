@@ -347,8 +347,8 @@
         const defs = svgNode("defs", {});
         const grad = svgNode("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "0", y2: "1" });
         grad.append(
-          svgNode("stop", { offset: "0%", "stop-color": "#dceae6", "stop-opacity": "0.14" }),
-          svgNode("stop", { offset: "100%", "stop-color": "#dceae6", "stop-opacity": "0" })
+          svgNode("stop", { offset: "0%", "stop-color": "var(--chart-price, #dceae6)", "stop-opacity": "0.14" }),
+          svgNode("stop", { offset: "100%", "stop-color": "var(--chart-price, #dceae6)", "stop-opacity": "0" })
         );
         defs.append(grad);
         svg.append(defs);

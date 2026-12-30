@@ -7,10 +7,10 @@ const RADAR_PILLARS = [
   ["balance-sheet-strength", "Balance sheet"],
 ];
 const RADAR_BAND_COLORS = {
-  better: "#7de0b7",
-  similar: "#84bdf2",
-  worse: "#f29b9b",
-  unavailable: "#8ca3aa",
+  better: "var(--good, #7de0b7)",
+  similar: "var(--cool, #84bdf2)",
+  worse: "var(--bad, #f29b9b)",
+  unavailable: "var(--text-muted, #8ca3aa)",
 };
 const RADAR_CENTER_X = 200;
 const RADAR_CENTER_Y = 154;
@@ -243,11 +243,11 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         hexPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
       }
       if (frac === 1) {
-        svg.appendChild(svgEl("polygon", { points: hexPts.join(" "), fill: "#0c181e", stroke: "#233840", "stroke-width": "1" }));
+        svg.appendChild(svgEl("polygon", { points: hexPts.join(" "), fill: "var(--chart-bg, #0c181e)", stroke: "var(--line, #233840)", "stroke-width": "1" }));
       } else if (frac === 0.5) {
-        svg.appendChild(svgEl("polygon", { points: hexPts.join(" "), fill: "none", stroke: "#8ca3aa", "stroke-opacity": "0.85", "stroke-width": "1.4", "stroke-dasharray": "4 3" }));
+        svg.appendChild(svgEl("polygon", { points: hexPts.join(" "), fill: "none", stroke: "var(--text-muted, #8ca3aa)", "stroke-opacity": "0.85", "stroke-width": "1.4", "stroke-dasharray": "4 3" }));
       } else {
-        svg.appendChild(svgEl("polygon", { points: hexPts.join(" "), fill: "none", stroke: "#233840", "stroke-width": "1" }));
+        svg.appendChild(svgEl("polygon", { points: hexPts.join(" "), fill: "none", stroke: "var(--line, #233840)", "stroke-width": "1" }));
       }
     }
 
@@ -258,7 +258,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         y1: RADAR_CENTER_Y.toFixed(1),
         x2: ox.toFixed(1),
         y2: oy.toFixed(1),
-        stroke: "#233840",
+        stroke: "var(--line, #233840)",
         "stroke-width": "1",
       }));
     }
@@ -274,8 +274,8 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     if (missing.length === 0) {
       svg.appendChild(svgEl("polygon", {
         points: valid.map(([, [x, y]]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "),
-        fill: "rgba(108, 214, 196, 0.18)",
-        stroke: "#6cd6c4",
+        fill: "var(--accent-soft-strong, rgba(108, 214, 196, 0.18))",
+        stroke: "var(--accent, #6cd6c4)",
         "stroke-width": "2",
         "stroke-linejoin": "round",
       }));
@@ -283,7 +283,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
       if (valid.length >= 3) {
         svg.appendChild(svgEl("polygon", {
           points: valid.map(([, [x, y]]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "),
-          fill: "rgba(108, 214, 196, 0.14)",
+          fill: "var(--accent-soft, rgba(108, 214, 196, 0.14))",
           stroke: "none",
         }));
         for (let k = 0; k < valid.length; k += 1) {
@@ -295,7 +295,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
               y1: y1.toFixed(1),
               x2: x2.toFixed(1),
               y2: y2.toFixed(1),
-              stroke: "#6cd6c4",
+              stroke: "var(--accent, #6cd6c4)",
               "stroke-width": "2",
               "stroke-linecap": "round",
             }));
@@ -305,7 +305,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
               y1: y1.toFixed(1),
               x2: x2.toFixed(1),
               y2: y2.toFixed(1),
-              stroke: "#6cd6c4",
+              stroke: "var(--accent, #6cd6c4)",
               "stroke-opacity": "0.5",
               "stroke-width": "1.6",
               "stroke-dasharray": "4 3",
@@ -322,7 +322,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
             y1: y1.toFixed(1),
             x2: x2.toFixed(1),
             y2: y2.toFixed(1),
-            stroke: "#6cd6c4",
+            stroke: "var(--accent, #6cd6c4)",
             "stroke-width": "2",
             "stroke-linecap": "round",
           }));
@@ -332,7 +332,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
             y1: y1.toFixed(1),
             x2: x2.toFixed(1),
             y2: y2.toFixed(1),
-            stroke: "#6cd6c4",
+            stroke: "var(--accent, #6cd6c4)",
             "stroke-opacity": "0.5",
             "stroke-width": "1.6",
             "stroke-dasharray": "4 3",
@@ -346,7 +346,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         y: (RADAR_CENTER_Y + 4).toFixed(1),
         "text-anchor": "middle",
         "font-size": "11",
-        fill: "#8ca3aa",
+        fill: "var(--text-muted, #8ca3aa)",
         "font-family": "Space Grotesk, system-ui, sans-serif",
       }, "Insufficient data"));
     }
@@ -355,10 +355,10 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
       x: "206",
       y: "116",
       "font-size": "9.5",
-      fill: "#8ca3aa",
+      fill: "var(--text-muted, #8ca3aa)",
       "font-family": "Space Grotesk, system-ui, sans-serif",
       "paint-order": "stroke",
-      stroke: "#0c181e",
+      stroke: "var(--chart-bg, #0c181e)",
       "stroke-width": "3",
       "stroke-linejoin": "round",
     }, "50"));
@@ -369,8 +369,8 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         cx: nx.toFixed(1),
         cy: ny.toFixed(1),
         r: "3.8",
-        fill: "#091318",
-        stroke: "#8ca3aa",
+        fill: "var(--bg, #091318)",
+        stroke: "var(--text-muted, #8ca3aa)",
         "stroke-width": "1.5",
         "stroke-dasharray": "2 1.5",
       }));
@@ -382,7 +382,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
         cy: vy.toFixed(1),
         r: "4.5",
         fill: RADAR_BAND_COLORS[pillars[i].band],
-        stroke: "#091318",
+        stroke: "var(--bg, #091318)",
         "stroke-width": "1.6",
       }));
     }

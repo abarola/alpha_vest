@@ -763,8 +763,8 @@
         const defs = svgNode("defs", {});
         const grad = svgNode("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "0", y2: "1" });
         grad.append(
-          svgNode("stop", { offset: "0%", "stop-color": "#dceae6", "stop-opacity": "0.14" }),
-          svgNode("stop", { offset: "100%", "stop-color": "#dceae6", "stop-opacity": "0" })
+          svgNode("stop", { offset: "0%", "stop-color": "var(--chart-price, #dceae6)", "stop-opacity": "0.14" }),
+          svgNode("stop", { offset: "100%", "stop-color": "var(--chart-price, #dceae6)", "stop-opacity": "0" })
         );
         defs.append(grad);
         svg.append(
@@ -1922,11 +1922,11 @@
 
     let cursor = 0;
     const deltas = [
-      ["rev", "Sales", d.rev, "#2ed3b7", "#e26d6d"],
-      ["mgn", "Margin", d.mgn, "#2ed3b7", "#e26d6d"],
-      ["shr", d.shr >= 0 ? "Buybacks" : "Dilution", d.shr, "#2ed3b7", "#e26d6d"],
-      ["div", "Dividends", d.div, "#eab308", "#eab308"],
-      ["pe", "P/E Shift", d.pe, "#a78bfa", "#fb923c"],
+      ["rev", "Sales", d.rev, "var(--good-strong, #2ed3b7)", "var(--bad-strong, #e26d6d)"],
+      ["mgn", "Margin", d.mgn, "var(--good-strong, #2ed3b7)", "var(--bad-strong, #e26d6d)"],
+      ["shr", d.shr >= 0 ? "Buybacks" : "Dilution", d.shr, "var(--good-strong, #2ed3b7)", "var(--bad-strong, #e26d6d)"],
+      ["div", "Dividends", d.div, "var(--warn-strong, #eab308)", "var(--warn-strong, #eab308)"],
+      ["pe", "P/E Shift", d.pe, "var(--purple-strong, #a78bfa)", "var(--orange, #fb923c)"],
     ];
     const steps = [];
     let yMin = 0;
@@ -1953,7 +1953,7 @@
       end: tsr,
       lo: Math.min(0, tsr),
       hi: Math.max(0, tsr),
-      color: tsr >= 0 ? "#5eead4" : "#f87171",
+      color: tsr >= 0 ? "var(--good, #5eead4)" : "var(--bad-strong, #f87171)",
       isTotal: true,
     });
 
@@ -1984,7 +1984,7 @@
           y1: y.toFixed(1),
           x2: width - mr,
           y2: y.toFixed(1),
-          stroke: isZero ? "#597984" : "#1d323b",
+          stroke: isZero ? "var(--chart-axis, #597984)" : "var(--chart-grid, #1d323b)",
           "stroke-width": isZero ? "1.3" : "1",
           "stroke-dasharray": isZero ? null : "3,4",
         }),
@@ -1993,7 +1993,7 @@
           {
             x: ml - 7,
             y: (y + 3.5).toFixed(1),
-            fill: isZero ? "#edf4f2" : "#95adb5",
+            fill: isZero ? "var(--text, #edf4f2)" : "var(--text-muted, #95adb5)",
             "font-size": "10",
             "font-family": "JetBrains Mono, ui-monospace, monospace",
             "text-anchor": "end",
@@ -2012,7 +2012,7 @@
         y1: mt,
         x2: dividerX.toFixed(1),
         y2: height - mb,
-        stroke: "#8aa4ad",
+        stroke: "var(--text-muted, #8aa4ad)",
         "stroke-width": "1",
         "stroke-dasharray": "4,4",
         opacity: "0.55",
@@ -2022,7 +2022,7 @@
         {
           x: (dividerX - 6).toFixed(1),
           y: (mt - 8).toFixed(1),
-          fill: "#8aa4ad",
+          fill: "var(--text-muted, #8aa4ad)",
           "font-size": "9.5",
           "font-family": "JetBrains Mono, ui-monospace, monospace",
           "text-anchor": "end",
@@ -2042,7 +2042,7 @@
           y1: cy.toFixed(1),
           x2: x2.toFixed(1),
           y2: cy.toFixed(1),
-          stroke: "#48646e",
+          stroke: "var(--chart-axis, #48646e)",
           "stroke-width": "1",
           "stroke-dasharray": "2,2",
         })
@@ -2074,7 +2074,7 @@
           {
             x: cx.toFixed(1),
             y: lblY.toFixed(1),
-            fill: s.isTotal ? "#edf4f2" : s.color,
+            fill: s.isTotal ? "var(--text, #edf4f2)" : s.color,
             "font-size": "10",
             "font-weight": s.isTotal ? "700" : "600",
             "font-family": "JetBrains Mono, ui-monospace, monospace",
@@ -2087,7 +2087,7 @@
           {
             x: cx.toFixed(1),
             y: (height - mb + 17).toFixed(1),
-            fill: s.isTotal ? "#edf4f2" : "#95adb5",
+            fill: s.isTotal ? "var(--text, #edf4f2)" : "var(--text-muted, #95adb5)",
             "font-size": "10",
             "font-weight": s.isTotal ? "600" : "500",
             "font-family": "Space Grotesk, system-ui, sans-serif",
@@ -2419,8 +2419,8 @@
     const xToPx = v => ml + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * plotW;
     const yToPx = v => mt + plotH - (v / yMax) * plotH;
 
-    const tailColor = d.odds <= 10 ? "#f87171" : (d.odds < 25 ? "#fb923c" : "#2ed3b7");
-    const needleColor = d.odds <= 10 ? "#fb7185" : (d.odds < 25 ? "#fbbf24" : "#5eead4");
+    const tailColor = d.odds <= 10 ? "var(--bad-strong, #f87171)" : (d.odds < 25 ? "var(--orange, #fb923c)" : "var(--good-strong, #2ed3b7)");
+    const needleColor = d.odds <= 10 ? "var(--bad, #fb7185)" : (d.odds < 25 ? "var(--warn-strong, #fbbf24)" : "var(--good, #5eead4)");
 
     svg.append(
       raSvgEl("line", {
@@ -2428,7 +2428,7 @@
         x2: width - mr,
         y1: (mt + plotH).toFixed(1),
         y2: (mt + plotH).toFixed(1),
-        stroke: "#597984",
+        stroke: "var(--chart-axis, #597984)",
         "stroke-width": "1",
       })
     );
@@ -2449,7 +2449,7 @@
             width: Math.max(2, x1 - x0).toFixed(1),
             height: bh.toFixed(1),
             rx: "2",
-            fill: bHi > d.imp ? tailColor : "#233942",
+            fill: bHi > d.imp ? tailColor : "var(--line, #233942)",
             opacity: bHi > d.imp ? "0.84" : "0.85",
           })
         );
@@ -2463,7 +2463,7 @@
           {
             x: xToPx(xv).toFixed(1),
             y: (height - 8).toFixed(1),
-            fill: "#8aa4ad",
+            fill: "var(--text-muted, #8aa4ad)",
             "font-size": "9.5",
             "font-family": "JetBrains Mono, ui-monospace, monospace",
             "text-anchor": "middle",
@@ -2481,7 +2481,7 @@
           x2: mx.toFixed(1),
           y1: mt + 2,
           y2: (mt + plotH).toFixed(1),
-          stroke: "#95adb5",
+          stroke: "var(--text-muted, #95adb5)",
           "stroke-width": "1",
           "stroke-dasharray": "3,3",
         })
@@ -2500,7 +2500,7 @@
           x2: hx.toFixed(1),
           y1: mt,
           y2: (mt + plotH).toFixed(1),
-          stroke: "#a78bfa",
+          stroke: "var(--purple-strong, #a78bfa)",
           "stroke-width": "1.6",
           "stroke-dasharray": "3,3",
         }),
@@ -2508,14 +2508,14 @@
           cx: hx.toFixed(1),
           cy: mt,
           r: "3",
-          fill: "#a78bfa",
+          fill: "var(--purple-strong, #a78bfa)",
         }),
         raSvgEl(
           "text",
           {
             x: (hAlignRight ? hx - 4 : (hAlignLeft ? hx + 4 : hx)).toFixed(1),
             y: (mt - 11).toFixed(1),
-            fill: "#a78bfa",
+            fill: "var(--purple-strong, #a78bfa)",
             "font-size": "9.5",
             "font-weight": "600",
             "font-family": "JetBrains Mono, ui-monospace, monospace",

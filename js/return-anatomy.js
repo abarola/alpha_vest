@@ -39,6 +39,52 @@
     other: "#6c8791",
     subtotal: "#8aa4ad",
   };
+  const CSS_VAR_NAMES = {
+    bg: "--bg",
+    panel: "--chart-panel",
+    grid: "--chart-grid",
+    zero: "--chart-axis",
+    text: "--text",
+    muted: "--text-muted",
+    dim: "--chart-muted",
+    fundPos: "--good-strong",
+    fundNeg: "--bad-strong",
+    div: "--warn-strong",
+    pePos: "--purple-strong",
+    peNeg: "--orange",
+    totalPos: "--good",
+    totalNeg: "--bad-strong",
+    pure: "--good-strong",
+    derated: "--cool-strong",
+    mult: "--purple-strong",
+    other: "--chart-muted",
+    subtotal: "--text-muted",
+  };
+  const DOM_COLORS = {};
+  for (const [k, fb] of Object.entries(COLORS)) {
+    DOM_COLORS[k] = `var(${CSS_VAR_NAMES[k]}, ${fb})`;
+  }
+  function resolveExportColor(varName, fallback) {
+    try {
+      if (typeof window !== "undefined" && typeof getComputedStyle === "function" && document && document.documentElement) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+        if (val) return val;
+      }
+    } catch {
+      // Fallback to static concrete hex in headless/Node environments.
+    }
+    return fallback;
+  }
+  function getExportPalette() {
+    const out = {};
+    for (const [k, fb] of Object.entries(COLORS)) {
+      out[k] = resolveExportColor(CSS_VAR_NAMES[k], fb);
+    }
+    out.panelBorder = resolveExportColor("--line", "#203842");
+    out.connector = resolveExportColor("--chart-axis", "#48646e");
+    out.footerLine = resolveExportColor("--chart-grid", "#1d323b");
+    return out;
+  }
 
   function el(tag, attrs, text) {
     const node = document.createElement(tag);
@@ -102,10 +148,10 @@
 
   function dotColorForRow(hData) {
     const tags = Array.isArray(hData && hData.tags) ? hData.tags : [];
-    if (tags.includes("derated")) return COLORS.derated;
-    if (tags.includes("pure")) return COLORS.pure;
-    if (tags.includes("mult")) return COLORS.mult;
-    return COLORS.other;
+    if (tags.includes("derated")) return DOM_COLORS.derated;
+    if (tags.includes("pure")) return DOM_COLORS.pure;
+    if (tags.includes("mult")) return DOM_COLORS.mult;
+    return DOM_COLORS.other;
   }
 
   function hasValidShareSplit(d) {
@@ -194,13 +240,13 @@
       });
     };
 
-    pushDelta("rev", "Revenue", rev, COLORS.fundPos, COLORS.fundNeg);
-    pushDelta("mgn", "Net Margin", mgn, COLORS.fundPos, COLORS.fundNeg);
-    pushDelta("shr", shr >= 0 ? "Buybacks" : "Dilution", shr, COLORS.fundPos, COLORS.fundNeg);
-    pushDelta("div", "Dividends", div, COLORS.div, COLORS.div);
+    pushDelta("rev", "Revenue", rev, DOM_COLORS.fundPos, DOM_COLORS.fundNeg);
+    pushDelta("mgn", "Net Margin", mgn, DOM_COLORS.fundPos, DOM_COLORS.fundNeg);
+    pushDelta("shr", shr >= 0 ? "Buybacks" : "Dilution", shr, DOM_COLORS.fundPos, DOM_COLORS.fundNeg);
+    pushDelta("div", "Dividends", div, DOM_COLORS.div, DOM_COLORS.div);
 
     const fundSubtotal = { xVal: fund, label: "Fundamentals", value: fund };
-    pushDelta("pe", "P/E Shift", pe, COLORS.pePos, COLORS.peNeg);
+    pushDelta("pe", "P/E Shift", pe, DOM_COLORS.pePos, DOM_COLORS.peNeg);
 
     steps.push({
       key: "tsr",
@@ -210,7 +256,7 @@
       end: tsr,
       lo: Math.min(0, tsr),
       hi: Math.max(0, tsr),
-      color: tsr >= 0 ? COLORS.totalPos : COLORS.totalNeg,
+      color: tsr >= 0 ? DOM_COLORS.totalPos : DOM_COLORS.totalNeg,
       isTotal: true,
     });
 
@@ -300,7 +346,7 @@
           y1: y.toFixed(1),
           x2: width - mr,
           y2: y.toFixed(1),
-          stroke: isZero ? COLORS.zero : COLORS.grid,
+          stroke: isZero ? DOM_COLORS.zero : DOM_COLORS.grid,
           "stroke-width": isZero ? "1.4" : "1",
           "stroke-dasharray": isZero ? null : "3,4",
         })
@@ -311,7 +357,7 @@
           {
             x: ml - 8,
             y: (y + 3.5).toFixed(1),
-            fill: isZero ? COLORS.text : COLORS.muted,
+            fill: isZero ? DOM_COLORS.text : DOM_COLORS.muted,
             "font-size": compact ? "10" : "11",
             "font-family": "JetBrains Mono, ui-monospace, monospace",
             "text-anchor": "end",
@@ -335,7 +381,7 @@
         y1: mt,
         x2: dividerX.toFixed(1),
         y2: height - mb,
-        stroke: COLORS.subtotal,
+        stroke: DOM_COLORS.subtotal,
         "stroke-width": "1",
         "stroke-dasharray": "4,4",
         opacity: "0.55",
@@ -347,7 +393,7 @@
         {
           x: (dividerX - 6).toFixed(1),
           y: (mt - 10).toFixed(1),
-          fill: COLORS.subtotal,
+          fill: DOM_COLORS.subtotal,
           "font-size": compact ? "9.5" : "10.5",
           "font-family": "JetBrains Mono, ui-monospace, monospace",
           "text-anchor": "end",
@@ -370,7 +416,7 @@
           y1: cy.toFixed(1),
           x2: x2.toFixed(1),
           y2: cy.toFixed(1),
-          stroke: "#48646e",
+          stroke: "var(--chart-axis, #48646e)",
           "stroke-width": "1",
           "stroke-dasharray": "2,2",
         })
@@ -383,8 +429,8 @@
         cx: dividerX.toFixed(1),
         cy: fundY.toFixed(1),
         r: "3.5",
-        fill: COLORS.fundPos,
-        stroke: COLORS.bg,
+        fill: DOM_COLORS.fundPos,
+        stroke: DOM_COLORS.bg,
         "stroke-width": "1.2",
       })
     );
@@ -408,7 +454,7 @@
         opacity: s.isTotal ? "0.95" : "0.88",
       });
       if (s.isTotal) {
-        rect.setAttribute("stroke", COLORS.text);
+        rect.setAttribute("stroke", DOM_COLORS.text);
         rect.setAttribute("stroke-width", "1");
         rect.setAttribute("stroke-opacity", "0.35");
       }
@@ -422,7 +468,7 @@
             y1: zeroY.toFixed(1),
             x2: (bx + barW).toFixed(1),
             y2: zeroY.toFixed(1),
-            stroke: COLORS.text,
+            stroke: DOM_COLORS.text,
             "stroke-width": "2",
           })
         );
@@ -441,7 +487,7 @@
           {
             x: cx.toFixed(1),
             y: finalVy.toFixed(1),
-            fill: s.isTotal ? COLORS.text : s.color,
+            fill: s.isTotal ? DOM_COLORS.text : s.color,
             "font-size": compact ? "10.5" : "11.5",
             "font-weight": s.isTotal ? "700" : "600",
             "font-family": "JetBrains Mono, ui-monospace, monospace",
@@ -458,7 +504,7 @@
           {
             x: cx.toFixed(1),
             y: (height - mb + (compact ? 18 : 22)).toFixed(1),
-            fill: s.isTotal ? COLORS.text : COLORS.muted,
+            fill: s.isTotal ? DOM_COLORS.text : DOM_COLORS.muted,
             "font-size": compact ? "10" : "11.5",
             "font-weight": s.isTotal ? "600" : "500",
             "font-family": "Space Grotesk, system-ui, sans-serif",
@@ -476,7 +522,7 @@
             {
               x: cx.toFixed(1),
               y: (height - mb + 38).toFixed(1),
-              fill: COLORS.dim,
+              fill: DOM_COLORS.dim,
               "font-size": "9.5",
               "font-family": "JetBrains Mono, ui-monospace, monospace",
               "text-anchor": "middle",
@@ -491,7 +537,7 @@
             {
               x: cx.toFixed(1),
               y: (height - mb + 38).toFixed(1),
-              fill: COLORS.dim,
+              fill: DOM_COLORS.dim,
               "font-size": "9.5",
               "font-family": "JetBrains Mono, ui-monospace, monospace",
               "text-anchor": "middle",
@@ -506,7 +552,7 @@
             {
               x: cx.toFixed(1),
               y: (height - mb + 38).toFixed(1),
-              fill: COLORS.dim,
+              fill: DOM_COLORS.dim,
               "font-size": "9.5",
               "font-family": "JetBrains Mono, ui-monospace, monospace",
               "text-anchor": "middle",
@@ -534,6 +580,7 @@
   }
 
   function buildShareCardSvgMarkup(stock, hKey, d) {
+    const C = getExportPalette();
     const W = 1200;
     const H = 675;
     const ml = 92;
@@ -545,19 +592,23 @@
     const wf = computeWaterfallSteps(d);
     const ySpan = Math.max(wf.yMax - wf.yMin, 1);
     const yToPx = val => mt + ((wf.yMax - val) / ySpan) * plotH;
+    const mapToExportColor = col => {
+      const m = /^var\((--[a-z0-9-]+),\s*([^)]+)\)$/i.exec(String(col || ""));
+      return m ? resolveExportColor(m[1], m[2].trim()) : col;
+    };
 
     const parts = [];
     parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`);
-    parts.push(`<rect width="${W}" height="${H}" fill="${COLORS.bg}" />`);
-    parts.push(`<rect x="28" y="28" width="${W - 56}" height="${H - 56}" rx="4" fill="${COLORS.panel}" stroke="#203842" stroke-width="1.5" />`);
+    parts.push(`<rect width="${W}" height="${H}" fill="${C.bg}" />`);
+    parts.push(`<rect x="28" y="28" width="${W - 56}" height="${H - 56}" rx="4" fill="${C.panel}" stroke="${C.panelBorder}" stroke-width="1.5" />`);
 
     // Header
-    parts.push(`<text x="64" y="82" fill="${COLORS.text}" font-family="Space Grotesk, system-ui, sans-serif" font-size="36" font-weight="700">${escapeXml(stock.t)} — ${escapeXml(stock.n.slice(0, 38))}</text>`);
-    parts.push(`<text x="64" y="116" fill="${COLORS.muted}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16">${escapeXml(HORIZON_LABEL[hKey] || hKey)} Return Anatomy · FY${d.fy0} → FY${d.fy1} · ${escapeXml(d.arch)} · P/E ${escapeXml(fmtMult(d.pe0))} → ${escapeXml(fmtMult(d.pe1))}</text>`);
+    parts.push(`<text x="64" y="82" fill="${C.text}" font-family="Space Grotesk, system-ui, sans-serif" font-size="36" font-weight="700">${escapeXml(stock.t)} — ${escapeXml(stock.n.slice(0, 38))}</text>`);
+    parts.push(`<text x="64" y="116" fill="${C.muted}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16">${escapeXml(HORIZON_LABEL[hKey] || hKey)} Return Anatomy · FY${d.fy0} → FY${d.fy1} · ${escapeXml(d.arch)} · P/E ${escapeXml(fmtMult(d.pe0))} → ${escapeXml(fmtMult(d.pe1))}</text>`);
 
     // Top-right KPI
-    parts.push(`<text x="${W - 64}" y="76" fill="${COLORS.muted}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" text-anchor="end">TOTAL RETURN CAGR</text>`);
-    parts.push(`<text x="${W - 64}" y="114" fill="${d.tsr >= 0 ? COLORS.totalPos : COLORS.totalNeg}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="34" font-weight="700" text-anchor="end">${escapeXml(fmtPct(d.tsr, 1, true))}/yr</text>`);
+    parts.push(`<text x="${W - 64}" y="76" fill="${C.muted}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" text-anchor="end">TOTAL RETURN CAGR</text>`);
+    parts.push(`<text x="${W - 64}" y="114" fill="${d.tsr >= 0 ? C.totalPos : C.totalNeg}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="34" font-weight="700" text-anchor="end">${escapeXml(fmtPct(d.tsr, 1, true))}/yr</text>`);
 
     // Gridlines
     const rawStep = ySpan / 5;
@@ -567,16 +618,16 @@
     for (let v = Math.ceil(wf.yMin / step) * step; v <= wf.yMax + 1e-9; v += step) {
       const y = yToPx(v);
       const isZero = Math.abs(v) < 1e-6;
-      parts.push(`<line x1="${ml}" y1="${y.toFixed(1)}" x2="${W - mr}" y2="${y.toFixed(1)}" stroke="${isZero ? COLORS.zero : COLORS.grid}" stroke-width="${isZero ? "1.6" : "1"}" ${isZero ? "" : 'stroke-dasharray="4,5"'} />`);
-      parts.push(`<text x="${ml - 14}" y="${(y + 5).toFixed(1)}" fill="${isZero ? COLORS.text : COLORS.muted}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" text-anchor="end">${Math.abs(v) < 1e-6 ? 0 : Math.round(v)}%</text>`);
+      parts.push(`<line x1="${ml}" y1="${y.toFixed(1)}" x2="${W - mr}" y2="${y.toFixed(1)}" stroke="${isZero ? C.zero : C.grid}" stroke-width="${isZero ? "1.6" : "1"}" ${isZero ? "" : 'stroke-dasharray="4,5"'} />`);
+      parts.push(`<text x="${ml - 14}" y="${(y + 5).toFixed(1)}" fill="${isZero ? C.text : C.muted}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" text-anchor="end">${Math.abs(v) < 1e-6 ? 0 : Math.round(v)}%</text>`);
     }
 
     const n = wf.steps.length;
     const slotW = plotW / n;
     const barW = Math.min(118, slotW * 0.6);
     const dividerX = ml + 4 * slotW;
-    parts.push(`<line x1="${dividerX.toFixed(1)}" y1="${mt}" x2="${dividerX.toFixed(1)}" y2="${H - mb}" stroke="${COLORS.subtotal}" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.6" />`);
-    parts.push(`<text x="${(dividerX - 10).toFixed(1)}" y="${mt - 14}" fill="${COLORS.fundPos}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">Fundamentals ${escapeXml(fmtPct(wf.fundSubtotal.value, 1, true))}/yr</text>`);
+    parts.push(`<line x1="${dividerX.toFixed(1)}" y1="${mt}" x2="${dividerX.toFixed(1)}" y2="${H - mb}" stroke="${C.subtotal}" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.6" />`);
+    parts.push(`<text x="${(dividerX - 10).toFixed(1)}" y="${mt - 14}" fill="${C.fundPos}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="end">Fundamentals ${escapeXml(fmtPct(wf.fundSubtotal.value, 1, true))}/yr</text>`);
 
     for (let i = 0; i < n - 1; i++) {
       const s = wf.steps[i];
@@ -584,7 +635,7 @@
       const x1 = ml + i * slotW + (slotW + barW) / 2;
       const x2 = ml + (i + 1) * slotW + (slotW - barW) / 2;
       const cy = yToPx(s.end);
-      parts.push(`<line x1="${x1.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#48646e" stroke-width="1.2" stroke-dasharray="3,3" />`);
+      parts.push(`<line x1="${x1.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${C.connector}" stroke-width="1.2" stroke-dasharray="3,3" />`);
     }
 
     wf.steps.forEach((s, i) => {
@@ -593,19 +644,20 @@
       const yHi = yToPx(s.hi);
       const yLo = yToPx(s.lo);
       const bh = Math.max(3, yLo - yHi);
-      parts.push(`<rect x="${bx.toFixed(1)}" y="${yHi.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${s.color}" opacity="${s.isTotal ? "0.96" : "0.9"}" />`);
+      const sColor = mapToExportColor(s.color);
+      parts.push(`<rect x="${bx.toFixed(1)}" y="${yHi.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${sColor}" opacity="${s.isTotal ? "0.96" : "0.9"}" />`);
       const vy = s.val >= 0 ? Math.max(mt - 6, yHi - 10) : (yLo + 20 > H - mb ? yHi - 10 : yLo + 20);
-      parts.push(`<text x="${cx.toFixed(1)}" y="${vy.toFixed(1)}" fill="${s.isTotal ? COLORS.text : s.color}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="middle">${escapeXml(fmtPct(s.val, 1, true))}</text>`);
-      parts.push(`<text x="${cx.toFixed(1)}" y="${H - mb + 30}" fill="${s.isTotal ? COLORS.text : COLORS.muted}" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="${s.isTotal ? "700" : "500"}" text-anchor="middle">${escapeXml(s.label)}</text>`);
+      parts.push(`<text x="${cx.toFixed(1)}" y="${vy.toFixed(1)}" fill="${s.isTotal ? C.text : sColor}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="middle">${escapeXml(fmtPct(s.val, 1, true))}</text>`);
+      parts.push(`<text x="${cx.toFixed(1)}" y="${H - mb + 30}" fill="${s.isTotal ? C.text : C.muted}" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="${s.isTotal ? "700" : "500"}" text-anchor="middle">${escapeXml(s.label)}</text>`);
     });
 
     // Insight & watermark footer
     const insight = buildInsightText(stock, hKey, d);
     const shortInsight = insight.length > 130 ? insight.slice(0, 127).trimEnd() + "…" : insight;
-    parts.push(`<line x1="64" y1="${H - 96}" x2="${W - 64}" y2="${H - 96}" stroke="#1d323b" stroke-width="1" />`);
-    parts.push(`<text x="64" y="${H - 64}" fill="${COLORS.muted}" font-family="Space Grotesk, system-ui, sans-serif" font-size="15">${escapeXml(shortInsight)}</text>`);
-    parts.push(`<text x="${W - 64}" y="${H - 40}" fill="${COLORS.dim}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" text-anchor="end">bayesdemon.com/return-anatomy · SEC filing-backed</text>`);
-    parts.push(`<text x="64" y="${H - 40}" fill="${COLORS.dim}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">Educational research only; not investment advice.</text>`);
+    parts.push(`<line x1="64" y1="${H - 96}" x2="${W - 64}" y2="${H - 96}" stroke="${C.footerLine}" stroke-width="1" />`);
+    parts.push(`<text x="64" y="${H - 64}" fill="${C.muted}" font-family="Space Grotesk, system-ui, sans-serif" font-size="15">${escapeXml(shortInsight)}</text>`);
+    parts.push(`<text x="${W - 64}" y="${H - 40}" fill="${C.dim}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" text-anchor="end">bayesdemon.com/return-anatomy · SEC filing-backed</text>`);
+    parts.push(`<text x="64" y="${H - 40}" fill="${C.dim}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">Educational research only; not investment advice.</text>`);
     parts.push("</svg>");
     return parts.join("");
   }
@@ -943,7 +995,7 @@
         y: yPx(-4).toFixed(1),
         width: (xPx(X_MAX) - xPx(10)).toFixed(1),
         height: (yPx(Y_MIN) - yPx(-4)).toFixed(1),
-        fill: "#38bdf8",
+        fill: "var(--cool-strong, #38bdf8)",
         opacity: "0.065",
       })
     );
@@ -957,7 +1009,7 @@
           y1: mt,
           x2: x.toFixed(1),
           y2: H - mb,
-          stroke: xv === 0 || xv === 10 ? COLORS.zero : COLORS.grid,
+          stroke: xv === 0 || xv === 10 ? DOM_COLORS.zero : DOM_COLORS.grid,
           "stroke-width": xv === 0 ? "1.2" : "1",
           "stroke-dasharray": xv === 10 ? "4,4" : xv === 0 ? null : "2,4",
         })
@@ -968,7 +1020,7 @@
           {
             x: x.toFixed(1),
             y: H - mb + 18,
-            fill: COLORS.muted,
+            fill: DOM_COLORS.muted,
             "font-size": "10.5",
             "font-family": "JetBrains Mono, ui-monospace, monospace",
             "text-anchor": "middle",
@@ -985,7 +1037,7 @@
           y1: y.toFixed(1),
           x2: W - mr,
           y2: y.toFixed(1),
-          stroke: yv === 0 ? COLORS.zero : COLORS.grid,
+          stroke: yv === 0 ? DOM_COLORS.zero : DOM_COLORS.grid,
           "stroke-width": yv === 0 ? "1.3" : "1",
           "stroke-dasharray": yv === 0 ? null : "2,4",
         })
@@ -996,7 +1048,7 @@
           {
             x: ml - 8,
             y: (y + 3.5).toFixed(1),
-            fill: COLORS.muted,
+            fill: DOM_COLORS.muted,
             "font-size": "10.5",
             "font-family": "JetBrains Mono, ui-monospace, monospace",
             "text-anchor": "end",
@@ -1008,10 +1060,10 @@
 
     // Quadrant labels (positioned with subtle dark pill backing so dots never obscure text)
     const qLbls = [
-      [ml + 10, mt + 15, "start", "Hype / Multiple-Driven", COLORS.mult],
-      [W - mr - 10, mt + 15, "end", "Growers + Re-rating", COLORS.pure],
-      [ml + 10, H - mb - 10, "start", "Value Traps / Drag", COLORS.dim],
-      [W - mr - 10, yPx(-4) + 16, "end", "Derated Growers (Coiled Springs)", COLORS.derated],
+      [ml + 10, mt + 15, "start", "Hype / Multiple-Driven", DOM_COLORS.mult],
+      [W - mr - 10, mt + 15, "end", "Growers + Re-rating", DOM_COLORS.pure],
+      [ml + 10, H - mb - 10, "start", "Value Traps / Drag", DOM_COLORS.dim],
+      [W - mr - 10, yPx(-4) + 16, "end", "Derated Growers (Coiled Springs)", DOM_COLORS.derated],
     ];
     for (const [qx, qy, anchor, txt, col] of qLbls) {
       svg.append(
@@ -1027,7 +1079,7 @@
             "text-anchor": anchor,
             opacity: "0.9",
             "paint-order": "stroke",
-            stroke: COLORS.bg,
+            stroke: DOM_COLORS.bg,
             "stroke-width": "3.5",
             "stroke-linejoin": "round",
           },
@@ -1043,7 +1095,7 @@
         {
           x: ml + pw / 2,
           y: H - 10,
-          fill: COLORS.muted,
+          fill: DOM_COLORS.muted,
           "font-size": "11.5",
           "font-family": "Space Grotesk, system-ui, sans-serif",
           "text-anchor": "middle",
@@ -1057,7 +1109,7 @@
         {
           x: 16,
           y: mt + ph / 2,
-          fill: COLORS.muted,
+          fill: DOM_COLORS.muted,
           "font-size": "11.5",
           "font-family": "Space Grotesk, system-ui, sans-serif",
           "text-anchor": "middle",
@@ -1088,7 +1140,7 @@
         r: isSelected ? "6.5" : active ? "4.2" : "3",
         fill: color,
         opacity: isSelected ? "1" : active ? "0.78" : "0.14",
-        stroke: isSelected ? COLORS.text : COLORS.bg,
+        stroke: isSelected ? DOM_COLORS.text : DOM_COLORS.bg,
         "stroke-width": isSelected ? "2" : "0.6",
         class: "ra-scatter-dot",
         tabindex: active ? "0" : "-1",
@@ -1129,7 +1181,7 @@
             {
               x: (cx + (cx > W - 110 ? -10 : 10)).toFixed(1),
               y: (cy + 4).toFixed(1),
-              fill: COLORS.text,
+              fill: DOM_COLORS.text,
               "font-size": "11.5",
               "font-weight": "700",
               "font-family": "JetBrains Mono, ui-monospace, monospace",

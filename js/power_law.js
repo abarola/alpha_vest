@@ -49,12 +49,12 @@
   };
 
   const BENCH_COLORS = {
-    strategy: "#6cd6c4",
-    "CSSPX.MI": "#e6edf3",
-    VTI: "#f0a957",
-    "SWDA.MI": "#8ea8c3",
+    strategy: "var(--accent, #6cd6c4)",
+    "CSSPX.MI": "var(--text, #e6edf3)",
+    VTI: "var(--warn-strong, #f0a957)",
+    "SWDA.MI": "var(--cool-strong, #8ea8c3)",
   };
-  const FALLBACK_COLORS = ["#c39bd3", "#7ec4cf", "#e59866", "#95a5a6"];
+  const FALLBACK_COLORS = ["var(--purple, #c39bd3)", "var(--cool, #7ec4cf)", "var(--orange, #e59866)", "var(--chart-muted, #95a5a6)"];
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -484,7 +484,7 @@
         if (pts.length >= 2) {
           const zeroY = yDd(0).toFixed(1);
           const areaD = `M${xPos(0).toFixed(1)},${zeroY}L${pts.join("L")}L${xPos(dates.length - 1).toFixed(1)},${zeroY}Z`;
-          svg.append(svgEl("path", { d: areaD, fill: "rgba(108, 214, 196, 0.14)" }));
+          svg.append(svgEl("path", { d: areaD, fill: "var(--accent-soft, rgba(108, 214, 196, 0.14))" }));
         }
       }
 
@@ -524,10 +524,10 @@
         const nv = s.nav[idx];
         const dv = s.dd[idx];
         if (isNum(nv) && nv > 0) {
-          svg.append(svgEl("circle", { cx: hx.toFixed(1), cy: yNav(nv).toFixed(1), r: s.key === "strategy" ? "4.5" : "3.2", fill: s.color, stroke: "#10161a", "stroke-width": "1.2" }));
+          svg.append(svgEl("circle", { cx: hx.toFixed(1), cy: yNav(nv).toFixed(1), r: s.key === "strategy" ? "4.5" : "3.2", fill: s.color, stroke: "var(--bg, #10161a)", "stroke-width": "1.2" }));
         }
         if (isNum(dv)) {
-          svg.append(svgEl("circle", { cx: hx.toFixed(1), cy: yDd(dv).toFixed(1), r: s.key === "strategy" ? "3.8" : "2.6", fill: s.color, stroke: "#10161a", "stroke-width": "1.2" }));
+          svg.append(svgEl("circle", { cx: hx.toFixed(1), cy: yDd(dv).toFixed(1), r: s.key === "strategy" ? "3.8" : "2.6", fill: s.color, stroke: "var(--bg, #10161a)", "stroke-width": "1.2" }));
         }
       });
     }

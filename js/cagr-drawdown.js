@@ -188,7 +188,7 @@
   function buildMiniScatterSvg(companies, horizonKey, benchmark) {
     const h = HORIZONS[horizonKey];
     const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
-    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
+    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "var(--chart-bg, #121a20)" }));
     const pad = { l: 32, r: 16, t: 20, b: 26 };
     const xMin = -10;
     const xMax = 65;
@@ -204,25 +204,25 @@
       y: vy.toFixed(1),
       width: Math.max(0, 320 - pad.r - vx).toFixed(1),
       height: Math.max(0, 200 - pad.b - vy).toFixed(1),
-      fill: "rgba(108, 214, 196, 0.12)",
+      fill: "var(--accent-soft, rgba(108, 214, 196, 0.12))",
     }));
     // Axis spines
-    svg.append(svgNode("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: 200 - pad.b, stroke: "#3a505b", "stroke-width": 1 }));
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: 200 - pad.b, y2: 200 - pad.b, stroke: "#3a505b", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: 200 - pad.b, stroke: "var(--chart-axis, #3a505b)", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: 200 - pad.b, y2: 200 - pad.b, stroke: "var(--chart-axis, #3a505b)", "stroke-width": 1 }));
     // VTI dashed crosshairs
-    svg.append(svgNode("line", { x1: vx.toFixed(1), x2: vx.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "#f0c869", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: vy.toFixed(1), y2: vy.toFixed(1), stroke: "#f0c869", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
+    svg.append(svgNode("line", { x1: vx.toFixed(1), x2: vx.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "var(--warn-strong, #f0c869)", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: vy.toFixed(1), y2: vy.toFixed(1), stroke: "var(--warn-strong, #f0c869)", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
     // Exact VTI X and Y axis values
     if (isNum(vtiDd)) {
-      svg.append(svgNode("line", { x1: pad.l - 3, x2: pad.l, y1: vy.toFixed(1), y2: vy.toFixed(1), stroke: "#f0c869", "stroke-width": 1.2 }));
-      svg.append(svgNode("text", { x: pad.l - 5, y: (vy + 3).toFixed(1), "text-anchor": "end", fill: "#f0c869", "font-size": "7.8", "font-family": "ui-monospace, monospace", "font-weight": "700" }, vtiDd.toFixed(1)));
+      svg.append(svgNode("line", { x1: pad.l - 3, x2: pad.l, y1: vy.toFixed(1), y2: vy.toFixed(1), stroke: "var(--warn-strong, #f0c869)", "stroke-width": 1.2 }));
+      svg.append(svgNode("text", { x: pad.l - 5, y: (vy + 3).toFixed(1), "text-anchor": "end", fill: "var(--warn-strong, #f0c869)", "font-size": "7.8", "font-family": "ui-monospace, monospace", "font-weight": "700" }, vtiDd.toFixed(1)));
     }
     if (isNum(vtiCagr)) {
-      svg.append(svgNode("line", { x1: vx.toFixed(1), x2: vx.toFixed(1), y1: 200 - pad.b, y2: 200 - pad.b + 3, stroke: "#f0c869", "stroke-width": 1.2 }));
-      svg.append(svgNode("text", { x: vx.toFixed(1), y: 200 - pad.b + 12, "text-anchor": "middle", fill: "#f0c869", "font-size": "7.8", "font-family": "ui-monospace, monospace", "font-weight": "700" }, `${vtiCagr.toFixed(1)}%`));
+      svg.append(svgNode("line", { x1: vx.toFixed(1), x2: vx.toFixed(1), y1: 200 - pad.b, y2: 200 - pad.b + 3, stroke: "var(--warn-strong, #f0c869)", "stroke-width": 1.2 }));
+      svg.append(svgNode("text", { x: vx.toFixed(1), y: 200 - pad.b + 12, "text-anchor": "middle", fill: "var(--warn-strong, #f0c869)", "font-size": "7.8", "font-family": "ui-monospace, monospace", "font-weight": "700" }, `${vtiCagr.toFixed(1)}%`));
     }
-    svg.append(svgNode("text", { x: pad.l - 5, y: 200 - pad.b + 3, "text-anchor": "end", fill: "#6f8794", "font-size": "7", "font-family": "ui-monospace, monospace" }, "0"));
-    svg.append(svgNode("text", { x: pad.l - 5, y: pad.t + 4, "text-anchor": "end", fill: "#6f8794", "font-size": "7", "font-family": "ui-monospace, monospace" }, "100"));
+    svg.append(svgNode("text", { x: pad.l - 5, y: 200 - pad.b + 3, "text-anchor": "end", fill: "var(--chart-muted, #6f8794)", "font-size": "7", "font-family": "ui-monospace, monospace" }, "0"));
+    svg.append(svgNode("text", { x: pad.l - 5, y: pad.t + 4, "text-anchor": "end", fill: "var(--chart-muted, #6f8794)", "font-size": "7", "font-family": "ui-monospace, monospace" }, "100"));
     companies.forEach((c) => {
       const cagr = c[h.cagrKey];
       if (!isNum(cagr) || !isNum(c.invquantDd)) return;
@@ -232,22 +232,22 @@
         cx: xPos(cagr).toFixed(1),
         cy: yPos(c.invquantDd).toFixed(1),
         r: isVti ? 4.4 : opp ? 3.4 : 2.5,
-        fill: isVti ? "#f0c869" : opp ? "#6cd6c4" : "#78909c",
+        fill: isVti ? "var(--warn-strong, #f0c869)" : opp ? "var(--accent, #6cd6c4)" : "var(--chart-muted, #78909c)",
         "fill-opacity": isVti ? "1" : opp ? "0.95" : "0.62",
       }));
     });
-    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: 200 - pad.b - 6, "text-anchor": "end", fill: "#6cd6c4", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Opportunity zone"));
-    svg.append(svgNode("text", { x: pad.l, y: 13, fill: "#9eb3bd", "font-size": "8", "font-family": "system-ui, sans-serif" }, `${h.short} CAGR vs. drawdown (VTI)`));
-    svg.append(svgNode("text", { x: 320 - pad.r, y: 196, "text-anchor": "end", fill: "#9eb3bd", "font-size": "7.5", "font-family": "system-ui, sans-serif" }, "CAGR (%) →"));
+    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: 200 - pad.b - 6, "text-anchor": "end", fill: "var(--accent, #6cd6c4)", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Opportunity zone"));
+    svg.append(svgNode("text", { x: pad.l, y: 13, fill: "var(--text-secondary, #9eb3bd)", "font-size": "8", "font-family": "system-ui, sans-serif" }, `${h.short} CAGR vs. drawdown (VTI)`));
+    svg.append(svgNode("text", { x: 320 - pad.r, y: 196, "text-anchor": "end", fill: "var(--text-secondary, #9eb3bd)", "font-size": "7.5", "font-family": "system-ui, sans-serif" }, "CAGR (%) →"));
     return svg;
   }
 
   function buildMiniBarsSvg(items, { valueKey, maxVal, colorFn, title, subtitle }) {
     const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
-    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
-    svg.append(svgNode("text", { x: 14, y: 18, fill: "#9eb3bd", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, title));
+    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "var(--chart-bg, #121a20)" }));
+    svg.append(svgNode("text", { x: 14, y: 18, fill: "var(--text-secondary, #9eb3bd)", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, title));
     if (subtitle) {
-      svg.append(svgNode("text", { x: 306, y: 18, "text-anchor": "end", fill: "#6cd6c4", "font-size": "8.5", "font-family": "system-ui, sans-serif" }, subtitle));
+      svg.append(svgNode("text", { x: 306, y: 18, "text-anchor": "end", fill: "var(--accent, #6cd6c4)", "font-size": "8.5", "font-family": "system-ui, sans-serif" }, subtitle));
     }
     const top = items.slice(0, 8);
     const barLeft = 64;
@@ -259,10 +259,10 @@
       const y = startY + i * rowH;
       const val = row[valueKey];
       const w = Math.max(4, Math.min(barMaxW, (Math.max(0, val) / denom) * barMaxW));
-      svg.append(svgNode("text", { x: 14, y: y + 11, fill: "#dbe5ea", "font-size": "9.5", "font-family": "ui-monospace, monospace", "font-weight": "600" }, row.ticker));
-      svg.append(svgNode("rect", { x: barLeft, y: y + 3, width: barMaxW, height: 10, rx: 2.5, fill: "rgba(158, 179, 189, 0.12)" }));
+      svg.append(svgNode("text", { x: 14, y: y + 11, fill: "var(--text, #dbe5ea)", "font-size": "9.5", "font-family": "ui-monospace, monospace", "font-weight": "600" }, row.ticker));
+      svg.append(svgNode("rect", { x: barLeft, y: y + 3, width: barMaxW, height: 10, rx: 2.5, fill: "var(--chart-grid, rgba(158, 179, 189, 0.12))" }));
       svg.append(svgNode("rect", { x: barLeft, y: y + 3, width: w, height: 10, rx: 2.5, fill: colorFn(row) }));
-      svg.append(svgNode("text", { x: 306, y: y + 11, "text-anchor": "end", fill: "#9eb3bd", "font-size": "8.5", "font-family": "ui-monospace, monospace" }, fmtNum(val, 1)));
+      svg.append(svgNode("text", { x: 306, y: y + 11, "text-anchor": "end", fill: "var(--text-secondary, #9eb3bd)", "font-size": "8.5", "font-family": "ui-monospace, monospace" }, fmtNum(val, 1)));
     });
     return svg;
   }
@@ -666,7 +666,7 @@
 
         const cx = clippedRight ? box.right - 5 : clippedLeft ? box.left + 5 : xScale(rawX);
         const cy = yScale(row.invquantDd);
-        const fill = isVti ? "#f0c869" : opp ? "#6cd6c4" : "#8098a5";
+        const fill = isVti ? "var(--warn-strong, #f0c869)" : opp ? "var(--accent, #6cd6c4)" : "var(--chart-muted, #8098a5)";
         const opacity = selected && !isSel && !isVti ? 0.34 : 0.95;
 
         const g = svgNode("g", {
@@ -684,7 +684,7 @@
             points: `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`,
             class: "vm-dot",
             fill,
-            stroke: "#f1f6f4",
+            stroke: "var(--text, #f1f6f4)",
             "stroke-width": isSel ? 2.2 : 1,
             opacity,
           }));
@@ -695,7 +695,7 @@
             r: isSel ? 7.5 : isVti ? 6.5 : opp ? 5.2 : 4.2,
             class: "vm-dot",
             fill,
-            stroke: isSel || isVti ? "#f1f6f4" : "none",
+            stroke: isSel || isVti ? "var(--text, #f1f6f4)" : "none",
             "stroke-width": isSel ? 2 : isVti ? 1.4 : 0,
             opacity,
           }));
@@ -1267,7 +1267,7 @@
         buildMiniBarsSvg(allBase, {
           valueKey: h.distKey,
           maxVal: topMax,
-          colorFn: () => "#6cd6c4",
+          colorFn: () => "var(--accent, #6cd6c4)",
           title: `Top ${h.short} distances from VTI`,
           subtitle: `${allBase.length} ranked`,
         }),
@@ -1281,7 +1281,7 @@
         buildMiniBarsSvg(allBase, {
           valueKey: "compositeScore",
           maxVal: topMax,
-          colorFn: (r) => (r.presenceCount === 3 ? "#6cd6c4" : r.presenceCount === 2 ? "#7ab8d9" : "#8098a5"),
+          colorFn: (r) => (r.presenceCount === 3 ? "var(--accent, #6cd6c4)" : r.presenceCount === 2 ? "var(--cool-strong, #7ab8d9)" : "var(--chart-muted, #8098a5)"),
           title: "Top composite scores",
           subtitle: `${consistent3} in 3/3`,
         }),
@@ -1294,7 +1294,7 @@
         buildMiniBarsSvg(allBase, {
           valueKey: "invquantDd",
           maxVal: 100,
-          colorFn: (r) => (r.invquantDd < 25 ? "#6cd6c4" : r.invquantDd < 50 ? "#7ab8d9" : "#e09b7b"),
+          colorFn: (r) => (r.invquantDd < 25 ? "var(--accent, #6cd6c4)" : r.invquantDd < 50 ? "var(--cool-strong, #7ab8d9)" : "var(--orange, #e09b7b)"),
           title: "Deepest historical drawdowns",
           subtitle: `${deepCount} below 25`,
         }),

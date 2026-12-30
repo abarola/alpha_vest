@@ -2,11 +2,80 @@
 // Walker-style Command Center (desktop keyboard + mobile thumb sheet), and keyboard grammar.
 (() => {
   const STORAGE_KEYS = {
+    theme: "bd-theme",
     density: "bd-density",
     width: "bd-width",
     recent: "bd-recent",
   };
   const MAX_RECENT = 5;
+
+  const THEMES = [
+    {
+      id: "teal",
+      label: "Abyssal Teal",
+      short: "Teal",
+      desc: "Default signature dark slate-teal palette",
+      keywords: "default signature dark slate teal",
+      bg: "#091318",
+      line: "#233840",
+      accent: "#7de0b7",
+      ink: "#f1f6f4",
+    },
+    {
+      id: "obsidian",
+      label: "Matte Obsidian",
+      short: "Obsidian",
+      desc: "OLED matte black with crisp quant signals",
+      keywords: "oled matte black dark obsidian night high contrast",
+      bg: "#0a0a0c",
+      line: "#27272f",
+      accent: "#4ee1b8",
+      ink: "#f4f4f6",
+    },
+    {
+      id: "tokyo",
+      label: "Tokyo Quant",
+      short: "Tokyo",
+      desc: "Slate indigo with electric blue & mint accents",
+      keywords: "tokyo night slate indigo blue mint dark",
+      bg: "#111521",
+      line: "#29324a",
+      accent: "#7aa2f7",
+      ink: "#edf1fc",
+    },
+    {
+      id: "paper",
+      label: "Editorial Paper (Light)",
+      short: "Paper",
+      desc: "Warm daylight high-contrast print palette",
+      keywords: "light paper editorial daylight bright print outdoor warm",
+      bg: "#f6f4ef",
+      line: "#b9b1a1",
+      accent: "#0d7a6a",
+      ink: "#132026",
+    },
+  ];
+  const findTheme = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
+  const initialFaviconEl = document.querySelector?.('link[rel="icon"]');
+  const initialFaviconHref = initialFaviconEl ? (initialFaviconEl.getAttribute?.("href") || "") : "";
+
+  const buildFaviconDataUri = (t) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect x="2" y="2" width="60" height="60" rx="14" fill="${t.bg}" stroke="${t.line}" stroke-width="2.5"/><path d="M13 43 C21 42, 26 32, 33 27 C39 22.5, 44 20.5, 51 15" fill="none" stroke="${t.accent}" stroke-width="4" stroke-linecap="round"/><circle cx="51" cy="15" r="3.6" fill="${t.accent}"/><path d="M14 48 H50" fill="none" stroke="${t.line}" stroke-width="2" stroke-linecap="round"/><text x="14" y="31" font-family="Georgia, serif" font-weight="700" font-size="22" fill="${t.ink}">B</text></svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  };
+
+  const applyThemeMeta = (themeObj) => {
+    const metaTheme = document.querySelector?.('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", themeObj.bg);
+    const iconEl = document.querySelector?.('link[rel="icon"]');
+    if (iconEl) {
+      if (themeObj.id === "teal" && initialFaviconHref) {
+        iconEl.setAttribute("href", initialFaviconHref);
+      } else {
+        iconEl.setAttribute("href", buildFaviconDataUri(themeObj));
+      }
+    }
+  };
 
   const safeGet = (key) => {
     try {
@@ -25,7 +94,16 @@
     }
   };
 
-  // Apply persisted workspace preferences immediately to avoid layout shift.
+  // Apply persisted workspace preferences immediately to avoid layout shift / FOUC.
+  const storedTheme = safeGet(STORAGE_KEYS.theme);
+  const bootTheme = THEMES.find((t) => t.id === storedTheme && t.id !== "teal");
+  if (bootTheme) {
+    document.documentElement.dataset.theme = bootTheme.id;
+    applyThemeMeta(bootTheme);
+  } else {
+    delete document.documentElement.dataset.theme;
+    applyThemeMeta(THEMES[0]);
+  }
   if (safeGet(STORAGE_KEYS.density) === "compact") {
     document.documentElement.dataset.density = "compact";
   }
@@ -312,11 +390,20 @@
 
     const isCompact = () => document.documentElement.dataset.density === "compact";
     const isWide = () => document.documentElement.dataset.width === "wide";
+    const getActiveTheme = () => findTheme(document.documentElement.dataset.theme || "teal");
 
     const wsControls = document.createElement("div");
     wsControls.className = "nav-ws-controls";
     wsControls.setAttribute("role", "group");
     wsControls.setAttribute("aria-label", "Workspace layout");
+
+    const themeBtn = document.createElement("button");
+    themeBtn.type = "button";
+    themeBtn.className = "nav-ws-btn nav-ws-btn--theme";
+    const themeSwatch = document.createElement("span");
+    themeSwatch.className = "nav-ws-theme-swatch";
+    themeSwatch.setAttribute("aria-hidden", "true");
+    themeBtn.append(themeSwatch);
 
     const densityBtn = document.createElement("button");
     densityBtn.type = "button";
@@ -334,7 +421,7 @@
     wideBtn.setAttribute("aria-pressed", "false");
     wideBtn.append(makeWsIcon("wide"));
 
-    wsControls.append(densityBtn, wideBtn);
+    wsControls.append(themeBtn, densityBtn, wideBtn);
 
     const navbarEl = header.querySelector(".navbar");
     const searchTriggerEl = navbarEl?.querySelector(".nav-search-trigger");
@@ -350,9 +437,19 @@
 
     const mobileWsItem = document.createElement("li");
     mobileWsItem.className = "nav-ws-mobile-item";
+
+    const mobileThemeBtn = document.createElement("button");
+    mobileThemeBtn.type = "button";
+    mobileThemeBtn.className = "nav-ws-mobile-btn nav-ws-mobile-btn--theme";
+    const mobileThemeLabel = document.createElement("span");
+    mobileThemeLabel.textContent = "Theme";
+    const mobileThemeState = document.createElement("kbd");
+    mobileThemeState.className = "nav-ws-mobile-state";
+    mobileThemeBtn.append(mobileThemeLabel, mobileThemeState);
+
     const mobileDensityBtn = document.createElement("button");
     mobileDensityBtn.type = "button";
-    mobileDensityBtn.className = "nav-ws-mobile-btn";
+    mobileDensityBtn.className = "nav-ws-mobile-btn nav-ws-mobile-btn--density";
     mobileDensityBtn.setAttribute("aria-pressed", "false");
     const mobileDensityLabel = document.createElement("span");
     mobileDensityLabel.textContent = "Compact density";
@@ -360,12 +457,18 @@
     mobileDensityState.className = "nav-ws-mobile-state";
     mobileDensityState.textContent = "Off";
     mobileDensityBtn.append(mobileDensityLabel, mobileDensityState);
-    mobileWsItem.append(mobileDensityBtn);
+    mobileWsItem.append(mobileThemeBtn, mobileDensityBtn);
     nav.append(mobileWsItem);
 
     const syncWorkspaceButtons = () => {
       const compact = isCompact();
       const wide = isWide();
+      const activeTheme = getActiveTheme();
+      themeBtn.title = `Theme: ${activeTheme.label} (t)`;
+      themeBtn.setAttribute("aria-label", `Cycle theme — current: ${activeTheme.label}`);
+      themeBtn.setAttribute("data-theme-current", activeTheme.id);
+      mobileThemeState.textContent = activeTheme.short;
+      mobileThemeBtn.setAttribute("aria-label", `Cycle theme — current: ${activeTheme.label}`);
       densityBtn.setAttribute("aria-pressed", String(compact));
       densityBtn.classList.toggle("is-active", compact);
       wideBtn.setAttribute("aria-pressed", String(wide));
@@ -375,6 +478,26 @@
       mobileDensityState.textContent = compact ? "On" : "Off";
     };
     syncWorkspaceButtons();
+
+    const setTheme = (themeId, { silent = false } = {}) => {
+      const target = findTheme(themeId);
+      if (target.id === "teal") {
+        delete document.documentElement.dataset.theme;
+        safeSet(STORAGE_KEYS.theme, null);
+      } else {
+        document.documentElement.dataset.theme = target.id;
+        safeSet(STORAGE_KEYS.theme, target.id);
+      }
+      applyThemeMeta(target);
+      syncWorkspaceButtons();
+      if (!silent) showOsd(`Theme: ${target.label}`);
+    };
+    const cycleTheme = () => {
+      const cur = getActiveTheme();
+      const idx = THEMES.findIndex((t) => t.id === cur.id);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      setTheme(next.id);
+    };
 
     const toggleDensity = () => {
       const next = !isCompact();
@@ -402,6 +525,8 @@
       showOsd(`Wide focus: ${next ? "ON" : "OFF"}`);
     };
 
+    themeBtn.addEventListener("click", cycleTheme);
+    mobileThemeBtn.addEventListener("click", cycleTheme);
     densityBtn.addEventListener("click", toggleDensity);
     wideBtn.addEventListener("click", toggleWide);
     mobileDensityBtn.addEventListener("click", toggleDensity);
@@ -712,6 +837,25 @@
           search: "focus zoom expand maximize fullscreen chart svg z".toLowerCase(),
         });
       }
+
+      const activeTheme = getActiveTheme();
+      actions.push({
+        kind: "Action",
+        label: `Cycle theme (${activeTheme.label})`,
+        sub: coarsePointer.matches ? "Switch between 4 curated palettes" : "Switch between 4 curated palettes · shortcut t",
+        run: cycleTheme,
+        search: "cycle theme palette color dark light oled matte obsidian tokyo quant paper editorial t".toLowerCase(),
+      });
+      THEMES.forEach((t) => {
+        const isCurrent = t.id === activeTheme.id;
+        actions.push({
+          kind: "Action",
+          label: `Theme: ${t.label}`,
+          sub: isCurrent ? `Active · ${t.desc}` : t.desc,
+          run: () => setTheme(t.id),
+          search: `theme palette color ${t.id} ${t.label} ${t.keywords}`.toLowerCase(),
+        });
+      });
 
       actions.push({
         kind: "Action",
@@ -1478,6 +1622,7 @@
         rows: [
           ["o", "Page outline drawer (↑↓, 1–9, Tab, Enter)"],
           ["z", "Maximize nearest chart (Focus-Zoom)"],
+          ["t", "Cycle color theme (4 curated palettes)"],
           ["d", "Toggle compact density"],
           ["f", "Toggle wide focus (≥1280px)"],
           ["?", "Toggle this shortcut guide"],
@@ -2729,7 +2874,7 @@
           openKeys(document.activeElement);
           return;
         }
-        if (event.key === "o" || event.key === "d" || event.key === "f" || event.key === "g" || event.key === "/" || event.key === ">") {
+        if (event.key === "o" || event.key === "t" || event.key === "d" || event.key === "f" || event.key === "g" || event.key === "/" || event.key === ">") {
           return;
         }
         return;
@@ -2825,6 +2970,9 @@
         if (triggerNearestChartZoom()) {
           event.preventDefault();
         }
+      } else if (key === "t") {
+        event.preventDefault();
+        cycleTheme();
       } else if (key === "d") {
         event.preventDefault();
         toggleDensity();

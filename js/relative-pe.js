@@ -56,22 +56,22 @@
       y: box.top,
       width: Math.max(0, x1 - box.left),
       height: Math.max(0, y10 - box.top),
-      fill: "#13382f",
+      fill: "var(--good-bg, #13382f)",
       opacity: 0.85,
     }));
     // Reference lines: 1.0x S&P 500 vertical, 0% and 10% horizontal
-    svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: y0, y2: y0, stroke: "#2d4550", "stroke-width": 1 }));
-    svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: y10, y2: y10, stroke: "#3b5f5c", "stroke-width": 1, "stroke-dasharray": "3 3" }));
-    svg.append(svgNode("line", { x1: x1, x2: x1, y1: box.top, y2: box.bottom, stroke: "#6cd6c4", "stroke-width": 1.2, "stroke-dasharray": "4 3" }));
-    svg.append(svgNode("text", { x: x1 + 4, y: box.top + 10, fill: "#6cd6c4", "font-size": 9, "font-weight": 600 }, "1× S&P"));
-    svg.append(svgNode("text", { x: box.left + 4, y: box.top + 10, fill: "#8be0ce", "font-size": 8.5, "font-weight": 600 }, "GARP zone"));
-    svg.append(svgNode("text", { x: box.right, y: h - 7, "text-anchor": "end", fill: "#8ca3aa", "font-size": 8.5 }, "Relative P/E (log) →"));
-    svg.append(svgNode("text", { x: box.left - 4, y: y0 + 3, "text-anchor": "end", fill: "#8ca3aa", "font-size": 8 }, "0%"));
+    svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: y0, y2: y0, stroke: "var(--chart-grid, #2d4550)", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: box.left, x2: box.right, y1: y10, y2: y10, stroke: "var(--accent-line, #3b5f5c)", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+    svg.append(svgNode("line", { x1: x1, x2: x1, y1: box.top, y2: box.bottom, stroke: "var(--accent, #6cd6c4)", "stroke-width": 1.2, "stroke-dasharray": "4 3" }));
+    svg.append(svgNode("text", { x: x1 + 4, y: box.top + 10, fill: "var(--accent, #6cd6c4)", "font-size": 9, "font-weight": 600 }, "1× S&P"));
+    svg.append(svgNode("text", { x: box.left + 4, y: box.top + 10, fill: "var(--good, #8be0ce)", "font-size": 8.5, "font-weight": 600 }, "GARP zone"));
+    svg.append(svgNode("text", { x: box.right, y: h - 7, "text-anchor": "end", fill: "var(--text-muted, #8ca3aa)", "font-size": 8.5 }, "Relative P/E (log) →"));
+    svg.append(svgNode("text", { x: box.left - 4, y: y0 + 3, "text-anchor": "end", fill: "var(--text-muted, #8ca3aa)", "font-size": 8 }, "0%"));
 
     plottable.forEach((row) => {
       const garp = isGarp(row);
       const neg = row.epsGrowth5y < 0;
-      const fill = garp ? "#6cd6c4" : neg ? "#e07b7b" : "#8098a5";
+      const fill = garp ? "var(--accent, #6cd6c4)" : neg ? "var(--bad-strong, #e07b7b)" : "var(--chart-muted, #8098a5)";
       svg.append(svgNode("circle", {
         cx: x(row.relativePe).toFixed(1),
         cy: y(row.epsGrowth5y).toFixed(1),
@@ -342,7 +342,7 @@
           y: box.top,
           width: Math.min(box.right, xBench) - box.left,
           height: Math.min(box.bottom, yGarp) - box.top,
-          fill: "#13382f",
+          fill: "var(--good-bg, #13382f)",
           opacity: 0.72,
         }));
       }
@@ -481,7 +481,7 @@
         const cy = clippedHigh ? box.top + 5 : clippedLow ? box.bottom - 5 : y(row.epsGrowth5y);
         const garp = isGarp(row);
         const neg = row.epsGrowth5y < 0;
-        const fill = garp ? "#6cd6c4" : neg ? "#e07b7b" : "#8098a5";
+        const fill = garp ? "var(--accent, #6cd6c4)" : neg ? "var(--bad-strong, #e07b7b)" : "var(--chart-muted, #8098a5)";
         const opacity = selected && !isSel ? 0.35 : 0.95;
 
         const g = svgNode("g", {
@@ -500,7 +500,7 @@
             points: `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`,
             class: "vm-dot",
             fill,
-            stroke: "#f1f6f4",
+            stroke: "var(--text, #f1f6f4)",
             "stroke-width": isSel ? 2.2 : 1,
             opacity,
           }));

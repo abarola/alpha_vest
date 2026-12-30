@@ -99,8 +99,8 @@
     const defs = svgEl("defs");
     const grad = svgEl("linearGradient", { id: "comp-area-grad", x1: "0", y1: "0", x2: "0", y2: "1" });
     grad.append(
-      svgEl("stop", { offset: "0%", "stop-color": "#6cd6c4", "stop-opacity": "0.24" }),
-      svgEl("stop", { offset: "100%", "stop-color": "#6cd6c4", "stop-opacity": "0" })
+      svgEl("stop", { offset: "0%", "stop-color": "var(--accent, #6cd6c4)", "stop-opacity": "0.24" }),
+      svgEl("stop", { offset: "100%", "stop-color": "var(--accent, #6cd6c4)", "stop-opacity": "0" })
     );
     defs.append(grad);
     plot.append(defs);

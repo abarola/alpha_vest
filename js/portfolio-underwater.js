@@ -596,13 +596,13 @@
       const defs = svgNode("defs");
       const gradDays = svgNode("linearGradient", { id: "uw-grad-days", x1: "0", y1: "0", x2: "0", y2: "1" });
       gradDays.append(
-        svgNode("stop", { offset: "0%", "stop-color": "#84bdf2", "stop-opacity": "0.22" }),
-        svgNode("stop", { offset: "100%", "stop-color": "#84bdf2", "stop-opacity": "0.01" })
+        svgNode("stop", { offset: "0%", "stop-color": "var(--cool, #84bdf2)", "stop-opacity": "0.22" }),
+        svgNode("stop", { offset: "100%", "stop-color": "var(--cool, #84bdf2)", "stop-opacity": "0.01" })
       );
       const gradDd = svgNode("linearGradient", { id: "uw-grad-dd", x1: "0", y1: "0", x2: "0", y2: "1" });
       gradDd.append(
-        svgNode("stop", { offset: "0%", "stop-color": "#f29b9b", "stop-opacity": "0.26" }),
-        svgNode("stop", { offset: "100%", "stop-color": "#f29b9b", "stop-opacity": "0.03" })
+        svgNode("stop", { offset: "0%", "stop-color": "var(--bad, #f29b9b)", "stop-opacity": "0.26" }),
+        svgNode("stop", { offset: "100%", "stop-color": "var(--bad, #f29b9b)", "stop-opacity": "0.03" })
       );
       defs.append(gradDays, gradDd);
       svg.append(defs);

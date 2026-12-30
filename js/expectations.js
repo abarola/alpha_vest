@@ -43,6 +43,53 @@
     moderate: "#95adb5",
     perfection: "#f87171",
   };
+  const CSS_VAR_NAMES = {
+    bg: "--bg",
+    panel: "--chart-panel",
+    grid: "--chart-grid",
+    zero: "--chart-axis",
+    text: "--text",
+    muted: "--text-muted",
+    dim: "--chart-muted",
+    barPast: "--line",
+    barTailOk: "--good-strong",
+    barTailWarn: "--orange",
+    barTailBad: "--bad-strong",
+    needleOk: "--good",
+    needleWarn: "--warn-strong",
+    needleBad: "--bad",
+    medianLine: "--text-muted",
+    histLine: "--purple-strong",
+    lowbar: "--good-strong",
+    reasonable: "--cool-strong",
+    moderate: "--text-muted",
+    perfection: "--bad-strong",
+  };
+  const DOM_COLORS = {};
+  for (const [k, fb] of Object.entries(COLORS)) {
+    DOM_COLORS[k] = `var(${CSS_VAR_NAMES[k]}, ${fb})`;
+  }
+  function resolveExportColor(varName, fallback) {
+    try {
+      if (typeof window !== "undefined" && typeof getComputedStyle === "function" && document && document.documentElement) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+        if (val) return val;
+      }
+    } catch {
+      // Fallback to static concrete hex in headless/Node environments.
+    }
+    return fallback;
+  }
+  function getExportPalette() {
+    const out = {};
+    for (const [k, fb] of Object.entries(COLORS)) {
+      out[k] = resolveExportColor(CSS_VAR_NAMES[k], fb);
+    }
+    out.panelBorder = resolveExportColor("--line", "#1f3a44");
+    out.kpiBg = resolveExportColor("--chart-bg", "#09151b");
+    out.kpiBorder = resolveExportColor("--chart-grid", "#1d353e");
+    return out;
+  }
 
   function el(tag, attrs, text) {
     const node = document.createElement(tag);
@@ -239,10 +286,10 @@
   }
 
   function dotColorForRow(row) {
-    if (row.tags.includes("perfection")) return COLORS.perfection;
-    if (row.tags.includes("lowbar")) return COLORS.lowbar;
-    if (row.odds >= 50) return COLORS.reasonable;
-    return COLORS.moderate;
+    if (row.tags.includes("perfection")) return DOM_COLORS.perfection;
+    if (row.tags.includes("lowbar")) return DOM_COLORS.lowbar;
+    if (row.odds >= 50) return DOM_COLORS.reasonable;
+    return DOM_COLORS.moderate;
   }
 
   function exitModeLabel(exitMode, customExitPe) {
@@ -336,13 +383,13 @@
           x2: width - mr,
           y1: py.toFixed(1),
           y2: py.toFixed(1),
-          stroke: yv === 0 ? COLORS.zero : COLORS.grid,
+          stroke: yv === 0 ? DOM_COLORS.zero : DOM_COLORS.grid,
           "stroke-width": yv === 0 ? "1.2" : "1",
         }),
         svgEl("text", {
           x: ml - 8,
           y: (py + 3.5).toFixed(1),
-          fill: COLORS.dim,
+          fill: DOM_COLORS.dim,
           "font-size": "10",
           "font-family": "JetBrains Mono, ui-monospace, monospace",
           "text-anchor": "end",
@@ -350,8 +397,8 @@
       );
     }
 
-    const tailColor = row.odds <= 10 ? COLORS.barTailBad : (row.odds < 25 ? COLORS.barTailWarn : COLORS.barTailOk);
-    const needleColor = row.odds <= 10 ? COLORS.needleBad : (row.odds < 25 ? COLORS.needleWarn : COLORS.needleOk);
+    const tailColor = row.odds <= 10 ? DOM_COLORS.barTailBad : (row.odds < 25 ? DOM_COLORS.barTailWarn : DOM_COLORS.barTailOk);
+    const needleColor = row.odds <= 10 ? DOM_COLORS.needleBad : (row.odds < 25 ? DOM_COLORS.needleWarn : DOM_COLORS.needleOk);
 
     // Shaded bins
     for (let i = 0; i < nBins; i++) {
@@ -374,7 +421,7 @@
           width: bw.toFixed(1),
           height: bh.toFixed(1),
           rx: "2",
-          fill: inTail ? tailColor : COLORS.barPast,
+          fill: inTail ? tailColor : DOM_COLORS.barPast,
           opacity: inTail ? (bMid >= row.imp ? "0.82" : "0.45") : "0.85",
         });
         rect.append(svgEl("title", null, `${label}/yr EPS CAGR: ${pct.toFixed(1)}% of peers`));
@@ -389,7 +436,7 @@
         svgEl("text", {
           x: px.toFixed(1),
           y: (height - mb + 17).toFixed(1),
-          fill: COLORS.muted,
+          fill: DOM_COLORS.muted,
           "font-size": "10",
           "font-family": "JetBrains Mono, ui-monospace, monospace",
           "text-anchor": "middle",
@@ -400,7 +447,7 @@
       svgEl("text", {
         x: (ml + plotW / 2).toFixed(1),
         y: (height - 8).toFixed(1),
-        fill: COLORS.dim,
+        fill: DOM_COLORS.dim,
         "font-size": "10.5",
         "font-family": "Space Grotesk, system-ui, sans-serif",
         "text-anchor": "middle",
@@ -416,14 +463,14 @@
           x2: mx.toFixed(1),
           y1: mt,
           y2: (mt + plotH).toFixed(1),
-          stroke: COLORS.medianLine,
+          stroke: DOM_COLORS.medianLine,
           "stroke-width": "1.2",
           "stroke-dasharray": "4,3",
         }),
         svgEl("text", {
           x: mx.toFixed(1),
           y: (mt - 8).toFixed(1),
-          fill: COLORS.muted,
+          fill: DOM_COLORS.muted,
           "font-size": "9.5",
           "font-family": "JetBrains Mono, ui-monospace, monospace",
           "text-anchor": mx > width - 120 ? "end" : "middle",
@@ -440,14 +487,14 @@
           x2: hx.toFixed(1),
           y1: mt + 6,
           y2: (mt + plotH).toFixed(1),
-          stroke: COLORS.histLine,
+          stroke: DOM_COLORS.histLine,
           "stroke-width": "1.4",
           "stroke-dasharray": "2,3",
         }),
         svgEl("text", {
           x: (hx + (hx > width - 120 ? -5 : 5)).toFixed(1),
           y: (mt + 18).toFixed(1),
-          fill: COLORS.histLine,
+          fill: DOM_COLORS.histLine,
           "font-size": "9.5",
           "font-family": "JetBrains Mono, ui-monospace, monospace",
           "text-anchor": hx > width - 120 ? "end" : "start",
@@ -546,31 +593,32 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
 
-    ctx.fillStyle = COLORS.bg;
+    const C = getExportPalette();
+    ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, W, H);
 
     // Subtle border panel
-    ctx.fillStyle = COLORS.panel;
+    ctx.fillStyle = C.panel;
     ctx.fillRect(60, 60, W - 120, H - 120);
-    ctx.strokeStyle = "#1f3a44";
+    ctx.strokeStyle = C.panelBorder;
     ctx.lineWidth = 3;
     ctx.strokeRect(60, 60, W - 120, H - 120);
 
     const s = row.stock;
     const tierLabel = (tierLabels && tierLabels[s.tier]) || s.tier;
     const hLabel = HORIZON_LABEL[hKey] || hKey.toUpperCase();
-    const tailColor = row.odds <= 10 ? COLORS.barTailBad : (row.odds < 25 ? COLORS.barTailWarn : COLORS.barTailOk);
+    const tailColor = row.odds <= 10 ? C.barTailBad : (row.odds < 25 ? C.barTailWarn : C.barTailOk);
 
     // Header
-    ctx.fillStyle = COLORS.barTailOk;
+    ctx.fillStyle = C.barTailOk;
     ctx.font = "600 28px 'JetBrains Mono', monospace";
     ctx.fillText(`BAYESDEMON · ${hLabel.toUpperCase()} REVERSE-DCF & BASE RATES`, 120, 145);
 
-    ctx.fillStyle = COLORS.text;
+    ctx.fillStyle = C.text;
     ctx.font = "700 68px 'Fraunces', Georgia, serif";
     ctx.fillText(`${s.n} (${s.t})`, 120, 232, W - 240);
 
-    ctx.fillStyle = COLORS.muted;
+    ctx.fillStyle = C.muted;
     ctx.font = "500 32px 'Space Grotesk', system-ui, sans-serif";
     ctx.fillText(
       `Price $${s.price.toFixed(2)}  ·  P/E ${fmtMult(s.pe)} (${s.epsSrc}) → Exit ${fmtMult(row.exitPe)}  ·  Target ${Number(targetReturnPct).toFixed(1)}%/yr  ·  ${tierLabel} Peers`,
@@ -583,18 +631,18 @@
     const kpis = [
       ["IMPLIED EPS GROWTH", `${fmtPct(row.imp, 1, true)}/yr`, tailColor],
       ["BASE-RATE ODDS", fmtOdds(row.odds), tailColor],
-      ["TIER MEDIAN", `${fmtPct(row.dist ? row.dist.median : null, 1, true)}/yr`, COLORS.text],
+      ["TIER MEDIAN", `${fmtPct(row.dist ? row.dist.median : null, 1, true)}/yr`, C.text],
       ["REGIME", shortRegimeLabel(row.regime).toUpperCase(), tailColor],
     ];
     const kw = (W - 240 - 90) / 4;
     kpis.forEach(([lbl, val, col], idx) => {
       const kx = 120 + idx * (kw + 30);
-      ctx.fillStyle = "#09151b";
+      ctx.fillStyle = C.kpiBg;
       ctx.fillRect(kx, 340, kw, 160);
-      ctx.strokeStyle = "#1d353e";
+      ctx.strokeStyle = C.kpiBorder;
       ctx.lineWidth = 2;
       ctx.strokeRect(kx, 340, kw, 160);
-      ctx.fillStyle = COLORS.dim;
+      ctx.fillStyle = C.dim;
       ctx.font = "600 22px 'JetBrains Mono', monospace";
       ctx.fillText(lbl, kx + 28, 392);
       ctx.fillStyle = col;
@@ -620,7 +668,7 @@
     // Grid
     for (let yv = 0; yv <= yMax; yv += 5) {
       const yy = yOf(yv);
-      ctx.strokeStyle = yv === 0 ? COLORS.zero : COLORS.grid;
+      ctx.strokeStyle = yv === 0 ? C.zero : C.grid;
       ctx.lineWidth = yv === 0 ? 3 : 1.5;
       ctx.beginPath();
       ctx.moveTo(px0, yy);
@@ -637,14 +685,14 @@
       const bx1 = xOf(bHi) - 5;
       const by = yOf(pct);
       const bh = yOf(0) - by;
-      ctx.fillStyle = bHi > row.imp ? tailColor : COLORS.barPast;
+      ctx.fillStyle = bHi > row.imp ? tailColor : C.barPast;
       ctx.globalAlpha = bHi > row.imp ? 0.85 : 0.9;
       ctx.fillRect(bx0, by, Math.max(4, bx1 - bx0), bh);
       ctx.globalAlpha = 1;
     }
 
     // X ticks
-    ctx.fillStyle = COLORS.muted;
+    ctx.fillStyle = C.muted;
     ctx.font = "500 24px 'JetBrains Mono', monospace";
     ctx.textAlign = "center";
     for (let xv = -30; xv <= 45; xv += 10) {
@@ -671,7 +719,7 @@
 
     // Footer & watermark
     ctx.textAlign = "left";
-    ctx.fillStyle = COLORS.muted;
+    ctx.fillStyle = C.muted;
     ctx.font = "500 26px 'Space Grotesk', system-ui, sans-serif";
     ctx.fillText(
       `Empirical ${baseSpan || "1995–2026"} SEC base rates (n=${dist ? dist.n : 0} ${tierLabel} periods). Survivorship tilt means true unconditional odds may be lower.`,
@@ -680,7 +728,7 @@
       W - 760
     );
     ctx.textAlign = "right";
-    ctx.fillStyle = COLORS.barTailOk;
+    ctx.fillStyle = C.barTailOk;
     ctx.font = "700 30px 'JetBrains Mono', monospace";
     ctx.fillText("bayesdemon.com/expectations", W - 120, 1215);
 
@@ -727,14 +775,14 @@
           x2: px.toFixed(1),
           y1: mt,
           y2: (mt + plotH).toFixed(1),
-          stroke: xt === 10 ? "#3b5f6c" : COLORS.grid,
+          stroke: xt === 10 ? "var(--line-strong, #3b5f6c)" : DOM_COLORS.grid,
           "stroke-width": xt === 10 ? "1.3" : "1",
           "stroke-dasharray": xt === 10 ? "4,4" : null,
         }),
         svgEl("text", {
           x: px.toFixed(1),
           y: (height - mb + 18).toFixed(1),
-          fill: COLORS.muted,
+          fill: DOM_COLORS.muted,
           "font-size": "10",
           "font-family": "JetBrains Mono, ui-monospace, monospace",
           "text-anchor": "middle",
@@ -752,14 +800,14 @@
           x2: width - mr,
           y1: py.toFixed(1),
           y2: py.toFixed(1),
-          stroke: isGuide ? "#3b5f6c" : COLORS.grid,
+          stroke: isGuide ? "var(--line-strong, #3b5f6c)" : DOM_COLORS.grid,
           "stroke-width": isGuide ? "1.2" : "1",
           "stroke-dasharray": isGuide ? "4,4" : null,
         }),
         svgEl("text", {
           x: ml - 8,
           y: (py + 3.5).toFixed(1),
-          fill: COLORS.muted,
+          fill: DOM_COLORS.muted,
           "font-size": "10",
           "font-family": "JetBrains Mono, ui-monospace, monospace",
           "text-anchor": "end",
@@ -771,7 +819,7 @@
       svgEl("text", {
         x: (ml + plotW / 2).toFixed(1),
         y: (height - 8).toFixed(1),
-        fill: COLORS.dim,
+        fill: DOM_COLORS.dim,
         "font-size": "11",
         "font-family": "Space Grotesk, system-ui, sans-serif",
         "text-anchor": "middle",
@@ -779,7 +827,7 @@
       svgEl("text", {
         x: 16,
         y: (mt + plotH / 2).toFixed(1),
-        fill: COLORS.dim,
+        fill: DOM_COLORS.dim,
         "font-size": "11",
         "font-family": "Space Grotesk, system-ui, sans-serif",
         "text-anchor": "middle",
@@ -824,7 +872,7 @@
         r: isSel ? "7" : "4",
         fill: dotColorForRow(r),
         opacity: isSel ? "1" : "0.68",
-        stroke: isSel ? "#ffffff" : "#091318",
+        stroke: isSel ? "var(--text, #f1f6f4)" : "var(--bg, #091318)",
         "stroke-width": isSel ? "2.2" : "0.7",
         class: isSel ? "exp-dot is-selected" : "exp-dot",
         tabindex: "0",

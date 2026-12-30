@@ -129,10 +129,10 @@
 
   function buildMiniHorizontalBars(items, { valueFn, labelFn, maxVal, colorFn, title, subtitle }) {
     const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
-    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
-    svg.append(svgNode("text", { x: 14, y: 18, fill: "#9eb3bd", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, title));
+    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "var(--chart-bg, #121a20)" }));
+    svg.append(svgNode("text", { x: 14, y: 18, fill: "var(--text-secondary, #9eb3bd)", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, title));
     if (subtitle) {
-      svg.append(svgNode("text", { x: 306, y: 18, "text-anchor": "end", fill: "#6cd6c4", "font-size": "8.5", "font-family": "system-ui, sans-serif" }, subtitle));
+      svg.append(svgNode("text", { x: 306, y: 18, "text-anchor": "end", fill: "var(--accent, #6cd6c4)", "font-size": "8.5", "font-family": "system-ui, sans-serif" }, subtitle));
     }
     const top = items.slice(0, 8);
     const barLeft = 64;
@@ -144,30 +144,30 @@
       const y = startY + i * rowH;
       const val = valueFn(row);
       const w = Math.max(4, Math.min(barMaxW, (Math.abs(val) / denom) * barMaxW));
-      svg.append(svgNode("text", { x: 14, y: y + 11, fill: "#dbe5ea", "font-size": "9.5", "font-family": "ui-monospace, monospace", "font-weight": "600" }, row.ticker));
-      svg.append(svgNode("rect", { x: barLeft, y: y + 3, width: barMaxW, height: 10, rx: 2.5, fill: "rgba(158, 179, 189, 0.12)" }));
+      svg.append(svgNode("text", { x: 14, y: y + 11, fill: "var(--text, #dbe5ea)", "font-size": "9.5", "font-family": "ui-monospace, monospace", "font-weight": "600" }, row.ticker));
+      svg.append(svgNode("rect", { x: barLeft, y: y + 3, width: barMaxW, height: 10, rx: 2.5, fill: "var(--chart-grid, rgba(158, 179, 189, 0.12))" }));
       svg.append(svgNode("rect", { x: barLeft, y: y + 3, width: w, height: 10, rx: 2.5, fill: colorFn(row) }));
-      svg.append(svgNode("text", { x: 306, y: y + 11, "text-anchor": "end", fill: "#9eb3bd", "font-size": "8.5", "font-family": "ui-monospace, monospace" }, labelFn(row)));
+      svg.append(svgNode("text", { x: 306, y: y + 11, "text-anchor": "end", fill: "var(--text-secondary, #9eb3bd)", "font-size": "8.5", "font-family": "ui-monospace, monospace" }, labelFn(row)));
     });
     return svg;
   }
 
   function cagrTierColor(cagr) {
-    if (!isNum(cagr)) return "#8098a5";
-    if (cagr >= 0.2) return "#6cd6c4";
-    if (cagr >= 0.1) return "#7ab8d9";
-    if (cagr >= 0) return "#8098a5";
-    return "#e07b7b";
+    if (!isNum(cagr)) return "var(--chart-muted, #8098a5)";
+    if (cagr >= 0.2) return "var(--accent, #6cd6c4)";
+    if (cagr >= 0.1) return "var(--cool-strong, #7ab8d9)";
+    if (cagr >= 0) return "var(--chart-muted, #8098a5)";
+    return "var(--bad-strong, #e07b7b)";
   }
 
   function buildMiniYearlyBars(yearly) {
     const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
-    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
+    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "var(--chart-bg, #121a20)" }));
     const rows = yearly.filter((r) => isNum(r.cagr));
     if (!rows.length) return svg;
     const ge20 = rows.filter((r) => r.cagr >= 0.2).length;
-    svg.append(svgNode("text", { x: 14, y: 17, fill: "#9eb3bd", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, `Yearly CAGR (${rows[0].year}–${rows[rows.length - 1].year})`));
-    svg.append(svgNode("text", { x: 306, y: 17, "text-anchor": "end", fill: "#6cd6c4", "font-size": "8.5", "font-family": "ui-monospace, monospace", "font-weight": "600" }, `${ge20}/${rows.length} ≥ 20%`));
+    svg.append(svgNode("text", { x: 14, y: 17, fill: "var(--text-secondary, #9eb3bd)", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, `Yearly CAGR (${rows[0].year}–${rows[rows.length - 1].year})`));
+    svg.append(svgNode("text", { x: 306, y: 17, "text-anchor": "end", fill: "var(--accent, #6cd6c4)", "font-size": "8.5", "font-family": "ui-monospace, monospace", "font-weight": "600" }, `${ge20}/${rows.length} ≥ 20%`));
 
     const pad = { l: 14, r: 34, t: 28, b: 24 };
     const vals = rows.map((r) => r.cagr * 100);
@@ -178,8 +178,8 @@
 
     // 10% and 20% dotted hurdle lines in preview
     [
-      { val: 10, color: "#e8b85a", label: "10%" },
-      { val: 20, color: "#6cd6c4", label: "20%" },
+      { val: 10, color: "var(--warn-strong, #e8b85a)", label: "10%" },
+      { val: 20, color: "var(--accent, #6cd6c4)", label: "20%" },
     ].forEach(({ val, color, label }) => {
       const py = yPos(val);
       svg.append(svgNode("line", {
@@ -202,7 +202,7 @@
       }, label));
     });
 
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: zeroY.toFixed(1), y2: zeroY.toFixed(1), stroke: "#48606d", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: zeroY.toFixed(1), y2: zeroY.toFixed(1), stroke: "var(--chart-axis, #48606d)", "stroke-width": 1 }));
     const step = (320 - pad.l - pad.r) / rows.length;
     const bw = Math.max(3, step * 0.68);
     rows.forEach((r, i) => {
@@ -221,27 +221,27 @@
         "fill-opacity": 0.92,
       }));
     });
-    svg.append(svgNode("text", { x: pad.l, y: 190, fill: "#8098a5", "font-size": "8", "font-family": "ui-monospace, monospace" }, String(rows[0].year)));
-    svg.append(svgNode("text", { x: 320 - pad.r, y: 190, "text-anchor": "end", fill: "#8098a5", "font-size": "8", "font-family": "ui-monospace, monospace" }, String(rows[rows.length - 1].year)));
+    svg.append(svgNode("text", { x: pad.l, y: 190, fill: "var(--chart-muted, #8098a5)", "font-size": "8", "font-family": "ui-monospace, monospace" }, String(rows[0].year)));
+    svg.append(svgNode("text", { x: 320 - pad.r, y: 190, "text-anchor": "end", fill: "var(--chart-muted, #8098a5)", "font-size": "8", "font-family": "ui-monospace, monospace" }, String(rows[rows.length - 1].year)));
     return svg;
   }
 
   function buildMiniSignalsList(recent) {
     const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
-    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
-    svg.append(svgNode("text", { x: 14, y: 18, fill: "#9eb3bd", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Latest oversold triggers"));
-    svg.append(svgNode("text", { x: 306, y: 18, "text-anchor": "end", fill: "#6cd6c4", "font-size": "8.5", "font-family": "system-ui, sans-serif" }, "5Y CAGR (EUR)"));
+    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "var(--chart-bg, #121a20)" }));
+    svg.append(svgNode("text", { x: 14, y: 18, fill: "var(--text-secondary, #9eb3bd)", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Latest oversold triggers"));
+    svg.append(svgNode("text", { x: 306, y: 18, "text-anchor": "end", fill: "var(--accent, #6cd6c4)", "font-size": "8.5", "font-family": "system-ui, sans-serif" }, "5Y CAGR (EUR)"));
     recent.slice(0, 7).forEach((row, i) => {
       const y = 38 + i * 22;
-      svg.append(svgNode("line", { x1: 14, x2: 306, y1: y - 10, y2: y - 10, stroke: "rgba(158, 179, 189, 0.12)" }));
-      svg.append(svgNode("text", { x: 14, y: y + 4, fill: "#e6f0ee", "font-size": "9.5", "font-family": "ui-monospace, monospace", "font-weight": "700" }, row.ticker));
-      svg.append(svgNode("text", { x: 96, y: y + 4, fill: "#8aa0ab", "font-size": "8.5", "font-family": "ui-monospace, monospace" }, row.date || "—"));
+      svg.append(svgNode("line", { x1: 14, x2: 306, y1: y - 10, y2: y - 10, stroke: "var(--chart-grid, rgba(158, 179, 189, 0.12))" }));
+      svg.append(svgNode("text", { x: 14, y: y + 4, fill: "var(--text, #e6f0ee)", "font-size": "9.5", "font-family": "ui-monospace, monospace", "font-weight": "700" }, row.ticker));
+      svg.append(svgNode("text", { x: 96, y: y + 4, fill: "var(--text-muted, #8aa0ab)", "font-size": "8.5", "font-family": "ui-monospace, monospace" }, row.date || "—"));
       const cagrTxt = isNum(row.cagr5yEur) ? `${row.cagr5yEur > 0 ? "+" : ""}${(row.cagr5yEur * 100).toFixed(1)}%` : "—";
       svg.append(svgNode("text", {
         x: 306,
         y: y + 4,
         "text-anchor": "end",
-        fill: isNum(row.cagr5yEur) ? (row.cagr5yEur >= 0 ? "#6cd6c4" : "#e07b7b") : "#8098a5",
+        fill: isNum(row.cagr5yEur) ? (row.cagr5yEur >= 0 ? "var(--accent, #6cd6c4)" : "var(--bad-strong, #e07b7b)") : "var(--chart-muted, #8098a5)",
         "font-size": "9",
         "font-family": "ui-monospace, monospace",
         "font-weight": "600",
@@ -561,7 +561,7 @@
         valueFn: (r) => r.spread,
         labelFn: (r) => fmtRatioPct(r.spread),
         maxVal: Math.max(0.4, ...validSpread.slice(0, 8).map((r) => Math.abs(r.spread))),
-        colorFn: (r) => (r.spread >= 0 ? "#6cd6c4" : "#e07b7b"),
+        colorFn: (r) => (r.spread >= 0 ? "var(--accent, #6cd6c4)" : "var(--bad-strong, #e07b7b)"),
         title: "Top ROIC − WACC spreads",
         subtitle: `${creators}/${validSpread.length} > WACC`,
       }),
@@ -857,7 +857,7 @@
         valueFn: (r) => Math.log10(1 + Math.max(0, r.returnToAth) * 10),
         labelFn: (r) => `+${(r.returnToAth * 100).toFixed(0)}%`,
         maxVal: Math.max(1.5, ...valid.slice(0, 8).map((r) => Math.log10(1 + Math.max(0, r.returnToAth) * 10))),
-        colorFn: (r) => (r.returnToAth > 0.25 ? "#6cd6c4" : "#7ab8d9"),
+        colorFn: (r) => (r.returnToAth > 0.25 ? "var(--accent, #6cd6c4)" : "var(--cool-strong, #7ab8d9)"),
         title: "Largest climbs to all-time high (log bars)",
         subtitle: `${deep} need >25%`,
       }),
@@ -1363,7 +1363,7 @@
             rx: 2,
             fill: cagrTierColor(row.cagr),
             opacity: selectedYear && !isSel ? 0.68 : 1,
-            stroke: isSel ? "#f1f6f4" : "none",
+            stroke: isSel ? "var(--text, #f1f6f4)" : "none",
             "stroke-width": isSel ? 1.8 : 0,
           }));
           if (isSel) {
@@ -1469,7 +1469,7 @@
           const y = m >= 1 ? py : oneY;
           const h = Math.max(2, Math.abs(py - oneY));
           const isSel = row === selectedYear;
-          const fill = m >= 10 ? "#6cd6c4" : m >= 2 ? "#7ab8d9" : m >= 1 ? "#8098a5" : "#e07b7b";
+          const fill = m >= 10 ? "var(--accent, #6cd6c4)" : m >= 2 ? "var(--cool-strong, #7ab8d9)" : m >= 1 ? "var(--chart-muted, #8098a5)" : "var(--bad-strong, #e07b7b)";
           const g = svgNode("g", {
             class: "vm-point",
             tabindex: "0",
@@ -1486,7 +1486,7 @@
             rx: 2,
             fill,
             opacity: selectedYear && !isSel ? 0.68 : 1,
-            stroke: isSel ? "#f1f6f4" : "none",
+            stroke: isSel ? "var(--text, #f1f6f4)" : "none",
             "stroke-width": isSel ? 1.8 : 0,
           }));
           if (isSel) {

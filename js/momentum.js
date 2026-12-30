@@ -45,7 +45,7 @@
       label: "Uptrend",
       short: "Uptrend (3/3)",
       sub: "Price > 100D > 200D",
-      color: "#6cd6c4",
+      color: "var(--accent, #6cd6c4)",
       tone: "pos",
     },
     {
@@ -53,7 +53,7 @@
       label: "Pullback in uptrend",
       short: "Pullback in uptrend",
       sub: "100D > 200D · dipped < 100D",
-      color: "#7ab8d9",
+      color: "var(--cool-strong, #7ab8d9)",
       tone: "accent",
     },
     {
@@ -61,7 +61,7 @@
       label: "Early recovery",
       short: "Early recovery",
       sub: "Price > 100D · 100D ≤ 200D",
-      color: "#e8b85a",
+      color: "var(--warn-strong, #e8b85a)",
       tone: "warn",
     },
     {
@@ -69,7 +69,7 @@
       label: "Downtrend",
       short: "Downtrend (0/3)",
       sub: "Price ≤ 100D ≤ 200D",
-      color: "#e07b7b",
+      color: "var(--bad-strong, #e07b7b)",
       tone: "neg",
     },
   ];
@@ -155,7 +155,7 @@
       "aria-hidden": "true",
       focusable: "false",
     });
-    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
+    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "var(--chart-bg, #121a20)" }));
     const pad = { l: 28, r: 16, t: 22, b: 26 };
     const xMin = -18;
     const xMax = 24;
@@ -175,7 +175,7 @@
         y: y0.toFixed(1),
         width: Math.max(0, 320 - pad.r - x0).toFixed(1),
         height: Math.max(0, 200 - pad.b - y0).toFixed(1),
-        fill: "rgba(122, 184, 217, 0.13)",
+        fill: "var(--cool-soft, rgba(122, 184, 217, 0.13))",
       })
     );
     // Subtle shaded Uptrend quadrant (top-right)
@@ -185,17 +185,17 @@
         y: pad.t,
         width: Math.max(0, 320 - pad.r - x0).toFixed(1),
         height: Math.max(0, y0 - pad.t).toFixed(1),
-        fill: "rgba(108, 214, 196, 0.09)",
+        fill: "var(--accent-soft, rgba(108, 214, 196, 0.09))",
       })
     );
 
     // Axis spines & 0% crosshairs
-    svg.append(svgNode("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: 200 - pad.b, stroke: "#3a505b", "stroke-width": 1 }));
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: 200 - pad.b, y2: 200 - pad.b, stroke: "#3a505b", "stroke-width": 1 }));
-    svg.append(svgNode("line", { x1: x0.toFixed(1), x2: x0.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "#607c8a", "stroke-width": 1.1 }));
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: y0.toFixed(1), y2: y0.toFixed(1), stroke: "#607c8a", "stroke-width": 1.1 }));
-    svg.append(svgNode("text", { x: pad.l - 4, y: (y0 + 3).toFixed(1), "text-anchor": "end", fill: "#8aa0ab", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, "0%"));
-    svg.append(svgNode("text", { x: x0.toFixed(1), y: 200 - pad.b + 10, "text-anchor": "middle", fill: "#8aa0ab", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, "0%"));
+    svg.append(svgNode("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: 200 - pad.b, stroke: "var(--chart-axis, #3a505b)", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: 200 - pad.b, y2: 200 - pad.b, stroke: "var(--chart-axis, #3a505b)", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: x0.toFixed(1), x2: x0.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "var(--chart-zero, #607c8a)", "stroke-width": 1.1 }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: y0.toFixed(1), y2: y0.toFixed(1), stroke: "var(--chart-zero, #607c8a)", "stroke-width": 1.1 }));
+    svg.append(svgNode("text", { x: pad.l - 4, y: (y0 + 3).toFixed(1), "text-anchor": "end", fill: "var(--text-muted, #8aa0ab)", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, "0%"));
+    svg.append(svgNode("text", { x: x0.toFixed(1), y: 200 - pad.b + 10, "text-anchor": "middle", fill: "var(--text-muted, #8aa0ab)", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, "0%"));
 
     rows.forEach((row) => {
       const reg = REGIME_MAP.get(row.regime);
@@ -210,12 +210,12 @@
       );
     });
 
-    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: pad.t + 10, "text-anchor": "end", fill: "#6cd6c4", "font-size": "8", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Uptrend"));
-    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: 200 - pad.b - 5, "text-anchor": "end", fill: "#7ab8d9", "font-size": "8", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Pullback"));
-    svg.append(svgNode("text", { x: pad.l + 4, y: pad.t + 10, fill: "#e8b85a", "font-size": "7.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Recovery"));
-    svg.append(svgNode("text", { x: pad.l + 4, y: 200 - pad.b - 5, fill: "#e07b7b", "font-size": "7.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Downtrend"));
-    svg.append(svgNode("text", { x: pad.l, y: 14, fill: "#9eb3bd", "font-size": "8", "font-family": "system-ui, sans-serif" }, "Price vs 100D ↑"));
-    svg.append(svgNode("text", { x: 320 - pad.r, y: 196, "text-anchor": "end", fill: "#9eb3bd", "font-size": "8", "font-family": "system-ui, sans-serif" }, "100D vs 200D →"));
+    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: pad.t + 10, "text-anchor": "end", fill: "var(--accent, #6cd6c4)", "font-size": "8", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Uptrend"));
+    svg.append(svgNode("text", { x: 320 - pad.r - 4, y: 200 - pad.b - 5, "text-anchor": "end", fill: "var(--cool-strong, #7ab8d9)", "font-size": "8", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Pullback"));
+    svg.append(svgNode("text", { x: pad.l + 4, y: pad.t + 10, fill: "var(--warn-strong, #e8b85a)", "font-size": "7.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Recovery"));
+    svg.append(svgNode("text", { x: pad.l + 4, y: 200 - pad.b - 5, fill: "var(--bad-strong, #e07b7b)", "font-size": "7.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Downtrend"));
+    svg.append(svgNode("text", { x: pad.l, y: 14, fill: "var(--text-secondary, #9eb3bd)", "font-size": "8", "font-family": "system-ui, sans-serif" }, "Price vs 100D ↑"));
+    svg.append(svgNode("text", { x: 320 - pad.r, y: 196, "text-anchor": "end", fill: "var(--text-secondary, #9eb3bd)", "font-size": "8", "font-family": "system-ui, sans-serif" }, "100D vs 200D →"));
     return svg;
   }
 
@@ -319,10 +319,10 @@
             <div class="chart-readout" aria-live="polite"></div>
             <div class="vm-chart mom-chart" role="group" aria-label="Price momentum four-quadrant trend map"></div>
             <div class="vm-legend" aria-hidden="true">
-              <span><i class="vm-swatch" style="background:#6cd6c4"></i>Uptrend (3/3)</span>
-              <span><i class="vm-swatch" style="background:#7ab8d9"></i>Pullback in uptrend</span>
-              <span><i class="vm-swatch" style="background:#e8b85a"></i>Early recovery</span>
-              <span><i class="vm-swatch" style="background:#e07b7b"></i>Downtrend (0/3)</span>
+              <span><i class="vm-swatch" style="background:var(--accent, #6cd6c4)"></i>Uptrend (3/3)</span>
+              <span><i class="vm-swatch" style="background:var(--cool-strong, #7ab8d9)"></i>Pullback in uptrend</span>
+              <span><i class="vm-swatch" style="background:var(--warn-strong, #e8b85a)"></i>Early recovery</span>
+              <span><i class="vm-swatch" style="background:var(--bad-strong, #e07b7b)"></i>Downtrend (0/3)</span>
               <span><i class="chart-line-swatch chart-line-swatch--10"></i>±20% stretch guides</span>
             </div>
             <p class="vm-hint">Right of 0% means rising long-term trend (${short}D &gt; ${long}D). Bottom-right highlights pullbacks inside intact uptrends; top-left marks early reversals reclaiming ${short}D.</p>
@@ -534,7 +534,7 @@
           y: box.top,
           width: Math.max(0, box.right - x0),
           height: Math.max(0, y0 - box.top),
-          fill: "rgba(108, 214, 196, 0.06)",
+          fill: "var(--accent-soft, rgba(108, 214, 196, 0.06))",
           "pointer-events": "none",
         })
       );
@@ -544,7 +544,7 @@
           y: y0,
           width: Math.max(0, box.right - x0),
           height: Math.max(0, box.bottom - y0),
-          fill: "rgba(122, 184, 217, 0.09)",
+          fill: "var(--cool-soft, rgba(122, 184, 217, 0.09))",
           "pointer-events": "none",
         })
       );

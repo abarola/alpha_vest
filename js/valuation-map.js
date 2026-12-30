@@ -18,7 +18,7 @@
 
   function buildMiniPreviewSvg(rows, reference, matches) {
     const svg = svgNode("svg", { viewBox: "0 0 320 200", class: "rpe-mini-svg", "aria-hidden": "true" });
-    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "#121a20" }));
+    svg.append(svgNode("rect", { x: 0, y: 0, width: 320, height: 200, fill: "var(--chart-bg, #121a20)" }));
     const pad = { l: 32, r: 16, t: 22, b: 28 };
     const xMin = Math.log10(0.45);
     const xMax = Math.log10(FOCUS_X_MAX * 1.15);
@@ -38,7 +38,7 @@
       y: pad.t,
       width: Math.max(0, rx - pad.l),
       height: Math.max(0, ry - pad.t),
-      fill: "rgba(108, 214, 196, 0.13)",
+      fill: "var(--accent-soft, rgba(108, 214, 196, 0.13))",
     }));
 
     // Y ticks: 0% and 10%
@@ -50,26 +50,26 @@
         x2: 320 - pad.r,
         y1: py.toFixed(1),
         y2: py.toFixed(1),
-        stroke: tick === 0 ? "#48606d" : "rgba(158, 179, 189, 0.14)",
+        stroke: tick === 0 ? "var(--chart-axis, #48606d)" : "var(--chart-grid, rgba(158, 179, 189, 0.14))",
         "stroke-width": 1,
       }));
-      svg.append(svgNode("text", { x: pad.l - 4, y: (py + 3).toFixed(1), "text-anchor": "end", fill: "#8aa0ab", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, `${tick}%`));
+      svg.append(svgNode("text", { x: pad.l - 4, y: (py + 3).toFixed(1), "text-anchor": "end", fill: "var(--text-muted, #8aa0ab)", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, `${tick}%`));
     });
 
     // X ticks: 1x, 10x, 100x
     [1, 10, 100].forEach((tick) => {
       const px = xPos(tick);
-      svg.append(svgNode("line", { x1: px.toFixed(1), x2: px.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "rgba(158, 179, 189, 0.12)", "stroke-width": 1 }));
-      svg.append(svgNode("text", { x: px.toFixed(1), y: 200 - pad.b + 10, "text-anchor": "middle", fill: "#8aa0ab", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, `${tick}×`));
+      svg.append(svgNode("line", { x1: px.toFixed(1), x2: px.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "var(--chart-grid, rgba(158, 179, 189, 0.12))", "stroke-width": 1 }));
+      svg.append(svgNode("text", { x: px.toFixed(1), y: 200 - pad.b + 10, "text-anchor": "middle", fill: "var(--text-muted, #8aa0ab)", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, `${tick}×`));
     });
 
     // Axis spines
-    svg.append(svgNode("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: 200 - pad.b, stroke: "#3a505b", "stroke-width": 1 }));
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: 200 - pad.b, y2: 200 - pad.b, stroke: "#3a505b", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: 200 - pad.b, stroke: "var(--chart-axis, #3a505b)", "stroke-width": 1 }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: 200 - pad.b, y2: 200 - pad.b, stroke: "var(--chart-axis, #3a505b)", "stroke-width": 1 }));
 
     // Reference dashed crosshairs with inline values
-    svg.append(svgNode("line", { x1: rx.toFixed(1), x2: rx.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "#6cd6c4", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
-    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: ry.toFixed(1), y2: ry.toFixed(1), stroke: "#6cd6c4", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
+    svg.append(svgNode("line", { x1: rx.toFixed(1), x2: rx.toFixed(1), y1: pad.t, y2: 200 - pad.b, stroke: "var(--accent, #6cd6c4)", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
+    svg.append(svgNode("line", { x1: pad.l, x2: 320 - pad.r, y1: ry.toFixed(1), y2: ry.toFixed(1), stroke: "var(--accent, #6cd6c4)", "stroke-dasharray": "3 3", "stroke-opacity": "0.7" }));
 
     rows.forEach((row) => {
       const ok = matches(row);
@@ -80,16 +80,16 @@
         cx: cx.toFixed(1),
         cy: cy.toFixed(1),
         r: ok ? 3.5 : 2.5,
-        fill: ok ? "#6cd6c4" : neg ? "#e07b7b" : "#78909c",
+        fill: ok ? "var(--accent, #6cd6c4)" : neg ? "var(--bad-strong, #e07b7b)" : "var(--chart-muted, #78909c)",
         "fill-opacity": ok ? "0.95" : "0.72",
       }));
     });
 
-    svg.append(svgNode("text", { x: pad.l + 4, y: pad.t + 10, fill: "#6cd6c4", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Sweet spot"));
-    svg.append(svgNode("text", { x: pad.l, y: 14, fill: "#9eb3bd", "font-size": "8", "font-family": "system-ui, sans-serif" }, "FCF yield ↑"));
-    svg.append(svgNode("text", { x: 320 - pad.r, y: 196, "text-anchor": "end", fill: "#9eb3bd", "font-size": "8", "font-family": "system-ui, sans-serif" }, "P/TBV (log scale) →"));
+    svg.append(svgNode("text", { x: pad.l + 4, y: pad.t + 10, fill: "var(--accent, #6cd6c4)", "font-size": "8.5", "font-family": "system-ui, sans-serif", "font-weight": "600" }, "Sweet spot"));
+    svg.append(svgNode("text", { x: pad.l, y: 14, fill: "var(--text-secondary, #9eb3bd)", "font-size": "8", "font-family": "system-ui, sans-serif" }, "FCF yield ↑"));
+    svg.append(svgNode("text", { x: 320 - pad.r, y: 196, "text-anchor": "end", fill: "var(--text-secondary, #9eb3bd)", "font-size": "8", "font-family": "system-ui, sans-serif" }, "P/TBV (log scale) →"));
     if (y0 < 200 - pad.b - 6 && y0 > pad.t + 6) {
-      svg.append(svgNode("text", { x: 320 - pad.r - 2, y: (ry - 3).toFixed(1), "text-anchor": "end", fill: "#6cd6c4", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, `Ref ${(reference.fcfYield * 100).toFixed(1)}%`));
+      svg.append(svgNode("text", { x: 320 - pad.r - 2, y: (ry - 3).toFixed(1), "text-anchor": "end", fill: "var(--accent, #6cd6c4)", "font-size": "7.5", "font-family": "ui-monospace, monospace" }, `Ref ${(reference.fcfYield * 100).toFixed(1)}%`));
     }
     return svg;
   }
@@ -346,7 +346,7 @@
         y: box.top,
         width: Math.max(0, refX - box.left),
         height: Math.max(0, refY - box.top),
-        fill: "#13382f",
+        fill: "var(--good-bg, #13382f)",
         opacity: 0.72,
         "pointer-events": "none",
       }));
@@ -464,7 +464,7 @@
         const cy = y(row.fcfYield * 100);
         const ok = matches(row);
         const neg = row.fcfYield < 0;
-        const fill = ok ? "#6cd6c4" : neg ? "#e07b7b" : "#8098a5";
+        const fill = ok ? "var(--accent, #6cd6c4)" : neg ? "var(--bad-strong, #e07b7b)" : "var(--chart-muted, #8098a5)";
         const opacity = selected && !active ? 0.36 : 0.95;
 
         const group = svgNode("g", {
@@ -482,7 +482,7 @@
             points: `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`,
             class: "vm-dot",
             fill,
-            stroke: "#f1f6f4",
+            stroke: "var(--text, #f1f6f4)",
             "stroke-width": active ? 2.2 : 1.1,
             opacity,
           }));

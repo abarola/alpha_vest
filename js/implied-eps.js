@@ -62,18 +62,18 @@
     const rowTop = 26;
     const rowStep = 20;
 
-    svg.append(svgNode("text", { x: 10, y: 15, fill: "#8ca3aa", "font-size": 8.5, "font-weight": 600 }, `${defaultHorizon}Y normalized-P/E gap (lower = better)`));
+    svg.append(svgNode("text", { x: 10, y: 15, fill: "var(--text-muted, #8ca3aa)", "font-size": 8.5, "font-weight": 600 }, `${defaultHorizon}Y normalized-P/E gap (lower = better)`));
     svg.append(svgNode("line", {
       x1: zeroX,
       x2: zeroX,
       y1: rowTop - 4,
       y2: rowTop + sample.length * rowStep - 4,
-      stroke: "#42636d",
+      stroke: "var(--chart-axis, #42636d)",
       "stroke-width": 1.1,
       "stroke-dasharray": "3 3",
     }));
-    svg.append(svgNode("text", { x: zeroX, y: h - 7, "text-anchor": "middle", fill: "#8ca3aa", "font-size": 8 }, "0%"));
-    svg.append(svgNode("text", { x: leftEdge, y: h - 7, fill: "#7de0b7", "font-size": 8 }, "← Favorable"));
+    svg.append(svgNode("text", { x: zeroX, y: h - 7, "text-anchor": "middle", fill: "var(--text-muted, #8ca3aa)", "font-size": 8 }, "0%"));
+    svg.append(svgNode("text", { x: leftEdge, y: h - 7, fill: "var(--good, #7de0b7)", "font-size": 8 }, "← Favorable"));
 
     const maxAbs = Math.max(0.35, ...sample.map((r) => Math.min(BAR_CAP, Math.abs(r.gap))));
     sample.forEach((row, idx) => {
@@ -84,21 +84,21 @@
       const barW = Math.max(3, (clamped / maxAbs) * span);
       const bx = isFav ? zeroX - barW : zeroX;
 
-      svg.append(svgNode("text", { x: 10, y: y + 10, fill: "#e6f0f2", "font-size": 9, "font-weight": 600 }, row.ticker));
+      svg.append(svgNode("text", { x: 10, y: y + 10, fill: "var(--text, #e6f0f2)", "font-size": 9, "font-weight": 600 }, row.ticker));
       svg.append(svgNode("rect", {
         x: bx.toFixed(1),
         y: y + 2,
         width: barW.toFixed(1),
         height: 10,
         rx: 2,
-        fill: isFav ? "#6cd6c4" : "#e07b7b",
+        fill: isFav ? "var(--accent, #6cd6c4)" : "var(--bad-strong, #e07b7b)",
         opacity: isFav ? 0.9 : 0.8,
       }));
       svg.append(svgNode("text", {
         x: w - 8,
         y: y + 10,
         "text-anchor": "end",
-        fill: isFav ? "#7de0b7" : "#f29b9b",
+        fill: isFav ? "var(--good, #7de0b7)" : "var(--bad, #f29b9b)",
         "font-size": 8.5,
         "font-weight": 600,
       }, `${row.gap > 0 ? "+" : ""}${(row.gap * 100).toFixed(0)}%`));

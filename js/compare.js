@@ -39,9 +39,9 @@
     [114, 204, 220, "end"],
     [114, 102, 118, "end"],
   ];
-  const COLOR_A = "#6cd6c4";
-  const COLOR_B = "#e6c38f";
-  const COLOR_TYP = "#8ca3aa";
+  const COLOR_A = "var(--accent, #6cd6c4)";
+  const COLOR_B = "var(--warn, #e6c38f)";
+  const COLOR_TYP = "var(--text-muted, #8ca3aa)";
 
   const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 
@@ -261,7 +261,7 @@
       const attrs = {
         points: pts.join(" "),
         fill: "none",
-        stroke: isTyp ? COLOR_TYP : "#233840",
+        stroke: isTyp ? COLOR_TYP : "var(--line, #233840)",
         "stroke-width": isTyp ? "1.3" : "1",
       };
       if (isTyp) attrs["stroke-dasharray"] = "4 3";
@@ -277,7 +277,7 @@
           y1: RADAR_CY.toFixed(1),
           x2: ox.toFixed(1),
           y2: oy.toFixed(1),
-          stroke: "#233840",
+          stroke: "var(--line, #233840)",
           "stroke-width": "1",
         })
       );
@@ -320,7 +320,7 @@
             cx: mx.toFixed(1),
             cy: my.toFixed(1),
             r: "3.4",
-            fill: "#091318",
+            fill: "var(--bg, #091318)",
             stroke: color,
             "stroke-width": "1.3",
             "stroke-dasharray": "2 1.5",
@@ -343,7 +343,7 @@
             svgEl("polygon", {
               points: pts,
               fill: color,
-              stroke: "#091318",
+              stroke: "var(--bg, #091318)",
               "stroke-width": "1.2",
             })
           );
@@ -354,7 +354,7 @@
               cy: p.y.toFixed(1),
               r: "4",
               fill: color,
-              stroke: "#091318",
+              stroke: "var(--bg, #091318)",
               "stroke-width": "1.2",
             })
           );
@@ -374,11 +374,11 @@
         {
           x: String(RADAR_CX + 6),
           y: String(RADAR_CY - RADAR_RADIUS * 0.5 + 4),
-          fill: "#b6c7cb",
+          fill: "var(--text-secondary, #b6c7cb)",
           "font-size": "10",
           "font-weight": "600",
           "paint-order": "stroke",
-          stroke: "#0c181e",
+          stroke: "var(--chart-bg, #0c181e)",
           "stroke-width": "3",
           "font-family": "var(--font-mono)",
         },
@@ -955,12 +955,12 @@
       cursor = end;
       steps.push({ label, val, lo: Math.min(start, end), hi: Math.max(start, end), end, color: val >= 0 ? posColor : negColor, isTotal: false });
     };
-    pushDelta("Sales", rev, "#2ed3b7", "#e26d6d");
-    pushDelta("Margin", mgn, "#2ed3b7", "#e26d6d");
-    pushDelta(shr >= 0 ? "Buybacks" : "Dilution", shr, "#2ed3b7", "#e26d6d");
-    pushDelta("Div", div, "#eab308", "#eab308");
-    pushDelta("P/E Δ", pe, "#a78bfa", "#fb923c");
-    steps.push({ label: "Total", val: tsr, lo: Math.min(0, tsr), hi: Math.max(0, tsr), end: tsr, color: tsr >= 0 ? "#5eead4" : "#f87171", isTotal: true });
+    pushDelta("Sales", rev, "var(--good-strong, #2ed3b7)", "var(--bad-strong, #e26d6d)");
+    pushDelta("Margin", mgn, "var(--good-strong, #2ed3b7)", "var(--bad-strong, #e26d6d)");
+    pushDelta(shr >= 0 ? "Buybacks" : "Dilution", shr, "var(--good-strong, #2ed3b7)", "var(--bad-strong, #e26d6d)");
+    pushDelta("Div", div, "var(--warn-strong, #eab308)", "var(--warn-strong, #eab308)");
+    pushDelta("P/E Δ", pe, "var(--purple-strong, #a78bfa)", "var(--orange, #fb923c)");
+    steps.push({ label: "Total", val: tsr, lo: Math.min(0, tsr), hi: Math.max(0, tsr), end: tsr, color: tsr >= 0 ? "var(--good, #5eead4)" : "var(--bad-strong, #f87171)", isTotal: true });
 
     let yMin = 0;
     let yMax = 0;
@@ -1036,28 +1036,28 @@
     });
 
     const zeroY = yToPx(0);
-    svg.append(svgEl("line", { x1: ml, x2: width - mr, y1: zeroY.toFixed(1), y2: zeroY.toFixed(1), stroke: "#597984", "stroke-width": "1.1" }));
+    svg.append(svgEl("line", { x1: ml, x2: width - mr, y1: zeroY.toFixed(1), y2: zeroY.toFixed(1), stroke: "var(--chart-axis, #597984)", "stroke-width": "1.1" }));
     const step = span <= 22 ? 5 : span <= 48 ? 10 : span <= 95 ? 20 : 25;
     for (let gv = Math.ceil(scale.yMin / step) * step; gv <= Math.floor(scale.yMax / step) * step; gv += step) {
       if (gv === 0) continue;
       const py = yToPx(gv);
       svg.append(
-        svgEl("line", { x1: ml, x2: width - mr, y1: py.toFixed(1), y2: py.toFixed(1), stroke: "#1d323b", "stroke-width": "0.9", "stroke-dasharray": "2,3" }),
-        svgEl("text", { x: ml - 5, y: (py + 3).toFixed(1), fill: "#68828b", "font-size": "8.5", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "end" }, `${gv}%`)
+        svgEl("line", { x1: ml, x2: width - mr, y1: py.toFixed(1), y2: py.toFixed(1), stroke: "var(--chart-grid, #1d323b)", "stroke-width": "0.9", "stroke-dasharray": "2,3" }),
+        svgEl("text", { x: ml - 5, y: (py + 3).toFixed(1), fill: "var(--chart-muted, #68828b)", "font-size": "8.5", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "end" }, `${gv}%`)
       );
     }
 
     const slotW = plotW / model.steps.length;
     const barW = Math.min(48, slotW * 0.62);
     const dividerX = ml + 4 * slotW;
-    svg.append(svgEl("line", { x1: dividerX.toFixed(1), x2: dividerX.toFixed(1), y1: mt, y2: height - mb, stroke: "#8aa4ad", "stroke-width": "1", "stroke-dasharray": "3,3", opacity: "0.5" }));
+    svg.append(svgEl("line", { x1: dividerX.toFixed(1), x2: dividerX.toFixed(1), y1: mt, y2: height - mb, stroke: "var(--text-muted, #8aa4ad)", "stroke-width": "1", "stroke-dasharray": "3,3", opacity: "0.5" }));
 
     for (let i = 0; i < model.steps.length - 1; i += 1) {
       if (model.steps[i + 1].isTotal) continue;
       const x1 = ml + i * slotW + (slotW + barW) / 2;
       const x2 = ml + (i + 1) * slotW + (slotW - barW) / 2;
       const cy = yToPx(model.steps[i].end);
-      svg.append(svgEl("line", { x1: x1.toFixed(1), x2: x2.toFixed(1), y1: cy.toFixed(1), y2: cy.toFixed(1), stroke: "#48646e", "stroke-width": "0.9", "stroke-dasharray": "2,2" }));
+      svg.append(svgEl("line", { x1: x1.toFixed(1), x2: x2.toFixed(1), y1: cy.toFixed(1), y2: cy.toFixed(1), stroke: "var(--chart-axis, #48646e)", "stroke-width": "0.9", "stroke-dasharray": "2,2" }));
     }
 
     model.steps.forEach((s, i) => {
@@ -1070,8 +1070,8 @@
       g.append(
         svgEl("title", null, `${s.label}: ${fmtSignedPp(s.val, 2)}/yr`),
         svgEl("rect", { x: (cx - barW / 2).toFixed(1), y: yHi.toFixed(1), width: barW.toFixed(1), height: bh.toFixed(1), rx: "2", fill: s.color, opacity: s.isTotal ? "0.95" : "0.88" }),
-        svgEl("text", { x: cx.toFixed(1), y: lblY.toFixed(1), fill: s.isTotal ? "#edf4f2" : s.color, "font-size": "9", "font-weight": s.isTotal ? "700" : "600", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "middle" }, fmtSignedPct(s.val, 1)),
-        svgEl("text", { x: cx.toFixed(1), y: (height - mb + 15).toFixed(1), fill: s.isTotal ? "#edf4f2" : "#95adb5", "font-size": "9.2", "font-weight": s.isTotal ? "600" : "500", "font-family": "Space Grotesk, system-ui, sans-serif", "text-anchor": "middle" }, s.label)
+        svgEl("text", { x: cx.toFixed(1), y: lblY.toFixed(1), fill: s.isTotal ? "var(--text, #edf4f2)" : s.color, "font-size": "9", "font-weight": s.isTotal ? "700" : "600", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "middle" }, fmtSignedPct(s.val, 1)),
+        svgEl("text", { x: cx.toFixed(1), y: (height - mb + 15).toFixed(1), fill: s.isTotal ? "var(--text, #edf4f2)" : "var(--text-muted, #95adb5)", "font-size": "9.2", "font-weight": s.isTotal ? "600" : "500", "font-family": "Space Grotesk, system-ui, sans-serif", "text-anchor": "middle" }, s.label)
       );
       svg.append(g);
     });
@@ -1170,10 +1170,10 @@
     const xToPx = (v) => ml + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * plotW;
     const yToPx = (v) => mt + plotH - (v / yMax) * plotH;
 
-    const tailColor = d.odds <= 10 ? "#f87171" : d.odds < 25 ? "#fb923c" : "#2ed3b7";
-    const needleColor = d.odds <= 10 ? "#fb7185" : d.odds < 25 ? "#fbbf24" : "#5eead4";
+    const tailColor = d.odds <= 10 ? "var(--bad-strong, #f87171)" : d.odds < 25 ? "var(--orange, #fb923c)" : "var(--good-strong, #2ed3b7)";
+    const needleColor = d.odds <= 10 ? "var(--bad, #fb7185)" : d.odds < 25 ? "var(--warn-strong, #fbbf24)" : "var(--good, #5eead4)";
 
-    svg.append(svgEl("line", { x1: ml, x2: width - mr, y1: (mt + plotH).toFixed(1), y2: (mt + plotH).toFixed(1), stroke: "#597984", "stroke-width": "1" }));
+    svg.append(svgEl("line", { x1: ml, x2: width - mr, y1: (mt + plotH).toFixed(1), y2: (mt + plotH).toFixed(1), stroke: "var(--chart-axis, #597984)", "stroke-width": "1" }));
 
     for (let i = 0; i <= edges.length; i += 1) {
       const bLo = i === 0 ? xMin : edges[i - 1];
@@ -1184,12 +1184,12 @@
       const y0 = yToPx(pct);
       const bh = Math.max(0, mt + plotH - y0);
       if (bh > 0) {
-        svg.append(svgEl("rect", { x: x0.toFixed(1), y: y0.toFixed(1), width: Math.max(2, x1 - x0).toFixed(1), height: bh.toFixed(1), rx: "2", fill: bHi > d.imp ? tailColor : "#233942", opacity: bHi > d.imp ? "0.84" : "0.85" }));
+        svg.append(svgEl("rect", { x: x0.toFixed(1), y: y0.toFixed(1), width: Math.max(2, x1 - x0).toFixed(1), height: bh.toFixed(1), rx: "2", fill: bHi > d.imp ? tailColor : "var(--line, #233942)", opacity: bHi > d.imp ? "0.84" : "0.85" }));
       }
     }
 
     for (let xv = -20; xv <= 40; xv += 20) {
-      svg.append(svgEl("text", { x: xToPx(xv).toFixed(1), y: (height - 8).toFixed(1), fill: "#8aa4ad", "font-size": "9", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "middle" }, xv === 0 ? "0%" : `${xv > 0 ? "+" : "−"}${Math.abs(xv)}%`));
+      svg.append(svgEl("text", { x: xToPx(xv).toFixed(1), y: (height - 8).toFixed(1), fill: "var(--text-muted, #8aa4ad)", "font-size": "9", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "middle" }, xv === 0 ? "0%" : `${xv > 0 ? "+" : "−"}${Math.abs(xv)}%`));
     }
 
     if (dist && isNum(dist.median)) {
@@ -1197,7 +1197,7 @@
       const medG = svgEl("g", { class: "cmp-exp-median" });
       medG.append(
         svgEl("title", null, `Tier median EPS CAGR: ${fmtSignedPct(dist.median, 1)}/yr`),
-        svgEl("line", { x1: mx.toFixed(1), x2: mx.toFixed(1), y1: mt, y2: (mt + plotH).toFixed(1), stroke: "#95adb5", "stroke-width": "1", "stroke-dasharray": "3,3" })
+        svgEl("line", { x1: mx.toFixed(1), x2: mx.toFixed(1), y1: mt, y2: (mt + plotH).toFixed(1), stroke: "var(--text-muted, #95adb5)", "stroke-width": "1", "stroke-dasharray": "3,3" })
       );
       svg.append(medG);
     }
@@ -1209,9 +1209,9 @@
       const hGroup = svgEl("g", { class: "cmp-exp-hist5" });
       hGroup.append(
         svgEl("title", null, `Own trailing 5Y EPS CAGR: ${fmtSignedPct(hist5, 1)}/yr`),
-        svgEl("line", { x1: hx.toFixed(1), x2: hx.toFixed(1), y1: mt, y2: (mt + plotH).toFixed(1), stroke: "#a78bfa", "stroke-width": "1.6", "stroke-dasharray": "3,3" }),
-        svgEl("circle", { cx: hx.toFixed(1), cy: mt, r: "3", fill: "#a78bfa" }),
-        svgEl("text", { x: (hAlignRight ? hx - 4 : hAlignLeft ? hx + 4 : hx).toFixed(1), y: (mt - 11).toFixed(1), fill: "#a78bfa", "font-size": "9.5", "font-weight": "600", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": hAlignRight ? "end" : hAlignLeft ? "start" : "middle" }, `5Y ${fmtSignedPct(hist5, 1)}`)
+        svgEl("line", { x1: hx.toFixed(1), x2: hx.toFixed(1), y1: mt, y2: (mt + plotH).toFixed(1), stroke: "var(--purple-strong, #a78bfa)", "stroke-width": "1.6", "stroke-dasharray": "3,3" }),
+        svgEl("circle", { cx: hx.toFixed(1), cy: mt, r: "3", fill: "var(--purple-strong, #a78bfa)" }),
+        svgEl("text", { x: (hAlignRight ? hx - 4 : hAlignLeft ? hx + 4 : hx).toFixed(1), y: (mt - 11).toFixed(1), fill: "var(--purple-strong, #a78bfa)", "font-size": "9.5", "font-weight": "600", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": hAlignRight ? "end" : hAlignLeft ? "start" : "middle" }, `5Y ${fmtSignedPct(hist5, 1)}`)
       );
       svg.append(hGroup);
     }
