@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Return Anatomy: 10Y Drivers for 344 Stocks | BayesDemon</title>
+    <meta name="description" content="Decompose 10Y returns for 344 US stocks, median +12.5%/yr TSR, +1.2 pp/yr P/E shift. 92 Pure Compounders &amp; 50 Derated Growers." />
+    <meta name="theme-color" content="#091318" />
+    <link rel="canonical" href="https://bayesdemon.com/return-anatomy" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="BayesDemon Quantitative Research Feed" href="https://bayesdemon.com/feed.xml" />
+    <meta property="og:site_name" content="BayesDemon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Return Anatomy: 10Y Drivers for 344 Stocks | BayesDemon" />
+    <meta property="og:description" content="Decompose 10Y returns for 344 US stocks, median +12.5%/yr TSR, +1.2 pp/yr P/E shift. 92 Pure Compounders &amp; 50 Derated Growers." />
+    <meta property="og:url" content="https://bayesdemon.com/return-anatomy" />
+    <meta property="og:image" content="https://bayesdemon.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Return Anatomy: 10Y Drivers for 344 Stocks | BayesDemon" />
+    <meta name="twitter:description" content="Decompose 10Y returns for 344 US stocks, median +12.5%/yr TSR, +1.2 pp/yr P/E shift. 92 Pure Compounders &amp; 50 Derated Growers." />
+    <meta name="twitter:image" content="https://bayesdemon.com/og-image.png" />
+    <meta name="twitter:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
+    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Return Anatomy: 10Y Drivers for 344 Stocks | BayesDemon","url":"https://bayesdemon.com/return-anatomy","description":"Decompose 10Y returns for 344 US stocks, median +12.5%/yr TSR, +1.2 pp/yr P/E shift. 92 Pure Compounders & 50 Derated Growers.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-27"},{"@type":"Dataset","name":"Return Anatomy: 10Y Drivers for 344 Stocks | BayesDemon","url":"https://bayesdemon.com/return-anatomy","description":"Decompose 10Y returns for 344 US stocks, median +12.5%/yr TSR, +1.2 pp/yr P/E shift. 92 Pure Compounders & 50 Derated Growers.","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-27","variableMeasured":["10Y/5Y/3Y Total Shareholder Return CAGR","Revenue Growth Contribution (pp/yr)","Net Margin Change Contribution (pp/yr)","Buybacks & Dilution Contribution (pp/yr)","Reinvested Dividend Contribution (pp/yr)","P/E Multiple Shift Contribution (pp/yr)"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bayesdemon.com/data/return_anatomy.json"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Return Anatomy","item":"https://bayesdemon.com/return-anatomy"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Return Anatomy decompose a stock’s total return?","acceptedAnswer":{"@type":"Answer","text":"Return Anatomy splits a stock’s annualized FY-to-FY Total Return CAGR into five exact, additive percentage-point contributions: Revenue growth, Net Margin expansion or contraction, Share count change (net buybacks minus dilution), Reinvested Dividends, and P/E Multiple rerating. Using log-proportional (Carino) scaling ensures the five bars sum directly to the realized CAGR without residual error."}},{"@type":"Question","name":"Why does separating fundamental growth from P/E multiple expansion matter?","acceptedAnswer":{"@type":"Answer","text":"Two stocks can both compound at +20% per year over a decade for completely different reasons. If +17% came from sales, margins, and share retirements while P/E barely moved, future returns depend on continuing the business trend. If +11% came from the P/E doubling or tripling, repeating that tailwind is much harder—and multiple reversion can drag future returns even if profits keep growing."}},{"@type":"Question","name":"What is a “Derated Grower” versus a “Pure Compounder”?","acceptedAnswer":{"@type":"Answer","text":"A Pure Compounder delivered at least +12%/yr total return and +12%/yr fundamental return while P/E expansion contributed at most +4 pp/yr (≤25% of total return). A Derated Grower grew per-share earnings by at least +10%/yr while its P/E multiple compressed by −4 pp/yr or more—highlighting businesses whose stock lagged their underlying profit growth."}}]}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="styles.css?v=dec6d016" />
+  </head>
+  <body class="return-anatomy-page standalone-tool-page">
+    <header class="main-header">
+      <a class="skip-link" href="#main-content">Skip to main content</a>
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="brand"><a href="/">BayesDemon</a></div>
+        <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="/#overview">Overview</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+            <ul id="stocks-nav" class="dropdown">
+              <li><a href="/stock-rankings">Stock rankings</a></li>
+              <li><a href="/compare">Compare stocks</a></li>
+              <li><a href="/return-anatomy">Return anatomy</a></li>
+              <li><a href="/superinvestors">Superinvestors 13F</a></li>
+              <li><a href="/spinoffs">Spinoffs</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+            <ul id="markets-nav" class="dropdown">
+              <li><a href="/sp500-drawdown">S&P 500 drawdown</a></li>
+              <li><a href="/market-movers">Market movers</a></li>
+              <li><a href="/sector-monitor">Sector monitor</a></li>
+              <li><a href="/macro">Macro dashboard</a></li>
+              <li><a href="/#portfolio">Portfolio risk signals</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+            <ul id="strategy-nav" class="dropdown">
+              <li><a href="/#current-portfolio">Model portfolio targets</a></li>
+              <li><a href="/backtest">Strategy backtest</a></li>
+              <li><a href="/power_law">Power law</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
+            <ul id="research-nav" class="dropdown">
+              <li><a href="/venture-capital">Venture capital</a></li>
+              <li><a href="/compounding-calculator">Compounding calculator</a></li>
+              <li><a href="/break-even-calculator">Break-even calculator</a></li>
+              <li><a href="/tax-drag-calculator">Tax drag calculator</a></li>
+              <li><a href="/glossary">Glossary</a></li>
+              <li><a href="/about">About & methodology</a></li>
+              <li><a href="/#links">Resources</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="ra-main">
+      <section class="hero hero-compact ra-hero" data-no-reveal>
+        <p class="ra-eyebrow">SEC Filing-Backed TSR Attribution</p>
+        <h1>Return Anatomy</h1>
+        <p class="hero-description">
+          Was a stock’s 10-year gain powered by real business compounding or P/E multiple expansion? Decompose every return into Sales, Margins, Buybacks/Dilution, Dividends, and Valuation Shift.
+        </p>
+
+        <div class="ra-hero-bar">
+          <div id="ra-horizon-tabs" class="ra-horizon-tabs" role="tablist" aria-label="Analysis horizon">
+            <button type="button" class="ra-horizon-btn is-active" role="tab" aria-selected="true" data-horizon="10y">10Y</button>
+            <button type="button" class="ra-horizon-btn" role="tab" aria-selected="false" data-horizon="5y">5Y</button>
+            <button type="button" class="ra-horizon-btn" role="tab" aria-selected="false" data-horizon="3y">3Y</button>
+          </div>
+          <p id="ra-asof" class="ra-asof">SEC FY-to-FY snapshot · Public US equities</p>
+        </div>
+
+        <div id="ra-kpi-grid" class="ra-kpi-grid" aria-label="Market median return breakdown">
+          <article class="ra-kpi-card">
+            <span class="ra-kpi-label">Median Total Return</span>
+            <strong id="ra-kpi-tsr" class="ra-kpi-val">+12.5%/yr</strong>
+            <span id="ra-kpi-count" class="ra-kpi-sub">344 eligible stocks (10Y)</span>
+          </article>
+          <article class="ra-kpi-card">
+            <span class="ra-kpi-label">Median Fundamentals</span>
+            <strong id="ra-kpi-fund" class="ra-kpi-val">+11.9%/yr</strong>
+            <span class="ra-kpi-sub">Sales + Margin + Shares + Div</span>
+          </article>
+          <article class="ra-kpi-card">
+            <span class="ra-kpi-label">Median P/E Shift</span>
+            <strong id="ra-kpi-pe" class="ra-kpi-val">+1.2 pp/yr</strong>
+            <span class="ra-kpi-sub">Valuation expansion / drag</span>
+          </article>
+          <article class="ra-kpi-card">
+            <span class="ra-kpi-label">Pure / Derated</span>
+            <strong id="ra-kpi-pure" class="ra-kpi-val">92 / 50</strong>
+            <span id="ra-kpi-derated" class="ra-kpi-sub">Compounders vs coiled springs</span>
+          </article>
+        </div>
+      </section>
+
+      <p id="ra-status" class="ra-status" role="status">Loading Return Anatomy dataset…</p>
+      <noscript><p class="ra-status">Enable JavaScript for interactive waterfall charts, PNG export, and quadrant filtering. Static 10-year Pure Compounders appear below.</p></noscript>
+
+      <section id="ra-spotlight-section" class="content-section ra-section" aria-labelledby="ra-spotlight-section-title" data-no-reveal>
+        <h2 id="ra-spotlight-section-title" class="sr-only">Stock Return Waterfall</h2>
+        <div class="ra-controls-row">
+          <div class="ra-picker">
+            <label class="ra-picker-label" for="ra-ticker-input">Inspect stock</label>
+            <div class="ra-combobox">
+              <input
+                id="ra-ticker-input"
+                class="ra-input"
+                type="search"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="Ticker or company (e.g. AAPL, AZO)…"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="ra-ticker-list"
+              />
+              <ul id="ra-ticker-list" class="ra-dropdown" role="listbox" aria-label="Stock suggestions" hidden></ul>
+            </div>
+          </div>
+
+          <div class="ra-presets" role="group" aria-label="Example stocks">
+            <span class="ra-presets-label">Try</span>
+            <button type="button" class="ra-preset-btn" data-ticker="AAPL">AAPL</button>
+            <button type="button" class="ra-preset-btn" data-ticker="MSFT">MSFT</button>
+            <button type="button" class="ra-preset-btn" data-ticker="NVDA">NVDA</button>
+            <button type="button" class="ra-preset-btn" data-ticker="AZO">AZO</button>
+            <button type="button" class="ra-preset-btn" data-ticker="PG">PG</button>
+          </div>
+
+          <div class="ra-actions">
+            <button id="ra-export-png" class="ra-action-btn ra-action-btn--primary" type="button">Download PNG Card</button>
+            <button id="ra-copy-md" class="ra-action-btn" type="button">Copy Markdown</button>
+            <button id="ra-copy-link" class="ra-action-btn" type="button">Copy Link</button>
+          </div>
+        </div>
+
+        <p id="ra-notice" class="ra-notice" role="status" aria-live="polite" hidden></p>
+
+        <div class="ra-spotlight-card">
+          <div class="ra-spotlight-head">
+            <div class="ra-spotlight-id">
+              <div class="ra-title-line">
+                <h3 id="ra-spotlight-title">Apple Inc. (AAPL)</h3>
+                <span id="ra-spotlight-badge" class="ra-badge">—</span>
+              </div>
+              <p id="ra-spotlight-meta" class="ra-spotlight-meta">Loading horizon breakdown…</p>
+            </div>
+            <div class="ra-spotlight-links">
+              <a id="ra-scorecard-link" class="ra-ext-link" href="/stock-rankings">Open scorecard →</a>
+              <a id="ra-compare-link" class="ra-ext-link" href="/compare">Compare →</a>
+            </div>
+          </div>
+
+          <div id="ra-waterfall-wrap" class="ra-waterfall-wrap" aria-label="Total shareholder return attribution waterfall chart">
+            <p class="ra-empty-msg">Loading waterfall…</p>
+          </div>
+
+          <div id="ra-context-strip" class="ra-context-strip" aria-label="Underlying fundamental context"></div>
+          <p id="ra-insight" class="ra-insight"></p>
+        </div>
+      </section>
+
+      <section id="ra-scatter-section" class="content-section ra-section" aria-labelledby="ra-scatter-title" data-no-reveal>
+        <div class="ra-section-head">
+          <div>
+            <h2 id="ra-scatter-title">Fundamentals vs. P/E Multiple Shift</h2>
+            <p class="ra-section-sub">Every eligible US stock plotted by fundamental return engine (X) vs. annualized P/E rerating (Y). Click any dot to inspect its waterfall.</p>
+          </div>
+          <div class="ra-scatter-legend" aria-hidden="true">
+            <span><i class="ra-dot-key ra-dot-key--pure"></i>Pure</span>
+            <span><i class="ra-dot-key ra-dot-key--derated"></i>Derated</span>
+            <span><i class="ra-dot-key ra-dot-key--mult"></i>Multiple</span>
+            <span><i class="ra-dot-key ra-dot-key--other"></i>Other</span>
+          </div>
+        </div>
+        <div id="ra-scatter-wrap" class="ra-scatter-wrap">
+          <p class="ra-empty-msg">Loading market quadrant chart…</p>
+        </div>
+      </section>
+
+      <section id="ra-screener-section" class="content-section ra-section" aria-labelledby="ra-screener-title" data-no-reveal>
+        <div class="ra-section-head">
+          <div>
+            <h2 id="ra-screener-title">Return Driver Leaderboard</h2>
+            <p id="ra-section-count" class="ra-section-sub">Filter by compounding archetype, sector, or ticker.</p>
+          </div>
+        </div>
+
+        <div id="ra-filter-tabs" class="ra-tabs" role="tablist" aria-label="Filter by return archetype">
+          <button type="button" class="ra-tab is-active" role="tab" aria-selected="true" data-tab="all">All <span class="ra-tab-count" data-count-for="all">0</span></button>
+          <button type="button" class="ra-tab" role="tab" aria-selected="false" data-tab="pure">Pure Compounders <span class="ra-tab-count" data-count-for="pure">0</span></button>
+          <button type="button" class="ra-tab" role="tab" aria-selected="false" data-tab="derated">Derated Growers <span class="ra-tab-count" data-count-for="derated">0</span></button>
+          <button type="button" class="ra-tab" role="tab" aria-selected="false" data-tab="mult">Multiple-Driven <span class="ra-tab-count" data-count-for="mult">0</span></button>
+          <button type="button" class="ra-tab" role="tab" aria-selected="false" data-tab="cannibal">Share Cannibals <span class="ra-tab-count" data-count-for="cannibal">0</span></button>
+        </div>
+
+        <div class="ra-toolbar">
+          <label class="ra-toolbar-field">
+            <span class="sr-only">Filter by sector</span>
+            <select id="ra-sector-filter" class="ra-select" aria-label="Filter by sector">
+              <option value="">All sectors</option>
+            </select>
+          </label>
+          <label class="ra-toolbar-field ra-toolbar-search">
+            <span class="sr-only">Search table</span>
+            <input id="ra-table-search" class="ra-input ra-input--sm" type="search" placeholder="Filter ticker or company…" aria-label="Filter leaderboard by ticker or company" />
+          </label>
+          <span id="ra-visible-count" class="ra-visible-count">—</span>
+        </div>
+
+        <div class="ra-table-wrap table-container">
+          <table id="ra-table" class="ra-table">
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" class="ra-sort-btn" data-sort="t">Stock</button></th>
+                <th scope="col" class="ra-col-sector"><button type="button" class="ra-sort-btn" data-sort="s">Sector</button></th>
+                <th scope="col" class="is-num"><button type="button" class="ra-sort-btn is-active" data-sort="tsr">TSR</button></th>
+                <th scope="col" class="is-num"><button type="button" class="ra-sort-btn" data-sort="rev">Sales</button></th>
+                <th scope="col" class="is-num"><button type="button" class="ra-sort-btn" data-sort="mgn">Margin</button></th>
+                <th scope="col" class="is-num"><button type="button" class="ra-sort-btn" data-sort="shr">Shares</button></th>
+                <th scope="col" class="is-num"><button type="button" class="ra-sort-btn" data-sort="div">Div</button></th>
+                <th scope="col" class="is-num"><button type="button" class="ra-sort-btn" data-sort="pe">P/E Δ</button></th>
+                <th scope="col" class="is-num ra-col-pespan"><button type="button" class="ra-sort-btn" data-sort="pe1">P/E Span</button></th>
+                <th scope="col" class="ra-col-split">Driver Split</th>
+              </tr>
+            </thead>
+            <tbody id="ra-table-body"><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/NVDA-US" class="ra-ticker-link">NVDA</a><span class="ra-company-sub">NVIDIA Corp.</span></td><td class="ra-col-sector">Information Technology</td><td class="is-num ra-cell-tsr ra-pos">+74.7%</td><td class="is-num">+50.5%</td><td class="is-num">+20.3%</td><td class="is-num">−1.0%</td><td class="is-num">+0.4%</td><td class="is-num ra-pos">+4.5%</td><td class="is-num ra-col-pespan">27.1×→38.1×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/FIX-US" class="ra-ticker-link">FIX</a><span class="ra-company-sub">Comfort Systems USA Inc.</span></td><td class="ra-col-sector">Industrials</td><td class="is-num ra-cell-tsr ra-pos">+42.7%</td><td class="is-num">+21.0%</td><td class="is-num">+15.4%</td><td class="is-num">+0.8%</td><td class="is-num">+0.8%</td><td class="is-num ra-pos">+4.7%</td><td class="is-num ra-col-pespan">21.9×→32.3×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/ANET-US" class="ra-ticker-link">ANET</a><span class="ra-company-sub">Arista Networks, Inc.</span></td><td class="ra-col-sector">Information Technology</td><td class="is-num ra-cell-tsr ra-pos">+39.0%</td><td class="is-num">+28.1%</td><td class="is-num">+11.8%</td><td class="is-num">−1.1%</td><td class="is-num">0.0%</td><td class="is-num ra-pos">+0.3%</td><td class="is-num ra-col-pespan">46.6×→47.6×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/CIEN-US" class="ra-ticker-link">CIEN</a><span class="ra-company-sub">Ciena Corp.</span></td><td class="ra-col-sector">Information Technology</td><td class="is-num ra-cell-tsr ra-pos">+32.4%</td><td class="is-num">+10.5%</td><td class="is-num">+17.9%</td><td class="is-num">−0.3%</td><td class="is-num">+0.1%</td><td class="is-num ra-pos">+4.2%</td><td class="is-num ra-col-pespan">38.3×→55.2×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/MPWR-US" class="ra-ticker-link">MPWR</a><span class="ra-company-sub">Monolithic Power Systems, Inc.</span></td><td class="ra-col-sector">Information Technology</td><td class="is-num ra-cell-tsr ra-pos">+31.5%</td><td class="is-num">+24.4%</td><td class="is-num">+8.6%</td><td class="is-num">−5.6%</td><td class="is-num">+1.0%</td><td class="is-num ra-pos">+3.1%</td><td class="is-num ra-col-pespan">74.1×→96.7×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/LLY-US" class="ra-ticker-link">LLY</a><span class="ra-company-sub">Eli Lilly &amp; Co.</span></td><td class="ra-col-sector">Health Care</td><td class="is-num ra-cell-tsr ra-pos">+31.2%</td><td class="is-num">+13.6%</td><td class="is-num">+11.1%</td><td class="is-num">+1.9%</td><td class="is-num">+2.0%</td><td class="is-num ra-pos">+2.6%</td><td class="is-num ra-col-pespan">37.3×→46.8×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/EME-US" class="ra-ticker-link">EME</a><span class="ra-company-sub">EMCOR Group, Inc.</span></td><td class="ra-col-sector">Industrials</td><td class="is-num ra-cell-tsr ra-pos">+29.5%</td><td class="is-num">+10.6%</td><td class="is-num">+12.2%</td><td class="is-num">+3.9%</td><td class="is-num">+0.5%</td><td class="is-num ra-pos">+2.4%</td><td class="is-num ra-col-pespan">17.7×→21.7×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/SMCI-US" class="ra-ticker-link">SMCI</a><span class="ra-company-sub">Super Micro Computer, Inc.</span></td><td class="ra-col-sector">Information Technology</td><td class="is-num ra-cell-tsr ra-pos">+28.1%</td><td class="is-num">+32.6%</td><td class="is-num">+6.4%</td><td class="is-num">−3.2%</td><td class="is-num">0.0%</td><td class="is-num ra-neg">−7.7%</td><td class="is-num ra-col-pespan">17.7×→9.0×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/IDXX-US" class="ra-ticker-link">IDXX</a><span class="ra-company-sub">Idexx Laboratories Inc.</span></td><td class="ra-col-sector">Health Care</td><td class="is-num ra-cell-tsr ra-pos">+24.9%</td><td class="is-num">+11.1%</td><td class="is-num">+8.1%</td><td class="is-num">+1.6%</td><td class="is-num">0.0%</td><td class="is-num ra-pos">+4.2%</td><td class="is-num ra-col-pespan">35.6×→51.7×</td><td class="ra-col-split">Pure</td></tr><tr class="ra-row"><td class="ra-cell-stock"><a href="/stocks/APO-US" class="ra-ticker-link">APO</a><span class="ra-company-sub">Apollo Global Management, Inc.</span></td><td class="ra-col-sector">Financials</td><td class="is-num ra-cell-tsr ra-pos">+24.9%</td><td class="is-num">+38.1%</td><td class="is-num">−1.9%</td><td class="is-num">−14.3%</td><td class="is-num">+0.3%</td><td class="is-num ra-pos">+2.7%</td><td class="is-num ra-col-pespan">20.4×→26.1×</td><td class="ra-col-split">Pure</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="ra-show-more-wrap">
+          <button id="ra-show-more" class="ra-action-btn" type="button" hidden>Show all stocks</button>
+        </div>
+      </section>
+
+      <section id="ra-method-section" class="content-section ra-method-section" data-no-reveal>
+        <details class="stock-method">
+          <summary>Methodology, formulas &amp; data-quality guards</summary>
+          <p><strong>Exact 5-driver FY-to-FY identity:</strong> Annualized Total Shareholder Return (<code>TSR</code>) is decomposed using log-proportional (Carino) scaling so every driver sums exactly to Total Return CAGR: <code>TSR = Revenue + Net Margin + Buybacks/Dilution + Reinvested Dividends + P/E Multiple Shift</code>.</p>
+          <p><strong>Price vs. Dividend separation:</strong> P/E multiples and Price Return use split-adjusted, ex-dividend closing prices (matching each stock’s chart history). Reinvested Dividends are isolated directly as the gap between dividend-adjusted Total Return and ex-dividend Price Return over the exact fiscal-year span (tiny 0–100 bps alignment jitter on zero-dividend names is clamped to <code>0.0%</code>; mismatches below <code>−1.0%/yr</code> or above <code>+15.0%/yr</code> are excluded).</p>
+          <p><strong>Data-quality guards:</strong> Both endpoints require strictly positive revenue, net income, effective share counts, and prices; implied P/E within <code>[2×, 250×]</code> (avoiding near-zero trough-earnings spikes and split anomalies); calendar span within <code>±0.5</code> years of the target horizon; diluted-to-basic share ratio capped at <code>1.25×</code> (and falling back to reported basic shares when a distorted back-solve makes diluted shares undercut <code>0.97×</code> basic); and annualized share-count shift within <code>±14%/yr</code>.</p>
+          <p><strong>Limits, ADRs &amp; survivorship notice:</strong> Past decomposition describes historical drivers, not future returns. One-time asset sales or cyclical earnings troughs can inflate or depress ending margins. Certain foreign ADRs (e.g., <code>TSM</code>) report ex-dividend period-end prices in upstream feeds and therefore show <code>0.0%</code> reinvested dividends (price-only attribution). The current SEC universe includes surviving public equities only. Strictly public market research; educational purposes only, not investment advice.</p>
+        </details>
+
+        <section class="seo-faq" aria-labelledby="ra-faq-title">
+          <h2 id="ra-faq-title">Frequently Asked Questions</h2>
+          <details class="seo-faq-item">
+            <summary>How does Return Anatomy decompose a stock’s total return?</summary>
+            <div class="seo-faq-answer"><p>Return Anatomy splits a stock’s annualized FY-to-FY Total Return CAGR into five exact, additive percentage-point contributions: Revenue growth, Net Margin expansion or contraction, Share count change (net buybacks minus dilution), Reinvested Dividends, and P/E Multiple rerating. Using log-proportional (Carino) scaling ensures the five bars sum directly to the realized CAGR without residual error.</p></div>
+          </details>
+          <details class="seo-faq-item">
+            <summary>Why does separating fundamental growth from P/E multiple expansion matter?</summary>
+            <div class="seo-faq-answer"><p>Two stocks can both compound at +20% per year over a decade for completely different reasons. If +17% came from sales, margins, and share retirements while P/E barely moved, future returns depend on continuing the business trend. If +11% came from the P/E doubling or tripling, repeating that tailwind is much harder—and multiple reversion can drag future returns even if profits keep growing.</p></div>
+          </details>
+          <details class="seo-faq-item">
+            <summary>What is a “Derated Grower” versus a “Pure Compounder”?</summary>
+            <div class="seo-faq-answer"><p>A <strong>Pure Compounder</strong> delivered at least +12%/yr total return and +12%/yr fundamental return while P/E expansion contributed at most +4 pp/yr (≤25% of total return). A <strong>Derated Grower</strong> grew per-share earnings by at least +10%/yr while its P/E multiple compressed by −4 pp/yr or more—highlighting businesses whose stock lagged their underlying profit growth.</p></div>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
+      <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
+    </footer>
+
+    <script src="js/return-anatomy.js?v=6949c11c" defer></script>
+    <script src="js/nav.js?v=e61b6c07" defer></script>
+    <script src="js/glossary.js?v=bcf114ab" defer></script>
+  </body>
+</html>

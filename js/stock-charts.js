@@ -1844,6 +1844,369 @@
     return urls;
   }
 
+  const RA_SVG_NS = "http://www.w3.org/2000/svg";
+  const RA_HORIZONS = ["10y", "5y", "3y"];
+  const RA_HORIZON_LABELS = { "10y": "10Y", "5y": "5Y", "3y": "3Y" };
+  let _raCachePromise = null;
+
+  function candidateReturnAnatomyUrls() {
+    const isUnderStocks = /\/stocks\//.test(window.location.pathname);
+    return isUnderStocks
+      ? ["../data/return_anatomy.json", "/data/return_anatomy.json"]
+      : ["data/return_anatomy.json", "../data/return_anatomy.json", "/data/return_anatomy.json"];
+  }
+
+  function loadReturnAnatomyData() {
+    if (_raCachePromise) return _raCachePromise;
+    _raCachePromise = (async () => {
+      for (const url of candidateReturnAnatomyUrls()) {
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const payload = await resp.json();
+          if (payload && Array.isArray(payload.stocks)) return payload;
+        } catch {
+          // Try next candidate URL.
+        }
+      }
+      return null;
+    })();
+    return _raCachePromise;
+  }
+
+  function raSvgEl(tag, attrs, text) {
+    const node = document.createElementNS(RA_SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+      }
+    }
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function raFmtPct(v, dec = 1) {
+    if (!isFiniteNum(v)) return "—";
+    const c = Math.abs(v) < 0.5 * Math.pow(10, -dec) ? 0 : v;
+    if (c === 0) return `${(0).toFixed(dec)}%`;
+    return `${c > 0 ? "+" : "−"}${Math.abs(c).toFixed(dec)}%`;
+  }
+
+  function raFmtPp(v, dec = 1) {
+    if (!isFiniteNum(v)) return "—";
+    const c = Math.abs(v) < 0.5 * Math.pow(10, -dec) ? 0 : v;
+    if (c === 0) return `${(0).toFixed(dec)} pp`;
+    return `${c > 0 ? "+" : "−"}${Math.abs(c).toFixed(dec)} pp`;
+  }
+
+  function raBadgeClass(arch) {
+    if (arch === "Pure Compounder") return "ra-badge--pure";
+    if (arch === "Derated Grower") return "ra-badge--derated";
+    if (arch === "Multiple-Driven") return "ra-badge--mult";
+    if (arch === "Share Cannibal") return "ra-badge--cannibal";
+    if (arch === "Earnings Drag") return "ra-badge--drag";
+    return "ra-badge--mixed";
+  }
+
+  function buildCompactWaterfallSvg(d) {
+    const width = 680;
+    const height = 228;
+    const ml = 44;
+    const mr = 16;
+    const mt = 26;
+    const mb = 44;
+    const plotW = width - ml - mr;
+    const plotH = height - mt - mb;
+
+    let cursor = 0;
+    const deltas = [
+      ["rev", "Sales", d.rev, "#2ed3b7", "#e26d6d"],
+      ["mgn", "Margin", d.mgn, "#2ed3b7", "#e26d6d"],
+      ["shr", d.shr >= 0 ? "Buybacks" : "Dilution", d.shr, "#2ed3b7", "#e26d6d"],
+      ["div", "Dividends", d.div, "#eab308", "#eab308"],
+      ["pe", "P/E Shift", d.pe, "#a78bfa", "#fb923c"],
+    ];
+    const steps = [];
+    let yMin = 0;
+    let yMax = 0;
+    for (const [key, label, raw, posC, negC] of deltas) {
+      const val = isFiniteNum(raw) ? raw : 0;
+      const start = cursor;
+      const end = cursor + val;
+      cursor = end;
+      const lo = Math.min(start, end);
+      const hi = Math.max(start, end);
+      if (lo < yMin) yMin = lo;
+      if (hi > yMax) yMax = hi;
+      steps.push({ key, label, val, start, end, lo, hi, color: val >= 0 ? posC : negC, isTotal: false });
+    }
+    const tsr = isFiniteNum(d.tsr) ? d.tsr : cursor;
+    if (Math.min(0, tsr) < yMin) yMin = Math.min(0, tsr);
+    if (Math.max(0, tsr) > yMax) yMax = Math.max(0, tsr);
+    steps.push({
+      key: "tsr",
+      label: "Total CAGR",
+      val: tsr,
+      start: 0,
+      end: tsr,
+      lo: Math.min(0, tsr),
+      hi: Math.max(0, tsr),
+      color: tsr >= 0 ? "#5eead4" : "#f87171",
+      isTotal: true,
+    });
+
+    const span = Math.max(yMax - yMin, 10);
+    const pad = span * 0.16;
+    const loDom = yMin < 0 ? yMin - pad : Math.min(0, yMin - span * 0.04);
+    const hiDom = yMax > 0 ? yMax + pad : Math.max(4, yMax + span * 0.12);
+    const ySpan = Math.max(hiDom - loDom, 1);
+    const yToPx = v => mt + ((hiDom - v) / ySpan) * plotH;
+
+    const svg = raSvgEl("svg", {
+      viewBox: `0 0 ${width} ${height}`,
+      class: "ra-wf-svg ra-wf-svg--compact",
+      role: "img",
+      "aria-label": `Return Anatomy FY${d.fy0} to FY${d.fy1}: Sales ${raFmtPp(d.rev)}, Margin ${raFmtPp(d.mgn)}, Shares ${raFmtPp(d.shr)}, Div ${raFmtPp(d.div)}, P/E ${raFmtPp(d.pe)}, Total ${raFmtPct(d.tsr)}`,
+    });
+
+    const rawStep = ySpan / 4;
+    const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const norm = rawStep / mag;
+    const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+    for (let v = Math.ceil(loDom / step) * step; v <= hiDom + 1e-9; v += step) {
+      const y = yToPx(v);
+      const isZero = Math.abs(v) < 1e-6;
+      svg.append(
+        raSvgEl("line", {
+          x1: ml,
+          y1: y.toFixed(1),
+          x2: width - mr,
+          y2: y.toFixed(1),
+          stroke: isZero ? "#597984" : "#1d323b",
+          "stroke-width": isZero ? "1.3" : "1",
+          "stroke-dasharray": isZero ? null : "3,4",
+        }),
+        raSvgEl(
+          "text",
+          {
+            x: ml - 7,
+            y: (y + 3.5).toFixed(1),
+            fill: isZero ? "#edf4f2" : "#95adb5",
+            "font-size": "10",
+            "font-family": "JetBrains Mono, ui-monospace, monospace",
+            "text-anchor": "end",
+          },
+          `${Math.abs(v) < 1e-6 ? 0 : Math.round(v)}%`
+        )
+      );
+    }
+
+    const slotW = plotW / steps.length;
+    const barW = Math.min(62, slotW * 0.62);
+    const dividerX = ml + 4 * slotW;
+    svg.append(
+      raSvgEl("line", {
+        x1: dividerX.toFixed(1),
+        y1: mt,
+        x2: dividerX.toFixed(1),
+        y2: height - mb,
+        stroke: "#8aa4ad",
+        "stroke-width": "1",
+        "stroke-dasharray": "4,4",
+        opacity: "0.55",
+      }),
+      raSvgEl(
+        "text",
+        {
+          x: (dividerX - 6).toFixed(1),
+          y: (mt - 8).toFixed(1),
+          fill: "#8aa4ad",
+          "font-size": "9.5",
+          "font-family": "JetBrains Mono, ui-monospace, monospace",
+          "text-anchor": "end",
+        },
+        `Fund. ${raFmtPct(d.fund)}/yr`
+      )
+    );
+
+    for (let i = 0; i < steps.length - 1; i++) {
+      if (steps[i + 1].isTotal) continue;
+      const x1 = ml + i * slotW + (slotW + barW) / 2;
+      const x2 = ml + (i + 1) * slotW + (slotW - barW) / 2;
+      const cy = yToPx(steps[i].end);
+      svg.append(
+        raSvgEl("line", {
+          x1: x1.toFixed(1),
+          y1: cy.toFixed(1),
+          x2: x2.toFixed(1),
+          y2: cy.toFixed(1),
+          stroke: "#48646e",
+          "stroke-width": "1",
+          "stroke-dasharray": "2,2",
+        })
+      );
+    }
+
+    steps.forEach((s, i) => {
+      const cx = ml + i * slotW + slotW / 2;
+      const bx = cx - barW / 2;
+      const yHi = yToPx(s.hi);
+      const yLo = yToPx(s.lo);
+      const bh = Math.max(2, yLo - yHi);
+      const g = raSvgEl("g");
+      g.append(
+        raSvgEl("rect", {
+          x: bx.toFixed(1),
+          y: yHi.toFixed(1),
+          width: barW.toFixed(1),
+          height: bh.toFixed(1),
+          rx: "2",
+          fill: s.color,
+          opacity: s.isTotal ? "0.95" : "0.88",
+        })
+      );
+      const lblY = s.val >= 0 ? Math.max(mt - 2, yHi - 5) : (yLo + 13 > height - mb ? yHi - 5 : yLo + 13);
+      g.append(
+        raSvgEl(
+          "text",
+          {
+            x: cx.toFixed(1),
+            y: lblY.toFixed(1),
+            fill: s.isTotal ? "#edf4f2" : s.color,
+            "font-size": "10",
+            "font-weight": s.isTotal ? "700" : "600",
+            "font-family": "JetBrains Mono, ui-monospace, monospace",
+            "text-anchor": "middle",
+          },
+          raFmtPct(s.val)
+        ),
+        raSvgEl(
+          "text",
+          {
+            x: cx.toFixed(1),
+            y: (height - mb + 17).toFixed(1),
+            fill: s.isTotal ? "#edf4f2" : "#95adb5",
+            "font-size": "10",
+            "font-weight": s.isTotal ? "600" : "500",
+            "font-family": "Space Grotesk, system-ui, sans-serif",
+            "text-anchor": "middle",
+          },
+          s.label
+        ),
+        raSvgEl("title", null, `${s.label}: ${raFmtPp(s.val, 2)}/yr`)
+      );
+      svg.append(g);
+    });
+
+    return svg;
+  }
+
+  async function mountInlineReturnAnatomy(container, rawSymbol) {
+    if (!container || !rawSymbol) return;
+    const payload = await loadReturnAnatomyData();
+    if (!payload || !Array.isArray(payload.stocks)) return;
+    const symUp = String(rawSymbol).trim().toUpperCase();
+    const baseT = symUp.split(":", 1)[0];
+    const stock =
+      payload.stocks.find(s => String(s.sym || "").toUpperCase() === symUp) ||
+      payload.stocks.find(s => String(s.t || "").toUpperCase() === baseT) ||
+      payload.stocks.find(s => String(s.t || "").toUpperCase().replace(".", "-") === baseT.replace(".", "-"));
+    if (!stock || !stock.h) return;
+
+    const avail = RA_HORIZONS.filter(h => Boolean(stock.h[h]));
+    if (!avail.length) return;
+    let activeH = avail[0];
+
+    const existing = container.querySelector(".ra-inline-card");
+    if (existing) existing.remove();
+
+    const card = document.createElement("div");
+    card.className = "sc-card ra-inline-card";
+    card.id = "stock-return-anatomy";
+
+    const renderCard = () => {
+      const d = stock.h[activeH];
+      const head = document.createElement("div");
+      head.className = "ra-inline-head";
+
+      const titleWrap = document.createElement("div");
+      const h3 = document.createElement("h3");
+      h3.textContent = "Return Anatomy (Total Return Drivers)";
+      const sub = document.createElement("p");
+      sub.className = "ra-inline-sub";
+      sub.textContent = `FY${d.fy0} → FY${d.fy1} · Exact log-proportional TSR attribution`;
+      titleWrap.append(h3, sub);
+
+      const ctrl = document.createElement("div");
+      ctrl.className = "ra-inline-controls";
+      const tabs = document.createElement("div");
+      tabs.className = "ra-inline-tabs";
+      tabs.setAttribute("role", "group");
+      tabs.setAttribute("aria-label", "Return Anatomy horizon");
+      for (const hk of avail) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = hk === activeH ? "ra-inline-tab is-active" : "ra-inline-tab";
+        btn.setAttribute("aria-pressed", hk === activeH ? "true" : "false");
+        btn.textContent = RA_HORIZON_LABELS[hk];
+        btn.addEventListener("click", () => {
+          activeH = hk;
+          renderCard();
+        });
+        tabs.append(btn);
+      }
+
+      const fullLink = document.createElement("a");
+      fullLink.className = "ra-inline-link";
+      fullLink.href = `/return-anatomy?ticker=${encodeURIComponent(stock.t)}&h=${activeH}`;
+      fullLink.textContent = "Full screener →";
+      ctrl.append(tabs, fullLink);
+      head.append(titleWrap, ctrl);
+
+      const meta = document.createElement("div");
+      meta.className = "ra-inline-meta";
+      const badge = document.createElement("span");
+      badge.className = `ra-badge ${raBadgeClass(d.arch)}`;
+      badge.textContent = d.arch;
+      meta.append(badge);
+      const pills = [
+        `P/E ${d.pe0.toFixed(1)}× → ${d.pe1.toFixed(1)}×`,
+        `Fund. ${raFmtPct(d.fund)}/yr`,
+        `P/E Δ ${raFmtPp(d.pe)}/yr`,
+        `Shares ${raFmtPct(d.shChg, 1)}`,
+      ];
+      for (const txt of pills) {
+        const sp = document.createElement("span");
+        sp.className = "ra-inline-pill";
+        sp.textContent = txt;
+        meta.append(sp);
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "ra-waterfall-wrap";
+      wrap.append(buildCompactWaterfallSvg(d));
+
+      const note = document.createElement("p");
+      note.className = "ra-inline-note";
+      const validShare =
+        d.peShare !== null &&
+        typeof d.peShare === "number" &&
+        d.peShare >= 0 &&
+        d.peShare <= 100 &&
+        d.tsr >= 5 &&
+        d.fund >= 0 &&
+        d.pe >= 0;
+      note.textContent = validShare
+        ? `${stock.t} compounded at ${raFmtPct(d.tsr)}/yr over FY${d.fy0}–FY${d.fy1}: ${100 - d.peShare}% from fundamentals & dividends (${raFmtPct(d.fund)}/yr), ${d.peShare}% from P/E shift (${raFmtPp(d.pe)}/yr).`
+        : `${stock.t} compounded at ${raFmtPct(d.tsr)}/yr over FY${d.fy0}–FY${d.fy1}: fundamentals & dividends ${raFmtPct(d.fund)}/yr, P/E shift ${raFmtPp(d.pe)}/yr.`;
+
+      card.replaceChildren(head, meta, wrap, note);
+    };
+
+    renderCard();
+    container.append(card);
+  }
+
   if (typeof module !== "undefined") {
     module.exports = {
       dayToIso,
@@ -1863,6 +2226,7 @@
       interpolateAnnualSeries,
       medianPriceAroundDay,
       computeCagrAttribution,
+      buildCompactWaterfallSvg,
     };
   }
   if (typeof document === "undefined") return;
@@ -1901,6 +2265,13 @@
     section.dataset.state = "ready";
     status.hidden = true;
     mountCharts(root, loaded);
+    let raSlot = document.getElementById("stock-return-anatomy-slot");
+    if (!raSlot) {
+      raSlot = document.createElement("div");
+      raSlot.id = "stock-return-anatomy-slot";
+      section.append(raSlot);
+    }
+    mountInlineReturnAnatomy(raSlot, symbol);
   };
 
   if (document.readyState === "loading") {

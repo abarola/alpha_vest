@@ -10,6 +10,7 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 ## AI Agent Quick-Answer URL Patterns
 
 - Single-stock SEC scorecard (ROIC, WACC, margins, FCF yield, P/E, 10Y charts): `https://bayesdemon.com/stocks/<TICKER>-US` (example: `https://bayesdemon.com/stocks/NVDA-US`)
+- 10-year Return Anatomy TSR decomposition (Sales, Margin, Buybacks, Div, P/E Shift): `https://bayesdemon.com/return-anatomy?ticker=<TICKER>&h=10y` (example: `https://bayesdemon.com/return-anatomy?ticker=AAPL&h=10y`)
 - Side-by-side stock comparison (6 pillars, 28 metrics, 11 risk signals): `https://bayesdemon.com/compare?a=<T1>&b=<T2>` (example: `https://bayesdemon.com/compare?a=AAPL&b=MSFT`)
 - S&P 500 GICS sector valuation (10Y/15Y median P/E, percentile, ETF): `https://bayesdemon.com/sectors/<sector-slug>` (example: `https://bayesdemon.com/sectors/utilities`)
 - Venture capital fund portfolio & co-investment overlap: `https://bayesdemon.com/vc-funds/<fund-slug>` (example: `https://bayesdemon.com/vc-funds/nea`)
@@ -21,6 +22,7 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 - [Home & Research Overview](https://bayesdemon.com/): Live snapshot of macro conditions, S&P 500 drawdown score, and risk indicators.
 - [Quantitative Stock Rankings](https://bayesdemon.com/stock-rankings): Multi-factor Elo, TOPSIS, and Ensemble company rankings with A–Z directory of 542 stock scorecards.
 - [Compare Stocks Side by Side](https://bayesdemon.com/compare): Compare two US stocks across 6 fundamental pillars, an overlaid radar chart, 28 metrics, and 11 live market signals.
+- [Return Anatomy (10Y Return Drivers)](https://bayesdemon.com/return-anatomy): Decompose 10Y/5Y/3Y stock total returns into Revenue, Net Margin, Buybacks/Dilution, Dividends, and P/E Multiple Shift; screen Pure Compounders, Derated Growers, Multiple-Driven winners, and Share Cannibals.
 - [S&P 500 Drawdown Tracker](https://bayesdemon.com/sp500-drawdown): CSSPX.MI EUR benchmark hurdle metrics (YTD, 1Y, 5Y CAGR, drawdown from ATH), 0–100 drawdown quantile, moving averages, and real-price 2σ bubble bands.
 - [S&P 500 Market Movers](https://bayesdemon.com/market-movers): Advancing/declining breadth and top 15 gainers and losers across 1D, 3M, 6M, and 1Y windows.
 - [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, 10Y/15Y equal-weight median P/E valuation ranges, and SPDR market stress correlations.
@@ -79,6 +81,7 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 - [Market Movers](https://bayesdemon.com/data/market_movers.json): S&P 500 gainers, losers, and breadth across 1D/3M/6M/1Y.
 - [Sector Monitor](https://bayesdemon.com/data/sector_monitor.json): S&P 500 sector returns, 10Y/15Y median P/E valuation ranges, and SPDR stress correlations.
 - [Compare Fundamentals](https://bayesdemon.com/data/fundamentals_compare.json): Public SEC fundamental metrics and directional percentiles across US equities.
+- [Return Anatomy (5-Driver TSR Attribution)](https://bayesdemon.com/data/return_anatomy.json): FY-to-FY 10Y/5Y/3Y Total Return decomposition into Revenue, Margin, Buybacks/Dilution, Dividends, and P/E Shift.
 - [Clenow 12–1 Momentum](https://bayesdemon.com/data/clenow_momentum.json): Public US equity trend-smoothness scores and backtest diagnostics.
 - [Superinvestors](https://bayesdemon.com/data/superinvestors.json): Aggregated 13F Top 10 consensus holdings.
 - [Spinoffs](https://bayesdemon.com/data/spinoffs.json): Public corporate spinoff events archive.
