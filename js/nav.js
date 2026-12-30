@@ -445,7 +445,7 @@
     ]);
     const collectPageSections = () => {
       const main = document.querySelector("main") || document.body;
-      const candidates = main.querySelectorAll("section[id], #overview, .sp500-chart-card[id], section > h2[id], section > h3[id], .panel-header > h2[id]");
+      const candidates = main.querySelectorAll("section[id], #overview, #macro-summary, #stock-return-anatomy, #stock-expectations, .sp500-chart-card[id], section > h2[id], section > h3[id], .panel-header > h2[id]");
       const seenIds = new Set();
       const seenLabels = new Set();
       const sections = [];
@@ -549,6 +549,22 @@
           ticker: baseSym,
           search: `compare vs peer side by side ${baseSym}`.toLowerCase(),
         });
+        actions.push({
+          kind: "Action",
+          label: `Return Anatomy for ${baseSym}`,
+          sub: "10Y/5Y/3Y TSR waterfall & multiple shift",
+          href: resolveSiteUrl(`/return-anatomy?ticker=${encodeURIComponent(baseSym)}`),
+          ticker: baseSym,
+          search: `return anatomy tsr drivers waterfall ${baseSym}`.toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: `Market Expectations for ${baseSym}`,
+          sub: "Reverse-DCF implied EPS growth vs base rates",
+          href: resolveSiteUrl(`/expectations?ticker=${encodeURIComponent(baseSym)}`),
+          ticker: baseSym,
+          search: `market expectations reverse dcf base rate eps ${baseSym}`.toLowerCase(),
+        });
         const sectorLink = document.querySelector(".stock-sector-eyebrow a");
         if (sectorLink) {
           const secName = (sectorLink.textContent || "sector").trim();
@@ -581,6 +597,87 @@
           sub: "Structured Markdown block with radar & signals",
           run: () => copyText(buildStockMarkdown()).then(() => showOsd("Markdown brief copied ✓"), () => showOsd("Copy unavailable")),
           search: "copy markdown brief obsidian notion notes share".toLowerCase(),
+        });
+      }
+
+      if (document.getElementById("cmp-swap")) {
+        actions.push({
+          kind: "Action",
+          label: "Swap Stock A and Stock B",
+          sub: "Reverse sides on the comparison view",
+          run: () => document.getElementById("cmp-swap")?.click(),
+          search: "swap stock a b reverse flip compare".toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: "Copy comparison Markdown",
+          sub: "Structured Markdown summary of both stocks",
+          run: () => document.getElementById("cmp-copy-md")?.click(),
+          search: "copy comparison markdown summary notes export".toLowerCase(),
+        });
+      }
+
+      if (document.getElementById("ra-horizon-tabs")) {
+        actions.push({
+          kind: "Action",
+          label: "Cycle Return Anatomy horizon (10Y / 5Y / 3Y)",
+          sub: "Switch waterfall & leaderboard span",
+          run: () => {
+            const btns = Array.from(document.querySelectorAll("#ra-horizon-tabs .ra-horizon-btn"));
+            if (!btns.length) return;
+            const cur = btns.findIndex((b) => b.classList?.contains("is-active") || b.getAttribute?.("aria-selected") === "true");
+            btns[(cur + 1) % btns.length].click();
+          },
+          search: "return anatomy horizon cycle 10y 5y 3y switch".toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: "Download Return Anatomy PNG card",
+          sub: "Export current stock waterfall image",
+          run: () => document.getElementById("ra-export-png")?.click(),
+          search: "download return anatomy png card image export".toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: "Copy Return Anatomy Markdown",
+          sub: "Copy current attribution summary",
+          run: () => document.getElementById("ra-copy-md")?.click(),
+          search: "copy return anatomy markdown summary notes".toLowerCase(),
+        });
+      }
+
+      if (document.getElementById("exp-horizon-tabs")) {
+        actions.push({
+          kind: "Action",
+          label: "Toggle Expectations horizon (10Y / 5Y)",
+          sub: "Switch Reverse-DCF projection window",
+          run: () => {
+            const btns = Array.from(document.querySelectorAll("#exp-horizon-tabs .exp-horizon-btn"));
+            const other = btns.find((b) => !b.classList?.contains("is-active") && b.getAttribute?.("aria-selected") !== "true");
+            (other || btns[0])?.click();
+          },
+          search: "expectations horizon toggle 10y 5y switch".toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: "Reset Reverse-DCF assumptions",
+          sub: "Restore default 10% return & Own Med ≤25× exit P/E",
+          run: () => document.getElementById("exp-reset-btn")?.click(),
+          search: "reset reverse dcf assumptions defaults".toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: "Download Expectations Share Card (PNG)",
+          sub: "Export current base-rate histogram image",
+          run: () => document.getElementById("exp-export-png")?.click(),
+          search: "download expectations share card png image export".toLowerCase(),
+        });
+        actions.push({
+          kind: "Action",
+          label: "Copy Expectations Markdown",
+          sub: "Copy current Reverse-DCF summary",
+          run: () => document.getElementById("exp-copy-md")?.click(),
+          search: "copy expectations markdown summary notes".toLowerCase(),
         });
       }
 
@@ -1344,6 +1441,10 @@
         rows: [
           ["g h", "Overview"],
           ["g r", "Stock rankings"],
+          ["g c", "Compare stocks"],
+          ["g a", "Return anatomy"],
+          ["g e", "Market expectations"],
+          ["g v", "Market movers"],
           ["g s", "Sector monitor"],
           ["g m", "Macro dashboard"],
           ["g d", "S&P 500 drawdown"],
@@ -1638,7 +1739,7 @@
 
       // C. Analytical table Copy TSV utility
       const tableWrappers = Array.from(
-        document.querySelectorAll(".table-container, #sector-monitor .table-scroll")
+        document.querySelectorAll(".table-container, #sector-monitor .table-scroll, .fx-table-wrap, .cmp-table-wrap, .cmp-pillar-table-wrap")
       );
       tableWrappers.forEach((wrap) => {
         if (wrap.dataset && wrap.dataset.bdCopyAttached === "1") {
@@ -2026,6 +2127,10 @@
     const CHORD_ROUTES = {
       h: "/",
       r: "/stock-rankings",
+      c: "/compare",
+      a: "/return-anatomy",
+      e: "/expectations",
+      v: "/market-movers",
       s: "/sector-monitor",
       m: "/macro",
       d: "/sp500-drawdown",

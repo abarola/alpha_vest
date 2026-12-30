@@ -722,7 +722,7 @@ main > .hero + .content-section { margin-top: 1rem; }
 
 .research-rail {
   display: flex;
-  gap: 0.5rem 1.35rem;
+  gap: 0.45rem 0.9rem;
   flex-wrap: wrap;
   align-items: center;
   margin-top: 1.75rem;
@@ -730,8 +730,8 @@ main > .hero + .content-section { margin-top: 1rem; }
   border-top: 1px solid var(--line);
 }
 
-#overview .research-rail h2 { font-size: 1.08rem; margin-right: auto; }
-.research-rail a { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
+#overview .research-rail h2 { font-size: 1.05rem; margin-right: auto; }
+.research-rail a { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
 .research-rail a:hover { color: var(--accent); text-decoration: underline; }
 
 /* === 6. Model Portfolio Targets & Rankings === */
@@ -7474,7 +7474,7 @@ html[data-density="compact"] .stock-copy-bar {
     left: 1rem;
     bottom: max(1rem, env(safe-area-inset-bottom));
     min-height: 44px;
-    max-width: calc(100vw - 5.75rem);
+    max-width: calc(100vw - 6.75rem);
   }
   .sec-drawer-kbd,
   .sec-drawer-foot {
@@ -7940,6 +7940,9 @@ html[data-width="wide"] .cmp-main {
   border-top: 2px dashed var(--text-muted);
 }
 
+.cmp-pillar-col {
+  min-width: 0;
+}
 .cmp-pillar-table-wrap,
 .cmp-table-wrap {
   width: 100%;
@@ -9249,7 +9252,7 @@ html[data-density="compact"] .ra-table td {
 
 /* === 15k. Expectations & Base-Rate Engine === */
 .exp-main {
-  width: min(1240px, calc(100% - 2rem));
+  width: min(var(--content-width), calc(100% - 2rem));
   margin: 0 auto 4rem;
 }
 
@@ -9864,7 +9867,7 @@ html[data-density="compact"] .ra-table td {
 
 .exp-scatter-wrap {
   position: relative;
-  background: var(--bg-surface);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   padding: 0.6rem;
@@ -10281,6 +10284,165 @@ html[data-density="compact"] .exp-table th,
 html[data-density="compact"] .exp-table td {
   padding: 0.34rem 0.48rem;
   font-size: 0.73rem;
+}
+
+/* === 15l. Omarchy Wave 1: Shell Unification, Wide 2-Pane Tiling & Macro Compact Parity === */
+#macro-summary,
+#macro-charts,
+#stock-return-anatomy,
+#stock-expectations {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+#stock-return-anatomy-slot,
+#stock-expectations-slot {
+  min-width: 0;
+}
+
+.stock-analytics-slots {
+  min-width: 0;
+}
+
+@media (min-width: 1280px) {
+  html[data-width="wide"] .stock-analytics-slots:has(#stock-return-anatomy):has(#stock-expectations) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  html[data-width="wide"][data-density="compact"] .stock-analytics-slots:has(#stock-return-anatomy):has(#stock-expectations) {
+    gap: 0.65rem;
+  }
+  html[data-width="wide"] .stock-analytics-slots:has(#stock-return-anatomy):has(#stock-expectations) .ra-inline-card,
+  html[data-width="wide"] .stock-analytics-slots:has(#stock-return-anatomy):has(#stock-expectations) .exp-inline-card {
+    margin-top: 0;
+  }
+  html[data-width="wide"] .cmp-radar-layout {
+    grid-template-columns: minmax(380px, 480px) minmax(0, 1fr);
+  }
+  html[data-width="wide"] .cmp-dual-grid svg {
+    max-height: 295px;
+    width: 100%;
+    height: auto;
+  }
+  html[data-width="wide"] .sp500-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.15rem;
+  }
+  html[data-width="wide"] .sp500-charts > .sp500-jump-bar,
+  html[data-width="wide"] #chart-sp500_real_price_bubble_indicator {
+    grid-column: 1 / -1;
+  }
+  html[data-width="wide"] .sp500-chart-card {
+    min-width: 0;
+  }
+  html[data-width="wide"] #chart-sp500_real_price_bubble_indicator .sp500-svg {
+    max-height: 520px;
+  }
+}
+
+@media (min-width: 1400px) {
+  html[data-width="wide"] .ra-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 0 1.25rem;
+    align-items: start;
+  }
+  html[data-width="wide"] .ra-main > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  html[data-width="wide"] #ra-spotlight-section {
+    grid-column: 1;
+  }
+  html[data-width="wide"] #ra-scatter-section {
+    grid-column: 2;
+  }
+  html[data-width="wide"] .ra-scatter-svg {
+    min-width: 0;
+  }
+  html[data-width="wide"] .exp-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 0 1.25rem;
+    align-items: start;
+  }
+  html[data-width="wide"] .exp-main > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  html[data-width="wide"] #exp-spotlight-section {
+    grid-column: 1;
+  }
+  html[data-width="wide"] #exp-scatter-section {
+    grid-column: 2;
+  }
+}
+
+/* Macro & stock inline analytics compact density parity */
+html[data-density="compact"] .macro-summary {
+  margin-bottom: 0.9rem;
+  padding: 0.72rem 0.85rem;
+}
+html[data-density="compact"] .macro-summary-header {
+  margin-bottom: 0.55rem;
+}
+html[data-density="compact"] .macro-weather-banner {
+  margin-bottom: 0.55rem;
+  padding: 0.48rem 0.72rem;
+  gap: 0.35rem 0.7rem;
+}
+html[data-density="compact"] .macro-category-tabs {
+  margin-bottom: 0.65rem;
+  gap: 0.32rem;
+}
+html[data-density="compact"] .macro-groups {
+  gap: 0.75rem;
+}
+html[data-density="compact"] .macro-group-head {
+  margin-bottom: 0.42rem;
+  padding-bottom: 0.28rem;
+}
+html[data-density="compact"] .macro-focus {
+  gap: 0.25rem;
+}
+html[data-density="compact"] .macro-reading {
+  font-size: 1.32rem;
+}
+html[data-density="compact"] .macro-description {
+  padding-bottom: 0.15rem;
+  font-size: 0.76rem;
+  line-height: 1.32;
+}
+html[data-density="compact"] .macro-focus-row:last-child {
+  margin-top: 0.1rem;
+  padding-top: 0.26rem;
+}
+html[data-density="compact"] .fx-panel {
+  margin-block: 0 0.9rem;
+  padding: 0.72rem 0.85rem;
+}
+html[data-density="compact"] .fx-values {
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+html[data-density="compact"] .fx-table-wrap :is(th, td) {
+  padding: 0.36rem 0.52rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+html[data-density="compact"] .macro-controls {
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+html[data-density="compact"] .image-section {
+  gap: 0.65rem;
+}
+html[data-density="compact"] .image-card {
+  padding: 0.55rem;
 }
 
 /* === 16. Hidden State (last in cascade; zero !important) === */

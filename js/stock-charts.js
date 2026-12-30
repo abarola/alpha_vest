@@ -2796,18 +2796,28 @@
     section.dataset.state = "ready";
     status.hidden = true;
     mountCharts(root, loaded);
+    let analyticsSlots = section.querySelector(".stock-analytics-slots");
+    if (!analyticsSlots) {
+      analyticsSlots = document.createElement("div");
+      analyticsSlots.className = "stock-analytics-slots";
+      section.append(analyticsSlots);
+    }
     let raSlot = document.getElementById("stock-return-anatomy-slot");
     if (!raSlot) {
       raSlot = document.createElement("div");
       raSlot.id = "stock-return-anatomy-slot";
-      section.append(raSlot);
+      analyticsSlots.append(raSlot);
+    } else if (raSlot.parentElement !== analyticsSlots) {
+      analyticsSlots.append(raSlot);
     }
     mountInlineReturnAnatomy(raSlot, symbol);
     let expSlot = document.getElementById("stock-expectations-slot");
     if (!expSlot) {
       expSlot = document.createElement("div");
       expSlot.id = "stock-expectations-slot";
-      section.append(expSlot);
+      analyticsSlots.append(expSlot);
+    } else if (expSlot.parentElement !== analyticsSlots) {
+      analyticsSlots.append(expSlot);
     }
     mountInlineExpectations(expSlot, symbol);
   };
