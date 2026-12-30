@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Expectations: 515 Stock Base Rates | BayesDemon</title>
+    <meta name="description" content="Reverse-DCF base rates for 515 stocks, median +9.7%/yr implied EPS, 36.2% historical odds. 59 Low-Bar Quality &amp; 74 Priced for Perfection." />
+    <meta name="theme-color" content="#091318" />
+    <link rel="canonical" href="https://bayesdemon.com/expectations" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="BayesDemon Quantitative Research Feed" href="https://bayesdemon.com/feed.xml" />
+    <meta property="og:site_name" content="BayesDemon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Market Expectations: 515 Stock Base Rates | BayesDemon" />
+    <meta property="og:description" content="Reverse-DCF base rates for 515 stocks, median +9.7%/yr implied EPS, 36.2% historical odds. 59 Low-Bar Quality &amp; 74 Priced for Perfection." />
+    <meta property="og:url" content="https://bayesdemon.com/expectations" />
+    <meta property="og:image" content="https://bayesdemon.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Market Expectations: 515 Stock Base Rates | BayesDemon" />
+    <meta name="twitter:description" content="Reverse-DCF base rates for 515 stocks, median +9.7%/yr implied EPS, 36.2% historical odds. 59 Low-Bar Quality &amp; 74 Priced for Perfection." />
+    <meta name="twitter:image" content="https://bayesdemon.com/og-image.png" />
+    <meta name="twitter:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
+    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Market Expectations: 515 Stock Base Rates | BayesDemon","url":"https://bayesdemon.com/expectations","description":"Reverse-DCF base rates for 515 stocks, median +9.7%/yr implied EPS, 36.2% historical odds. 59 Low-Bar Quality & 74 Priced for Perfection.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-28"},{"@type":"Dataset","name":"Market Expectations: 515 Stock Base Rates | BayesDemon","url":"https://bayesdemon.com/expectations","description":"Reverse-DCF base rates for 515 stocks, median +9.7%/yr implied EPS, 36.2% historical odds. 59 Low-Bar Quality & 74 Priced for Perfection.","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-28","variableMeasured":["Implied 10Y/5Y EPS Growth CAGR (%/yr)","Empirical Revenue-Tier Base-Rate Survival Odds (%)","Exit P/E Rerating Shift (pp/yr)","Low-Bar Quality & Priced-for-Perfection Regime Flags"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bayesdemon.com/data/expectations.json"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Market Expectations","item":"https://bayesdemon.com/expectations"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Bayesian Base-Rate Reverse-DCF?","acceptedAnswer":{"@type":"Answer","text":"A traditional DCF tries to predict a stock’s exact future cash flows—a notoriously fragile exercise. A Reverse-DCF flips the question around: starting from today’s price and a chosen exit P/E, it solves for the annual EPS growth rate the market is implicitly demanding to earn your target return. Layering empirical 1995–2026 base rates tells you what percentage of similar-sized companies actually achieved that growth rate."}},{"@type":"Question","name":"Why condition historical base rates on starting revenue size?","acceptedAnswer":{"@type":"Answer","text":"Growing EPS at 20% per year from a $500M revenue base is far more common than doing so from a $100B+ revenue base. Conditioning on five revenue tiers accounts for the law of large numbers so mega-caps are not unfairly graded against small-cap growth distributions—and vice versa."}},{"@type":"Question","name":"What does “Low-Bar Quality” versus “Priced for Perfection” mean?","acceptedAnswer":{"@type":"Answer","text":"Under your active return and exit P/E assumptions, Low-Bar Quality flags businesses earning at least 15% ROIC whose implied EPS growth was achieved by 50% or more of historical peers in the same revenue tier. Priced for Perfection flags stocks requiring an EPS growth rate that 10% or fewer of historical peers ever sustained."}}]}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="styles.css?v=2f92d14f" />
+  </head>
+  <body class="expectations-page standalone-tool-page">
+    <header class="main-header">
+      <a class="skip-link" href="#main-content">Skip to main content</a>
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="brand"><a href="/">BayesDemon</a></div>
+        <button type="button" class="nav-search-trigger" aria-label="Search tickers and research" aria-haspopup="dialog"><span class="nav-search-icon" aria-hidden="true">⌕</span><span class="nav-search-label">Search…</span><kbd aria-hidden="true">⌘K</kbd></button>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">☰</button>
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="/#overview">Overview</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
+            <ul id="stocks-nav" class="dropdown">
+              <li><a href="/stock-rankings">Stock rankings</a></li>
+              <li><a href="/compare">Compare stocks</a></li>
+              <li><a href="/return-anatomy">Return anatomy</a></li>
+              <li><a href="/expectations">Market expectations</a></li>
+              <li><a href="/superinvestors">Superinvestors 13F</a></li>
+              <li><a href="/spinoffs">Spinoffs</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="markets-nav">Markets <span aria-hidden="true">⌄</span></button>
+            <ul id="markets-nav" class="dropdown">
+              <li><a href="/sp500-drawdown">S&P 500 drawdown</a></li>
+              <li><a href="/market-movers">Market movers</a></li>
+              <li><a href="/sector-monitor">Sector monitor</a></li>
+              <li><a href="/macro">Macro dashboard</a></li>
+              <li><a href="/#portfolio">Portfolio risk signals</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="strategy-nav">Strategy <span aria-hidden="true">⌄</span></button>
+            <ul id="strategy-nav" class="dropdown">
+              <li><a href="/#current-portfolio">Model portfolio targets</a></li>
+              <li><a href="/backtest">Strategy backtest</a></li>
+              <li><a href="/power_law">Power law</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="research-nav">Research <span aria-hidden="true">⌄</span></button>
+            <ul id="research-nav" class="dropdown">
+              <li><a href="/venture-capital">Venture capital</a></li>
+              <li><a href="/compounding-calculator">Compounding calculator</a></li>
+              <li><a href="/break-even-calculator">Break-even calculator</a></li>
+              <li><a href="/tax-drag-calculator">Tax drag calculator</a></li>
+              <li><a href="/glossary">Glossary</a></li>
+              <li><a href="/about">About & methodology</a></li>
+              <li><a href="/#links">Resources</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="exp-main">
+      <section class="hero hero-compact exp-hero" data-no-reveal>
+        <p class="exp-eyebrow">Bayesian Base-Rate Reverse-DCF</p>
+        <h1>Market Expectations</h1>
+        <p class="hero-description">
+          Skip fragile point-estimate price targets. Reverse-engineer the annual EPS growth priced into every stock, then grade it against empirical 1995–2026 base rates for companies of the same revenue size.
+        </p>
+
+        <div class="exp-hero-bar">
+          <div id="exp-horizon-tabs" class="exp-horizon-tabs" role="tablist" aria-label="Projection horizon">
+            <button type="button" class="exp-horizon-btn is-active" role="tab" aria-selected="true" data-horizon="10y">10Y</button>
+            <button type="button" class="exp-horizon-btn" role="tab" aria-selected="false" data-horizon="5y">5Y</button>
+          </div>
+          <p id="exp-asof" class="exp-asof">Empirical SEC base rates · 1995–2026</p>
+        </div>
+
+        <div id="exp-kpi-grid" class="exp-kpi-grid" aria-label="Market median expectations summary">
+          <article class="exp-kpi-card">
+            <span class="exp-kpi-label">Median Implied EPS</span>
+            <strong id="exp-kpi-imp" class="exp-kpi-val">+9.7%/yr</strong>
+            <span id="exp-kpi-count" class="exp-kpi-sub">515 eligible stocks (10Y)</span>
+          </article>
+          <article class="exp-kpi-card">
+            <span class="exp-kpi-label">Median Base-Rate Odds</span>
+            <strong id="exp-kpi-odds" class="exp-kpi-val">36.2%</strong>
+            <span class="exp-kpi-sub">Historical peer survival</span>
+          </article>
+          <article class="exp-kpi-card">
+            <span class="exp-kpi-label">Low-Bar Quality</span>
+            <strong id="exp-kpi-lowbar" class="exp-kpi-val">59</strong>
+            <span class="exp-kpi-sub">Odds ≥ 50% &amp; ROIC ≥ 15%</span>
+          </article>
+          <article class="exp-kpi-card">
+            <span class="exp-kpi-label">Priced for Perfection</span>
+            <strong id="exp-kpi-perfection" class="exp-kpi-val">74</strong>
+            <span class="exp-kpi-sub">Historical odds ≤ 10%</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section exp-assumptions-section" aria-label="Interactive assumption controls" data-no-reveal>
+        <div class="exp-assumptions-bar">
+          <div class="exp-assumption-group">
+            <div class="exp-assumption-head">
+              <label for="exp-r-slider" class="exp-assumption-label">Target Annual Return</label>
+              <strong id="exp-r-val" class="exp-assumption-val">10.0%/yr</strong>
+            </div>
+            <div class="exp-assumption-row">
+              <div id="exp-r-presets" class="exp-pill-group" role="group" aria-label="Target return presets">
+                <button type="button" class="exp-pill" data-r="8">8%</button>
+                <button type="button" class="exp-pill is-active" data-r="10">10%</button>
+                <button type="button" class="exp-pill" data-r="12">12%</button>
+                <button type="button" class="exp-pill" data-r="15">15%</button>
+              </div>
+              <input id="exp-r-slider" class="exp-slider" type="range" min="6" max="20" step="0.5" value="10" aria-label="Target annual return percent" />
+            </div>
+          </div>
+
+          <div class="exp-assumption-group">
+            <div class="exp-assumption-head">
+              <label for="exp-exit-slider" class="exp-assumption-label">Exit P/E Assumption</label>
+              <strong id="exp-exit-val" class="exp-assumption-val">Own 10Y Med ≤25×</strong>
+            </div>
+            <div class="exp-assumption-row">
+              <div id="exp-exit-modes" class="exp-pill-group" role="group" aria-label="Exit P/E modes">
+                <button type="button" class="exp-pill is-active" data-exit-mode="med25">Own Med ≤25×</button>
+                <button type="button" class="exp-pill" data-exit-mode="mkt20">Market 20×</button>
+                <button type="button" class="exp-pill" data-exit-mode="cons15">15×</button>
+                <button type="button" class="exp-pill" data-exit-mode="current">No Rerating</button>
+              </div>
+              <input id="exp-exit-slider" class="exp-slider" type="range" min="8" max="40" step="1" value="20" aria-label="Custom exit P/E multiple" />
+            </div>
+          </div>
+
+          <div class="exp-assumption-reset-wrap">
+            <button id="exp-reset-btn" class="exp-action-btn" type="button">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <p id="exp-status" class="exp-status" role="status">Loading Market Expectations dataset…</p>
+      <noscript><p class="exp-status">Enable JavaScript for interactive Reverse-DCF sliders, distribution curves, PNG share cards, and live screener filtering. Static 10-year Low-Bar Quality picks appear below.</p></noscript>
+
+      <section id="exp-spotlight-section" class="content-section exp-section" aria-labelledby="exp-spotlight-section-title" data-no-reveal>
+        <h2 id="exp-spotlight-section-title" class="sr-only">Stock Reverse-DCF &amp; Base-Rate Spotlight</h2>
+        <div class="exp-controls-row">
+          <div class="exp-picker">
+            <label class="exp-picker-label" for="exp-ticker-input">Inspect stock</label>
+            <div class="exp-combobox">
+              <input
+                id="exp-ticker-input"
+                class="exp-input"
+                type="search"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="Ticker or company (e.g. AAPL, PLTR)…"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="exp-ticker-list"
+              />
+              <ul id="exp-ticker-list" class="exp-dropdown" role="listbox" aria-label="Stock suggestions" hidden></ul>
+            </div>
+          </div>
+
+          <div class="exp-presets" role="group" aria-label="Example stocks">
+            <span class="exp-presets-label">Try</span>
+            <button type="button" class="exp-preset-btn" data-ticker="AAPL">AAPL</button>
+            <button type="button" class="exp-preset-btn" data-ticker="MSFT">MSFT</button>
+            <button type="button" class="exp-preset-btn" data-ticker="NVDA">NVDA</button>
+            <button type="button" class="exp-preset-btn" data-ticker="GOOGL">GOOGL</button>
+            <button type="button" class="exp-preset-btn" data-ticker="PLTR">PLTR</button>
+          </div>
+
+          <div class="exp-actions">
+            <button id="exp-export-png" class="exp-action-btn exp-action-btn--primary" type="button">Share Card (PNG)</button>
+            <button id="exp-copy-md" class="exp-action-btn" type="button">Copy Markdown</button>
+            <button id="exp-copy-link" class="exp-action-btn" type="button">Copy Link</button>
+          </div>
+        </div>
+
+        <p id="exp-notice" class="exp-notice" role="status" aria-live="polite" hidden></p>
+
+        <div class="exp-spotlight-card">
+          <div class="exp-spotlight-head">
+            <div class="exp-spotlight-id">
+              <div class="exp-title-line">
+                <h3 id="exp-spotlight-title">Apple Inc. (AAPL)</h3>
+                <span id="exp-spotlight-badge" class="exp-badge">—</span>
+              </div>
+              <p id="exp-spotlight-meta" class="exp-spotlight-meta">Loading base-rate distribution…</p>
+            </div>
+            <div class="exp-spotlight-links">
+              <a id="exp-scorecard-link" class="exp-ext-link" href="/stock-rankings">Full Scorecard →</a>
+              <a id="exp-anatomy-link" class="exp-ext-link" href="/return-anatomy">Return Anatomy →</a>
+            </div>
+          </div>
+
+          <div id="exp-stats-strip" class="exp-stats-strip" aria-label="Reverse-DCF assumptions and outputs"></div>
+
+          <div id="exp-chart-wrap" class="exp-chart-wrap" aria-label="Empirical EPS growth base-rate histogram">
+            <p class="exp-empty-msg">Loading base-rate curve…</p>
+          </div>
+
+          <p id="exp-verdict" class="exp-verdict"></p>
+        </div>
+      </section>
+
+      <section id="exp-scatter-section" class="content-section exp-section" aria-labelledby="exp-scatter-title" data-no-reveal>
+        <div class="exp-section-head">
+          <div>
+            <h2 id="exp-scatter-title">Market Expectations Map</h2>
+            <p class="exp-section-sub">Every eligible stock plotted by required EPS growth (X) vs. historical base-rate odds or ROIC (Y). Click any dot to inspect its curve.</p>
+          </div>
+          <div class="exp-scatter-controls">
+            <div id="exp-y-toggle" class="exp-pill-group" role="group" aria-label="Scatter Y-axis metric">
+              <button type="button" class="exp-pill is-active" data-yaxis="odds">Base-Rate Odds %</button>
+              <button type="button" class="exp-pill" data-yaxis="roic">ROIC %</button>
+            </div>
+            <div class="exp-scatter-legend" aria-hidden="true">
+              <span><i class="exp-dot-key exp-dot-key--lowbar"></i>Low-Bar</span>
+              <span><i class="exp-dot-key exp-dot-key--ok"></i>Reasonable</span>
+              <span><i class="exp-dot-key exp-dot-key--mod"></i>Moderate</span>
+              <span><i class="exp-dot-key exp-dot-key--perf"></i>Perfection</span>
+            </div>
+          </div>
+        </div>
+        <div id="exp-scatter-wrap" class="exp-scatter-wrap">
+          <p class="exp-empty-msg">Loading market expectations scatter…</p>
+        </div>
+      </section>
+
+      <section id="exp-screener-section" class="content-section exp-section" aria-labelledby="exp-screener-title" data-no-reveal>
+        <div class="exp-section-head">
+          <div>
+            <h2 id="exp-screener-title">Expectations Screener</h2>
+            <p id="exp-section-count" class="exp-section-sub">Sort and filter the entire universe live as you adjust return and exit P/E assumptions.</p>
+          </div>
+        </div>
+
+        <div id="exp-filter-tabs" class="exp-tabs" role="tablist" aria-label="Filter by expectations cohort">
+          <button type="button" class="exp-tab is-active" role="tab" aria-selected="true" data-tab="all">All <span class="exp-tab-count" data-count-for="all">0</span></button>
+          <button type="button" class="exp-tab" role="tab" aria-selected="false" data-tab="lowbar">Low-Bar Quality <span class="exp-tab-count" data-count-for="lowbar">0</span></button>
+          <button type="button" class="exp-tab" role="tab" aria-selected="false" data-tab="perfection">Priced for Perfection <span class="exp-tab-count" data-count-for="perfection">0</span></button>
+          <button type="button" class="exp-tab" role="tab" aria-selected="false" data-tab="discount">Expectation Discount <span class="exp-tab-count" data-count-for="discount">0</span></button>
+          <button type="button" class="exp-tab" role="tab" aria-selected="false" data-tab="reversion">Multiple Reversion <span class="exp-tab-count" data-count-for="reversion">0</span></button>
+        </div>
+
+        <div class="exp-toolbar">
+          <label class="exp-toolbar-field">
+            <span class="sr-only">Filter by sector</span>
+            <select id="exp-sector-filter" class="exp-select" aria-label="Filter by sector">
+              <option value="">All sectors</option>
+            </select>
+          </label>
+          <label class="exp-toolbar-field exp-toolbar-search">
+            <span class="sr-only">Search table</span>
+            <input id="exp-table-search" class="exp-input exp-input--sm" type="search" placeholder="Filter ticker or company…" aria-label="Filter screener by ticker or company" />
+          </label>
+          <span id="exp-visible-count" class="exp-visible-count">—</span>
+        </div>
+
+        <div class="exp-table-wrap table-container">
+          <table id="exp-table" class="exp-table">
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" class="exp-sort-btn" data-sort="t">Stock</button></th>
+                <th scope="col" class="exp-col-sector"><button type="button" class="exp-sort-btn" data-sort="s">Sector</button></th>
+                <th scope="col" class="is-num"><button type="button" class="exp-sort-btn" data-sort="pe">P/E</button></th>
+                <th scope="col" class="is-num exp-col-exit"><button type="button" class="exp-sort-btn" data-sort="exitPe">Exit P/E</button></th>
+                <th scope="col" class="exp-col-tier"><button type="button" class="exp-sort-btn" data-sort="revB">Size Tier</button></th>
+                <th scope="col" class="is-num"><button type="button" class="exp-sort-btn" data-sort="imp">Implied EPS</button></th>
+                <th scope="col" class="is-num"><button type="button" class="exp-sort-btn is-active" data-sort="odds">Odds</button></th>
+                <th scope="col" class="is-num exp-col-roic"><button type="button" class="exp-sort-btn" data-sort="roic">ROIC</button></th>
+                <th scope="col" class="is-num exp-col-hist5"><button type="button" class="exp-sort-btn" data-sort="hist5">5Y Hist</button></th>
+                <th scope="col" class="exp-col-regime">Bar</th>
+              </tr>
+            </thead>
+            <tbody id="exp-table-body"><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/TROW-US" class="exp-ticker-link">TROW</a><span class="exp-company-sub">Price T Rowe Group Inc.</span></td><td class="exp-col-sector">Financials</td><td class="is-num">9.6×</td><td class="is-num exp-col-exit">18.9×</td><td class="exp-col-tier">$5B–$25B</td><td class="is-num exp-cell-imp">−2.4%</td><td class="is-num exp-cell-odds exp-pos">86.9%</td><td class="is-num exp-col-roic">18.4%</td><td class="is-num exp-col-hist5">−1.5%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/SMCI-US" class="exp-ticker-link">SMCI</a><span class="exp-company-sub">Super Micro Computer, Inc.</span></td><td class="exp-col-sector">Information Technology</td><td class="is-num">5.6×</td><td class="is-num exp-col-exit">18.6×</td><td class="exp-col-tier">$25B–$100B</td><td class="is-num exp-cell-imp">−2.4%</td><td class="is-num exp-cell-odds exp-pos">86.1%</td><td class="is-num exp-col-roic">16.1%</td><td class="is-num exp-col-hist5">+73.2%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/NVO-US" class="exp-ticker-link">NVO</a><span class="exp-company-sub">NVO</span></td><td class="exp-col-sector">—</td><td class="is-num">10.3×</td><td class="is-num exp-col-exit">23.0×</td><td class="exp-col-tier">$25B–$100B</td><td class="is-num exp-cell-imp">−1.9%</td><td class="is-num exp-cell-odds exp-pos">85.2%</td><td class="is-num exp-col-roic">52.7%</td><td class="is-num exp-col-hist5">+21.1%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/LULU-US" class="exp-ticker-link">LULU</a><span class="exp-company-sub">lululemon athletica inc.</span></td><td class="exp-col-sector">Consumer Discretionary</td><td class="is-num">8.8×</td><td class="is-num exp-col-exit">25.0×</td><td class="exp-col-tier">$5B–$25B</td><td class="is-num exp-cell-imp">−1.0%</td><td class="is-num exp-cell-odds exp-pos">83.8%</td><td class="is-num exp-col-roic">31.5%</td><td class="is-num exp-col-hist5">+24.1%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/HRB-US" class="exp-ticker-link">HRB</a><span class="exp-company-sub">H&amp;R Block Inc.</span></td><td class="exp-col-sector">—</td><td class="is-num">8.7×</td><td class="is-num exp-col-exit">13.2×</td><td class="exp-col-tier">$1B–$5B</td><td class="is-num exp-cell-imp">+2.0%</td><td class="is-num exp-cell-odds exp-pos">82.7%</td><td class="is-num exp-col-roic">58.4%</td><td class="is-num exp-col-hist5">+12.9%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/WTM-US" class="exp-ticker-link">WTM</a><span class="exp-company-sub">White Mountains Insurance Group Ltd.</span></td><td class="exp-col-sector">—</td><td class="is-num">5.3×</td><td class="is-num exp-col-exit">10.4×</td><td class="exp-col-tier">$1B–$5B</td><td class="is-num exp-cell-imp">+2.8%</td><td class="is-num exp-cell-odds exp-pos">80.6%</td><td class="is-num exp-col-roic">17.3%</td><td class="is-num exp-col-hist5">+14.8%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/PDD-US" class="exp-ticker-link">PDD</a><span class="exp-company-sub">Pinduoduo Inc.</span></td><td class="exp-col-sector">—</td><td class="is-num">9.9×</td><td class="is-num exp-col-exit">25.0×</td><td class="exp-col-tier">$25B–$100B</td><td class="is-num exp-cell-imp">+0.2%</td><td class="is-num exp-cell-odds exp-pos">80.0%</td><td class="is-num exp-col-roic">24.6%</td><td class="is-num exp-col-hist5">—</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/LVS-US" class="exp-ticker-link">LVS</a><span class="exp-company-sub">Las Vegas Sands Corp.</span></td><td class="exp-col-sector">Consumer Discretionary</td><td class="is-num">15.1×</td><td class="is-num exp-col-exit">25.0×</td><td class="exp-col-tier">$5B–$25B</td><td class="is-num exp-cell-imp">+1.2%</td><td class="is-num exp-cell-odds exp-pos">77.6%</td><td class="is-num exp-col-roic">16.9%</td><td class="is-num exp-col-hist5">−10.9%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/PYPL-US" class="exp-ticker-link">PYPL</a><span class="exp-company-sub">PayPal Holdings Inc.</span></td><td class="exp-col-sector">Financials</td><td class="is-num">10.8×</td><td class="is-num exp-col-exit">25.0×</td><td class="exp-col-tier">$25B–$100B</td><td class="is-num exp-cell-imp">+0.9%</td><td class="is-num exp-cell-odds exp-pos">77.5%</td><td class="is-num exp-col-roic">22.0%</td><td class="is-num exp-col-hist5">+8.9%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr><tr class="exp-row"><td class="exp-cell-stock"><a href="/stocks/PRI-US" class="exp-ticker-link">PRI</a><span class="exp-company-sub">Primerica, Inc.</span></td><td class="exp-col-sector">—</td><td class="is-num">10.4×</td><td class="is-num exp-col-exit">13.1×</td><td class="exp-col-tier">$1B–$5B</td><td class="is-num exp-cell-imp">+4.2%</td><td class="is-num exp-cell-odds exp-pos">76.6%</td><td class="is-num exp-col-roic">42.8%</td><td class="is-num exp-col-hist5">+19.1%</td><td class="exp-col-regime"><span class="exp-badge exp-badge--sm exp-badge--lowbar">Low-Bar</span></td></tr></tbody>
+          </table>
+        </div>
+        <div class="exp-show-more-wrap">
+          <button id="exp-show-more" class="exp-action-btn" type="button" hidden>Show all</button>
+        </div>
+      </section>
+
+      <section class="content-section exp-section exp-method-section" aria-labelledby="exp-method-title" data-no-reveal>
+        <details class="exp-method-details">
+          <summary><h2 id="exp-method-title">Methodology, Formula &amp; Survivorship-Tilt Disclosure</h2></summary>
+          <div class="exp-method-body">
+            <p><strong>Closed-form Reverse-DCF equation:</strong> Given a target annual return <em>r</em>, horizon <em>T</em> (10 or 5 years), current P/E <em>M₀</em>, exit P/E <em>M<sub>exit</sub></em>, and SEC cash dividend yield <em>y</em> (clamped to 0–10%), the required annual EPS CAGR is:</p>
+            <p class="exp-formula"><code>g_imp = ((1 + r) / (1 + y)) × (M₀ / M_exit)^(1/T) − 1</code></p>
+            <p><strong>Size-tier conditioning (Base Rates):</strong> Instead of guessing what growth rate is “reasonable,” every stock is benchmarked against empirical 1995–2026 SEC company-periods with similar starting revenue (<code>&lt;$1B</code>, <code>$1B–$5B</code>, <code>$5B–$25B</code>, <code>$25B–$100B</code>, <code>$100B+</code>). Periods with starting net margin below 1.5%, non-positive beginning/ending earnings, distorted diluted-to-basic share counts, or annualized share changes above ±14% are excluded to prevent trough-base and split distortions.</p>
+            <p><strong>TTM EPS preference &amp; exit multiple:</strong> Current P/E uses split-adjusted market price divided by Yahoo Finance USD-aligned TTM EPS (falling back to latest SEC FY EPS only when TTM EPS is unavailable). The default exit multiple is the stock’s own historical median P/E clamped to 8×–25× (or 20× when unavailable). Missing historical medians and missing ROIC values are never fabricated as zero.</p>
+            <p><strong>Survivorship-tilt disclosure:</strong> Empirical base-rate odds are measured across currently tracked surviving listed firms in the database. Because failed, delisted, and bankrupt companies are absent, historical survival percentages represent an <em>upper bound</em>—true unconditional odds of sustaining extreme growth are even lower.</p>
+            <p><strong>Educational research only:</strong> Nothing on this page is personalized financial advice or a recommendation to buy or sell any security.</p>
+          </div>
+        </details>
+      </section>
+
+        <section class="seo-faq" aria-labelledby="exp-faq-title">
+          <h2 id="exp-faq-title">Frequently Asked Questions</h2>
+          <details class="seo-faq-item">
+            <summary>What is a Bayesian Base-Rate Reverse-DCF?</summary>
+            <div class="seo-faq-answer"><p>A traditional DCF tries to predict a stock’s exact future cash flows—a notoriously fragile exercise. A Reverse-DCF flips the question around: starting from today’s price and a chosen exit P/E, it solves for the annual EPS growth rate the market is implicitly demanding to earn your target return. Layering empirical 1995–2026 base rates tells you what percentage of similar-sized companies actually achieved that growth rate.</p></div>
+          </details>
+          <details class="seo-faq-item">
+            <summary>Why condition historical base rates on starting revenue size?</summary>
+            <div class="seo-faq-answer"><p>Growing EPS at 20% per year from a $500M revenue base is far more common than doing so from a $100B+ revenue base. Conditioning on five revenue tiers accounts for the law of large numbers so mega-caps are not unfairly graded against small-cap growth distributions—and vice versa.</p></div>
+          </details>
+          <details class="seo-faq-item">
+            <summary>What does “Low-Bar Quality” versus “Priced for Perfection” mean?</summary>
+            <div class="seo-faq-answer"><p>Under your active return and exit P/E assumptions, Low-Bar Quality flags businesses earning at least 15% ROIC whose implied EPS growth was achieved by 50% or more of historical peers in the same revenue tier. Priced for Perfection flags stocks requiring an EPS growth rate that 10% or fewer of historical peers ever sustained.</p></div>
+          </details>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
+      <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
+    </footer>
+
+    <script src="js/nav.js?v=e61b6c07" defer></script>
+    <script src="js/expectations.js?v=0cc89ce6" defer></script>
+  </body>
+</html>

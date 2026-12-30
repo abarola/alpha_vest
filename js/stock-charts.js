@@ -2207,6 +2207,289 @@
     container.append(card);
   }
 
+  const EXP_HORIZONS = ["10y", "5y"];
+  const EXP_HORIZON_LABELS = { "10y": "10Y", "5y": "5Y" };
+  let expDataPromise = null;
+
+  function loadExpectationsData() {
+    if (!expDataPromise) {
+      expDataPromise = (async () => {
+        const urls = ["/data/expectations.json", "../data/expectations.json", "data/expectations.json"];
+        for (const u of urls) {
+          try {
+            const resp = await fetch(u, { cache: "no-store" });
+            if (resp.ok) {
+              const json = await resp.json();
+              if (json && Array.isArray(json.stocks)) return json;
+            }
+          } catch {
+            // Try next candidate path.
+          }
+        }
+        return null;
+      })();
+    }
+    return expDataPromise;
+  }
+
+  function expBadgeClass(regime) {
+    if (regime === "Low-Bar Quality") return "exp-badge--lowbar";
+    if (regime === "Reasonable Bar") return "exp-badge--ok";
+    if (regime === "Priced for Perfection") return "exp-badge--perf";
+    if (regime === "High Bar") return "exp-badge--high";
+    return "exp-badge--mod";
+  }
+
+  function expShortRegime(regime) {
+    if (regime === "Priced for Perfection") return "Perfection";
+    if (regime === "Low-Bar Quality") return "Low-Bar";
+    if (regime === "Reasonable Bar") return "Reasonable";
+    if (regime === "High Bar") return "High Bar";
+    return "Moderate";
+  }
+
+  function expFmtOdds(v) {
+    if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+    const c = Math.max(0, Math.min(100, Math.abs(v) < 0.05 ? 0 : v));
+    return `${c.toFixed(1)}%`;
+  }
+
+  function buildCompactBaseRateSvg(dist, d, ticker, hKey, tierLabel) {
+    const width = 620;
+    const height = 168;
+    const ml = 34;
+    const mr = 14;
+    const mt = 28;
+    const mb = 28;
+    const plotW = width - ml - mr;
+    const plotH = height - mt - mb;
+
+    const svg = raSvgEl("svg", {
+      viewBox: `0 0 ${width} ${height}`,
+      width: "100%",
+      role: "img",
+      class: "exp-inline-svg",
+      "aria-label": `${ticker} ${hKey.toUpperCase()} implied EPS growth vs ${tierLabel} historical base rates`,
+    });
+
+    const edges = (dist && Array.isArray(dist.histEdges)) ? dist.histEdges : [-25, -20, -15, -10, -5, 0, 5, 10, 15, 20, 25, 30, 35, 40];
+    const bins = (dist && Array.isArray(dist.hist)) ? dist.hist : [];
+    const xMin = edges[0] - 5;
+    const xMax = edges[edges.length - 1] + 5;
+    const maxPct = Math.max(10, ...bins.map(v => (typeof v === "number" && Number.isFinite(v) ? v : 0)));
+    const yMax = Math.ceil(maxPct / 5) * 5;
+    const xToPx = v => ml + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * plotW;
+    const yToPx = v => mt + plotH - (v / yMax) * plotH;
+
+    const tailColor = d.odds <= 10 ? "#f87171" : (d.odds < 25 ? "#fb923c" : "#2ed3b7");
+    const needleColor = d.odds <= 10 ? "#fb7185" : (d.odds < 25 ? "#fbbf24" : "#5eead4");
+
+    svg.append(
+      raSvgEl("line", {
+        x1: ml,
+        x2: width - mr,
+        y1: (mt + plotH).toFixed(1),
+        y2: (mt + plotH).toFixed(1),
+        stroke: "#597984",
+        "stroke-width": "1",
+      })
+    );
+
+    for (let i = 0; i <= edges.length; i++) {
+      const bLo = i === 0 ? xMin : edges[i - 1];
+      const bHi = i === edges.length ? xMax : edges[i];
+      const pct = typeof bins[i] === "number" && Number.isFinite(bins[i]) ? bins[i] : 0;
+      const x0 = xToPx(bLo) + 1.5;
+      const x1 = xToPx(bHi) - 1.5;
+      const y0 = yToPx(pct);
+      const bh = Math.max(0, mt + plotH - y0);
+      if (bh > 0) {
+        svg.append(
+          raSvgEl("rect", {
+            x: x0.toFixed(1),
+            y: y0.toFixed(1),
+            width: Math.max(2, x1 - x0).toFixed(1),
+            height: bh.toFixed(1),
+            rx: "2",
+            fill: bHi > d.imp ? tailColor : "#233942",
+            opacity: bHi > d.imp ? "0.84" : "0.85",
+          })
+        );
+      }
+    }
+
+    for (let xv = -20; xv <= 40; xv += 20) {
+      svg.append(
+        raSvgEl(
+          "text",
+          {
+            x: xToPx(xv).toFixed(1),
+            y: (height - 8).toFixed(1),
+            fill: "#8aa4ad",
+            "font-size": "9.5",
+            "font-family": "JetBrains Mono, ui-monospace, monospace",
+            "text-anchor": "middle",
+          },
+          xv === 0 ? "0%" : `${xv > 0 ? "+" : "−"}${Math.abs(xv)}%`
+        )
+      );
+    }
+
+    if (dist && typeof dist.median === "number" && Number.isFinite(dist.median)) {
+      const mx = xToPx(dist.median);
+      svg.append(
+        raSvgEl("line", {
+          x1: mx.toFixed(1),
+          x2: mx.toFixed(1),
+          y1: mt + 2,
+          y2: (mt + plotH).toFixed(1),
+          stroke: "#95adb5",
+          "stroke-width": "1",
+          "stroke-dasharray": "3,3",
+        })
+      );
+    }
+
+    const nx = xToPx(d.imp);
+    const alignRight = nx > width - 150;
+    const alignLeft = nx < ml + 105;
+    svg.append(
+      raSvgEl("line", {
+        x1: nx.toFixed(1),
+        x2: nx.toFixed(1),
+        y1: mt - 4,
+        y2: (mt + plotH).toFixed(1),
+        stroke: needleColor,
+        "stroke-width": "2.2",
+      }),
+      raSvgEl("circle", {
+        cx: nx.toFixed(1),
+        cy: (mt - 4).toFixed(1),
+        r: "3.5",
+        fill: needleColor,
+      }),
+      raSvgEl(
+        "text",
+        {
+          x: (alignRight ? nx - 5 : (alignLeft ? nx + 5 : nx)).toFixed(1),
+          y: (mt - 11).toFixed(1),
+          fill: needleColor,
+          "font-size": "10",
+          "font-weight": "700",
+          "font-family": "JetBrains Mono, ui-monospace, monospace",
+          "text-anchor": alignRight ? "end" : (alignLeft ? "start" : "middle"),
+        },
+        `Implied ${raFmtPct(d.imp)}/yr · ${expFmtOdds(d.odds)} odds`
+      )
+    );
+
+    return svg;
+  }
+
+  async function mountInlineExpectations(container, rawSymbol) {
+    if (!container || !rawSymbol) return;
+    const payload = await loadExpectationsData();
+    if (!payload || !Array.isArray(payload.stocks)) return;
+    const symUp = String(rawSymbol).trim().toUpperCase();
+    const baseT = symUp.split(":", 1)[0];
+    const stock =
+      payload.stocks.find(s => String(s.sym || "").toUpperCase() === symUp) ||
+      payload.stocks.find(s => String(s.t || "").toUpperCase() === baseT) ||
+      payload.stocks.find(s => String(s.t || "").toUpperCase().replace(".", "-") === baseT.replace(".", "-"));
+    if (!stock || !stock.h) return;
+
+    const avail = EXP_HORIZONS.filter(h => Boolean(stock.h[h]));
+    if (!avail.length) return;
+    let activeH = avail[0];
+
+    const tierLabels = payload.tierLabels || {};
+    const baseRates = payload.baseRates || {};
+    const span = payload.baseRateSpan || "1995–2026";
+
+    const existing = container.querySelector(".exp-inline-card");
+    if (existing) existing.remove();
+
+    const card = document.createElement("div");
+    card.className = "sc-card exp-inline-card";
+    card.id = "stock-expectations";
+
+    const renderCard = () => {
+      const d = stock.h[activeH];
+      const dist = baseRates[activeH] && baseRates[activeH][stock.tier];
+      const tierLabel = tierLabels[stock.tier] || stock.tier;
+
+      const head = document.createElement("div");
+      head.className = "exp-inline-head";
+
+      const titleWrap = document.createElement("div");
+      const h3 = document.createElement("h3");
+      h3.textContent = "Market Expectations (Reverse-DCF Base Rates)";
+      const sub = document.createElement("p");
+      sub.className = "exp-inline-sub";
+      sub.textContent = `10%/yr target return · ${tierLabel} peer base rates (${span})`;
+      titleWrap.append(h3, sub);
+
+      const ctrl = document.createElement("div");
+      ctrl.className = "exp-inline-controls";
+      const tabs = document.createElement("div");
+      tabs.className = "exp-inline-tabs";
+      tabs.setAttribute("role", "group");
+      tabs.setAttribute("aria-label", "Market Expectations horizon");
+      for (const hk of avail) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = hk === activeH ? "exp-inline-tab is-active" : "exp-inline-tab";
+        btn.setAttribute("aria-pressed", hk === activeH ? "true" : "false");
+        btn.textContent = EXP_HORIZON_LABELS[hk];
+        btn.addEventListener("click", () => {
+          activeH = hk;
+          renderCard();
+        });
+        tabs.append(btn);
+      }
+
+      const fullLink = document.createElement("a");
+      fullLink.className = "exp-inline-link";
+      fullLink.href = `/expectations?ticker=${encodeURIComponent(stock.t)}&h=${activeH}`;
+      fullLink.textContent = "Stress-test assumptions →";
+      ctrl.append(tabs, fullLink);
+      head.append(titleWrap, ctrl);
+
+      const meta = document.createElement("div");
+      meta.className = "exp-inline-meta";
+      const badge = document.createElement("span");
+      badge.className = `exp-badge exp-badge--sm ${expBadgeClass(d.regime)}`;
+      badge.textContent = expShortRegime(d.regime);
+      meta.append(badge);
+      const pills = [
+        `P/E ${stock.pe.toFixed(1)}× (${stock.epsSrc}) → ${stock.defExitPe.toFixed(1)}×`,
+        `Tier ${tierLabel}`,
+        `Implied ${raFmtPct(d.imp)}/yr`,
+        `Odds ${expFmtOdds(d.odds)}`,
+      ];
+      for (const txt of pills) {
+        const sp = document.createElement("span");
+        sp.className = "exp-inline-pill";
+        sp.textContent = txt;
+        meta.append(sp);
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "exp-chart-wrap";
+      wrap.append(buildCompactBaseRateSvg(dist, d, stock.t, activeH, tierLabel));
+
+      const note = document.createElement("p");
+      note.className = "exp-inline-note";
+      const nPeers = dist && dist.n ? dist.n.toLocaleString("en-US") : "0";
+      note.textContent = `To return 10%/yr over ${activeH === "10y" ? "10" : "5"} years assuming exit P/E ${stock.defExitPe.toFixed(1)}×, ${stock.t} must grow EPS at ${raFmtPct(d.imp)}/yr — achieved by ${expFmtOdds(d.odds)} of ${nPeers} historical ${tierLabel} company-periods (tier median ${dist ? raFmtPct(dist.median) : "—"}/yr).`;
+
+      card.replaceChildren(head, meta, wrap, note);
+    };
+
+    renderCard();
+    container.append(card);
+  }
+
   if (typeof module !== "undefined") {
     module.exports = {
       dayToIso,
@@ -2227,6 +2510,7 @@
       medianPriceAroundDay,
       computeCagrAttribution,
       buildCompactWaterfallSvg,
+      buildCompactBaseRateSvg,
     };
   }
   if (typeof document === "undefined") return;
@@ -2272,6 +2556,13 @@
       section.append(raSlot);
     }
     mountInlineReturnAnatomy(raSlot, symbol);
+    let expSlot = document.getElementById("stock-expectations-slot");
+    if (!expSlot) {
+      expSlot = document.createElement("div");
+      expSlot.id = "stock-expectations-slot";
+      section.append(expSlot);
+    }
+    mountInlineExpectations(expSlot, symbol);
   };
 
   if (document.readyState === "loading") {

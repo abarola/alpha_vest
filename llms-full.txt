@@ -761,6 +761,50 @@ Top 10Y Derated Growers:
 | EIX | +4.2% | +13.4% | +5.3% | +8.9% | -0.7% | +4.1% | -13.3% | 19.1×→5.2× | https://bayesdemon.com/return-anatomy?ticker=EIX&h=10y |
 | ZTS | +11.0% | +23.0% | +7.2% | +14.5% | +1.2% | +0.8% | -12.8% | 70.5×→20.9× | https://bayesdemon.com/return-anatomy?ticker=ZTS&h=10y |
 
+## 7c. Market Expectations & Bayesian Base Rates (10Y Snapshot)
+
+Source: https://bayesdemon.com/expectations · As of: 2026-12-28 · Eligible stocks: 515 · Median implied 10Y EPS: +9.7%/yr · Median base-rate odds: 36.2% · Low-Bar Quality: 59 · Priced for Perfection: 74
+
+Empirical 10Y EPS CAGR Base Rates (1995–2026, surviving listed firms):
+
+| Starting Revenue Tier | n | Median | P25 | P75 | P90 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| < $1B | 1618 | +11.9% | +4.9% | +19.7% | +28.3% |
+| $1B–$5B | 2799 | +9.8% | +4.7% | +15.5% | +21.4% |
+| $5B–$25B | 2437 | +7.0% | +2.0% | +12.4% | +17.3% |
+| $25B–$100B | 678 | +6.6% | +1.6% | +11.2% | +15.9% |
+| $100B+ | 109 | +2.2% | -3.7% | +10.5% | +15.4% |
+
+Top 10Y Low-Bar Quality (Odds ≥50% & ROIC ≥15%, default 10% target / own med ≤25× exit):
+
+| Ticker | P/E | Exit P/E | Tier | Implied EPS | Odds | ROIC | URL |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| TROW | 9.6× | 18.9× | $5B–$25B | -2.4% | 86.9% | 18.4% | https://bayesdemon.com/expectations?ticker=TROW&h=10y |
+| SMCI | 5.6× | 18.6× | $25B–$100B | -2.4% | 86.1% | 16.1% | https://bayesdemon.com/expectations?ticker=SMCI&h=10y |
+| NVO | 10.3× | 23.0× | $25B–$100B | -1.9% | 85.2% | 52.7% | https://bayesdemon.com/expectations?ticker=NVO&h=10y |
+| LULU | 8.8× | 25.0× | $5B–$25B | -1.0% | 83.8% | 31.5% | https://bayesdemon.com/expectations?ticker=LULU&h=10y |
+| HRB | 8.7× | 13.2× | $1B–$5B | +2.0% | 82.7% | 58.4% | https://bayesdemon.com/expectations?ticker=HRB&h=10y |
+| WTM | 5.3× | 10.4× | $1B–$5B | +2.8% | 80.6% | 17.3% | https://bayesdemon.com/expectations?ticker=WTM&h=10y |
+| PDD | 9.9× | 25.0× | $25B–$100B | +0.2% | 80.0% | 24.6% | https://bayesdemon.com/expectations?ticker=PDD&h=10y |
+| LVS | 15.1× | 25.0× | $5B–$25B | +1.2% | 77.6% | 16.9% | https://bayesdemon.com/expectations?ticker=LVS&h=10y |
+| PYPL | 10.8× | 25.0× | $25B–$100B | +0.9% | 77.5% | 22.0% | https://bayesdemon.com/expectations?ticker=PYPL&h=10y |
+| PRI | 10.4× | 13.1× | $1B–$5B | +4.2% | 76.6% | 42.8% | https://bayesdemon.com/expectations?ticker=PRI&h=10y |
+
+Top 10Y Priced for Perfection (Odds ≤10%, default 10% target / own med ≤25× exit):
+
+| Ticker | P/E | Exit P/E | Tier | Implied EPS | Odds | ROIC | URL |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| MRK | 139.6× | 19.4× | $25B–$100B | +30.9% | 0.1% | 20.6% | https://bayesdemon.com/expectations?ticker=MRK&h=10y |
+| IFF | 224.7× | 20.1× | $5B–$25B | +37.2% | 0.4% | -1.6% | https://bayesdemon.com/expectations?ticker=IFF&h=10y |
+| AMD | 103.4× | 25.0× | $25B–$100B | +26.8% | 0.7% | 5.1% | https://bayesdemon.com/expectations?ticker=AMD&h=10y |
+| BIIB | 131.4× | 21.8× | $5B–$25B | +31.6% | 0.8% | 5.9% | https://bayesdemon.com/expectations?ticker=BIIB&h=10y |
+| VTR | 177.7× | 25.0× | $5B–$25B | +31.3% | 0.9% | 0.8% | https://bayesdemon.com/expectations?ticker=VTR&h=10y |
+| GPN | 160.7× | 25.0× | $5B–$25B | +31.1% | 0.9% | 3.5% | https://bayesdemon.com/expectations?ticker=GPN&h=10y |
+| SHOP | 107.4× | 20.0× | $5B–$25B | +30.1% | 1.0% | 9.6% | https://bayesdemon.com/expectations?ticker=SHOP&h=10y |
+| OMC | 91.5× | 16.2× | $5B–$25B | +29.7% | 1.0% | 1.6% | https://bayesdemon.com/expectations?ticker=OMC&h=10y |
+| DD | 53.5× | 8.0× | $5B–$25B | +29.3% | 1.1% | 0.9% | https://bayesdemon.com/expectations?ticker=DD&h=10y |
+| SOLV | 100.3× | 20.0× | $5B–$25B | +29.2% | 1.1% | 19.7% | https://bayesdemon.com/expectations?ticker=SOLV&h=10y |
+
 ## 8. Calculator Reference Formulas
 
 - **CAGR & Rule of 72** (https://bayesdemon.com/compounding-calculator): `CAGR = (Ending Value / Starting Value)^(1 / years) - 1`; approximate doubling time `72 / CAGR (%)`.
