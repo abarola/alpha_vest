@@ -271,13 +271,14 @@
           check: "✓",
           link: "#",
           table: "⊞",
+          expand: "⤢",
         };
         span.textContent = fallback[kind] || "·";
         return span;
       }
       const svg = document.createElementNS(SVG_NS, "svg");
-      svg.setAttribute("width", kind === "link" || kind === "check" || kind === "copy" || kind === "table" ? "14" : "16");
-      svg.setAttribute("height", kind === "link" || kind === "check" || kind === "copy" || kind === "table" ? "14" : "16");
+      svg.setAttribute("width", kind === "link" || kind === "check" || kind === "copy" || kind === "table" || kind === "expand" ? "14" : "16");
+      svg.setAttribute("height", kind === "link" || kind === "check" || kind === "copy" || kind === "table" || kind === "expand" ? "14" : "16");
       svg.setAttribute("viewBox", "0 0 16 16");
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "currentColor");
@@ -303,6 +304,8 @@
         addPath("M6.5 9.5l3-3M5 7L3.5 8.5a2.1 2.1 0 003 3L8 10M11 9l1.5-1.5a2.1 2.1 0 00-3-3L8 6");
       } else if (kind === "table") {
         addPath("M2.5 3h11v10h-11zM2.5 6.5h11M6.5 6.5V13");
+      } else if (kind === "expand") {
+        addPath("M10 2.5h3.5V6M13.5 2.5L9.2 6.8M6 13.5H2.5V10M2.5 13.5l4.3-4.3");
       }
       return svg;
     };
@@ -691,6 +694,22 @@
             toggleSectionDrawer();
           },
           search: "page outline drawer sections jump toc navigation o".toLowerCase(),
+        });
+      }
+
+      if (
+        activeZoomTarget ||
+        collectZoomTargets().length > 0 ||
+        document.querySelector(".sp500-chart-card:not([hidden]) .sp500-expand-btn")
+      ) {
+        actions.push({
+          kind: "Action",
+          label: activeZoomTarget ? "Close chart focus-zoom" : "Focus-zoom nearest chart",
+          sub: coarsePointer.matches ? "Expand chart to fullscreen" : "Maximize chart fullscreen · shortcut z",
+          run: () => {
+            triggerNearestChartZoom();
+          },
+          search: "focus zoom expand maximize fullscreen chart svg z".toLowerCase(),
         });
       }
 
@@ -1458,6 +1477,7 @@
         title: "Workspace",
         rows: [
           ["o", "Page outline drawer (↑↓, 1–9, Tab, Enter)"],
+          ["z", "Maximize nearest chart (Focus-Zoom)"],
           ["d", "Toggle compact density"],
           ["f", "Toggle wide focus (≥1280px)"],
           ["?", "Toggle this shortcut guide"],
@@ -2023,11 +2043,449 @@
       }
     };
 
+    // === Universal Chart Focus-Zoom (D076 — in-place CSS fixed promotion) ===
+    const ZOOM_SELECTORS = [
+      ".stock-chart-card",
+      "#stock-return-anatomy",
+      "#stock-expectations",
+      ".stock-radar-card",
+      ".cmp-radar-card",
+      ".cmp-sub-card",
+      ".ra-spotlight-card",
+      ".ra-scatter-wrap",
+      ".exp-spotlight-card",
+      ".exp-scatter-wrap",
+      ".corr-chart-wrap",
+      ".pe-chart-wrap",
+      ".sector-pe-chart-wrap",
+      "figure.fx-chart",
+      ".uw-card",
+      ".vm-chart",
+      ".tax-drag-figure",
+      ".compounding-figure",
+      ".break-even-figure",
+    ].join(", ");
+
+    let zoomBackdrop = null;
+    let zoomBar = null;
+    let zoomTitleEl = null;
+    let zoomCountEl = null;
+    let zoomPrevBtn = null;
+    let zoomNextBtn = null;
+    let zoomHintEl = null;
+    let zoomCloseBtn = null;
+    let activeZoomTarget = null;
+    let lastZoomOpener = null;
+
+    const isZoomUiSvg = (svg) =>
+      Boolean(
+        svg.closest?.(
+          ".bd-zoom-strip, .bd-zoom-trigger, .bd-anchor-copy, .bd-copy-btn, .bd-table-copy"
+        )
+      );
+
+    const hasAnalyticalSvg = (el) => {
+      const svgs = Array.from(el.querySelectorAll?.("svg") || []);
+      return svgs.some((svg) => {
+        if (isZoomUiSvg(svg)) return false;
+        const vb = svg.getAttribute?.("viewBox");
+        if (vb) return true;
+        const w = Number(svg.getAttribute?.("width") || 0);
+        return Number.isFinite(w) && w > 24;
+      });
+    };
+
+    const isElementZeroSized = (el) => {
+      if (typeof el.getBoundingClientRect !== "function") return false;
+      const r = el.getBoundingClientRect();
+      return r.width === 0 && r.height === 0;
+    };
+
+    const isInsideMatchedZoomTarget = (el, set, boundary) => {
+      let cur = el.parentElement;
+      while (cur && cur !== boundary && cur !== document.body) {
+        if (set.has(cur)) return true;
+        cur = cur.parentElement;
+      }
+      return false;
+    };
+
+    const collectZoomTargets = () => {
+      const root = document.querySelector("main") || document.body;
+      const raw = Array.from(root.querySelectorAll?.(ZOOM_SELECTORS) || []);
+      const rawSet = new Set(raw);
+      return raw.filter((el) => {
+        if (!el || el.hidden || el.hasAttribute?.("hidden")) return false;
+        if (
+          el.closest?.(
+            "[hidden], .sp500-chart-card, .sp500-fs-backdrop, .cmdk-backdrop, .lightbox-backdrop, button"
+          )
+        ) {
+          return false;
+        }
+        if (isInsideMatchedZoomTarget(el, rawSet, root)) return false;
+        if (!hasAnalyticalSvg(el)) return false;
+        if (el !== activeZoomTarget && isElementZeroSized(el)) return false;
+        return true;
+      });
+    };
+
+    const readChartTitle = (target) => {
+      if (!target) return "Expanded chart";
+      const cap = (s) => (s.length > 80 ? `${s.slice(0, 77)}…` : s);
+      // 1. Explicit heading inside chart card (never legend <figcaption>)
+      const h = target.querySelector?.("h2, h3, h4, .stock-chart-title, .cmp-sub-title");
+      if (h) {
+        const txt = normalizeInline(readCleanText(h));
+        if (txt) return cap(txt);
+      }
+      // 2. Compare sub-card (pair ticker label with parent section title)
+      if (target.classList?.contains("cmp-sub-card")) {
+        const headNode = target.querySelector?.(".cmp-sub-head strong, .cmp-sub-head");
+        const symTxt = headNode ? normalizeInline(readCleanText(headNode)) : "";
+        const secH = target.closest?.("section")?.querySelector?.("h2, h3");
+        const secTxt = secH ? normalizeInline(readCleanText(secH)) : "";
+        const combined = [symTxt, secTxt].filter(Boolean).join(" · ");
+        if (combined) return cap(combined);
+      }
+      // 3. Explicit aria-label on target element
+      const elLabel = normalizeInline(target.getAttribute?.("aria-label") || "");
+      if (elLabel) return cap(elLabel);
+      // 4. Direct <title> child of analytical SVG (skip nested <g><title> bar tooltips) or SVG aria-label
+      const svgs = Array.from(target.querySelectorAll?.("svg") || []);
+      for (const svg of svgs) {
+        if (isZoomUiSvg(svg)) continue;
+        const directTitle = Array.from(svg.children || []).find(
+          (c) => String(c.tagName || "").toLowerCase() === "title"
+        );
+        if (directTitle) {
+          const tt = normalizeInline(directTitle.textContent || "");
+          if (tt) return cap(tt);
+        }
+        const al = normalizeInline(svg.getAttribute?.("aria-label") || "");
+        if (al) return cap(al);
+      }
+      // 5. Nearest ancestor section heading
+      const sec = target.closest?.("section");
+      const secH = sec?.querySelector?.("h2, h3");
+      if (secH) {
+        const st = normalizeInline(readCleanText(secH));
+        if (st) return cap(st);
+      }
+      // 6. Non-legend figcaption fallback
+      const figCap = target.querySelector?.("figcaption");
+      if (
+        figCap &&
+        !figCap.classList?.contains("stock-radar-legend") &&
+        !figCap.classList?.contains("cmp-radar-legend")
+      ) {
+        const ft = normalizeInline(readCleanText(figCap));
+        if (ft) return cap(ft);
+      }
+      return "Expanded chart";
+    };
+
+    const emitZoomResize = () => {
+      if (typeof window.dispatchEvent !== "function") return;
+      const send = () => {
+        try {
+          window.dispatchEvent(new Event("resize"));
+        } catch {
+          // Ignore restricted synthetic Event construction in minimal stubs.
+        }
+      };
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(send);
+      else send();
+    };
+
+    const ensureZoomChrome = () => {
+      if (zoomBackdrop && zoomBar) return;
+      zoomBackdrop = document.createElement("div");
+      zoomBackdrop.className = "bd-zoom-backdrop";
+      zoomBackdrop.hidden = true;
+      zoomBackdrop.setAttribute("aria-hidden", "true");
+      zoomBackdrop.addEventListener("click", () => closeChartZoom(true));
+
+      zoomBar = document.createElement("div");
+      zoomBar.className = "bd-zoom-bar";
+      zoomBar.setAttribute("role", "region");
+      zoomBar.setAttribute("aria-label", "Chart focus-zoom controls");
+      zoomBar.hidden = true;
+
+      const left = document.createElement("div");
+      left.className = "bd-zoom-bar-left";
+      const eye = document.createElement("span");
+      eye.className = "bd-zoom-eyebrow";
+      eye.textContent = "Focus";
+      zoomTitleEl = document.createElement("span");
+      zoomTitleEl.id = "bd-zoom-title";
+      zoomTitleEl.className = "bd-zoom-title";
+      zoomCountEl = document.createElement("span");
+      zoomCountEl.className = "bd-zoom-count";
+      zoomCountEl.hidden = true;
+      left.append(eye, zoomTitleEl, zoomCountEl);
+
+      const right = document.createElement("div");
+      right.className = "bd-zoom-bar-right";
+      zoomPrevBtn = document.createElement("button");
+      zoomPrevBtn.type = "button";
+      zoomPrevBtn.className = "bd-zoom-step";
+      zoomPrevBtn.setAttribute("aria-label", "Previous chart");
+      zoomPrevBtn.title = "Previous chart ([)";
+      zoomPrevBtn.textContent = "‹";
+      zoomPrevBtn.hidden = true;
+      zoomPrevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        cycleChartZoom(-1, zoomPrevBtn);
+      });
+
+      zoomNextBtn = document.createElement("button");
+      zoomNextBtn.type = "button";
+      zoomNextBtn.className = "bd-zoom-step";
+      zoomNextBtn.setAttribute("aria-label", "Next chart");
+      zoomNextBtn.title = "Next chart (])";
+      zoomNextBtn.textContent = "›";
+      zoomNextBtn.hidden = true;
+      zoomNextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        cycleChartZoom(1, zoomNextBtn);
+      });
+
+      zoomHintEl = document.createElement("span");
+      zoomHintEl.className = "bd-zoom-hint";
+      zoomHintEl.setAttribute("aria-hidden", "true");
+      zoomHintEl.textContent = "[ ] switch · Esc / z";
+
+      zoomCloseBtn = document.createElement("button");
+      zoomCloseBtn.type = "button";
+      zoomCloseBtn.className = "bd-zoom-close";
+      zoomCloseBtn.setAttribute("aria-label", "Close chart focus-zoom");
+      zoomCloseBtn.textContent = "Close ×";
+      zoomCloseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeChartZoom(true);
+      });
+
+      right.append(zoomPrevBtn, zoomNextBtn, zoomHintEl, zoomCloseBtn);
+      zoomBar.append(left, right);
+      document.body.append(zoomBackdrop, zoomBar);
+    };
+
+    const syncZoomBarMeta = (target) => {
+      if (!zoomBar) return;
+      const targets = collectZoomTargets();
+      const idx = targets.indexOf(target);
+      const multi = targets.length >= 2 && idx >= 0;
+      if (zoomTitleEl) zoomTitleEl.textContent = readChartTitle(target);
+      if (zoomCountEl) {
+        zoomCountEl.hidden = !multi;
+        zoomCountEl.textContent = multi ? `${idx + 1}/${targets.length}` : "";
+      }
+      if (zoomPrevBtn) zoomPrevBtn.hidden = !multi;
+      if (zoomNextBtn) zoomNextBtn.hidden = !multi;
+      if (zoomHintEl) zoomHintEl.textContent = multi ? "[ ] switch · Esc / z" : "Esc / z";
+    };
+
+    const clearZoomTargetAttrs = (target) => {
+      if (!target) return;
+      target.classList?.remove("bd-zoom-active");
+      target.removeAttribute?.("aria-modal");
+      const prevRole = target.dataset?.bdZoomPrevRole;
+      if (prevRole) target.setAttribute?.("role", prevRole);
+      else target.removeAttribute?.("role");
+      if (target.dataset && "bdZoomPrevRole" in target.dataset) {
+        delete target.dataset.bdZoomPrevRole;
+      }
+      const prevLabelledby = target.dataset?.bdZoomPrevLabelledby;
+      if (prevLabelledby) target.setAttribute?.("aria-labelledby", prevLabelledby);
+      else target.removeAttribute?.("aria-labelledby");
+      if (target.dataset && "bdZoomPrevLabelledby" in target.dataset) {
+        delete target.dataset.bdZoomPrevLabelledby;
+      }
+    };
+
+    const closeChartZoom = (restoreFocus = true) => {
+      if (!activeZoomTarget) return;
+      const prevTarget = activeZoomTarget;
+      activeZoomTarget = null;
+      clearZoomTargetAttrs(prevTarget);
+      document.documentElement.classList.remove("bd-zoom-open");
+      if (zoomBackdrop) zoomBackdrop.hidden = true;
+      if (zoomBar) zoomBar.hidden = true;
+      if (
+        restoreFocus &&
+        lastZoomOpener &&
+        lastZoomOpener.isConnected !== false &&
+        typeof lastZoomOpener.focus === "function"
+      ) {
+        try {
+          lastZoomOpener.focus({ preventScroll: true });
+        } catch {
+          lastZoomOpener.focus();
+        }
+      }
+      lastZoomOpener = null;
+      emitZoomResize();
+    };
+
+    const openChartZoom = (target, openerBtn = null, keepFocusOn = null) => {
+      if (!target) return;
+      ensureZoomChrome();
+      closeSectionDrawer(false);
+      if (activeZoomTarget && activeZoomTarget !== target) {
+        clearZoomTargetAttrs(activeZoomTarget);
+      }
+      if (openerBtn) lastZoomOpener = openerBtn;
+      activeZoomTarget = target;
+      if (target.dataset && !("bdZoomPrevRole" in target.dataset)) {
+        target.dataset.bdZoomPrevRole = target.getAttribute?.("role") || "";
+      }
+      if (target.dataset && !("bdZoomPrevLabelledby" in target.dataset)) {
+        target.dataset.bdZoomPrevLabelledby = target.getAttribute?.("aria-labelledby") || "";
+      }
+      target.setAttribute?.("role", "dialog");
+      target.setAttribute?.("aria-modal", "true");
+      target.setAttribute?.("aria-labelledby", "bd-zoom-title");
+      target.classList?.add("bd-zoom-active");
+      document.documentElement.classList.add("bd-zoom-open");
+      zoomBackdrop.hidden = false;
+      zoomBar.hidden = false;
+      syncZoomBarMeta(target);
+      const focusTarget = keepFocusOn && !keepFocusOn.hidden ? keepFocusOn : zoomCloseBtn;
+      if (focusTarget && typeof focusTarget.focus === "function") {
+        try {
+          focusTarget.focus({ preventScroll: true });
+        } catch {
+          focusTarget.focus();
+        }
+      }
+      emitZoomResize();
+    };
+
+    const cycleChartZoom = (delta, keepFocusBtn = null) => {
+      if (!activeZoomTarget) return;
+      const targets = collectZoomTargets();
+      if (targets.length < 2) return;
+      const idx = targets.indexOf(activeZoomTarget);
+      const base = idx >= 0 ? idx : 0;
+      const next = ((base + delta) % targets.length + targets.length) % targets.length;
+      openChartZoom(targets[next], null, keepFocusBtn);
+    };
+
+    const triggerNearestChartZoom = () => {
+      if (activeZoomTarget) {
+        closeChartZoom(true);
+        return true;
+      }
+      const zoomTargets = collectZoomTargets();
+      const sp500Cards = Array.from(document.querySelectorAll(".sp500-chart-card")).filter(
+        (card) => !card.hidden && !card.hasAttribute?.("hidden") && Boolean(card.querySelector?.(".sp500-expand-btn"))
+      );
+      const all = [...zoomTargets, ...sp500Cards];
+      if (!all.length) return false;
+
+      const active = document.activeElement;
+      let chosen = all.find((el) => active && el.contains?.(active)) || null;
+      if (!chosen) {
+        const hasRects = typeof all[0].getBoundingClientRect === "function";
+        if (hasRects) {
+          const ih = window.innerHeight || 800;
+          const mid = ih / 2;
+          let bestVisible = null;
+          let bestVisibleDist = Infinity;
+          let bestAny = all[0];
+          let bestAnyDist = Infinity;
+          for (const el of all) {
+            const r = el.getBoundingClientRect();
+            const center = (r.top + r.bottom) / 2;
+            const dist = Math.abs(center - mid);
+            if (dist < bestAnyDist) {
+              bestAnyDist = dist;
+              bestAny = el;
+            }
+            if (r.bottom > 0 && r.top < ih && dist < bestVisibleDist) {
+              bestVisibleDist = dist;
+              bestVisible = el;
+            }
+          }
+          chosen = bestVisible || bestAny;
+        } else {
+          chosen = all[0];
+        }
+      }
+
+      if (chosen.classList?.contains("sp500-chart-card")) {
+        const spBtn = chosen.querySelector?.(".sp500-expand-btn");
+        if (spBtn) {
+          spBtn.click();
+          return true;
+        }
+      }
+      openChartZoom(chosen, active !== document.body ? active : null);
+      return true;
+    };
+
+    const enhanceChartZoom = () => {
+      if (activeZoomTarget && activeZoomTarget.isConnected === false) {
+        const key = activeZoomTarget.dataset?.zoomKey;
+        const replacement = key
+          ? document.querySelector(`[data-zoom-key="${key}"]`)
+          : null;
+        if (replacement && replacement.isConnected !== false) {
+          clearZoomTargetAttrs(activeZoomTarget);
+          openChartZoom(replacement, null, zoomCloseBtn);
+        } else {
+          closeChartZoom(false);
+        }
+      }
+      const targets = collectZoomTargets();
+      targets.forEach((target) => {
+        const hasStrip = Array.from(target.children || []).some((c) =>
+          c.classList?.contains("bd-zoom-strip")
+        );
+        if (hasStrip) return;
+        const title = readChartTitle(target);
+        const strip = document.createElement("div");
+        strip.className = "bd-zoom-strip";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bd-zoom-trigger";
+        btn.setAttribute("aria-label", `Focus-zoom ${title}`);
+        const span = document.createElement("span");
+        span.textContent = "Zoom";
+        const kbd = document.createElement("kbd");
+        kbd.className = "bd-zoom-kbd";
+        kbd.setAttribute("aria-hidden", "true");
+        kbd.textContent = "z";
+        btn.append(makeWsIcon("expand"), span, kbd);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openChartZoom(target, btn);
+        });
+        strip.append(btn);
+        if (typeof target.prepend === "function") {
+          target.prepend(strip);
+        } else if (typeof target.insertBefore === "function") {
+          target.insertBefore(strip, target.firstChild || null);
+        } else {
+          target.append(strip);
+        }
+      });
+      if (activeZoomTarget) {
+        if (!lastZoomOpener || lastZoomOpener.isConnected === false) {
+          lastZoomOpener = activeZoomTarget.querySelector?.(".bd-zoom-trigger") || null;
+        }
+        syncZoomBarMeta(activeZoomTarget);
+      }
+    };
+
     enhanceCopyUtilities();
     initOrRefreshSectionDrawer();
+    enhanceChartZoom();
     const refreshEnhancements = () => {
       enhanceCopyUtilities();
       initOrRefreshSectionDrawer();
+      enhanceChartZoom();
     };
     if (typeof requestAnimationFrame === "function") {
       requestAnimationFrame(refreshEnhancements);
@@ -2035,6 +2493,7 @@
     if (typeof window.addEventListener === "function") {
       window.addEventListener("load", refreshEnhancements, { once: true });
       window.addEventListener("hashchange", () => {
+        if (activeZoomTarget) closeChartZoom(false);
         const hashId = (location.hash || "").replace(/^#/, "");
         if (hashId && secDrawerSections.some((s) => s.id === hashId)) {
           setActiveDrawerSection(hashId);
@@ -2073,7 +2532,9 @@
             n.nodeType === 1 &&
             (n.classList?.contains("bd-table-tools") ||
               n.classList?.contains("bd-anchor-copy") ||
-              n.classList?.contains("stock-copy-bar"))
+              n.classList?.contains("stock-copy-bar") ||
+              n.classList?.contains("bd-zoom-strip") ||
+              n.classList?.contains("bd-zoom-trigger"))
         );
       let refreshPending = false;
       const scheduleRefresh = (mutations) => {
@@ -2118,6 +2579,14 @@
 
     // === Global click & keyboard listeners ===
     document.addEventListener("click", (event) => {
+      if (
+        activeZoomTarget &&
+        event.target.closest?.('a[href^="#"]') &&
+        activeZoomTarget.contains?.(event.target)
+      ) {
+        closeChartZoom(false);
+        return;
+      }
       const trigger = event.target.closest?.(".nav-search-trigger, [data-open-search]");
       if (!trigger) return;
       event.preventDefault();
@@ -2165,6 +2634,15 @@
           closeSearch();
           return;
         }
+        if (activeZoomTarget) {
+          const openGlossary = document.getElementById("glossary-popover");
+          if (openGlossary && !openGlossary.hidden) {
+            return;
+          }
+          event.preventDefault();
+          closeChartZoom(true);
+          return;
+        }
         if (secDrawer && !secDrawer.hidden) {
           event.preventDefault();
           closeSectionDrawer(true);
@@ -2204,6 +2682,58 @@
       }
 
       if (document.querySelector(".sp500-fs-backdrop:not([hidden])")) return;
+
+      if (activeZoomTarget) {
+        if (event.key === "Tab") {
+          event.preventDefault();
+          const sel = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+          const barNodes = zoomBar ? Array.from(zoomBar.querySelectorAll?.(sel) || []) : [];
+          const cardNodes = Array.from(activeZoomTarget.querySelectorAll?.(sel) || []);
+          const focusable = [...barNodes, ...cardNodes].filter(
+            (el) =>
+              !el.disabled &&
+              !el.hidden &&
+              !el.closest?.("[hidden]") &&
+              !el.closest?.(".bd-zoom-strip") &&
+              (typeof el.getClientRects !== "function" || el.getClientRects().length > 0)
+          );
+          if (focusable.length) {
+            const curIdx = focusable.indexOf(document.activeElement);
+            const nextIdx =
+              curIdx >= 0
+                ? (curIdx + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length
+                : event.shiftKey
+                  ? focusable.length - 1
+                  : 0;
+            focusable[nextIdx].focus();
+          }
+          return;
+        }
+        if (event.key === "z") {
+          event.preventDefault();
+          closeChartZoom(true);
+          return;
+        }
+        if (event.key === "[") {
+          event.preventDefault();
+          cycleChartZoom(-1);
+          return;
+        }
+        if (event.key === "]") {
+          event.preventDefault();
+          cycleChartZoom(1);
+          return;
+        }
+        if (event.key === "?") {
+          event.preventDefault();
+          openKeys(document.activeElement);
+          return;
+        }
+        if (event.key === "o" || event.key === "d" || event.key === "f" || event.key === "g" || event.key === "/" || event.key === ">") {
+          return;
+        }
+        return;
+      }
 
       if (secDrawer && !secDrawer.hidden) {
         const links = Array.from(secDrawerList?.querySelectorAll(".sec-drawer-link") || []);
@@ -2290,6 +2820,10 @@
         if (secDrawer && secDrawerSections.length >= 3) {
           event.preventDefault();
           toggleSectionDrawer();
+        }
+      } else if (key === "z") {
+        if (triggerNearestChartZoom()) {
+          event.preventDefault();
         }
       } else if (key === "d") {
         event.preventDefault();

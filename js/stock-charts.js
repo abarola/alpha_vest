@@ -1790,7 +1790,9 @@
     function render() {
       clearObservers();
       const maCard = createMaCard();
+      maCard.dataset.zoomKey = "stock-ma";
       const lynchCard = createLynchCard();
+      lynchCard.dataset.zoomKey = "stock-lynch";
 
       const details = node("details", "stock-method stock-charts-method");
       details.append(

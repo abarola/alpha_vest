@@ -10445,8 +10445,256 @@ html[data-density="compact"] .image-card {
   padding: 0.55rem;
 }
 
+/* === 15m. Universal Chart Focus-Zoom (D076) === */
+.bd-zoom-strip {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.35rem;
+}
+.bd-zoom-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 28px;
+  padding: 0.2rem 0.52rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
+  color: var(--text-secondary);
+  font: 600 0.72rem/1 var(--font-mono);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.bd-zoom-trigger:hover,
+.bd-zoom-trigger:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+.bd-zoom-kbd {
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: 600 0.65rem/1 var(--font-mono);
+}
+
+html.bd-zoom-open,
+html.bd-zoom-open body {
+  overflow: hidden;
+}
+html.bd-zoom-open .sec-drawer-toggle,
+html.bd-zoom-open .sec-drawer,
+html.bd-zoom-open .cmdk-mobile-fab,
+html.bd-zoom-open .scroll-to-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.bd-zoom-open .glossary-popover {
+  z-index: 2070;
+}
+
+.bd-zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2055;
+  background: rgba(4, 10, 14, 0.9);
+}
+
+.bd-zoom-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  z-index: 2065;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 clamp(0.75rem, 2.5vw, 1.5rem);
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--line-strong);
+}
+.bd-zoom-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.bd-zoom-eyebrow {
+  flex-shrink: 0;
+  padding: 0.14rem 0.42rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font: 700 0.66rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bd-zoom-title {
+  color: var(--text);
+  font: 600 0.9rem/1.2 var(--font-ui);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bd-zoom-count {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font: 600 0.74rem/1 var(--font-mono);
+}
+.bd-zoom-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.bd-zoom-hint {
+  color: var(--text-muted);
+  font: 500 0.72rem/1 var(--font-mono);
+  margin-inline: 0.35rem;
+  white-space: nowrap;
+}
+.bd-zoom-step,
+.bd-zoom-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.78rem/1 var(--font-mono);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.bd-zoom-step {
+  min-width: 32px;
+  padding-inline: 0.45rem;
+  font-size: 1rem;
+}
+.bd-zoom-step:hover,
+.bd-zoom-step:focus-visible,
+.bd-zoom-close:hover,
+.bd-zoom-close:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+html.bd-zoom-open .bd-zoom-active {
+  position: fixed;
+  inset: 56px max(1rem, calc((100vw - 1560px) / 2)) 1rem;
+  z-index: 2060;
+  margin: 0;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  padding: clamp(0.9rem, 2vw, 1.5rem);
+  box-shadow: var(--popover-shadow);
+}
+html.bd-zoom-open .bd-zoom-active .bd-zoom-strip {
+  display: none;
+}
+html.bd-zoom-open .bd-zoom-active svg:not(.bd-zoom-trigger svg):not(.bd-anchor-copy svg):not(.bd-copy-btn svg):not(.bd-table-copy svg) {
+  max-height: calc(100dvh - 165px);
+  width: 100%;
+  height: auto;
+}
+html.bd-zoom-open .bd-zoom-active :is(.stock-radar-svg, .cmp-radar-svg) {
+  max-width: min(620px, 100%);
+  max-height: calc(100dvh - 180px);
+  margin-inline: auto;
+}
+#sector-monitor .bd-zoom-active #corr-history-chart,
+#sector-monitor .bd-zoom-active #pe-history-chart {
+  max-height: calc(100dvh - 165px);
+}
+html[data-width="wide"] .cmp-dual-grid .bd-zoom-active svg {
+  max-height: calc(100dvh - 165px);
+}
+html.bd-zoom-open .bd-zoom-active :is(.ra-scatter-svg, .ra-wf-svg, .ra-wf-svg--compact) {
+  min-width: 0;
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .bd-zoom-trigger {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.4rem 0.72rem;
+  }
+  .bd-zoom-kbd,
+  .bd-zoom-hint {
+    display: none;
+  }
+  .bd-zoom-bar {
+    height: 44px;
+    padding: 0 0.55rem;
+    gap: 0.4rem;
+  }
+  .bd-zoom-eyebrow {
+    display: none;
+  }
+  .bd-zoom-step,
+  .bd-zoom-close {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  html.bd-zoom-open .bd-zoom-active {
+    inset: 44px 0 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding: 0.65rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .bd-zoom-bar {
+    height: 44px;
+  }
+  html.bd-zoom-open .bd-zoom-active {
+    inset: 44px 0 0 0;
+    padding: 0.5rem 0.65rem;
+  }
+  html.bd-zoom-open .bd-zoom-active svg:not(.bd-zoom-trigger svg):not(.bd-anchor-copy svg):not(.bd-copy-btn svg):not(.bd-table-copy svg) {
+    max-height: calc(100dvh - 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-zoom-trigger,
+  .bd-zoom-step,
+  .bd-zoom-close {
+    transition: none;
+  }
+}
+
+@media print {
+  .bd-zoom-strip,
+  .bd-zoom-backdrop,
+  .bd-zoom-bar {
+    display: none;
+  }
+}
+
 /* === 16. Hidden State (last in cascade; zero !important) === */
 [hidden],
+.bd-zoom-backdrop[hidden],
+.bd-zoom-bar[hidden],
+.bd-zoom-count[hidden],
+.bd-zoom-step[hidden],
 .exp-notice[hidden],
 .exp-dropdown[hidden],
 .exp-status[hidden],
