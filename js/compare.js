@@ -5,6 +5,14 @@
 (() => {
   const SVG_NS = "http://www.w3.org/2000/svg";
   const FUNDAMENTALS_URL = "data/fundamentals_compare.json";
+  const RETURN_ANATOMY_URL = "data/return_anatomy.json";
+  const EXPECTATIONS_URL = "data/expectations.json";
+  const EXP_STORAGE_KEY = "bayesdemon_exp_assumptions_v1";
+  const EXP_HORIZONS = ["10y", "5y"];
+  const EXP_EXIT_MODES = ["med25", "mkt20", "cons15", "current", "custom"];
+  const RA_HORIZONS = ["10y", "5y", "3y"];
+  const RA_HORIZON_LABELS = { "10y": "10-Year", "5y": "5-Year", "3y": "3-Year" };
+  const EXP_HORIZON_LABELS = { "10y": "10-Year", "5y": "5-Year" };
   const SIGNAL_SOURCES = {
     valuation: "data/valuation-map.json",
     roicWacc: "data/roic_roe_wacc.json",
@@ -790,7 +798,436 @@
     };
   }
 
-  function buildCompareMarkdown(stockA, stockB, pillarsMeta, metricsMeta, signalEval, band = 0.15) {
+  function clampZero(v, dec = 1) {
+    if (!isNum(v)) return 0;
+    return Math.abs(v) < 0.5 * Math.pow(10, -dec) ? 0 : v;
+  }
+
+  function fmtSignedPct(v, dec = 1) {
+    if (!isNum(v)) return "—";
+    const c = clampZero(v, dec);
+    if (c === 0) return `${(0).toFixed(dec)}%`;
+    return `${c > 0 ? "+" : "−"}${Math.abs(c).toFixed(dec)}%`;
+  }
+
+  function fmtSignedPp(v, dec = 1) {
+    if (!isNum(v)) return "—";
+    const c = clampZero(v, dec);
+    if (c === 0) return `${(0).toFixed(dec)} pp`;
+    return `${c > 0 ? "+" : "−"}${Math.abs(c).toFixed(dec)} pp`;
+  }
+
+  function fmtOddsPct(v) {
+    if (!isNum(v)) return "—";
+    const c = Math.max(0, Math.min(100, clampZero(v, 1)));
+    return `${c.toFixed(1)}%`;
+  }
+
+  function fmtRevB(v) {
+    if (!isNum(v) || v <= 0) return "";
+    if (v >= 100) return `$${v.toFixed(0)}B`;
+    if (v >= 1) return `$${v.toFixed(1)}B`;
+    return `$${Math.round(v * 1000)}M`;
+  }
+
+  function fmtUnsignedPct(v, dec = 1) {
+    if (!isNum(v)) return "—";
+    const c = clampZero(v, dec);
+    if (c === 0) return `${(0).toFixed(dec)}%`;
+    return `${c < 0 ? "−" : ""}${Math.abs(c).toFixed(dec)}%`;
+  }
+
+  function computeSignedDiff(valA, valB, unit, direction, band = 0.15) {
+    if (!isNum(valA) || !isNum(valB)) {
+      return { text: "—", edge: "na" };
+    }
+    const rA = clampZero(Math.round(valA * 10) / 10, 1);
+    const rB = clampZero(Math.round(valB * 10) / 10, 1);
+    const diff = clampZero(rA - rB, 1);
+    const text = unit === "pe"
+      ? (diff === 0 ? "0.0×" : `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(1)}×`)
+      : fmtSignedPp(diff, 1);
+    if (rA === rB || diff === 0 || direction === "neutral") {
+      return { text, edge: "similar" };
+    }
+    const maxMag = Math.max(Math.abs(rA), Math.abs(rB));
+    if (maxMag > 0 && Math.abs(diff) <= maxMag * band) {
+      return { text, edge: "similar" };
+    }
+    return { text, edge: (rA > rB) === (direction === "higher") ? "a" : "b" };
+  }
+
+  function expDefaultAssumptions() {
+    return { horizon: "10y", targetReturn: 10, exitMode: "med25", customExitPe: 20 };
+  }
+
+  function readExpAssumptions() {
+    const def = expDefaultAssumptions();
+    try {
+      if (typeof localStorage === "undefined") return def;
+      const raw = localStorage.getItem(EXP_STORAGE_KEY);
+      if (!raw) return def;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object") return def;
+      const horizon = EXP_HORIZONS.includes(obj.horizon) ? obj.horizon : def.horizon;
+      const rNum = Number(obj.targetReturn);
+      const targetReturn = Number.isFinite(rNum) && rNum >= 6 && rNum <= 20
+        ? Math.round(rNum * 2) / 2
+        : def.targetReturn;
+      const exitMode = EXP_EXIT_MODES.includes(obj.exitMode) ? obj.exitMode : def.exitMode;
+      const ceNum = Number(obj.customExitPe);
+      const customExitPe = Number.isFinite(ceNum) && ceNum >= 8 && ceNum <= 40
+        ? Math.round(ceNum)
+        : def.customExitPe;
+      return { horizon, targetReturn, exitMode, customExitPe };
+    } catch {
+      return def;
+    }
+  }
+
+  function writeExpAssumptions(a) {
+    try {
+      if (typeof localStorage === "undefined" || !a) return;
+      const rRaw = Number(a.targetReturn);
+      const ceRaw = Number(a.customExitPe);
+      const payload = {
+        horizon: EXP_HORIZONS.includes(a.horizon) ? a.horizon : "10y",
+        targetReturn: Number.isFinite(rRaw) ? Math.min(20, Math.max(6, Math.round(rRaw * 2) / 2)) : 10,
+        exitMode: EXP_EXIT_MODES.includes(a.exitMode) ? a.exitMode : "med25",
+        customExitPe: Number.isFinite(ceRaw) ? Math.min(40, Math.max(8, Math.round(ceRaw))) : 20,
+      };
+      localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota / privacy mode errors.
+    }
+  }
+
+  function isCustomExpAssumptions(a) {
+    return Boolean(a) && (a.horizon !== "10y" || a.targetReturn !== 10 || a.exitMode !== "med25");
+  }
+
+  function expExitModeLabel(exitMode, customExitPe) {
+    if (exitMode === "mkt20") return "Market 20×";
+    if (exitMode === "cons15") return "Conservative 15×";
+    if (exitMode === "current") return "No Rerating";
+    if (exitMode === "custom") return `Custom ${Math.round(Number(customExitPe) || 20)}×`;
+    return "Own 10Y Med ≤25×";
+  }
+
+  function raBadgeClass(arch) {
+    if (arch === "Pure Compounder") return "ra-badge--pure";
+    if (arch === "Derated Grower") return "ra-badge--derated";
+    if (arch === "Multiple-Driven") return "ra-badge--mult";
+    if (arch === "Share Cannibal") return "ra-badge--cannibal";
+    if (arch === "Earnings Drag") return "ra-badge--drag";
+    return "ra-badge--mixed";
+  }
+
+  function expBadgeClass(regime) {
+    if (regime === "Low-Bar Quality") return "exp-badge--lowbar";
+    if (regime === "Reasonable Bar") return "exp-badge--ok";
+    if (regime === "Priced for Perfection") return "exp-badge--perf";
+    if (regime === "High Bar") return "exp-badge--high";
+    return "exp-badge--mod";
+  }
+
+  function expShortRegime(regime) {
+    if (regime === "Priced for Perfection") return "Perfection";
+    if (regime === "Low-Bar Quality") return "Low-Bar";
+    if (regime === "Reasonable Bar") return "Reasonable";
+    if (regime === "High Bar") return "High Bar";
+    return "Moderate";
+  }
+
+  function computeWaterfallModel(d) {
+    let cursor = 0;
+    const rev = isNum(d.rev) ? d.rev : 0;
+    const mgn = isNum(d.mgn) ? d.mgn : 0;
+    const shr = isNum(d.shr) ? d.shr : 0;
+    const div = isNum(d.div) ? d.div : 0;
+    const pe = isNum(d.pe) ? d.pe : 0;
+    const fund = isNum(d.fund) ? d.fund : (rev + mgn + shr + div);
+    const tsr = isNum(d.tsr) ? d.tsr : (fund + pe);
+    const steps = [];
+    const pushDelta = (label, val, posColor, negColor) => {
+      const start = cursor;
+      const end = cursor + val;
+      cursor = end;
+      steps.push({ label, val, lo: Math.min(start, end), hi: Math.max(start, end), end, color: val >= 0 ? posColor : negColor, isTotal: false });
+    };
+    pushDelta("Sales", rev, "#2ed3b7", "#e26d6d");
+    pushDelta("Margin", mgn, "#2ed3b7", "#e26d6d");
+    pushDelta(shr >= 0 ? "Buybacks" : "Dilution", shr, "#2ed3b7", "#e26d6d");
+    pushDelta("Div", div, "#eab308", "#eab308");
+    pushDelta("P/E Δ", pe, "#a78bfa", "#fb923c");
+    steps.push({ label: "Total", val: tsr, lo: Math.min(0, tsr), hi: Math.max(0, tsr), end: tsr, color: tsr >= 0 ? "#5eead4" : "#f87171", isTotal: true });
+
+    let yMin = 0;
+    let yMax = 0;
+    steps.forEach((s) => {
+      if (s.lo < yMin) yMin = s.lo;
+      if (s.hi > yMax) yMax = s.hi;
+    });
+    return { steps, yMin, yMax };
+  }
+
+  function evaluateReturnAnatomy(tickerA, tickerB, raPayload, hKey) {
+    if (!raPayload || !Array.isArray(raPayload.stocks)) {
+      return { ok: false, hKey, a: null, b: null, scale: null };
+    }
+    const idx = indexByTicker(raPayload.stocks, (x) => x.t || x.sym);
+    const stA = idx.get(tickerA);
+    const stB = idx.get(tickerB);
+    const dA = stA && stA.h && stA.h[hKey] ? stA.h[hKey] : null;
+    const dB = stB && stB.h && stB.h[hKey] ? stB.h[hKey] : null;
+    const mA = dA ? computeWaterfallModel(dA) : null;
+    const mB = dB ? computeWaterfallModel(dB) : null;
+
+    let yMin = 0;
+    let yMax = 0;
+    [mA, mB].forEach((m) => {
+      if (!m) return;
+      if (m.yMin < yMin) yMin = m.yMin;
+      if (m.yMax > yMax) yMax = m.yMax;
+    });
+    const span = Math.max(yMax - yMin, 10);
+    const pad = span * 0.2;
+    const scale = {
+      yMin: yMin < 0 ? yMin - pad : Math.min(0, yMin - span * 0.04),
+      yMax: yMax > 0 ? yMax + pad : Math.max(4, yMax + span * 0.14),
+    };
+    return {
+      ok: true,
+      hKey,
+      a: dA ? { stock: stA, d: dA, model: mA } : null,
+      b: dB ? { stock: stB, d: dB, model: mB } : null,
+      scale,
+    };
+  }
+
+  function buildCompareWaterfallSvg(doc, model, scale, ticker) {
+    const svgEl = (tag, attrs, text) => {
+      const node = doc.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+        }
+      }
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    };
+    const width = 520;
+    const height = 202;
+    const ml = 38;
+    const mr = 12;
+    const mt = 24;
+    const mb = 34;
+    const plotW = width - ml - mr;
+    const plotH = height - mt - mb;
+    const span = Math.max(1e-6, scale.yMax - scale.yMin);
+    const yToPx = (v) => mt + plotH - ((v - scale.yMin) / span) * plotH;
+
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${width} ${height}`,
+      width: "100%",
+      class: "cmp-mini-svg",
+      role: "img",
+      "aria-label": `${ticker} 5-driver Return Anatomy waterfall`,
+    });
+
+    const zeroY = yToPx(0);
+    svg.append(svgEl("line", { x1: ml, x2: width - mr, y1: zeroY.toFixed(1), y2: zeroY.toFixed(1), stroke: "#597984", "stroke-width": "1.1" }));
+    const step = span <= 22 ? 5 : span <= 48 ? 10 : span <= 95 ? 20 : 25;
+    for (let gv = Math.ceil(scale.yMin / step) * step; gv <= Math.floor(scale.yMax / step) * step; gv += step) {
+      if (gv === 0) continue;
+      const py = yToPx(gv);
+      svg.append(
+        svgEl("line", { x1: ml, x2: width - mr, y1: py.toFixed(1), y2: py.toFixed(1), stroke: "#1d323b", "stroke-width": "0.9", "stroke-dasharray": "2,3" }),
+        svgEl("text", { x: ml - 5, y: (py + 3).toFixed(1), fill: "#68828b", "font-size": "8.5", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "end" }, `${gv}%`)
+      );
+    }
+
+    const slotW = plotW / model.steps.length;
+    const barW = Math.min(48, slotW * 0.62);
+    const dividerX = ml + 4 * slotW;
+    svg.append(svgEl("line", { x1: dividerX.toFixed(1), x2: dividerX.toFixed(1), y1: mt, y2: height - mb, stroke: "#8aa4ad", "stroke-width": "1", "stroke-dasharray": "3,3", opacity: "0.5" }));
+
+    for (let i = 0; i < model.steps.length - 1; i += 1) {
+      if (model.steps[i + 1].isTotal) continue;
+      const x1 = ml + i * slotW + (slotW + barW) / 2;
+      const x2 = ml + (i + 1) * slotW + (slotW - barW) / 2;
+      const cy = yToPx(model.steps[i].end);
+      svg.append(svgEl("line", { x1: x1.toFixed(1), x2: x2.toFixed(1), y1: cy.toFixed(1), y2: cy.toFixed(1), stroke: "#48646e", "stroke-width": "0.9", "stroke-dasharray": "2,2" }));
+    }
+
+    model.steps.forEach((s, i) => {
+      const cx = ml + i * slotW + slotW / 2;
+      const yHi = yToPx(s.hi);
+      const yLo = yToPx(s.lo);
+      const bh = Math.max(2, yLo - yHi);
+      const lblY = s.val >= 0 ? Math.max(12, yHi - 4) : (yLo + 12 > height - mb ? Math.max(12, yHi - 4) : yLo + 12);
+      const g = svgEl("g");
+      g.append(
+        svgEl("title", null, `${s.label}: ${fmtSignedPp(s.val, 2)}/yr`),
+        svgEl("rect", { x: (cx - barW / 2).toFixed(1), y: yHi.toFixed(1), width: barW.toFixed(1), height: bh.toFixed(1), rx: "2", fill: s.color, opacity: s.isTotal ? "0.95" : "0.88" }),
+        svgEl("text", { x: cx.toFixed(1), y: lblY.toFixed(1), fill: s.isTotal ? "#edf4f2" : s.color, "font-size": "9", "font-weight": s.isTotal ? "700" : "600", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "middle" }, fmtSignedPct(s.val, 1)),
+        svgEl("text", { x: cx.toFixed(1), y: (height - mb + 15).toFixed(1), fill: s.isTotal ? "#edf4f2" : "#95adb5", "font-size": "9.2", "font-weight": s.isTotal ? "600" : "500", "font-family": "Space Grotesk, system-ui, sans-serif", "text-anchor": "middle" }, s.label)
+      );
+      svg.append(g);
+    });
+    return svg;
+  }
+
+  function lookupCompareBaseRate(dist, gImpPct) {
+    if (!dist || !Array.isArray(dist.surv) || !dist.surv.length) return 0;
+    const sMin = isNum(dist.survMin) ? dist.survMin : -30;
+    const sMax = isNum(dist.survMax) ? dist.survMax : 50;
+    const sStep = isNum(dist.survStep) ? dist.survStep : 1;
+    if (gImpPct <= sMin) return clampZero(Math.round(dist.surv[0] * 10) / 10, 1);
+    if (gImpPct >= sMax) return clampZero(Math.round(dist.surv[dist.surv.length - 1] * 10) / 10, 1);
+    const pos = (gImpPct - sMin) / sStep;
+    const lo = Math.floor(pos);
+    const hi = Math.min(dist.surv.length - 1, lo + 1);
+    const frac = pos - lo;
+    const val = dist.surv[lo] + frac * (dist.surv[hi] - dist.surv[lo]);
+    return clampZero(Math.round(Math.max(0, Math.min(100, val)) * 10) / 10, 1);
+  }
+
+  function computeCompareExpectation(stock, baseRates, hKey, assumptions) {
+    const a = assumptions || expDefaultAssumptions();
+    const t = hKey === "5y" ? 5 : 10;
+    const exactPe = isNum(stock.price) && isNum(stock.eps) && stock.eps > 0 ? stock.price / stock.eps : stock.pe;
+
+    let exitPe;
+    if (a.exitMode === "mkt20") exitPe = 20.0;
+    else if (a.exitMode === "cons15") exitPe = 15.0;
+    else if (a.exitMode === "current") exitPe = exactPe;
+    else if (a.exitMode === "custom") {
+      const n = Number(a.customExitPe);
+      exitPe = Number.isFinite(n) && n >= 4 && n <= 80 ? Math.round(n * 10) / 10 : 20.0;
+    } else if (isNum(stock.defExitPe) && stock.defExitPe > 0) exitPe = stock.defExitPe;
+    else if (isNum(stock.medPe) && stock.medPe > 0) exitPe = Math.min(25, Math.max(8, stock.medPe));
+    else exitPe = 20.0;
+
+    const r = Number(a.targetReturn) / 100;
+    const y = Math.max(0, Math.min(10, Number(stock.divYld) || 0)) / 100;
+    const ratio = Math.max(0.01, exactPe / exitPe);
+    const rawImp = (((1 + r) / (1 + y)) * Math.pow(ratio, 1 / t) - 1) * 100;
+    const imp = clampZero(Math.round(rawImp * 10) / 10, 1);
+    const peDrag = clampZero(Math.round((Math.pow(1 / ratio, 1 / t) - 1) * 100 * 10) / 10, 1);
+
+    const dist = baseRates && baseRates[hKey] && baseRates[hKey][stock.tier];
+    const odds = lookupCompareBaseRate(dist, rawImp);
+    const tags = [];
+    if (odds >= 50 && isNum(stock.roic) && stock.roic >= 15) tags.push("lowbar");
+    if (odds <= 10) tags.push("perfection");
+    if (isNum(stock.hist5) && rawImp <= stock.hist5 - 5 && odds >= 40) tags.push("discount");
+    if (isNum(stock.medPe) && stock.pe >= 1.4 * stock.medPe) tags.push("reversion");
+
+    let regime = "Moderate Bar";
+    if (odds <= 10) regime = "Priced for Perfection";
+    else if (odds < 25) regime = "High Bar";
+    else if (tags.includes("lowbar")) regime = "Low-Bar Quality";
+    else if (odds >= 50) regime = "Reasonable Bar";
+
+    return { stock, dist, exitPe, rawImp, imp, peDrag, odds, tags, regime };
+  }
+
+  function buildCompareBaseRateSvg(doc, dist, d, ticker, hKey, tierLabel, hist5) {
+    const svgEl = (tag, attrs, text) => {
+      const node = doc.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+        }
+      }
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    };
+    const width = 520;
+    const height = 196;
+    const ml = 30;
+    const mr = 14;
+    const mt = 48;
+    const mb = 28;
+    const plotW = width - ml - mr;
+    const plotH = height - mt - mb;
+
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${width} ${height}`,
+      width: "100%",
+      class: "cmp-mini-svg cmp-exp-svg",
+      role: "img",
+      "aria-label": `${ticker} ${hKey.toUpperCase()} implied EPS growth vs ${tierLabel} historical base rates`,
+    });
+
+    const edges = dist && Array.isArray(dist.histEdges) ? dist.histEdges : [-25, -20, -15, -10, -5, 0, 5, 10, 15, 20, 25, 30, 35, 40];
+    const bins = dist && Array.isArray(dist.hist) ? dist.hist : [];
+    const xMin = edges[0] - 5;
+    const xMax = edges[edges.length - 1] + 5;
+    const maxPct = Math.max(10, ...bins.map((v) => (isNum(v) ? v : 0)));
+    const yMax = Math.ceil(maxPct / 5) * 5;
+    const xToPx = (v) => ml + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * plotW;
+    const yToPx = (v) => mt + plotH - (v / yMax) * plotH;
+
+    const tailColor = d.odds <= 10 ? "#f87171" : d.odds < 25 ? "#fb923c" : "#2ed3b7";
+    const needleColor = d.odds <= 10 ? "#fb7185" : d.odds < 25 ? "#fbbf24" : "#5eead4";
+
+    svg.append(svgEl("line", { x1: ml, x2: width - mr, y1: (mt + plotH).toFixed(1), y2: (mt + plotH).toFixed(1), stroke: "#597984", "stroke-width": "1" }));
+
+    for (let i = 0; i <= edges.length; i += 1) {
+      const bLo = i === 0 ? xMin : edges[i - 1];
+      const bHi = i === edges.length ? xMax : edges[i];
+      const pct = isNum(bins[i]) ? bins[i] : 0;
+      const x0 = xToPx(bLo) + 1.2;
+      const x1 = xToPx(bHi) - 1.2;
+      const y0 = yToPx(pct);
+      const bh = Math.max(0, mt + plotH - y0);
+      if (bh > 0) {
+        svg.append(svgEl("rect", { x: x0.toFixed(1), y: y0.toFixed(1), width: Math.max(2, x1 - x0).toFixed(1), height: bh.toFixed(1), rx: "2", fill: bHi > d.imp ? tailColor : "#233942", opacity: bHi > d.imp ? "0.84" : "0.85" }));
+      }
+    }
+
+    for (let xv = -20; xv <= 40; xv += 20) {
+      svg.append(svgEl("text", { x: xToPx(xv).toFixed(1), y: (height - 8).toFixed(1), fill: "#8aa4ad", "font-size": "9", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": "middle" }, xv === 0 ? "0%" : `${xv > 0 ? "+" : "−"}${Math.abs(xv)}%`));
+    }
+
+    if (dist && isNum(dist.median)) {
+      const mx = xToPx(dist.median);
+      const medG = svgEl("g", { class: "cmp-exp-median" });
+      medG.append(
+        svgEl("title", null, `Tier median EPS CAGR: ${fmtSignedPct(dist.median, 1)}/yr`),
+        svgEl("line", { x1: mx.toFixed(1), x2: mx.toFixed(1), y1: mt, y2: (mt + plotH).toFixed(1), stroke: "#95adb5", "stroke-width": "1", "stroke-dasharray": "3,3" })
+      );
+      svg.append(medG);
+    }
+
+    if (isNum(hist5)) {
+      const hx = xToPx(hist5);
+      const hAlignRight = hx > width - 85;
+      const hAlignLeft = hx < ml + 60;
+      const hGroup = svgEl("g", { class: "cmp-exp-hist5" });
+      hGroup.append(
+        svgEl("title", null, `Own trailing 5Y EPS CAGR: ${fmtSignedPct(hist5, 1)}/yr`),
+        svgEl("line", { x1: hx.toFixed(1), x2: hx.toFixed(1), y1: mt, y2: (mt + plotH).toFixed(1), stroke: "#a78bfa", "stroke-width": "1.6", "stroke-dasharray": "3,3" }),
+        svgEl("circle", { cx: hx.toFixed(1), cy: mt, r: "3", fill: "#a78bfa" }),
+        svgEl("text", { x: (hAlignRight ? hx - 4 : hAlignLeft ? hx + 4 : hx).toFixed(1), y: (mt - 11).toFixed(1), fill: "#a78bfa", "font-size": "9.5", "font-weight": "600", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": hAlignRight ? "end" : hAlignLeft ? "start" : "middle" }, `5Y ${fmtSignedPct(hist5, 1)}`)
+      );
+      svg.append(hGroup);
+    }
+
+    const nx = xToPx(d.imp);
+    const alignRight = nx > width - 140;
+    const alignLeft = nx < ml + 95;
+    svg.append(
+      svgEl("line", { x1: nx.toFixed(1), x2: nx.toFixed(1), y1: mt, y2: (mt + plotH).toFixed(1), stroke: needleColor, "stroke-width": "2.2" }),
+      svgEl("circle", { cx: nx.toFixed(1), cy: mt, r: "3.5", fill: needleColor }),
+      svgEl("text", { x: (alignRight ? nx - 4 : alignLeft ? nx + 4 : nx).toFixed(1), y: (mt - 28).toFixed(1), fill: needleColor, "font-size": "9.8", "font-weight": "700", "font-family": "JetBrains Mono, ui-monospace, monospace", "text-anchor": alignRight ? "end" : alignLeft ? "start" : "middle" }, `Implied ${fmtSignedPct(d.imp, 1)}/yr · ${fmtOddsPct(d.odds)} odds`)
+    );
+    return svg;
+  }
+
+  function buildCompareMarkdown(stockA, stockB, pillarsMeta, metricsMeta, signalEval, band = 0.15, raEval = null, expEval = null) {
     const lines = [
       `## ${stockA.t} vs ${stockB.t}`,
       `- **${stockA.t}:** ${stockA.n || stockA.sym}${stockA.s ? ` · ${stockA.s}` : ""}${isNum(stockA.fy) ? ` · FY${stockA.fy}` : ""}`,
@@ -808,6 +1245,40 @@
       const gap = isNum(pa) && isNum(pb) ? `${pa - pb > 0 ? "+" : ""}${pa - pb} pp` : "—";
       lines.push(`| ${p.label} | ${aStr} | ${bStr} | ${gap} |`);
     });
+
+    if (raEval && (raEval.a || raEval.b)) {
+      const hLbl = RA_HORIZON_LABELS[raEval.hKey] || raEval.hKey.toUpperCase();
+      lines.push("", `### Return Anatomy (${hLbl} TSR Drivers)`);
+      lines.push(`| Driver | ${stockA.t} | ${stockB.t} |`);
+      lines.push("| --- | ---: | ---: |");
+      const raRow = (lbl, fn) => lines.push(`| ${lbl} | ${raEval.a ? fn(raEval.a.d) : "—"} | ${raEval.b ? fn(raEval.b.d) : "—"} |`);
+      raRow("Total Return CAGR", (d) => `${fmtSignedPct(d.tsr, 1)}/yr`);
+      raRow("Revenue Growth", (d) => fmtSignedPp(d.rev, 1));
+      raRow("Net Margin Change", (d) => fmtSignedPp(d.mgn, 1));
+      raRow("Buybacks / Dilution", (d) => fmtSignedPp(d.shr, 1));
+      raRow("Reinvested Dividends", (d) => fmtSignedPp(d.div, 1));
+      raRow("Fundamentals Subtotal", (d) => `${fmtSignedPct(d.fund, 1)}/yr`);
+      raRow("P/E Multiple Shift", (d) => fmtSignedPp(d.pe, 1));
+      raRow("P/E Span", (d) => `${fmtPe(d.pe0)} → ${fmtPe(d.pe1)}`);
+      raRow("Archetype", (d) => d.arch || "—");
+    }
+
+    if (expEval && (expEval.a || expEval.b)) {
+      const hLbl = EXP_HORIZON_LABELS[expEval.hKey] || expEval.hKey.toUpperCase();
+      const aLbl = expEval.assumptions
+        ? ` · ${expEval.assumptions.targetReturn.toFixed(1)}%/yr · ${expExitModeLabel(expEval.assumptions.exitMode, expEval.assumptions.customExitPe)}`
+        : "";
+      lines.push("", `### Market Expectations (${hLbl}${aLbl})`);
+      lines.push(`| Metric | ${stockA.t} | ${stockB.t} |`);
+      lines.push("| --- | ---: | ---: |");
+      const eRow = (lbl, fn) => lines.push(`| ${lbl} | ${expEval.a ? fn(expEval.a) : "—"} | ${expEval.b ? fn(expEval.b) : "—"} |`);
+      eRow("Current P/E", (e) => `${fmtPe(e.stock.pe)} (${e.stock.epsSrc})`);
+      eRow("Exit P/E", (e) => fmtPe(e.exitPe));
+      eRow("Implied EPS Growth", (e) => `${fmtSignedPct(e.imp, 1)}/yr`);
+      eRow("Base-Rate Odds", (e) => fmtOddsPct(e.odds));
+      eRow("Own 5Y EPS CAGR", (e) => (isNum(e.stock.hist5) ? `${fmtSignedPct(e.stock.hist5, 1)}/yr` : "—"));
+      eRow("Regime", (e) => e.regime || "—");
+    }
 
     if (signalEval && signalEval.rows.length) {
       lines.push("", `### Risk & Market Signals (${signalEval.coveredEither}/${signalEval.total} covered)`);
@@ -937,6 +1408,17 @@
       indexByTicker,
       SIGNAL_DEFS,
       safeScorecardUrl,
+      EXP_STORAGE_KEY,
+      readExpAssumptions,
+      writeExpAssumptions,
+      isCustomExpAssumptions,
+      evaluateReturnAnatomy,
+      computeCompareExpectation,
+      buildCompareWaterfallSvg,
+      buildCompareBaseRateSvg,
+      computeSignedDiff,
+      fmtRevB,
+      fmtUnsignedPct,
     };
   }
 
@@ -994,6 +1476,14 @@
     const pillarFiltersEl = document.getElementById("cmp-pillar-filters");
     const diffOnlyEl = document.getElementById("cmp-diff-only");
     const fundWrap = document.getElementById("cmp-fundamentals-table-wrap");
+    const raStatusEl = document.getElementById("cmp-anatomy-status");
+    const raCardsEl = document.getElementById("cmp-anatomy-cards");
+    const raTableWrap = document.getElementById("cmp-anatomy-table-wrap");
+    const expStatusEl = document.getElementById("cmp-expectations-status");
+    const expCardsEl = document.getElementById("cmp-expectations-cards");
+    const expTableWrap = document.getElementById("cmp-expectations-table-wrap");
+    const expAssumpPill = document.getElementById("cmp-exp-assumptions-pill");
+    const expResetBtn = document.getElementById("cmp-exp-reset");
 
     if (!inputA || !inputB || !radarEl || !fundWrap) return;
 
@@ -1022,6 +1512,14 @@
     let diffOnly = false;
     let signalStore = null;
     let lastSignalEval = null;
+    let raPayload = null;
+    let raHorizon = "10y";
+    let lastRaEval = null;
+    let expPayload = null;
+    let expAssumptions = readExpAssumptions();
+    let expHorizon = expAssumptions.horizon;
+    let lastExpSig = JSON.stringify(expAssumptions);
+    let lastExpEval = null;
     let missingNotices = [];
     let copyMdTimer = null;
     let suppressFocusOpenB = false;
@@ -1540,12 +2038,295 @@
       fundWrap.replaceChildren(table);
     }
 
+    function syncToolsVisibility(wrap, visible) {
+      if (!wrap) return;
+      wrap.hidden = !visible;
+      const prev = wrap.previousElementSibling;
+      if (prev && prev.classList && prev.classList.contains("bd-table-tools")) {
+        prev.hidden = !visible;
+      }
+    }
+
+    function makeDiffPill(valA, valB, unit, direction) {
+      const res = computeSignedDiff(valA, valB, unit, direction, band);
+      const sp = document.createElement("span");
+      sp.className = "cmp-edge-pill";
+      sp.dataset.edge = res.edge;
+      sp.textContent = res.text;
+      return sp;
+    }
+
+    function renderReturnAnatomy() {
+      if (!raCardsEl || !raTableWrap) return;
+      document.querySelectorAll("#cmp-ra-horizons .cmp-h-btn").forEach((btn) => {
+        const active = btn.dataset.raH === raHorizon;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      if (!raPayload) return;
+      if (raStatusEl) raStatusEl.hidden = true;
+      const ev = evaluateReturnAnatomy(stockA.t, stockB.t, raPayload, raHorizon);
+      lastRaEval = ev;
+
+      const makeRaCard = (stock, entry, side) => {
+        const card = document.createElement("article");
+        card.className = `cmp-sub-card cmp-sub-card--${side}`;
+        const head = document.createElement("div");
+        head.className = "cmp-sub-head";
+        const id = document.createElement("div");
+        id.className = "cmp-id-sym-wrap";
+        const sw = document.createElement("span");
+        sw.className = `cmp-swatch cmp-swatch--${side}`;
+        sw.setAttribute("aria-hidden", "true");
+        const tk = document.createElement("strong");
+        tk.className = "cmp-sub-sym";
+        tk.textContent = stock.t;
+        id.append(sw, tk);
+        if (entry) {
+          const badge = document.createElement("span");
+          badge.className = `ra-badge ${raBadgeClass(entry.d.arch)}`;
+          badge.textContent = entry.d.arch;
+          id.append(badge);
+        }
+        const lnk = document.createElement("a");
+        lnk.className = "cmp-sub-link";
+        if (entry) {
+          lnk.href = `/return-anatomy?ticker=${encodeURIComponent(stock.t)}&h=${raHorizon}`;
+          lnk.textContent = "Inspect →";
+        } else {
+          lnk.href = "/return-anatomy";
+          lnk.textContent = "Browse all →";
+        }
+        head.append(id, lnk);
+
+        if (!entry) {
+          const empty = document.createElement("p");
+          empty.className = "cmp-empty-msg";
+          empty.textContent = `${stock.t} does not have eligible ${RA_HORIZON_LABELS[raHorizon] || raHorizon} FY-to-FY attribution data.`;
+          card.append(head, empty);
+          return card;
+        }
+        const meta = document.createElement("p");
+        meta.className = "cmp-sub-meta";
+        meta.textContent = `FY${entry.d.fy0} → FY${entry.d.fy1} · Total ${fmtSignedPct(entry.d.tsr, 1)}/yr · P/E ${fmtPe(entry.d.pe0)} → ${fmtPe(entry.d.pe1)}`;
+        const chartWrap = document.createElement("div");
+        chartWrap.className = "cmp-mini-chart-wrap";
+        chartWrap.append(buildCompareWaterfallSvg(document, entry.model, ev.scale, stock.t));
+        card.append(head, meta, chartWrap);
+        return card;
+      };
+
+      raCardsEl.replaceChildren(makeRaCard(stockA, ev.a, "a"), makeRaCard(stockB, ev.b, "b"));
+
+      if (!ev.a && !ev.b) {
+        raTableWrap.replaceChildren();
+        syncToolsVisibility(raTableWrap, false);
+        return;
+      }
+      syncToolsVisibility(raTableWrap, true);
+      const table = document.createElement("table");
+      table.className = "cmp-table cmp-sub-table";
+      const thead = document.createElement("thead");
+      const htr = document.createElement("tr");
+      ["Driver", stockA.t, stockB.t, "Diff (A−B)"].forEach((lbl, idx) => {
+        const th = document.createElement("th");
+        th.scope = "col";
+        if (idx > 0) th.className = "cmp-num";
+        th.textContent = lbl;
+        htr.append(th);
+      });
+      thead.append(htr);
+
+      const tbody = document.createElement("tbody");
+      const rows = [
+        ["Total Return CAGR", "tsr", (d) => `${fmtSignedPct(d.tsr, 1)}/yr`, "pp", "higher"],
+        ["Revenue Growth", "rev", (d) => fmtSignedPp(d.rev, 1), "pp", "higher"],
+        ["Net Margin Change", "mgn", (d) => fmtSignedPp(d.mgn, 1), "pp", "higher"],
+        ["Buybacks / Dilution", "shr", (d) => fmtSignedPp(d.shr, 1), "pp", "higher"],
+        ["Reinvested Dividends", "div", (d) => fmtSignedPp(d.div, 1), "pp", "higher"],
+        ["Fundamentals Subtotal", "fund", (d) => `${fmtSignedPct(d.fund, 1)}/yr`, "pp", "higher"],
+        ["P/E Multiple Shift", "pe", (d) => fmtSignedPp(d.pe, 1), "pp", "neutral"],
+      ];
+      rows.forEach(([lbl, key, fmt, unit, dir]) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = lbl;
+        const tdA = document.createElement("td");
+        tdA.className = "cmp-num cmp-val-a";
+        tdA.textContent = ev.a ? fmt(ev.a.d) : "—";
+        const tdB = document.createElement("td");
+        tdB.className = "cmp-num cmp-val-b";
+        tdB.textContent = ev.b ? fmt(ev.b.d) : "—";
+        const tdD = document.createElement("td");
+        tdD.className = "cmp-num";
+        tdD.append(makeDiffPill(ev.a ? ev.a.d[key] : null, ev.b ? ev.b.d[key] : null, unit, dir));
+        tr.append(th, tdA, tdB, tdD);
+        tbody.append(tr);
+      });
+      const trSpan = document.createElement("tr");
+      const thSpan = document.createElement("th");
+      thSpan.scope = "row";
+      thSpan.textContent = "P/E Span (Start → End)";
+      const tdSA = document.createElement("td");
+      tdSA.className = "cmp-num";
+      tdSA.textContent = ev.a ? `${fmtPe(ev.a.d.pe0)} → ${fmtPe(ev.a.d.pe1)}` : "—";
+      const tdSB = document.createElement("td");
+      tdSB.className = "cmp-num";
+      tdSB.textContent = ev.b ? `${fmtPe(ev.b.d.pe0)} → ${fmtPe(ev.b.d.pe1)}` : "—";
+      const tdSD = document.createElement("td");
+      tdSD.className = "cmp-num";
+      tdSD.textContent = "—";
+      trSpan.append(thSpan, tdSA, tdSB, tdSD);
+      tbody.append(trSpan);
+      table.append(thead, tbody);
+      raTableWrap.replaceChildren(table);
+    }
+
+    function renderMarketExpectations() {
+      if (!expCardsEl || !expTableWrap) return;
+      document.querySelectorAll("#cmp-exp-horizons .cmp-h-btn").forEach((btn) => {
+        const active = btn.dataset.expH === expHorizon;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      if (expAssumpPill) {
+        expAssumpPill.textContent = `${expAssumptions.targetReturn.toFixed(1)}%/yr · ${expExitModeLabel(expAssumptions.exitMode, expAssumptions.customExitPe)}`;
+      }
+      if (expResetBtn) {
+        expResetBtn.hidden = !isCustomExpAssumptions(expAssumptions);
+      }
+      if (!expPayload || !Array.isArray(expPayload.stocks)) return;
+      if (expStatusEl) expStatusEl.hidden = true;
+
+      const tierLabels = expPayload.tierLabels || {};
+      const baseRates = expPayload.baseRates || {};
+      const idx = indexByTicker(expPayload.stocks, (x) => x.t || x.sym);
+      const stA = idx.get(stockA.t);
+      const stB = idx.get(stockB.t);
+      const eA = stA && stA.h && stA.h[expHorizon] ? computeCompareExpectation(stA, baseRates, expHorizon, expAssumptions) : null;
+      const eB = stB && stB.h && stB.h[expHorizon] ? computeCompareExpectation(stB, baseRates, expHorizon, expAssumptions) : null;
+      lastExpEval = { hKey: expHorizon, assumptions: expAssumptions, a: eA, b: eB };
+
+      const exitParam = expAssumptions.exitMode === "custom" ? String(Math.round(expAssumptions.customExitPe)) : expAssumptions.exitMode;
+
+      const makeExpCard = (stock, entry, side) => {
+        const card = document.createElement("article");
+        card.className = `cmp-sub-card cmp-sub-card--${side}`;
+        const head = document.createElement("div");
+        head.className = "cmp-sub-head";
+        const id = document.createElement("div");
+        id.className = "cmp-id-sym-wrap";
+        const sw = document.createElement("span");
+        sw.className = `cmp-swatch cmp-swatch--${side}`;
+        sw.setAttribute("aria-hidden", "true");
+        const tk = document.createElement("strong");
+        tk.className = "cmp-sub-sym";
+        tk.textContent = stock.t;
+        id.append(sw, tk);
+        if (entry) {
+          const badge = document.createElement("span");
+          badge.className = `exp-badge exp-badge--sm ${expBadgeClass(entry.regime)}`;
+          badge.textContent = expShortRegime(entry.regime);
+          id.append(badge);
+        }
+        const lnk = document.createElement("a");
+        lnk.className = "cmp-sub-link";
+        if (entry) {
+          lnk.href = `/expectations?ticker=${encodeURIComponent(stock.t)}&h=${expHorizon}&r=${encodeURIComponent(String(expAssumptions.targetReturn))}&exit=${encodeURIComponent(exitParam)}`;
+          lnk.textContent = "Stress-test →";
+        } else {
+          lnk.href = "/expectations";
+          lnk.textContent = "Browse all →";
+        }
+        head.append(id, lnk);
+
+        if (!entry) {
+          const empty = document.createElement("p");
+          empty.className = "cmp-empty-msg";
+          empty.textContent = `${stock.t} is outside the eligible Reverse-DCF expectations universe (positive P/E 2×–250× & revenue required).`;
+          card.append(head, empty);
+          return card;
+        }
+        const tierLabel = tierLabels[entry.stock.tier] || entry.stock.tier;
+        const meta = document.createElement("p");
+        meta.className = "cmp-sub-meta";
+        meta.textContent = `P/E ${fmtPe(entry.stock.pe)} (${entry.stock.epsSrc}) → ${fmtPe(entry.exitPe)} · ${tierLabel} tier · Implied ${fmtSignedPct(entry.imp, 1)}/yr (${fmtOddsPct(entry.odds)} odds)`;
+        const chartWrap = document.createElement("div");
+        chartWrap.className = "cmp-mini-chart-wrap";
+        chartWrap.append(buildCompareBaseRateSvg(document, entry.dist, entry, stock.t, expHorizon, tierLabel, entry.stock.hist5));
+        card.append(head, meta, chartWrap);
+        return card;
+      };
+
+      expCardsEl.replaceChildren(makeExpCard(stockA, eA, "a"), makeExpCard(stockB, eB, "b"));
+
+      if (!eA && !eB) {
+        expTableWrap.replaceChildren();
+        syncToolsVisibility(expTableWrap, false);
+        return;
+      }
+      syncToolsVisibility(expTableWrap, true);
+      const table = document.createElement("table");
+      table.className = "cmp-table cmp-sub-table";
+      const thead = document.createElement("thead");
+      const htr = document.createElement("tr");
+      ["Expectation Metric", stockA.t, stockB.t, "Diff (A−B)"].forEach((lbl, idx) => {
+        const th = document.createElement("th");
+        th.scope = "col";
+        if (idx > 0) th.className = "cmp-num";
+        th.textContent = lbl;
+        htr.append(th);
+      });
+      thead.append(htr);
+
+      const tbody = document.createElement("tbody");
+      const addExpRow = (lbl, valA, valB, txtA, txtB, unit, dir) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = lbl;
+        const tdA = document.createElement("td");
+        tdA.className = "cmp-num cmp-val-a";
+        tdA.textContent = eA ? txtA : "—";
+        const tdB = document.createElement("td");
+        tdB.className = "cmp-num cmp-val-b";
+        tdB.textContent = eB ? txtB : "—";
+        const tdD = document.createElement("td");
+        tdD.className = "cmp-num";
+        if (unit === "none") tdD.textContent = "—";
+        else tdD.append(makeDiffPill(eA ? valA : null, eB ? valB : null, unit, dir));
+        tr.append(th, tdA, tdB, tdD);
+        tbody.append(tr);
+      };
+
+      const tierTxt = (e) => {
+        const tl = tierLabels[e.stock.tier] || e.stock.tier;
+        const rb = fmtRevB(e.stock.revB);
+        return rb ? `${tl} (${rb})` : tl;
+      };
+      addExpRow("Current P/E", eA?.stock.pe, eB?.stock.pe, eA ? `${fmtPe(eA.stock.pe)} (${eA.stock.epsSrc})` : "—", eB ? `${fmtPe(eB.stock.pe)} (${eB.stock.epsSrc})` : "—", "pe", "lower");
+      addExpRow("Exit P/E Assumption", eA?.exitPe, eB?.exitPe, eA ? fmtPe(eA.exitPe) : "—", eB ? fmtPe(eB.exitPe) : "—", "pe", "neutral");
+      addExpRow("Revenue Size Tier", null, null, eA ? tierTxt(eA) : "—", eB ? tierTxt(eB) : "—", "none", "neutral");
+      addExpRow("Implied EPS Growth (lower = easier bar)", eA?.imp, eB?.imp, eA ? `${fmtSignedPct(eA.imp, 1)}/yr` : "—", eB ? `${fmtSignedPct(eB.imp, 1)}/yr` : "—", "pp", "lower");
+      addExpRow("Historical Base-Rate Odds", eA?.odds, eB?.odds, eA ? fmtOddsPct(eA.odds) : "—", eB ? fmtOddsPct(eB.odds) : "—", "pp", "higher");
+      addExpRow("Tier Median EPS CAGR", eA?.dist?.median, eB?.dist?.median, eA && isNum(eA.dist?.median) ? `${fmtSignedPct(eA.dist.median, 1)}/yr` : "—", eB && isNum(eB.dist?.median) ? `${fmtSignedPct(eB.dist.median, 1)}/yr` : "—", "pp", "neutral");
+      addExpRow("Own 5Y EPS CAGR", eA?.stock.hist5, eB?.stock.hist5, eA && isNum(eA.stock.hist5) ? `${fmtSignedPct(eA.stock.hist5, 1)}/yr` : "—", eB && isNum(eB.stock.hist5) ? `${fmtSignedPct(eB.stock.hist5, 1)}/yr` : "—", "pp", "higher");
+      addExpRow("Latest FY ROIC", eA?.stock.roic, eB?.stock.roic, eA ? fmtUnsignedPct(eA.stock.roic, 1) : "—", eB ? fmtUnsignedPct(eB.stock.roic, 1) : "—", "pp", "higher");
+      addExpRow("Expectations Regime", null, null, eA ? eA.regime : "—", eB ? eB.regime : "—", "none", "neutral");
+
+      table.append(thead, tbody);
+      expTableWrap.replaceChildren(table);
+    }
+
     function renderAll() {
       inputA.value = stockA.t;
       inputB.value = stockB.t;
       syncUrlAndTitle();
       renderMetaAndNotices();
       renderRadarAndPillars();
+      renderReturnAnatomy();
+      renderMarketExpectations();
       renderSignals();
       renderFundamentals();
     }
@@ -1723,7 +2504,7 @@
 
     if (copyMdBtn) {
       copyMdBtn.addEventListener("click", () => {
-        const md = buildCompareMarkdown(stockA, stockB, pillarsMeta, metricsMeta, lastSignalEval, band);
+        const md = buildCompareMarkdown(stockA, stockB, pillarsMeta, metricsMeta, lastSignalEval, band, lastRaEval, lastExpEval);
         const flashLabel = (msg) => {
           if (copyMdTimer) clearTimeout(copyMdTimer);
           copyMdBtn.textContent = msg;
@@ -1739,6 +2520,56 @@
       });
     }
 
+    document.querySelectorAll("#cmp-ra-horizons .cmp-h-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const h = btn.dataset.raH;
+        if (!RA_HORIZONS.includes(h) || h === raHorizon) return;
+        raHorizon = h;
+        renderReturnAnatomy();
+      });
+    });
+
+    document.querySelectorAll("#cmp-exp-horizons .cmp-h-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const h = btn.dataset.expH;
+        if (!EXP_HORIZONS.includes(h)) return;
+        expHorizon = h;
+        expAssumptions = { ...expAssumptions, horizon: h };
+        lastExpSig = JSON.stringify(expAssumptions);
+        writeExpAssumptions(expAssumptions);
+        renderMarketExpectations();
+      });
+    });
+
+    if (expResetBtn) {
+      expResetBtn.addEventListener("click", () => {
+        expAssumptions = expDefaultAssumptions();
+        expHorizon = expAssumptions.horizon;
+        lastExpSig = JSON.stringify(expAssumptions);
+        writeExpAssumptions(expAssumptions);
+        renderMarketExpectations();
+      });
+    }
+
+    const syncExpFromStorage = () => {
+      const next = readExpAssumptions();
+      const nextSig = JSON.stringify(next);
+      const needsH = EXP_HORIZONS.includes(next.horizon) && next.horizon !== expHorizon;
+      if (nextSig === lastExpSig && !needsH) return;
+      expAssumptions = next;
+      lastExpSig = nextSig;
+      if (EXP_HORIZONS.includes(next.horizon)) expHorizon = next.horizon;
+      renderMarketExpectations();
+    };
+
+    window.addEventListener("pageshow", syncExpFromStorage);
+    window.addEventListener("storage", (ev) => {
+      if (!ev.key || ev.key === EXP_STORAGE_KEY) syncExpFromStorage();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncExpFromStorage();
+    });
+
     renderFilterPills();
     renderAll();
 
@@ -1752,15 +2583,33 @@
       suppressFocusOpenB = false;
     }
 
-    // Parallel load of the 10 public risk-signal JSON snapshots.
+    // Parallel load of the 10 public risk-signal JSON snapshots + Return Anatomy + Market Expectations.
     const keys = Object.keys(SIGNAL_SOURCES);
-    const settled = await Promise.allSettled(keys.map((k) => fetchJson(SIGNAL_SOURCES[k])));
+    const [sigSettled, raRes, expRes] = await Promise.all([
+      Promise.allSettled(keys.map((k) => fetchJson(SIGNAL_SOURCES[k]))),
+      fetchJson(RETURN_ANATOMY_URL).catch(() => null),
+      fetchJson(EXPECTATIONS_URL).catch(() => null),
+    ]);
     const rawMap = {};
     keys.forEach((k, idx) => {
-      const res = settled[idx];
+      const res = sigSettled[idx];
       rawMap[k] = res.status === "fulfilled" ? { ok: true, raw: res.value } : { ok: false, raw: null };
     });
     signalStore = buildSignalStore(rawMap);
     renderSignals();
+
+    if (raRes && Array.isArray(raRes.stocks)) {
+      raPayload = raRes;
+      renderReturnAnatomy();
+    } else if (raStatusEl) {
+      raStatusEl.textContent = "Return Anatomy dataset is temporarily unavailable.";
+    }
+
+    if (expRes && Array.isArray(expRes.stocks)) {
+      expPayload = expRes;
+      renderMarketExpectations();
+    } else if (expStatusEl) {
+      expStatusEl.textContent = "Market Expectations dataset is temporarily unavailable.";
+    }
   });
 })();

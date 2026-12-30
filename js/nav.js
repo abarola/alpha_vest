@@ -1641,7 +1641,13 @@
         document.querySelectorAll(".table-container, #sector-monitor .table-scroll")
       );
       tableWrappers.forEach((wrap) => {
-        if (wrap.dataset && wrap.dataset.bdCopyAttached === "1") return;
+        if (wrap.dataset && wrap.dataset.bdCopyAttached === "1") {
+          const prev = wrap.previousElementSibling;
+          if (prev && prev.classList?.contains("bd-table-tools")) {
+            prev.hidden = Boolean(wrap.hidden) || !wrap.querySelector("table tbody tr");
+          }
+          return;
+        }
         if (wrap.closest?.("[hidden]") || wrap.closest?.(".cmdk-backdrop") || wrap.closest?.(".lightbox-backdrop")) return;
         const table = wrap.querySelector("table");
         if (!table || table.classList?.contains("ticker-table")) return;
@@ -1660,7 +1666,12 @@
         span.textContent = "Copy TSV";
         btn.append(makeWsIcon("table"), span);
         btn.addEventListener("click", () => {
-          const { tsv, rowCount: visibleCount } = serializeTableTsv(table);
+          const liveTable = wrap.querySelector("table");
+          if (!liveTable) {
+            showOsd("No visible rows to copy");
+            return;
+          }
+          const { tsv, rowCount: visibleCount } = serializeTableTsv(liveTable);
           if (!visibleCount || !tsv) {
             showOsd("No visible rows to copy");
             return;

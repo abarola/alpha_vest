@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Compare Two Stocks | BayesDemon</title>
-    <meta name="description" content="Compare two US stocks side by side across 6 SEC fundamental pillars, an overlaid radar chart, 28 financial metrics, and 11 live risk &amp; market signals." />
+    <meta name="description" content="Compare two US stocks across 6 SEC pillars, radar chart, Return Anatomy waterfalls, Market Expectations base rates, 28 metrics, and 11 live signals." />
     <meta name="theme-color" content="#091318" />
     <link rel="canonical" href="https://bayesdemon.com/compare" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="BayesDemon" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Compare Two Stocks | BayesDemon" />
-    <meta property="og:description" content="Compare two US stocks side by side across 6 SEC fundamental pillars, an overlaid radar chart, 28 financial metrics, and 11 live risk &amp; market signals." />
+    <meta property="og:description" content="Compare two US stocks across 6 SEC pillars, radar chart, Return Anatomy waterfalls, Market Expectations base rates, 28 metrics, and 11 live signals." />
     <meta property="og:url" content="https://bayesdemon.com/compare" />
     <meta property="og:image" content="https://bayesdemon.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -21,14 +21,14 @@
     <meta property="og:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Compare Two Stocks | BayesDemon" />
-    <meta name="twitter:description" content="Compare two US stocks side by side across 6 SEC fundamental pillars, an overlaid radar chart, 28 financial metrics, and 11 live risk &amp; market signals." />
+    <meta name="twitter:description" content="Compare two US stocks across 6 SEC pillars, radar chart, Return Anatomy waterfalls, Market Expectations base rates, 28 metrics, and 11 live signals." />
     <meta name="twitter:image" content="https://bayesdemon.com/og-image.png" />
     <meta name="twitter:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
-    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Compare Two Stocks | BayesDemon","url":"https://bayesdemon.com/compare","description":"Compare two US stocks side by side across 6 SEC fundamental pillars, an overlaid radar chart, 28 financial metrics, and 11 live risk & market signals.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Compare Stocks","item":"https://bayesdemon.com/compare"}]}]}</script>
+    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Compare Two Stocks | BayesDemon","url":"https://bayesdemon.com/compare","description":"Compare two US stocks across 6 SEC pillars, radar chart, Return Anatomy waterfalls, Market Expectations base rates, 28 metrics, and 11 live signals.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Compare Stocks","item":"https://bayesdemon.com/compare"}]}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=e5261b26" />
+    <link rel="stylesheet" href="styles.css?v=fe703651" />
   </head>
   <body class="compare-page standalone-tool-page">
     <header class="main-header">
@@ -88,7 +88,7 @@
       <section class="hero hero-compact cmp-hero" data-no-reveal>
         <h1>Compare Two Stocks</h1>
         <p class="hero-description">
-          Side-by-side SEC fundamentals, overlaid 6-axis radar profile, and live public risk signals—no spreadsheet download required.
+          Side-by-side SEC fundamentals, overlaid 6-axis radar profile, backward Return Anatomy waterfalls, forward Market Expectations base-rate odds, and live public risk signals—no spreadsheet download required.
         </p>
       </section>
 
@@ -185,6 +185,45 @@
         </div>
       </section>
 
+      <section id="cmp-anatomy-section" class="content-section cmp-section" aria-labelledby="cmp-anatomy-title" data-no-reveal>
+        <div class="cmp-section-head">
+          <div>
+            <h2 id="cmp-anatomy-title">Return Anatomy</h2>
+            <p id="cmp-anatomy-sub" class="cmp-section-sub">Backward total return drivers: Revenue, Net Margin, Buybacks/Dilution, Dividends, and P/E Multiple Shift on a shared scale.</p>
+          </div>
+          <div class="cmp-section-controls">
+            <div id="cmp-ra-horizons" class="cmp-h-tabs" role="group" aria-label="Return Anatomy horizon">
+              <button type="button" class="cmp-h-btn is-active" data-ra-h="10y" aria-pressed="true">10Y</button>
+              <button type="button" class="cmp-h-btn" data-ra-h="5y" aria-pressed="false">5Y</button>
+              <button type="button" class="cmp-h-btn" data-ra-h="3y" aria-pressed="false">3Y</button>
+            </div>
+          </div>
+        </div>
+        <p id="cmp-anatomy-status" class="cmp-inline-status" role="status">Fetching Return Anatomy attribution…</p>
+        <div id="cmp-anatomy-cards" class="cmp-dual-grid"></div>
+        <div id="cmp-anatomy-table-wrap" class="cmp-table-wrap table-container"></div>
+      </section>
+
+      <section id="cmp-expectations-section" class="content-section cmp-section" aria-labelledby="cmp-expectations-title" data-no-reveal>
+        <div class="cmp-section-head">
+          <div>
+            <h2 id="cmp-expectations-title">Market Expectations</h2>
+            <p id="cmp-expectations-sub" class="cmp-section-sub">Forward Reverse-DCF implied EPS growth vs. empirical 1995–2026 size-tier base-rate odds.</p>
+          </div>
+          <div class="cmp-section-controls">
+            <span id="cmp-exp-assumptions-pill" class="cmp-assump-pill">10.0%/yr · Own 10Y Med ≤25×</span>
+            <button id="cmp-exp-reset" type="button" class="cmp-reset-btn" hidden>Reset defaults</button>
+            <div id="cmp-exp-horizons" class="cmp-h-tabs" role="group" aria-label="Market Expectations horizon">
+              <button type="button" class="cmp-h-btn is-active" data-exp-h="10y" aria-pressed="true">10Y</button>
+              <button type="button" class="cmp-h-btn" data-exp-h="5y" aria-pressed="false">5Y</button>
+            </div>
+          </div>
+        </div>
+        <p id="cmp-expectations-status" class="cmp-inline-status" role="status">Fetching Market Expectations base rates…</p>
+        <div id="cmp-expectations-cards" class="cmp-dual-grid"></div>
+        <div id="cmp-expectations-table-wrap" class="cmp-table-wrap table-container"></div>
+      </section>
+
       <section id="cmp-signals-section" class="content-section cmp-section" aria-labelledby="cmp-signals-title" data-no-reveal>
         <div class="cmp-section-head">
           <div>
@@ -224,6 +263,7 @@
           <p><strong>Directional percentiles (0–100):</strong> Every metric is ranked across all companies with a usable figure in the dashboard (higher is always better on the radar, even for “lower is better” ratios like P/E or Debt/EBITDA). The dashed ring marks the 50th percentile (typical company).</p>
           <p><strong>Edge highlight (±15% band):</strong> In the fundamentals table, the difference column highlights Stock A (teal) or Stock B (amber) only when the two formatted values differ and the gap exceeds 15% of the larger magnitude (at zero, sign determines direction). No overall “Winner” tally is computed because financial ratios depend heavily on sector, capital structure, and business model.</p>
           <p><strong>Asymmetric risk-signal coverage:</strong> Fundamentals cover all dashboard companies and Clenow covers the public equity universe (~496 stocks), while deeper valuation, ROIC/WACC, momentum, and drawdown signals focus on the public research perimeter (~65–123 stocks). Signals unavailable for both selected stocks collapse below the table instead of filling it with empty cells.</p>
+          <p><strong>Return Anatomy &amp; Market Expectations:</strong> Return Anatomy uses exact FY-to-FY log-proportional attribution (<code>data/return_anatomy.json</code>) rendered on a shared Y-axis so waterfall bar heights are directly comparable. Market Expectations uses closed-form Reverse-DCF implied EPS growth vs. empirical 1995–2026 revenue-tier base rates (<code>data/expectations.json</code>) and stays synced with any stress-test assumptions you set on <a href="/expectations">/expectations</a> or individual stock pages.</p>
           <p><strong>Data separation:</strong> Strictly public research data only. Missing or non-positive denominator figures are displayed as N/A and never coerced to zero.</p>
         </details>
       </section>
@@ -234,8 +274,8 @@
       <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
     </footer>
 
-    <script src="js/compare.js?v=f45dfb25" defer></script>
-    <script src="js/nav.js?v=e61b6c07" defer></script>
+    <script src="js/compare.js?v=f7b01628" defer></script>
+    <script src="js/nav.js?v=b9fcce5f" defer></script>
     <script src="js/glossary.js?v=bcf114ab" defer></script>
   </body>
 </html>
