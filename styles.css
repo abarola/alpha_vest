@@ -3947,8 +3947,8 @@ abbr.glossary-term.is-open {
 .comm-chart .comm-price { stroke: var(--chart-price); stroke-width: 1.65; }
 .comm-chart .comm-ma100 { stroke: var(--accent); stroke-width: 1.6; }
 .comm-chart .comm-ma200 { stroke: var(--warn); stroke-width: 1.6; }
-.comm-chart .comm-qline { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
-.comm-chart .comm-qlabel { fill: var(--text-muted); font: 600 10px var(--font-ui); opacity: 0.85; }
+:is(.comm-chart, .ms-chart, .gb-chart) .comm-qline { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
+:is(.comm-chart, .ms-chart, .gb-chart) .comm-qlabel { fill: var(--text-muted); font: 600 10px var(--font-ui); opacity: 0.85; }
 .comm-chart .comm-dot { stroke: var(--bg); stroke-width: 1.5; }
 .comm-chart .comm-dot-price { fill: var(--chart-price); }
 .comm-chart .comm-dot-ma100 { fill: var(--accent); }
@@ -3961,6 +3961,123 @@ abbr.glossary-term.is-open {
 .comm-table tbody tr[data-active="true"] td { background: var(--surface-hover); }
 .comm-table tbody tr[data-active="true"] th { color: var(--accent); }
 .comm-ssr-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); }
+
+/* Interactive Fed Rate, Inflation, M1 & Treasuries Explorer */
+.ri-panel { scroll-margin-top: 72px; }
+.ri-panel[data-state="stale"] #ri-status { color: var(--warn); }
+.ri-panel .ri-kpis { margin-bottom: 1.25rem; }
+.ri-chart { margin-top: 0.75rem; }
+.ri-plot { width: 100%; min-width: 0; }
+.ri-legend { margin-bottom: 0.25rem; }
+.ri-lg-fed { --swatch: var(--accent); }
+.ri-lg-cpi { --swatch: var(--warn); }
+.ri-lg-m1 { --swatch: var(--cool); }
+.ri-lg-t10 { --swatch: var(--accent); }
+.ri-lg-t30 { --swatch: var(--warn); }
+.ri-chart .ri-fed { stroke: var(--accent); stroke-width: 1.5; }
+.ri-chart .ri-cpi { stroke: var(--warn); stroke-width: 1.55; }
+.ri-chart .ri-m1 { stroke: var(--cool); stroke-width: 1.65; }
+.ri-chart .ri-t10 { stroke: var(--accent); stroke-width: 1.5; }
+.ri-chart .ri-t30 { stroke: var(--warn); stroke-width: 1.5; }
+:is(.ri-chart, .ms-chart, .gb-chart) .ri-zero { stroke: var(--chart-zero); stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.8; }
+.ri-chart .ri-annot-line { stroke: var(--cool); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.65; }
+.ri-chart .ri-annot-label { fill: var(--cool); font: 600 10px var(--font-ui); }
+.ri-chart .ri-axis-right { fill: var(--cool); }
+.ri-chart .ri-dot { stroke: var(--bg); stroke-width: 1.5; }
+.ri-chart .ri-dot-fed { fill: var(--accent); }
+.ri-chart .ri-dot-cpi { fill: var(--warn); }
+.ri-chart .ri-dot-m1 { fill: var(--cool); }
+.ri-chart .ri-dot-t10 { fill: var(--accent); }
+.ri-chart .ri-dot-t30 { fill: var(--warn); }
+.ri-axis-btn { white-space: nowrap; }
+.ri-ssr-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); }
+
+/* Interactive Market Risk, Credit Spreads & Bank Prime Rate Explorer */
+.ms-panel { scroll-margin-top: 72px; }
+.ms-panel[data-state="stale"] #ms-status { color: var(--warn); }
+.ms-panel .ms-kpis { margin-bottom: 1.25rem; }
+.ms-card-alert { border-color: var(--bad-line); background: var(--bad-bg); }
+.ms-chart { margin-top: 0.75rem; }
+.ms-chart-desc { margin: 0.25rem 0 0.4rem; font-size: 0.84rem; color: var(--text-secondary); }
+.ms-plot { width: 100%; min-width: 0; }
+.ms-legend { margin-bottom: 0.25rem; }
+.ms-lg-val { --swatch: var(--accent); }
+.ms-lg-ma { --swatch: var(--warn); }
+.ms-chart .ms-val-line { stroke: var(--accent); stroke-width: 1.6; }
+.ms-chart .ms-step-line { stroke-width: 2; }
+.ms-chart .ms-ma-line { stroke: var(--warn); stroke-width: 1.5; }
+.ms-chart .ms-dot { stroke: var(--bg); stroke-width: 1.5; }
+.ms-chart .ms-dot-val { fill: var(--accent); }
+.ms-chart .ms-dot-ma { fill: var(--warn); }
+.comm-pill:disabled { opacity: 0.38; cursor: not-allowed; }
+.comm-pill:disabled:hover { border-color: var(--line-strong); color: var(--text-secondary); }
+.ms-zweig-box {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.ms-zweig-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; margin-bottom: 0.5rem; }
+.ms-zweig-head h3 { margin: 0; font: 600 0.92rem/1.4 var(--font-ui); color: var(--text); }
+.ms-zweig-wrap { margin-block: 0.25rem 0.5rem; }
+.ms-zweig-table th, .ms-zweig-table td { padding: 0.5rem 0.65rem; }
+.ms-move-hike { color: var(--bad); font-weight: 600; }
+.ms-move-cut { color: var(--accent); font-weight: 600; }
+.ms-ssr-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); }
+
+/* Interactive Growth, Market Breadth & Macro Cycle Explorer */
+.gb-panel { scroll-margin-top: 72px; }
+.gb-panel[data-state="stale"] #gb-status { color: var(--warn); }
+.gb-panel .gb-kpis { margin-bottom: 1.25rem; }
+.fx-panel .gb-kpis .macro-summary-value { font-size: clamp(0.95rem, 3.5vw, 1.38rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gb-chart { margin-top: 0.75rem; }
+.gb-plot { width: 100%; min-width: 0; }
+.gb-legend { margin-bottom: 0.25rem; }
+.gb-lg-val { --swatch: var(--accent); }
+.gb-lg-ma { --swatch: var(--warn); }
+.gb-lg-thr { --swatch: var(--bad); }
+.gb-lg-ma3 { --swatch: var(--cool); }
+.gb-chart .gb-val-line { stroke: var(--accent); stroke-width: 1.55; }
+.gb-chart .gb-breadth-line { stroke-width: 1.1; }
+.gb-chart .gb-ma-line { stroke: var(--warn); stroke-width: 1.5; }
+.gb-chart .gb-threshold-50 { stroke: var(--bad); stroke-width: 1.25; stroke-dasharray: 5 4; opacity: 0.85; }
+.gb-chart .gb-threshold-lbl { fill: var(--bad); font: 600 10px var(--font-ui); }
+.gb-chart .gb-breadth-mid { stroke: var(--text-secondary); stroke-width: 1.2; opacity: 0.85; }
+.gb-chart .gb-breadth-band { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
+.gb-chart .gb-sub-title { fill: var(--text-secondary); font: 600 10.5px var(--font-ui); }
+.gb-chart .gb-bar-pos { fill: var(--good); opacity: 0.55; }
+.gb-chart .gb-bar-neg { fill: var(--bad); opacity: 0.55; }
+.gb-chart .gb-chg-ma3 { stroke: var(--cool); stroke-width: 1.6; }
+.gb-chart .gb-dot { stroke: var(--bg); stroke-width: 1.5; }
+.gb-chart .gb-dot-val { fill: var(--accent); }
+.gb-chart .gb-dot-ma { fill: var(--warn); }
+.gb-bands-box {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.gb-bands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.55rem;
+  margin: 0.5rem 0 0.65rem;
+}
+.gb-band-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+}
+.gb-band-chip strong { color: var(--text); font-family: var(--font-mono); font-size: 0.78rem; }
+.gb-band-chip span { color: var(--text-secondary); }
+.gb-ssr-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); }
 
 /* === 12. Spinoffs Page === */
 .sp-main { max-width: var(--content-width); margin: 0 auto; padding: 1.75rem clamp(1rem, 4vw, 2rem) 2.5rem; }

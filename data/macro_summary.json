@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29",
-  "as_of": "2026-12-29",
+  "generated_at": "2026-12-30",
+  "as_of": "2026-12-30",
   "metrics": [
     {
       "id": "fed_rate",
@@ -8,10 +8,10 @@
       "unit": "%",
       "decimals": 2,
       "value": 4.14,
-      "date": "2026-12-25",
-      "quantile": 49.4523341894546,
+      "date": "2026-12-28",
+      "quantile": 49.45806110502662,
       "history_start": "1954-07-01",
-      "observations": 26476
+      "observations": 26479
     },
     {
       "id": "prime_rate",
@@ -63,94 +63,94 @@
       "label": "VIX",
       "unit": "",
       "decimals": 2,
-      "value": 15.43,
-      "date": "2026-12-28",
-      "quantile": 34.65282978495774,
+      "value": 15.55,
+      "date": "2026-12-29",
+      "quantile": 35.56910569105691,
       "history_start": "1990-01-02",
-      "observations": 9347
+      "observations": 9348
     },
     {
       "id": "oil",
       "label": "Brent Oil Price",
       "unit": "$",
       "decimals": 2,
-      "value": 93.05,
-      "date": "2026-12-22",
-      "quantile": 84.32892868843508,
+      "value": 88.09,
+      "date": "2026-12-29",
+      "quantile": 82.08515283842794,
       "history_start": "1987-05-20",
-      "observations": 9157
+      "observations": 9160
     },
     {
       "id": "treasury_spread",
       "label": "10Y-3M Treasury Spread",
       "unit": "%",
       "decimals": 2,
-      "value": 0.54,
-      "date": "2026-12-28",
-      "quantile": 24.253200568990042,
+      "value": 0.6,
+      "date": "2026-12-29",
+      "quantile": 26.215663614543516,
       "history_start": "1982-01-04",
-      "observations": 11248
+      "observations": 11249
     },
     {
       "id": "nyse_volume_ratio",
       "label": "NYSE Advance/Decline Volume Ratio",
       "unit": "\u00d7",
       "decimals": 2,
-      "value": 0.777405675157762,
-      "date": "2026-12-28",
-      "quantile": 36.768802228412255,
-      "history_start": "2016-12-28",
+      "value": 0.6490815561656016,
+      "date": "2026-12-29",
+      "quantile": 29.128531635495424,
+      "history_start": "2016-12-29",
       "observations": 2513,
       "source": "https://www.tradingview.com/symbols/USI-UVOL/",
       "interpretation": "Negative participation",
       "note": "Illustrative thresholds; not calibrated trading signals.",
       "status": "ok",
-      "uvol": 385769616.0,
-      "dvol": 496226910.0
+      "uvol": 355279961.0,
+      "dvol": 547357967.0
     },
     {
       "id": "equity_rp",
       "label": "Equity risk premium",
       "unit": "%",
       "decimals": 2,
-      "value": -0.0817489262,
-      "date": "2026-12-28",
-      "quantile": 4.139715394566624,
+      "value": -0.2428975998,
+      "date": "2026-12-29",
+      "quantile": 4.0051679586563305,
       "history_start": "2024-01-02",
-      "observations": 773
+      "observations": 774
     },
     {
       "id": "hy_spread",
       "label": "High-yield spread",
       "unit": " bp",
       "decimals": 0,
-      "value": 352.0,
-      "date": "2026-12-28",
-      "quantile": 91.27686472819217,
+      "value": 351.0,
+      "date": "2026-12-29",
+      "quantile": 90.78282828282829,
       "history_start": "2023-12-31",
-      "observations": 791
+      "observations": 792
     },
     {
       "id": "coal",
       "label": "Coal price",
       "unit": "$/t",
       "decimals": 2,
-      "value": 158.35,
-      "date": "2026-12-28",
-      "quantile": 87.37113402061856,
+      "value": 158.2,
+      "date": "2026-12-29",
+      "quantile": 87.25868725868726,
       "history_start": "2021-09-06",
-      "observations": 776
+      "observations": 777
     },
     {
       "id": "lithium",
       "label": "Lithium price",
       "unit": "CNY/t",
       "decimals": 0,
-      "value": 87250.0,
-      "date": "2026-12-29",
-      "quantile": 22.813688212927758,
+      "value": 87450.0,
+      "date": "2026-12-30",
+      "quantile": 23.14990512333966,
       "history_start": "2021-09-06",
-      "observations": 526
+      "observations": 527
     },
     {
       "id": "cobalt",
@@ -158,32 +158,32 @@
       "unit": "$/t",
       "decimals": 0,
       "value": 49585.0,
-      "date": "2026-12-24",
-      "quantile": 52.20588235294118,
+      "date": "2026-12-29",
+      "quantile": 52.293577981651374,
       "history_start": "2021-09-06",
-      "observations": 544
+      "observations": 545
     },
     {
       "id": "copper",
       "label": "Copper price",
       "unit": "$/lb",
       "decimals": 2,
-      "value": 5.378,
-      "date": "2026-12-29",
-      "quantile": 44.989339019189764,
+      "value": 5.4311,
+      "date": "2026-12-30",
+      "quantile": 47.02127659574468,
       "history_start": "2021-12-27",
-      "observations": 469
+      "observations": 470
     },
     {
       "id": "gold",
       "label": "Gold price",
       "unit": "$/oz",
       "decimals": 0,
-      "value": 3543.87,
-      "date": "2026-12-29",
-      "quantile": 41.36460554371002,
+      "value": 3524.54,
+      "date": "2026-12-30",
+      "quantile": 41.06382978723404,
       "history_start": "2021-12-27",
-      "observations": 469
+      "observations": 470
     }
   ]
 }

@@ -5,19 +5,8 @@ const MACRO_DIR = "images/macro";
 const MACRO_SUMMARY_PATH = "data/macro_summary.json";
 
 const DEFAULT_IMAGES = [
-  "nyse_advance_decline_volume_ratio.png",
   "mises_stationarity_index_quantiles.png",
-  "bank_prime_loan_rate.png",
-  "macro_inflation_m1_treasuries.png",
-  "ism_manufacturing_actual.png",
   "usd_purchasing_power_depreciation.png",
-  "gold_vol_quantiles.png",
-  "vix_quantiles.png",
-  "unemployment_rate_US_quantiles.png",
-  "10Y_3M_treasury_spread_quantiles.png",
-  "copper_gold_ratio_quantiles.png",
-  "equity_risk_premium_quantiles.png",
-  "high_yield_quantiles.png",
   "M1_change_quantiles.png",
   "housing_price_index_and_debt_service.png",
   "short_term_debt_cycle.png",
@@ -25,24 +14,8 @@ const DEFAULT_IMAGES = [
 ];
 
 const DEFAULT_TAGS = {
-  "nyse_advance_decline_volume_ratio.png": ["overview", "equity", "sentiment"],
-  "bank_prime_loan_rate.png": ["overview", "rates"],
   "mises_stationarity_index_quantiles.png": ["overview", "equity", "valuation"],
-  "macro_inflation_m1_treasuries.png": [
-    "overview",
-    "rates",
-    "inflation",
-    "money_supply",
-  ],
-  "ism_manufacturing_actual.png": ["overview", "growth", "manufacturing"],
   "usd_purchasing_power_depreciation.png": ["overview", "inflation"],
-  "gold_vol_quantiles.png": ["overview", "gold"],
-  "vix_quantiles.png": ["overview", "vix"],
-  "unemployment_rate_US_quantiles.png": ["overview", "unemployment"],
-  "10Y_3M_treasury_spread_quantiles.png": ["overview", "rates"],
-  "copper_gold_ratio_quantiles.png": ["overview", "commodities"],
-  "equity_risk_premium_quantiles.png": ["overview", "equity"],
-  "high_yield_quantiles.png": ["overview", "high_yield"],
   "M1_change_quantiles.png": ["overview", "money_supply"],
   "housing_price_index_and_debt_service.png": ["overview", "housing"],
   "short_term_debt_cycle.png": ["overview", "debt_cycle"],
@@ -147,25 +120,28 @@ function formatMetricValue(metric) {
 }
 
 const INTERACTIVE_COMMODITY_IDS = new Set(["oil", "coal", "lithium", "cobalt", "copper", "gold"]);
+const INTERACTIVE_RATES_INFLATION_IDS = new Set(["fed_rate", "inflation"]);
+const INTERACTIVE_MARKET_SIGNAL_IDS = new Set(["treasury_spread", "hy_spread", "vix", "equity_rp", "prime_rate"]);
+const INTERACTIVE_GROWTH_BREADTH_IDS = new Set(["unemployment", "ism", "nyse_volume_ratio"]);
 
 // Keep the order stable as readings cross thresholds.
 const snapshotCharts = new Map([
-  ["equity_rp", ["equity_risk_premium_quantiles.png", "Equity risk premium", "Trailing proxy · S&P 500 less BBB yield"]],
-  ["vix", ["vix_quantiles.png", "VIX", "S&P 500 implied volatility"]],
-  ["nyse_volume_ratio", ["nyse_advance_decline_volume_ratio.png", "NYSE volume ratio", "Advancing vs. declining volume"]],
-  ["hy_spread", ["high_yield_quantiles.png", "High-yield spread", "US option-adjusted credit spread"]],
-  ["treasury_spread", ["10Y_3M_treasury_spread_quantiles.png", "Treasury spread", "10-year minus 3-month yield"]],
-  ["fed_rate", ["macro_inflation_m1_treasuries.png", "Fed funds rate", "Effective overnight rate"]],
-  ["prime_rate", ["bank_prime_loan_rate.png", "Bank prime rate", "US prime lending rate"]],
+  ["equity_rp", [null, "Equity risk premium", "Trailing proxy · S&P 500 less BBB yield"]],
+  ["vix", [null, "VIX", "S&P 500 implied volatility"]],
+  ["nyse_volume_ratio", [null, "NYSE volume ratio", "Advancing vs. declining volume"]],
+  ["hy_spread", [null, "High-yield spread", "US option-adjusted credit spread"]],
+  ["treasury_spread", [null, "Treasury spread", "10-year minus 3-month yield"]],
+  ["fed_rate", [null, "Fed funds rate", "Effective overnight rate"]],
+  ["prime_rate", [null, "Bank prime rate", "US prime lending rate"]],
   ["oil", ["oil_price_quantiles.png", "Brent oil", "US dollars per barrel"]],
   ["coal", ["coal_price_history.png", "Coal price", "US dollars per metric ton"]],
   ["lithium", ["lithium_price_history.png", "Lithium price", "Chinese yuan per metric ton"]],
   ["cobalt", ["cobalt_price_history.png", "Cobalt price", "US dollars per metric ton"]],
   ["copper", ["copper_price_history.png", "Copper price", "US dollars per pound"]],
   ["gold", ["gold_price_history.png", "Gold price", "US dollars per troy ounce"]],
-  ["ism", ["ism_manufacturing_actual.png", "ISM manufacturing", "Purchasing Managers’ Index"]],
-  ["unemployment", ["unemployment_rate_US_quantiles.png", "US unemployment", "Seasonally adjusted US civilian rate"]],
-  ["inflation", ["macro_inflation_m1_treasuries.png", "US inflation", "Year-over-year CPI change"]],
+  ["ism", [null, "ISM manufacturing", "Purchasing Managers’ Index"]],
+  ["unemployment", [null, "US unemployment", "Seasonally adjusted US civilian rate"]],
+  ["inflation", [null, "US inflation", "Year-over-year CPI change"]],
 ]);
 
 const SNAPSHOT_GROUPS = [
@@ -436,11 +412,15 @@ function renderSnapshotCard(metric) {
   }
   const footer = snapshotElement("div", "macro-focus-row");
   const isInteractiveCommodity = INTERACTIVE_COMMODITY_IDS.has(metric.id);
+  const isInteractiveRatesInflation = INTERACTIVE_RATES_INFLATION_IDS.has(metric.id);
+  const isInteractiveMarketSignal = INTERACTIVE_MARKET_SIGNAL_IDS.has(metric.id);
+  const isInteractiveGrowthBreadth = INTERACTIVE_GROWTH_BREADTH_IDS.has(metric.id);
+  const isInteractive = isInteractiveCommodity || isInteractiveRatesInflation || isInteractiveMarketSignal || isInteractiveGrowthBreadth;
   const chart = snapshotElement("button", "macro-chart", "View chart ↗");
   chart.type = "button";
   chart.setAttribute(
     "aria-label",
-    isInteractiveCommodity
+    isInteractive
       ? `Open interactive chart for ${metric.label}`
       : `View chart for ${metric.label}`
   );
@@ -448,12 +428,28 @@ function renderSnapshotCard(metric) {
     if (isInteractiveCommodity && typeof window !== "undefined" && typeof window.selectCommodityChart === "function") {
       if (window.selectCommodityChart(metric.id, { scroll: true })) return;
     }
+    if (isInteractiveRatesInflation && typeof window !== "undefined") {
+      if (typeof window.selectRatesInflationChart === "function" && window.selectRatesInflationChart(metric.id, { scroll: true })) return;
+      document.getElementById?.("rates-inflation-macro")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (isInteractiveMarketSignal && typeof window !== "undefined") {
+      if (typeof window.selectMarketSignalChart === "function" && window.selectMarketSignalChart(metric.id, { scroll: true })) return;
+      document.getElementById?.("market-signals-macro")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (isInteractiveGrowthBreadth && typeof window !== "undefined") {
+      if (typeof window.selectGrowthBreadthChart === "function" && window.selectGrowthBreadthChart(metric.id, { scroll: true })) return;
+      document.getElementById?.("growth-breadth-macro")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (!file) return;
     document.dispatchEvent(new CustomEvent("chart-reader-opener", { detail: chart }));
     openLightbox(`${MACRO_DIR}/${file}`, metric.label);
   });
   footer.append(snapshotElement("span", "", date || "Date unavailable"));
-  if (file) {
-    chart.dataset.chartFile = file;
+  if (file || isInteractive) {
+    if (file) chart.dataset.chartFile = file;
     footer.appendChild(chart);
   }
   card.append(heading, snapshotElement("p", "macro-description", context), reading, scale);

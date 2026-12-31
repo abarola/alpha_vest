@@ -72,13 +72,6 @@
       "surface": "dark",
       "sha256": "d5b7f683bd1ec1583d1db525239f716fbbba88e6896497acb7f692d121692798"
     },
-    "images/macro/10Y_3M_treasury_spread_quantiles.png": {
-      "kind": "data",
-      "date": "2026-12-28",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "650c56d3ef4db67a656f86798e4018fd3e96057a5e7bbe47abbd8f2162b60ae8"
-    },
     "images/macro/M1_change_quantiles.png": {
       "kind": "data",
       "date": "2026-11-01",
@@ -100,13 +93,6 @@
       "surface": "dark",
       "sha256": "6782b37515b72c9a11d400ec5d4ab49f46499cc3972904f440654ba3209d17e2"
     },
-    "images/macro/bank_prime_loan_rate.png": {
-      "kind": "data",
-      "date": "2026-12-14",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "d72050577fb3d12c8751b7ee7e1e602a9f082da5d867339b196bd29c7b03710a"
-    },
     "images/macro/coal_price_history.png": {
       "kind": "data",
       "date": "2026-12-28",
@@ -121,26 +107,12 @@
       "surface": "dark",
       "sha256": "f3599bcb5c7e8db666514810883aa5d480d4a01cd9c977c8d00c15f85b7c37b8"
     },
-    "images/macro/copper_gold_ratio_quantiles.png": {
-      "kind": "data",
-      "date": "2026-11-01",
-      "cadence_days": 75,
-      "surface": "dark",
-      "sha256": "406aedff221eb18701610ee479dfd97f47659dc1dd0ceef1c436e83fbcbb9e15"
-    },
     "images/macro/copper_price_history.png": {
       "kind": "data",
       "date": "2026-12-29",
       "cadence_days": 14,
       "surface": "dark",
       "sha256": "d4a49379a0c0b188afb8a3909d2fe5be3b1b4c0c7b5c519ed487a9c4770e0434"
-    },
-    "images/macro/equity_risk_premium_quantiles.png": {
-      "kind": "data",
-      "date": "2026-12-28",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "9e1a3e83cc2b1e6f2c2d08b9fac5ef259c242a3e4623848a9dfe5327db80f6a4"
     },
     "images/macro/gold_price_history.png": {
       "kind": "data",
@@ -149,33 +121,12 @@
       "surface": "dark",
       "sha256": "2c37f929e7d9309311dac7a0c50e84d844e1780404a00dcf9aae3d1cc0f58e87"
     },
-    "images/macro/gold_vol_quantiles.png": {
-      "kind": "data",
-      "date": "2026-12-28",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "d6757b7d115c2877c774b17f129466024e163465302bac22de578cfc2a55ed83"
-    },
-    "images/macro/high_yield_quantiles.png": {
-      "kind": "data",
-      "date": "2026-12-28",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "0e50add461fd6f644f22d2c51200d96e298902d86987ede80bdacc83ece65079"
-    },
     "images/macro/housing_price_index_and_debt_service.png": {
       "kind": "data",
       "date": "2026-10-01",
       "cadence_days": 140,
       "surface": "dark",
       "sha256": "5115dcf272641e590d97c703402438258bb43414e800f5f2e89f2df69ffe4a43"
-    },
-    "images/macro/ism_manufacturing_actual.png": {
-      "kind": "data",
-      "date": "2026-12-01",
-      "cadence_days": 75,
-      "surface": "dark",
-      "sha256": "37878447a302fd9e33733200a483d0fcfbebf5943c0f0a93490df9c592218e80"
     },
     "images/macro/lithium_price_history.png": {
       "kind": "data",
@@ -191,26 +142,12 @@
       "surface": "dark",
       "sha256": "b9f4c0757da5898c14f93404c7b63021a97f6b00be16f915c64de8efe06a368d"
     },
-    "images/macro/macro_inflation_m1_treasuries.png": {
-      "kind": "data",
-      "date": "2026-12-25",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "0149d95738314a989d87062de72eba5c902bdaea4645d99003a8239f6d5f0385"
-    },
     "images/macro/mises_stationarity_index_quantiles.png": {
       "kind": "updated",
       "date": "2026-12-29",
       "cadence_days": 45,
       "surface": "dark",
       "sha256": "4fc33768fa092f321192993698daf7bb04df45553606dde5d09513b4f1345b10"
-    },
-    "images/macro/nyse_advance_decline_volume_ratio.png": {
-      "kind": "data",
-      "date": "2026-12-28",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "d06287b95a5463f5720368f0cb49ac98d1a82a38f3f2899dd8c4bf58a134cd18"
     },
     "images/macro/oil_price_quantiles.png": {
       "kind": "data",
@@ -229,26 +166,12 @@
       "surface": "dark",
       "sha256": "7e9ca6d23010428c164e08d9ab34f7d77a1b6216aff911b24567f2b6bf1e6098"
     },
-    "images/macro/unemployment_rate_US_quantiles.png": {
-      "kind": "data",
-      "date": "2026-11-01",
-      "cadence_days": 75,
-      "surface": "dark",
-      "sha256": "e67c70bf88407d353f0606986bbf015a7f6172d70e146680b6b58c47c7c198e2"
-    },
     "images/macro/usd_purchasing_power_depreciation.png": {
       "kind": "data",
       "date": "2026-11-01",
       "cadence_days": 75,
       "surface": "dark",
       "sha256": "96ef7ba63355b063b51e7dc736f74a92cf7b1bae0f02e0cafc319d5475e4ba95"
-    },
-    "images/macro/vix_quantiles.png": {
-      "kind": "data",
-      "date": "2026-12-28",
-      "cadence_days": 14,
-      "surface": "dark",
-      "sha256": "983cf2a6121bbad0d0e4e476400b504367059f53f5beee6c5a6b7e8314fbd7f8"
     },
     "images/portfolio_performance/bubble_chart_Average_CAGR_invquant_dd.png": {
       "kind": "data",
