@@ -1,44 +1,5 @@
-// Macroeconomic gallery renderer.
-// Images are expected under: images/macro
-
-const MACRO_DIR = "images/macro";
+// Macroeconomic snapshot renderer.
 const MACRO_SUMMARY_PATH = "data/macro_summary.json";
-
-const DEFAULT_IMAGES = [
-  "mises_stationarity_index_quantiles.png",
-  "usd_purchasing_power_depreciation.png",
-  "M1_change_quantiles.png",
-  "housing_price_index_and_debt_service.png",
-  "short_term_debt_cycle.png",
-  "real_estate_cycle.png",
-];
-
-const DEFAULT_TAGS = {
-  "mises_stationarity_index_quantiles.png": ["overview", "equity", "valuation"],
-  "usd_purchasing_power_depreciation.png": ["overview", "inflation"],
-  "M1_change_quantiles.png": ["overview", "money_supply"],
-  "housing_price_index_and_debt_service.png": ["overview", "housing"],
-  "short_term_debt_cycle.png": ["overview", "debt_cycle"],
-  "real_estate_cycle.png": ["overview", "housing"],
-};
-
-// Preferred tag order for UI (chips). Any other tags appear after these.
-const TAG_ORDER = [
-  "overview",
-  "inflation",
-  "growth",
-  "labor",
-  "housing",
-  "rates",
-  "liquidity",
-  "commodities",
-  "sentiment",
-  "international",
-];
-
-async function loadManifest() {
-  return { images: DEFAULT_IMAGES, tags: DEFAULT_TAGS };
-}
 
 async function loadMacroSummary() {
   try {
@@ -48,59 +9,6 @@ async function loadMacroSummary() {
   } catch {
     return null;
   }
-}
-
-function fileToCaption(name) {
-  const base = name.replace(/\.[a-z0-9]+$/i, "");
-  return base
-    .replace(/[_\-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-function buildChips(allTags, currentTag) {
-  const container = document.getElementById("macro-filters");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  const tags = [
-    "all",
-    ...allTags.sort((a, b) => {
-      const ia = TAG_ORDER.indexOf(a);
-      const ib = TAG_ORDER.indexOf(b);
-      if (ia === -1 && ib === -1) return a.localeCompare(b);
-      if (ia === -1) return 1;
-      if (ib === -1) return -1;
-      return ia - ib;
-    }),
-  ];
-
-  for (const tag of tags) {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = `chip${currentTag === tag ? " active" : ""}`;
-    chip.textContent = tag === "all" ? "All" : toTitle(tag);
-    chip.dataset.tag = tag;
-    chip.addEventListener("click", () => {
-      document
-        .querySelectorAll(".chip")
-        .forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      const url = new URL(window.location.href);
-      if (url.hash.startsWith("#chart-")) url.hash = "";
-      if (tag === "all") url.searchParams.delete("tag");
-      else url.searchParams.set("tag", tag);
-      window.history.replaceState({}, "", url.toString());
-      renderGallery(window.__macroData.images, window.__macroData.tags, tag);
-    });
-    container.appendChild(chip);
-  }
-}
-
-function toTitle(tag) {
-  return tag.replace(/[_\-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 function formatMetricValue(metric) {
@@ -126,22 +34,22 @@ const INTERACTIVE_GROWTH_BREADTH_IDS = new Set(["unemployment", "ism", "nyse_vol
 
 // Keep the order stable as readings cross thresholds.
 const snapshotCharts = new Map([
-  ["equity_rp", [null, "Equity risk premium", "Trailing proxy · S&P 500 less BBB yield"]],
-  ["vix", [null, "VIX", "S&P 500 implied volatility"]],
-  ["nyse_volume_ratio", [null, "NYSE volume ratio", "Advancing vs. declining volume"]],
-  ["hy_spread", [null, "High-yield spread", "US option-adjusted credit spread"]],
-  ["treasury_spread", [null, "Treasury spread", "10-year minus 3-month yield"]],
-  ["fed_rate", [null, "Fed funds rate", "Effective overnight rate"]],
-  ["prime_rate", [null, "Bank prime rate", "US prime lending rate"]],
-  ["oil", ["oil_price_quantiles.png", "Brent oil", "US dollars per barrel"]],
-  ["coal", ["coal_price_history.png", "Coal price", "US dollars per metric ton"]],
-  ["lithium", ["lithium_price_history.png", "Lithium price", "Chinese yuan per metric ton"]],
-  ["cobalt", ["cobalt_price_history.png", "Cobalt price", "US dollars per metric ton"]],
-  ["copper", ["copper_price_history.png", "Copper price", "US dollars per pound"]],
-  ["gold", ["gold_price_history.png", "Gold price", "US dollars per troy ounce"]],
-  ["ism", [null, "ISM manufacturing", "Purchasing Managers’ Index"]],
-  ["unemployment", [null, "US unemployment", "Seasonally adjusted US civilian rate"]],
-  ["inflation", [null, "US inflation", "Year-over-year CPI change"]],
+  ["equity_rp", ["Equity risk premium", "Trailing proxy · S&P 500 less BBB yield"]],
+  ["vix", ["VIX", "S&P 500 implied volatility"]],
+  ["nyse_volume_ratio", ["NYSE volume ratio", "Advancing vs. declining volume"]],
+  ["hy_spread", ["High-yield spread", "US option-adjusted credit spread"]],
+  ["treasury_spread", ["Treasury spread", "10-year minus 3-month yield"]],
+  ["fed_rate", ["Fed funds rate", "Effective overnight rate"]],
+  ["prime_rate", ["Bank prime rate", "US prime lending rate"]],
+  ["oil", ["Brent oil", "US dollars per barrel"]],
+  ["coal", ["Coal price", "US dollars per metric ton"]],
+  ["lithium", ["Lithium price", "Chinese yuan per metric ton"]],
+  ["cobalt", ["Cobalt price", "US dollars per metric ton"]],
+  ["copper", ["Copper price", "US dollars per pound"]],
+  ["gold", ["Gold price", "US dollars per troy ounce"]],
+  ["ism", ["ISM manufacturing", "Purchasing Managers’ Index"]],
+  ["unemployment", ["US unemployment", "Seasonally adjusted US civilian rate"]],
+  ["inflation", ["US inflation", "Year-over-year CPI change"]],
 ]);
 
 const SNAPSHOT_GROUPS = [
@@ -382,7 +290,7 @@ function buildMacroWeather(metrics) {
 }
 
 function renderSnapshotCard(metric) {
-  const [file, title, description] = snapshotCharts.get(metric.id) || [null, metric.label, ""];
+  const [title, description] = snapshotCharts.get(metric.id) || [metric.label, ""];
   const breadth = metric.id === "nyse_volume_ratio";
   const infinite = breadth && metric.status === "zero_declining_volume";
   const date = snapshotDate(metric.date);
@@ -418,12 +326,7 @@ function renderSnapshotCard(metric) {
   const isInteractive = isInteractiveCommodity || isInteractiveRatesInflation || isInteractiveMarketSignal || isInteractiveGrowthBreadth;
   const chart = snapshotElement("button", "macro-chart", "View chart ↗");
   chart.type = "button";
-  chart.setAttribute(
-    "aria-label",
-    isInteractive
-      ? `Open interactive chart for ${metric.label}`
-      : `View chart for ${metric.label}`
-  );
+  chart.setAttribute("aria-label", `Open interactive chart for ${metric.label}`);
   chart.addEventListener("click", () => {
     if (isInteractiveCommodity && typeof window !== "undefined" && typeof window.selectCommodityChart === "function") {
       if (window.selectCommodityChart(metric.id, { scroll: true })) return;
@@ -443,13 +346,9 @@ function renderSnapshotCard(metric) {
       document.getElementById?.("growth-breadth-macro")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    if (!file) return;
-    document.dispatchEvent(new CustomEvent("chart-reader-opener", { detail: chart }));
-    openLightbox(`${MACRO_DIR}/${file}`, metric.label);
   });
   footer.append(snapshotElement("span", "", date || "Date unavailable"));
-  if (file || isInteractive) {
-    if (file) chart.dataset.chartFile = file;
+  if (isInteractive) {
     footer.appendChild(chart);
   }
   card.append(heading, snapshotElement("p", "macro-description", context), reading, scale);
@@ -582,119 +481,7 @@ function renderMacroSummary(summary) {
   root.append(stack, guide);
 }
 
-function getAllTags(tagsMap) {
-  const set = new Set();
-  Object.values(tagsMap).forEach((arr) => {
-    if (Array.isArray(arr)) arr.forEach((t) => set.add(t));
-  });
-  return Array.from(set);
-}
-
-function renderGallery(images, tagsMap, activeTag = "all") {
-  const root = document.getElementById("macro-gallery");
-  if (!root) return;
-
-  root.innerHTML = "";
-
-  const filtered = images.filter((img) => {
-    if (activeTag === "all") return true;
-    const tags = tagsMap[img] || [];
-    return tags.includes(activeTag);
-  });
-
-  if (filtered.length === 0) {
-    const msg = document.createElement("p");
-    msg.style.color = "var(--text-light)";
-    msg.textContent = activeTag === "all" ? "Macro charts are unavailable." : "No charts match this filter.";
-    root.appendChild(msg);
-    return;
-  }
-
-  // Only skip previews covered by a live snapshot action. Keep filtered matches accessible.
-  const linked = new Set(Array.from(document.querySelectorAll("#macro-summary .macro-chart"),
-    button => button.dataset.chartFile));
-  const showLinks = activeTag !== "all" || filtered.every(file => linked.has(file));
-  for (const file of filtered) {
-    const fig = document.createElement("figure");
-    fig.className = "image-card";
-    if (linked.has(file)) fig.dataset.preview = showLinks ? "link" : "none";
-
-    const img = document.createElement("img");
-    img.alt = fileToCaption(file);
-    img.loading = "lazy";
-    img.decoding = "async";
-    const imgUrl = `${MACRO_DIR}/${file}`;
-    if (window.ChartReader) img.dataset.lazySrc = imgUrl;
-    else img.src = imgUrl;
-    img.addEventListener("click", () => openLightbox(img.dataset.lazySrc || img.src, img.alt));
-
-    const cap = document.createElement("figcaption");
-    cap.textContent = fileToCaption(file);
-
-    fig.appendChild(img);
-    fig.appendChild(cap);
-    root.appendChild(fig);
-  }
-  window.ChartReader?.mount(root);
-}
-
-function openLightbox(src, caption) {
-  const overlay = document.getElementById("lightbox");
-  const img = document.getElementById("lightbox-img");
-  const cap = document.getElementById("lightbox-caption");
-  if (!overlay || !img || !cap) return;
-
-  img.src = src;
-  img.alt = caption || "";
-  cap.textContent = caption || "";
-  overlay.classList.add("open");
-  overlay.setAttribute("aria-hidden", "false");
-  overlay.querySelector(".lightbox-close")?.focus({ preventScroll: true });
-}
-
-function closeLightbox() {
-  const overlay = document.getElementById("lightbox");
-  if (!overlay) return;
-  overlay.classList.remove("open");
-  overlay.setAttribute("aria-hidden", "true");
-}
-
-function setupLightbox() {
-  const overlay = document.getElementById("lightbox");
-  const btn = document.querySelector(".lightbox-close");
-
-  if (btn) btn.addEventListener("click", closeLightbox);
-  if (overlay) {
-    overlay.addEventListener("click", (e) => {
-      // Close when clicking the backdrop (not when clicking the image)
-      if (e.target === overlay) closeLightbox();
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-  });
-}
-
 (async function init() {
-  const gallery = document.getElementById("macro-gallery");
-  if (gallery)
-    gallery.innerHTML = '<div class="loading">Loading macro images...</div>';
-
-  setupLightbox();
-
   const summary = await loadMacroSummary();
   renderMacroSummary(summary);
-
-  const data = await loadManifest();
-  // Save for filter switching
-  window.__macroData = data;
-
-  // Determine active tag from URL
-  const url = new URL(window.location.href);
-  const activeTag = url.searchParams.get("tag") || "all";
-
-  const allTags = getAllTags(data.tags);
-  buildChips(allTags, activeTag);
-  renderGallery(data.images, data.tags, activeTag);
 })();

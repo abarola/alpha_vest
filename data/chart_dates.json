@@ -72,13 +72,6 @@
       "surface": "dark",
       "sha256": "d5b7f683bd1ec1583d1db525239f716fbbba88e6896497acb7f692d121692798"
     },
-    "images/macro/M1_change_quantiles.png": {
-      "kind": "data",
-      "date": "2026-11-01",
-      "cadence_days": 100,
-      "surface": "dark",
-      "sha256": "edd9746c0df5cf063298675af532b8301f41e25eb31db1cfb8bb3eb7fd956998"
-    },
     "images/macro/asset_classes_levels.png": {
       "kind": "updated",
       "date": "2026-12-29",
@@ -121,13 +114,6 @@
       "surface": "dark",
       "sha256": "2c37f929e7d9309311dac7a0c50e84d844e1780404a00dcf9aae3d1cc0f58e87"
     },
-    "images/macro/housing_price_index_and_debt_service.png": {
-      "kind": "data",
-      "date": "2026-10-01",
-      "cadence_days": 140,
-      "surface": "dark",
-      "sha256": "5115dcf272641e590d97c703402438258bb43414e800f5f2e89f2df69ffe4a43"
-    },
     "images/macro/lithium_price_history.png": {
       "kind": "data",
       "date": "2026-12-29",
@@ -142,36 +128,12 @@
       "surface": "dark",
       "sha256": "b9f4c0757da5898c14f93404c7b63021a97f6b00be16f915c64de8efe06a368d"
     },
-    "images/macro/mises_stationarity_index_quantiles.png": {
-      "kind": "updated",
-      "date": "2026-12-29",
-      "cadence_days": 45,
-      "surface": "dark",
-      "sha256": "4fc33768fa092f321192993698daf7bb04df45553606dde5d09513b4f1345b10"
-    },
     "images/macro/oil_price_quantiles.png": {
       "kind": "data",
       "date": "2026-12-22",
       "cadence_days": 14,
       "surface": "dark",
       "sha256": "9349c7a4847b60f7c8c750fb3c15f86f1c802b8899cc12a63ad12748a8dd5a63"
-    },
-    "images/macro/real_estate_cycle.png": {
-      "kind": "static",
-      "surface": "dark",
-      "sha256": "a5d13fef4ce8bcca3d385f2e313816be0e83c53d2322ce8d555993d0f0f515e6"
-    },
-    "images/macro/short_term_debt_cycle.png": {
-      "kind": "static",
-      "surface": "dark",
-      "sha256": "7e9ca6d23010428c164e08d9ab34f7d77a1b6216aff911b24567f2b6bf1e6098"
-    },
-    "images/macro/usd_purchasing_power_depreciation.png": {
-      "kind": "data",
-      "date": "2026-11-01",
-      "cadence_days": 75,
-      "surface": "dark",
-      "sha256": "96ef7ba63355b063b51e7dc736f74a92cf7b1bae0f02e0cafc319d5475e4ba95"
     },
     "images/portfolio_performance/bubble_chart_Average_CAGR_invquant_dd.png": {
       "kind": "data",

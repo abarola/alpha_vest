@@ -3830,8 +3830,6 @@ abbr.glossary-term.is-open {
 .macro-guide { margin: 0.9rem 0 0; color: var(--text-secondary); font-size: 0.84rem; }
 .macro-guide summary { cursor: pointer; width: fit-content; color: var(--accent); }
 .macro-guide p { max-width: 85ch; margin: 0.5rem 0; }
-.macro-page .lightbox-backdrop { transition-property: opacity; }
-.macro-page .lightbox-close { transition-property: none; }
 
 /* EUR/USD panel on Macro */
 .fx-panel { margin-block: 0 1.75rem; padding: clamp(1rem, 2.2vw, 1.5rem); }
@@ -3947,8 +3945,8 @@ abbr.glossary-term.is-open {
 .comm-chart .comm-price { stroke: var(--chart-price); stroke-width: 1.65; }
 .comm-chart .comm-ma100 { stroke: var(--accent); stroke-width: 1.6; }
 .comm-chart .comm-ma200 { stroke: var(--warn); stroke-width: 1.6; }
-:is(.comm-chart, .ms-chart, .gb-chart) .comm-qline { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
-:is(.comm-chart, .ms-chart, .gb-chart) .comm-qlabel { fill: var(--text-muted); font: 600 10px var(--font-ui); opacity: 0.85; }
+:is(.comm-chart, .ms-chart, .gb-chart, .sc-chart) .comm-qline { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
+:is(.comm-chart, .ms-chart, .gb-chart, .sc-chart) .comm-qlabel { fill: var(--text-muted); font: 600 10px var(--font-ui); opacity: 0.85; }
 .comm-chart .comm-dot { stroke: var(--bg); stroke-width: 1.5; }
 .comm-chart .comm-dot-price { fill: var(--chart-price); }
 .comm-chart .comm-dot-ma100 { fill: var(--accent); }
@@ -3979,7 +3977,7 @@ abbr.glossary-term.is-open {
 .ri-chart .ri-m1 { stroke: var(--cool); stroke-width: 1.65; }
 .ri-chart .ri-t10 { stroke: var(--accent); stroke-width: 1.5; }
 .ri-chart .ri-t30 { stroke: var(--warn); stroke-width: 1.5; }
-:is(.ri-chart, .ms-chart, .gb-chart) .ri-zero { stroke: var(--chart-zero); stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.8; }
+:is(.ri-chart, .ms-chart, .gb-chart, .sc-chart) .ri-zero { stroke: var(--chart-zero); stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.8; }
 .ri-chart .ri-annot-line { stroke: var(--cool); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.65; }
 .ri-chart .ri-annot-label { fill: var(--cool); font: 600 10px var(--font-ui); }
 .ri-chart .ri-axis-right { fill: var(--cool); }
@@ -4078,6 +4076,40 @@ abbr.glossary-term.is-open {
 .gb-band-chip strong { color: var(--text); font-family: var(--font-mono); font-size: 0.78rem; }
 .gb-band-chip span { color: var(--text-secondary); }
 .gb-ssr-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); }
+
+/* Interactive Structural Cycles, COVID-Adjusted M1 & Valuation Explorer */
+.sc-panel { scroll-margin-top: 72px; }
+.sc-panel[data-state="stale"] #sc-status { color: var(--warn); }
+.sc-panel .sc-kpis { margin-bottom: 1.25rem; }
+.fx-panel .sc-kpis .macro-summary-value { font-size: clamp(0.95rem, 3.5vw, 1.38rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-chart { margin-top: 0.75rem; }
+.sc-plot { width: 100%; min-width: 0; }
+.sc-legend { margin-bottom: 0.25rem; }
+.sc-lg-val { --swatch: var(--accent); }
+.sc-lg-ma { --swatch: var(--warn); }
+.sc-lg-excl { --swatch: var(--warn); }
+.sc-lg-5y { --swatch: var(--good); }
+.sc-lg-10y { --swatch: var(--warn); }
+.sc-lg-20y { --swatch: var(--bad); }
+.sc-lg-ma100 { --swatch: var(--cool); }
+.sc-lg-ma200 { --swatch: var(--warn); }
+.sc-lg-dsr { --swatch: var(--warn); }
+.sc-chart .sc-val-line { stroke: var(--accent); stroke-width: 1.55; }
+.sc-chart .sc-ma-line { stroke: var(--warn); stroke-width: 1.5; }
+.sc-chart .sc-ma100 { stroke: var(--cool); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.sc-chart .sc-ma200 { stroke: var(--warn); stroke-width: 1.4; stroke-dasharray: 5 3; }
+.sc-chart .sc-dsr-line { stroke: var(--warn); stroke-width: 1.6; }
+.sc-chart .sc-usd-5y { stroke: var(--good); stroke-width: 1.75; }
+.sc-chart .sc-usd-10y { stroke: var(--warn); stroke-width: 1.75; }
+.sc-chart .sc-usd-20y { stroke: var(--bad); stroke-width: 1.75; }
+.sc-chart .sc-excl-band { fill: var(--warn); fill-opacity: 0.12; }
+.sc-chart .sc-excl-edge { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7; }
+.sc-chart .sc-excl-lbl { fill: var(--warn); font: 600 9.5px var(--font-ui); }
+.sc-mises-box { margin: 0.75rem 0 1.25rem; }
+.sc-table tbody tr[data-active="true"] th,
+.sc-table tbody tr[data-active="true"] td { background: var(--surface-hover); }
+.sc-table tbody tr[data-active="true"] th { color: var(--accent); }
+.sc-ssr-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); }
 
 /* === 12. Spinoffs Page === */
 .sp-main { max-width: var(--content-width); margin: 0 auto; padding: 1.75rem clamp(1rem, 4vw, 2rem) 2.5rem; }
@@ -10715,7 +10747,7 @@ html[data-density="compact"] .exp-table td {
 
 /* === 15l. Omarchy Wave 1: Shell Unification, Wide 2-Pane Tiling & Macro Compact Parity === */
 #macro-summary,
-#macro-charts,
+#structural-cycles-macro,
 #stock-return-anatomy,
 #stock-expectations {
   scroll-margin-top: calc(var(--header-height) + 1rem);

@@ -1,7 +1,6 @@
 /* Shared presentation for the existing chart images; source data stays unchanged. */
 (() => {
   const descriptions = {
-    mises_stationarity_index_quantiles: ["Mises Stationarity Index", "Explore the maximum available history and compare the latest reading with 1-year, 5-year, 10-year and full-history quantiles. Observation counts show how much evidence each comparison uses."],
     portfolio_company_valuation_map_yahoo_ttm: ["Free cash flow yield vs. valuation", "Screen the tracked research universe against portfolio-weighted FCF yield and price-to-tangible-book reference lines.", "Valuation map", "Valuation & quality"],
     portfolio_company_roic_roe_wacc_dashboard: ["Profitability and the cost of capital", "Compare ROIC, ROE and WACC side by side across the tracked research universe, then use the detailed notes to interpret the gaps.", "Profitability", "Valuation & quality"],
     stock_momentum_dashboard: ["Price momentum across tracked assets", "Compare trend strength across the tracked research universe. Each asset counts once, including benchmarks and watchlist names.", "Price momentum", "Momentum & signals"],
@@ -22,11 +21,6 @@
     CSSPX_Mi_CAGR: ["Index returns across holding periods", "Compare the annualized returns shown for different holding periods in the index’s history.", "Returns"],
     CSSPX_Mi_price_moving_averages: ["Index price and long-term trend", "Follow the index price against its moving averages to put short-term moves in context.", "Price trend"],
     sp500_real_price_bubble_indicator: ["Real S&P 500 price and trend bands", "Compare inflation-adjusted prices with the long-run trend and two-standard-deviation reference band.", "Valuation context"],
-    usd_purchasing_power_depreciation: ["The dollar’s purchasing power over time", "Trace the change in purchasing power across the period shown."],
-    M1_change_quantiles: ["Changes in the money supply", "Follow changes in M1 and compare them with the historical distribution shown."],
-    housing_price_index_and_debt_service: ["House prices and debt-service costs", "Compare the housing-price and debt-service series over time."],
-    short_term_debt_cycle: ["The short-term debt cycle", "Use this cycle diagram as a framework for interpreting the accompanying economic indicators."],
-    real_estate_cycle: ["The real estate cycle", "Use the illustrated phases to place housing-market observations in context."],
     coal_price_history: ["Coal prices over time", "Compare recent coal prices with the historical price path shown."],
     lithium_price_history: ["Lithium carbonate prices over time", "Follow China battery-grade lithium carbonate prices in CNY per tonne and compare the latest level with the historical percentile bands."],
     cobalt_price_history: ["Cobalt prices over time", "Follow cobalt prices in USD per tonne and compare the latest level with the historical percentile bands."],
@@ -50,10 +44,10 @@
     ];
   }
 
-  const dimensions = {"CSSPX_Mi_CAGR":[1200,1000],"CSSPX_Mi_price_moving_averages":[2386,1493],"cumulative_return_BT_strategy_offset_1":[1280,960],"cumulative_return_BT_strategy_offset_2":[1280,960],"cumulative_return_BT_strategy_offset_3":[1280,960],"cumulative_return_BT_strategy_offset_4":[1280,960],"cumulative_return_BT_strategy_offset_5":[1280,960],"cumulative_return_BT_strategy_offset_6":[1280,960],"cumulative_return_BT_strategy_offset_7":[1280,960],"cumulative_return_BT_strategy_offset_8":[1280,960],"M1_change_quantiles":[2384,1790],"coal_price_history":[1200,600],"cobalt_price_history":[1200,600],"housing_price_index_and_debt_service":[2384,1776],"lithium_price_history":[1200,600],"mises_stationarity_index_quantiles":[2880,1800],"oil_price_quantiles":[2384,1790],"real_estate_cycle":[2384,1790],"short_term_debt_cycle":[2383,1790],"usd_purchasing_power_depreciation":[2384,1790],"bubble_chart_Average_CAGR_invquant_dd":[2386,1789],"bubble_chart_CAGR_2Y_invquant_dd":[2386,1789],"bubble_chart_CAGR_5Y_invquant_dd":[2386,1789],"composite_indicator_analysis":[2386,1789],"compounding_effect_analysis":[2386,1772],"distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_2Y_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_5Y_vs_invquant_dd":[2386,1789],"implied_eps_growth_comparison":[3008,10396],"inverse_quantile_dd":[1280,960],"performance_oversold_strategy":[1200,1000],"portfolio_company_roic_roe_wacc_dashboard":[3440,3044],"portfolio_company_valuation_map_yahoo_ttm":[3260,2000],"potential_buying_signals":[1280,960],"relative_pe_analysis":[9230,2294],"return_required_for_all_time_high":[1280,960],"stock_momentum_dashboard":[1200,600],"box_by_offset":[1491,873],"clenow_12_1_ranking":[1640,1073],"clenow_backtest_diagnostics":[1783,1182],"current_vs_next_scatter":[1492,896],"heatmap_mean_return":[1343,1045],"offset1_ytd_bars":[1788,930],"return_histogram":[1491,896],"sp500_real_price_bubble_indicator":[2384,1788],"top_stocks_superinvestors_count":[1057,804],"top_stocks_superinvestors_weighted_portfolio_value":[1056,804],"top_stocks_superinvestors_weighted_top_position":[1057,804]};
+  const dimensions = {"CSSPX_Mi_CAGR":[1200,1000],"CSSPX_Mi_price_moving_averages":[2386,1493],"cumulative_return_BT_strategy_offset_1":[1280,960],"cumulative_return_BT_strategy_offset_2":[1280,960],"cumulative_return_BT_strategy_offset_3":[1280,960],"cumulative_return_BT_strategy_offset_4":[1280,960],"cumulative_return_BT_strategy_offset_5":[1280,960],"cumulative_return_BT_strategy_offset_6":[1280,960],"cumulative_return_BT_strategy_offset_7":[1280,960],"cumulative_return_BT_strategy_offset_8":[1280,960],"coal_price_history":[1200,600],"cobalt_price_history":[1200,600],"lithium_price_history":[1200,600],"oil_price_quantiles":[2384,1790],"bubble_chart_Average_CAGR_invquant_dd":[2386,1789],"bubble_chart_CAGR_2Y_invquant_dd":[2386,1789],"bubble_chart_CAGR_5Y_invquant_dd":[2386,1789],"composite_indicator_analysis":[2386,1789],"compounding_effect_analysis":[2386,1772],"distance_chart_Euclidean_Distances_from_VTI_Average_CAGR_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_2Y_vs_invquant_dd":[2386,1789],"distance_chart_Euclidean_Distances_from_VTI_CAGR_5Y_vs_invquant_dd":[2386,1789],"implied_eps_growth_comparison":[3008,10396],"inverse_quantile_dd":[1280,960],"performance_oversold_strategy":[1200,1000],"portfolio_company_roic_roe_wacc_dashboard":[3440,3044],"portfolio_company_valuation_map_yahoo_ttm":[3260,2000],"potential_buying_signals":[1280,960],"relative_pe_analysis":[9230,2294],"return_required_for_all_time_high":[1280,960],"stock_momentum_dashboard":[1200,600],"box_by_offset":[1491,873],"clenow_12_1_ranking":[1640,1073],"clenow_backtest_diagnostics":[1783,1182],"current_vs_next_scatter":[1492,896],"heatmap_mean_return":[1343,1045],"offset1_ytd_bars":[1788,930],"return_histogram":[1491,896],"sp500_real_price_bubble_indicator":[2384,1788],"top_stocks_superinvestors_count":[1057,804],"top_stocks_superinvestors_weighted_portfolio_value":[1056,804],"top_stocks_superinvestors_weighted_top_position":[1057,804]};
 
   const darkSurfaceCharts = new Set(["stock_momentum_dashboard"]);
-  const galleries = "#gallery-portfolio, #gallery-strategy-return, #macro-gallery, #si-metrics, #pl-clenow, #pl-historical, #pl-ytd";
+  const galleries = "#gallery-portfolio, #gallery-strategy-return, #si-metrics, #pl-clenow, #pl-historical, #pl-ytd";
   const CHART_DATES_URL = "data/chart_dates.json";
   let sequence = 0;
   const readers = new Map();
@@ -397,7 +391,7 @@
     let returnPosition = null;
     let previewOpener = null;
     let activeIndex = 0;
-    const useTabs = items.length > 1 && items.length <= 8 && root.id !== "macro-gallery";
+    const useTabs = items.length > 1 && items.length <= 8;
     let select;
     let tabs = [];
     const counter = document.createElement("span");
