@@ -523,7 +523,8 @@
       }
 
       clipLegend.hidden = clippedCount === 0;
-      chart.replaceChildren(svg);
+      const prevStrip = chart.querySelector(":scope > .bd-zoom-strip");
+      chart.replaceChildren(...(prevStrip ? [prevStrip, svg] : [svg]));
     }
 
     function renderTable() {

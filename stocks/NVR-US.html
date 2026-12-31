@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-<link href="../styles.css?v=ecee01ab" rel="stylesheet"/>
+<link href="../styles.css?v=dbde8d03" rel="stylesheet"/>
 </head>
 <body class="stock-details-page" data-company-name="Nvr Inc." data-prerendered="1" data-sector="Consumer Discretionary" data-stock-symbol="NVR:US">
 <header class="main-header">
@@ -45,6 +45,7 @@
       <li class="has-dropdown">
         <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
         <ul id="stocks-nav" class="dropdown">
+          <li><a href="/workspace">Workspace</a></li>
           <li><a href="/stock-rankings">Stock rankings</a></li>
           <li><a href="/compare">Compare stocks</a></li>
           <li><a href="/return-anatomy">Return anatomy</a></li>
@@ -98,7 +99,7 @@
 </div>
 
 
-<section aria-labelledby="stock-summary-title" class="stock-executive-summary"><h2 id="stock-summary-title">Executive summary</h2><p>Based on Fiscal year 2025 · Period ended 2025-12-31, Nvr Inc. (NVR), classified in Consumer Discretionary (Homebuilding), screens 20 better, 3 similar, and 4 worse than typical medians across 1,072 US companies. Headline metrics include ROIC 64.0%, operating margin 17.1%, FCF yield 6.0%.</p><ul aria-label="Cross-dashboard public signals" class="stock-signal-strip"><li><a href="/stock-rankings">Elo #18 · Ensemble #5</a></li><li><a href="/?ticker=NVR#portfolio">ROIC–WACC +54.9 pp</a></li><li><a href="/?ticker=NVR#portfolio">Rel. P/E 0.60×</a></li><li><a href="/power_law?ticker=NVR">Clenow 12–1 #425</a></li><li><a href="/sectors/consumer-discretionary">Sector P/E 20.4× (10Y 23.3×)</a></li></ul></section><section aria-labelledby="stock-charts-title" class="stock-charts-section" id="stock-charts">
+<section aria-labelledby="stock-summary-title" class="stock-executive-summary"><h2 id="stock-summary-title">Executive summary</h2><p>Based on Fiscal year 2025 · Period ended 2025-12-31, Nvr Inc. (NVR), classified in Consumer Discretionary (Homebuilding), screens 20 better, 3 similar, and 4 worse than typical medians across 1,072 US companies. Headline metrics include ROIC 64.0%, operating margin 17.1%, FCF yield 6.0%.</p><ul aria-label="Cross-dashboard public signals" class="stock-signal-strip"><li><a href="/stock-rankings">Elo #18 · Ensemble #5</a></li><li><a href="/?ticker=NVR#portfolio">ROIC–WACC +54.9 pp</a></li><li><a href="/?ticker=NVR#portfolio">Rel. P/E 0.58×</a></li><li><a href="/power_law?ticker=NVR">Clenow 12–1 #454</a></li><li><a href="/sectors/consumer-discretionary">Sector P/E 20.4× (10Y 23.3×)</a></li></ul></section><section aria-labelledby="stock-charts-title" class="stock-charts-section" id="stock-charts">
 <div class="stock-charts-header">
 <h2 id="stock-charts-title">Price trend &amp; earnings history</h2>
 </div>
@@ -143,6 +144,7 @@
 <p><strong>Typical company</strong> is the median (middle value) among companies with a usable figure in this dashboard. <span id="stock-cohort">1,072 companies in the dashboard.</span> The comparison pools industries and uses each company’s available fiscal period. Similar businesses can be a more useful comparison for some metrics.</p>
 <p><strong>Better</strong> and <strong>Worse</strong> follow the direction shown on each card. Values within 15% of the median, or equal at the shown precision, are treated as similar. At a zero median, the comparison uses the sign of the difference. A move from 8% to 10% is 2 percentage points (pp). Graham-style targets appear alongside the usual comparison.</p>
 <p>The radar chart plots each section’s average directional percentile (0–100, higher is better) across all companies in the dashboard; the dashed ring marks the 50th percentile (typical company). Valuation scores the six observed multiples (excluding modeled valuation scenarios), with earnings yield and P/E averaged together so earnings valuation is not counted twice. Sections with no usable metrics are marked N/A rather than zero.</p>
+<p>Scorecard valuation multiples reflect fiscal period-end market value as of each company’s latest annual 10-K filing; for live-price valuation, use the interactive charts above, <a href="/expectations">Market Expectations</a>, or <a href="/workspace">Workspace</a>.</p>
 </details>
 </section>
 <section aria-labelledby="balance-sheet-strength-title" class="stock-section" id="balance-sheet-strength">
@@ -297,6 +299,7 @@
 <section aria-labelledby="valuation-title" class="stock-section" id="valuation">
 <h2 id="valuation-title">Valuation</h2>
 <p class="stock-section-intro">How much are investors paying for the company’s earnings, cash and assets?</p>
+<p class="stock-valuation-basis" id="stock-valuation-basis">As of last 10-K (FY2025, period ended 2025-12-31) — scorecard valuation multiples use fiscal period-end market value, not today’s live price. See the charts above, Market Expectations, or Workspace for live-price valuation.</p>
 <div class="stock-metrics">
 <article class="stock-metric" data-direction="higher" data-metric="earnings_yield" data-positive="market_cap" data-result="better" data-unit="percent">
 <h3>Earnings yield</h3>
@@ -520,13 +523,13 @@
 </div>
 <section aria-labelledby="stock-peers-title" class="stock-peers"><h2 id="stock-peers-title">Peer &amp; related Consumer Discretionary stocks</h2><div class="stock-peers-grid"><a class="stock-peer-link" href="/stocks/DHI-US"><strong>DHI</strong><span>Horton D R Inc.</span></a><a class="stock-peer-link" href="/stocks/PHM-US"><strong>PHM</strong><span>Pultegroup Inc.</span></a><a class="stock-peer-link" href="/stocks/LEN-US"><strong>LEN</strong><span>Lennar Corp.</span></a><a class="stock-peer-link" href="/stocks/AMZN-US"><strong>AMZN</strong><span>Amazon.com Inc.</span></a><a class="stock-peer-link" href="/stocks/TSLA-US"><strong>TSLA</strong><span>Tesla, Inc.</span></a><a class="stock-peer-link" href="/stocks/HD-US"><strong>HD</strong><span>Home Depot, Inc.</span></a><a class="stock-peer-link" href="/stocks/MCD-US"><strong>MCD</strong><span>Mcdonalds Corp.</span></a><a class="stock-peer-link" href="/stocks/TJX-US"><strong>TJX</strong><span>Tjx Companies Inc.</span></a></div></section></main>
 <footer class="site-footer">
-  <nav class="footer-links" aria-label="Footer navigation"><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
+  <nav class="footer-links" aria-label="Footer navigation"><a href="/workspace">Workspace</a><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
   <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
 </footer>
 
 
 <script defer="" src="../js/stock-charts.js?v=8393efcd"></script>
-<script defer="" src="../js/nav.js?v=4a7e37cc"></script>
+<script defer="" src="../js/nav.js?v=e5841a1a"></script>
 <script defer="" src="../js/glossary.js?v=bcf114ab"></script>
 </body>
 </html>

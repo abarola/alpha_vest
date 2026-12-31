@@ -1279,7 +1279,7 @@
       "aboveWacc": true,
       "beta": 1.014,
       "costOfEquity": 0.0844,
-      "detailsUrl": "stocks/CIVI-US.html"
+      "detailsUrl": null
     },
     {
       "ticker": "ELV",

@@ -534,6 +534,16 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
       year === null ? "Annual company data" : `Fiscal year ${year}`,
       date ? `Period ended ${date}` : null,
     ].filter(Boolean).join(" · ");
+    const valBasis = document.getElementById("stock-valuation-basis");
+    if (valBasis) {
+      if (year !== null && date) {
+        valBasis.textContent = `As of last 10-K (FY${year}, period ended ${date}) — scorecard valuation multiples use fiscal period-end market value, not today’s live price. See the charts above, Market Expectations, or Workspace for live-price valuation.`;
+      } else if (year !== null) {
+        valBasis.textContent = `As of last 10-K (FY${year}) — scorecard valuation multiples use fiscal period-end market value, not today’s live price. See the charts above, Market Expectations, or Workspace for live-price valuation.`;
+      } else {
+        valBasis.textContent = "Valuation figures below are calculated as of the latest annual 10-K filing (fiscal period end), not today’s live price.";
+      }
+    }
     document.getElementById("stock-cohort").textContent = count
       ? `${count.toLocaleString("en-US")} companies in the dashboard.` : "";
 

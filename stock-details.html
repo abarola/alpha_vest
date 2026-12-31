@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=ecee01ab" />
+    <link rel="stylesheet" href="styles.css?v=dbde8d03" />
   </head>
   <body class="stock-details-page">
     <header class="main-header">
@@ -43,6 +43,7 @@
           <li class="has-dropdown">
             <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="stocks-nav">Stocks <span aria-hidden="true">⌄</span></button>
             <ul id="stocks-nav" class="dropdown">
+              <li><a href="/workspace">Workspace</a></li>
               <li><a href="/stock-rankings">Stock rankings</a></li>
               <li><a href="/compare">Compare stocks</a></li>
               <li><a href="/return-anatomy">Return anatomy</a></li>
@@ -145,6 +146,7 @@
           <p><strong>Typical company</strong> is the median (middle value) among companies with a usable figure in this dashboard. <span id="stock-cohort"></span> The comparison pools industries and uses each company’s available fiscal period. Similar businesses can be a more useful comparison for some metrics.</p>
           <p><strong>Better</strong> and <strong>Worse</strong> follow the direction shown on each card. Values within 15% of the median, or equal at the shown precision, are treated as similar. At a zero median, the comparison uses the sign of the difference. A move from 8% to 10% is 2 percentage points (pp). Graham-style targets appear alongside the usual comparison.</p>
           <p>The radar chart plots each section’s average directional percentile (0–100, higher is better) across all companies in the dashboard; the dashed ring marks the 50th percentile (typical company). Valuation scores the six observed multiples (excluding modeled valuation scenarios), with earnings yield and P/E averaged together so earnings valuation is not counted twice. Sections with no usable metrics are marked N/A rather than zero.</p>
+          <p>Scorecard valuation multiples reflect fiscal period-end market value as of each company’s latest annual 10-K filing; for live-price valuation, use the interactive charts above, <a href="/expectations">Market Expectations</a>, or <a href="/workspace">Workspace</a>.</p>
         </details>
       </section>
 
@@ -292,6 +294,7 @@
       <section id="valuation" class="stock-section" aria-labelledby="valuation-title">
         <h2 id="valuation-title">Valuation</h2>
         <p class="stock-section-intro">How much are investors paying for the company’s earnings, cash and assets?</p>
+        <p class="stock-valuation-basis" id="stock-valuation-basis">Valuation figures below are calculated as of the latest annual 10-K filing (fiscal period end), not today’s live price.</p>
         <div class="stock-metrics">
           <article class="stock-metric" data-metric="earnings_yield" data-unit="percent" data-direction="higher" data-positive="market_cap">
             <h3>Earnings yield</h3>
@@ -503,13 +506,13 @@
       </div>
     </main>
     <footer class="site-footer">
-      <nav class="footer-links" aria-label="Footer navigation"><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/workspace">Workspace</a><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
       <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
     </footer>
     <script src="js/xlsx.full.min.js?v=36a42f40" defer></script>
-    <script src="js/stock_details_page.js?v=6fba5603" defer></script>
+    <script src="js/stock_details_page.js?v=6c05e9c7" defer></script>
     <script src="js/stock-charts.js?v=8393efcd" defer></script>
-    <script src="js/nav.js?v=4a7e37cc" defer></script>
+    <script src="js/nav.js?v=e5841a1a" defer></script>
     <script src="js/glossary.js?v=bcf114ab" defer></script>
   </body>
 </html>

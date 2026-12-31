@@ -755,7 +755,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const headers = [...table.querySelectorAll("thead th")];
     const key = `bayesdemon:rankings:${new URL("index.html", location.href).pathname}`;
     const limits = { top10: 10, top25: 25, top50: 50 };
-    let preset = "";
+    const defaultPreset = entries.length > 100 ? "top50" : "";
+    let preset = defaultPreset;
 
     function findMatches(term) {
       // Ignore exchange suffixes unless the search includes one.
@@ -768,9 +769,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function filterRows() {
       const term = normalizeSymbol(input.value);
       const limit = limits[preset];
-      const matches = limit
-        ? entries.filter(({ rank }) => Number.isFinite(rank) && rank > 0 && rank <= limit)
-        : findMatches(term);
+      const matches = preset === "all"
+        ? entries
+        : limit
+          ? entries.filter(({ rank }) => Number.isFinite(rank) && rank > 0 && rank <= limit)
+          : findMatches(term);
       const selected = new Set(matches);
       for (const entry of entries) {
         const visible = selected.has(entry);
@@ -822,7 +825,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const state = JSON.parse(sessionStorage.getItem(key) || "null");
       if (typeof state?.query === "string" && state.preset !== "reset") {
         input.value = state.query;
-        if (!input.value && Object.hasOwn(limits, state.preset)) preset = state.preset;
+        if (input.value) {
+          preset = "";
+        } else if (state.preset === "all" || Object.hasOwn(limits, state.preset)) {
+          preset = state.preset;
+        }
         const header = headers[state.sortColumn];
         if (header && ["asc", "desc"].includes(state.sortDirection)) {
           header.click();
@@ -842,7 +849,7 @@ document.addEventListener("DOMContentLoaded", () => {
         input.value = "";
         preset = button.dataset.preset;
         if (preset === "reset") {
-          preset = "";
+          preset = defaultPreset;
           table.tBodies[0].replaceChildren(...entries.map((entry) => entry.row));
           clearSort(headers);
         }

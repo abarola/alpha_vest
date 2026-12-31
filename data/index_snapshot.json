@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "symbol": "CSSPX.MI",
-  "invquant_dd": 74.48423049561299,
-  "analysis_date": "2026-12-29",
-  "generated_at": "2026-12-29T19:17:13.373047+00:00",
+  "invquant_dd": 75.96586868926285,
+  "analysis_date": "2026-12-31",
+  "generated_at": "2026-12-31T19:52:04.496557+00:00",
   "performance": {
     "currency": "EUR",
-    "price_date": "2026-12-28",
+    "price_date": "2026-12-30",
     "ath_date": "2026-10-12",
-    "ytd_pct": 19.11,
+    "ytd_pct": 19.2,
     "cagr_1y_pct": 19.21,
-    "cagr_5y_pct": 11.64,
-    "drawdown_ath_pct": -0.65
+    "cagr_5y_pct": 11.63,
+    "drawdown_ath_pct": -0.58
   }
 }

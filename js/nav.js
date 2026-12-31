@@ -6,8 +6,9 @@
     density: "bd-density",
     width: "bd-width",
     recent: "bd-recent",
+    workspace: "bd-workspace-v1",
   };
-  const MAX_RECENT = 5;
+  const MAX_RECENT = 8;
 
   const THEMES = [
     {
@@ -120,7 +121,16 @@
     const brandAnchor = header.querySelector(".brand a");
     const siteIndex = new URL(brandAnchor.href);
     const siteRootUrl = new URL("./", siteIndex);
-    const pathKey = (url) => url.pathname.replace(/(index)?[.]html$/, "");
+    const pathKey = (url) => {
+      try {
+        const pn = url && typeof url.pathname === "string"
+          ? url.pathname
+          : new URL(url?.href || "", location.href).pathname;
+        return pn.replace(/(index)?[.]html$/, "");
+      } catch {
+        return "";
+      }
+    };
     const onHome = pathKey(location) === pathKey(siteIndex);
     const resolveSiteUrl = (relPath) => new URL(relPath, siteRootUrl).href;
 
@@ -258,13 +268,17 @@
         normPath === "404" ||
         normPath.endsWith("/404") ||
         normPath === "stock-details" ||
-        normPath.endsWith("/stock-details")
+        normPath.endsWith("/stock-details") ||
+        normPath === "workspace" ||
+        normPath.endsWith("/workspace")
       ) {
         return;
       }
 
       const body = document.body;
       let entry = null;
+      let qs = null;
+      try { qs = new URLSearchParams(location.search || ""); } catch { qs = null; }
       const stockSym = body.getAttribute("data-stock-symbol");
       const sectorName = body.getAttribute("data-sector-name");
       const vcFund = body.getAttribute("data-vc-fund");
@@ -272,12 +286,28 @@
         const ticker = stockSym.split(":", 1)[0].trim().toUpperCase();
         const company = (body.getAttribute("data-company-name") || "").trim();
         entry = { kind: "Stock", label: ticker, sub: company || "Stock scorecard", href: rel, ticker };
+      } else if (normPath === "compare" && qs && qs.get("a") && qs.get("b")) {
+        const a = qs.get("a").split(":", 1)[0].trim().toUpperCase();
+        const b = qs.get("b").split(":", 1)[0].trim().toUpperCase();
+        entry = { kind: "Compare", label: `${a} vs ${b}`, sub: "Side-by-side comparison", href: `/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`, ticker: a };
+      } else if (normPath === "expectations" && qs && qs.get("ticker")) {
+        const t = qs.get("ticker").split(":", 1)[0].trim().toUpperCase();
+        entry = { kind: "Tool", label: `${t} · Reverse-DCF`, sub: "Market expectations", href: `/expectations?ticker=${encodeURIComponent(t)}`, ticker: t };
+      } else if (normPath === "return-anatomy" && qs && qs.get("ticker")) {
+        const t = qs.get("ticker").split(":", 1)[0].trim().toUpperCase();
+        entry = { kind: "Tool", label: `${t} · Return Anatomy`, sub: "10Y TSR drivers", href: `/return-anatomy?ticker=${encodeURIComponent(t)}`, ticker: t };
+      } else if (normPath === "earnings-calendar" && qs && qs.get("ticker")) {
+        const t = qs.get("ticker").split(":", 1)[0].trim().toUpperCase();
+        entry = { kind: "Tool", label: `${t} · Earnings`, sub: "Earnings calendar", href: `/earnings-calendar?ticker=${encodeURIComponent(t)}`, ticker: t };
+      } else if (onHome && qs && qs.get("ticker") && location.hash === "#portfolio") {
+        const t = qs.get("ticker").split(":", 1)[0].trim().toUpperCase();
+        entry = { kind: "Tool", label: `${t} · Risk Signals`, sub: "Portfolio risk dossier", href: `/?ticker=${encodeURIComponent(t)}#portfolio`, ticker: t };
       } else if (sectorName) {
         entry = { kind: "Sector", label: sectorName.trim(), sub: "Sector valuation", href: rel, ticker: "" };
       } else if (vcFund) {
         entry = { kind: "VC", label: vcFund.trim(), sub: "VC portfolio", href: rel, ticker: "" };
       } else if (onHome) {
-        entry = { kind: "Tool", label: "Overview", sub: "Home dashboard", href: "/", ticker: "" };
+        entry = { kind: "Tool", label: "Overview", sub: "Home dashboard", href: "/#overview", ticker: "" };
       } else {
         const cleanTitle = (document.title || "").split(" | ")[0].split(" — ")[0].trim();
         if (cleanTitle) {
@@ -285,7 +315,14 @@
         }
       }
       if (!entry) return;
-      const norm = (s) => s.replace(/^\/+/, "").replace(/(index)?\.html$/i, "").replace(/\/+$/, "");
+      const norm = (s) => {
+        try {
+          const u = new URL(s, siteRootUrl);
+          return `${u.pathname.replace(/^\/+/, "").replace(/(index)?\.html$/i, "").replace(/\/+$/, "")}${u.search}${u.hash}`;
+        } catch {
+          return s.replace(/^\/+/, "").replace(/(index)?\.html$/i, "").replace(/\/+$/, "");
+        }
+      };
       const existing = loadRecent().filter((r) => norm(r.href) !== norm(entry.href));
       existing.unshift(entry);
       saveRecent(existing);
@@ -384,9 +421,661 @@
         addPath("M2.5 3h11v10h-11zM2.5 6.5h11M6.5 6.5V13");
       } else if (kind === "expand") {
         addPath("M10 2.5h3.5V6M13.5 2.5L9.2 6.8M6 13.5H2.5V10M2.5 13.5l4.3-4.3");
+      } else if (kind === "star") {
+        addPath("M8 2.2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11.2l-3.52 1.85.67-3.93-2.85-2.78 3.94-.57L8 2.2z");
       }
       return svg;
     };
+
+    // === BayesDemon Workspace Shared State, Materiality & Query Engine (D084) ===
+    const WS_STORAGE_KEY = STORAGE_KEYS.workspace;
+    const WS_VALID_OPS = new Set(["<", "<=", ">", ">=", "="]);
+    const WS_FILTER_FIELDS = {
+      roic: { prop: "roic", label: "ROIC", unit: "%", higherBetter: true },
+      imp: { prop: "imp10y", label: "Implied 10Y", unit: "%", higherBetter: false },
+      imp10y: { prop: "imp10y", label: "Implied 10Y", unit: "%", higherBetter: false },
+      fcf: { prop: "fcfYld", label: "FCF yield", unit: "%", higherBetter: true },
+      fcfyld: { prop: "fcfYld", label: "FCF yield", unit: "%", higherBetter: true },
+      ey: { prop: "ey", label: "Earnings yield", unit: "%", higherBetter: true },
+      dd: { prop: "dd52w", label: "52W DD", unit: "%", isDrawdown: true },
+      drawdown: { prop: "dd52w", label: "52W DD", unit: "%", isDrawdown: true },
+      dd52w: { prop: "dd52w", label: "52W DD", unit: "%", isDrawdown: true },
+      elo: { prop: "elo", label: "Elo", unit: "", higherBetter: false },
+      ens: { prop: "ens", label: "Ensemble", unit: "", higherBetter: false },
+      ensemble: { prop: "ens", label: "Ensemble", unit: "", higherBetter: false },
+      pe: { prop: "pe", label: "P/E", unit: "×", higherBetter: false },
+      ma200: { prop: "ma200", label: "vs 200-DMA", unit: "%", higherBetter: true },
+      vsma200: { prop: "ma200", label: "vs 200-DMA", unit: "%", higherBetter: true },
+    };
+
+    const wsNormTicker = (raw) => {
+      const s = String(raw || "").trim().toUpperCase();
+      if (!s) return "";
+      const base = s.includes(":") ? s.split(":", 1)[0].trim() : s;
+      return /^[A-Z0-9._-]{1,12}$/.test(base) ? base : "";
+    };
+    const wsIsFinite = (v) => typeof v === "number" && Number.isFinite(v);
+    const wsDaysBetween = (fromIso, toIso) => {
+      if (typeof fromIso !== "string" || typeof toIso !== "string") return null;
+      const t1 = Date.parse(`${fromIso.slice(0, 10)}T00:00:00Z`);
+      const t2 = Date.parse(`${toIso.slice(0, 10)}T00:00:00Z`);
+      if (!Number.isFinite(t1) || !Number.isFinite(t2)) return null;
+      return Math.round((t2 - t1) / 86400000);
+    };
+    const wsDefaultState = () => ({
+      version: 1,
+      starred: [],
+      meta: {},
+      baseline: { reviewedAt: null, stocks: {} },
+      prefs: { defaultHome: false, stripDismissedAsOf: null },
+    });
+    const wsSanitizeTrigger = (tr) => {
+      if (!tr || typeof tr !== "object") return null;
+      const fieldRaw = String(tr.field || "").toLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(WS_FILTER_FIELDS, fieldRaw)) return null;
+      const field = WS_FILTER_FIELDS[fieldRaw].prop;
+      const op = String(tr.op || "");
+      if (!WS_VALID_OPS.has(op)) return null;
+      const value = Number(tr.value);
+      if (!Number.isFinite(value)) return null;
+      const id = String(tr.id || `${field}_${op}_${value}_${Math.random().toString(36).slice(2, 6)}`).slice(0, 48);
+      return { id, field, op, value };
+    };
+    const wsSanitizeState = (raw) => {
+      const out = wsDefaultState();
+      if (!raw || typeof raw !== "object") return out;
+      const seen = new Set();
+      if (Array.isArray(raw.starred)) {
+        for (const item of raw.starred) {
+          const t = wsNormTicker(item);
+          if (t && !seen.has(t)) {
+            seen.add(t);
+            out.starred.push(t);
+          }
+        }
+      }
+      if (raw.meta && typeof raw.meta === "object") {
+        for (const [k, v] of Object.entries(raw.meta)) {
+          const t = wsNormTicker(k);
+          if (!t || !v || typeof v !== "object") continue;
+          const bucket = v.bucket === "core" ? "core" : "watchlist";
+          const note = typeof v.note === "string" ? v.note.slice(0, 280) : "";
+          const addedAt = typeof v.addedAt === "string" ? v.addedAt.slice(0, 10) : null;
+          const triggers = Array.isArray(v.triggers)
+            ? v.triggers.map(wsSanitizeTrigger).filter(Boolean).slice(0, 12)
+            : [];
+          out.meta[t] = { bucket, note, triggers, addedAt };
+        }
+      }
+      if (raw.baseline && typeof raw.baseline === "object") {
+        out.baseline.reviewedAt = typeof raw.baseline.reviewedAt === "string" ? raw.baseline.reviewedAt.slice(0, 10) : null;
+        if (raw.baseline.stocks && typeof raw.baseline.stocks === "object") {
+          for (const [k, v] of Object.entries(raw.baseline.stocks)) {
+            const t = wsNormTicker(k);
+            if (!t || !v || typeof v !== "object") continue;
+            out.baseline.stocks[t] = { ...v };
+          }
+        }
+      }
+      if (raw.prefs && typeof raw.prefs === "object") {
+        out.prefs.defaultHome = Boolean(raw.prefs.defaultHome);
+        out.prefs.stripDismissedAsOf = typeof raw.prefs.stripDismissedAsOf === "string" ? raw.prefs.stripDismissedAsOf.slice(0, 10) : null;
+      }
+      return out;
+    };
+    const wsLoadState = () => {
+      const raw = safeGet(WS_STORAGE_KEY);
+      if (!raw) return wsDefaultState();
+      try {
+        return wsSanitizeState(JSON.parse(raw));
+      } catch {
+        return wsDefaultState();
+      }
+    };
+    const wsCompare = (left, op, right) => {
+      if (!wsIsFinite(left) || !wsIsFinite(right)) return false;
+      if (op === "<") return left < right;
+      if (op === "<=") return left <= right;
+      if (op === ">") return left > right;
+      if (op === ">=") return left >= right;
+      if (op === "=") return Math.abs(left - right) < 1e-6;
+      return false;
+    };
+    const wsEvalField = (stock, prop, op, targetVal) => {
+      if (!stock || typeof stock !== "object") return false;
+      const rawVal = stock[prop];
+      if (!wsIsFinite(rawVal)) return false;
+      if (prop === "dd52w") {
+        // Intuitive drawdown comparison: positive target ("dd > 25") checks depth >= 25%;
+        // 0 and negative targets compare directly on the negative dd52w scale ("dd < 0").
+        if (targetVal > 0) return wsCompare(-rawVal, op, targetVal);
+        return wsCompare(rawVal, op, targetVal);
+      }
+      return wsCompare(rawVal, op, targetVal);
+    };
+    const wsEvaluateTriggers = (stock, triggers) => {
+      if (!stock || !Array.isArray(triggers) || !triggers.length) return [];
+      const hits = [];
+      for (const tr of triggers) {
+        if (!tr || !tr.field || !WS_VALID_OPS.has(tr.op) || !wsIsFinite(tr.value)) continue;
+        if (wsEvalField(stock, tr.field, tr.op, tr.value)) {
+          const meta = WS_FILTER_FIELDS[tr.field.toLowerCase()] || { label: tr.field, unit: "" };
+          const cur = stock[tr.field];
+          const curStr = meta.unit ? `${cur}${meta.unit}` : `${cur}`;
+          const tgtStr = meta.unit ? `${tr.value}${meta.unit}` : `${tr.value}`;
+          hits.push({
+            trigger: tr,
+            label: `${meta.label} ${curStr} (${tr.op} ${tgtStr})`,
+          });
+        }
+      }
+      return hits;
+    };
+    const wsSnapshotStock = (s) => {
+      if (!s) return null;
+      return {
+        imp10y: wsIsFinite(s.imp10y) ? s.imp10y : null,
+        regime: s.regime || null,
+        fcfYld: wsIsFinite(s.fcfYld) ? s.fcfYld : null,
+        ey: wsIsFinite(s.ey) ? s.ey : null,
+        roic: wsIsFinite(s.roic) ? s.roic : null,
+        fy: Number.isInteger(s.fy) ? s.fy : null,
+        ma200: wsIsFinite(s.ma200) ? s.ma200 : null,
+        dd52w: wsIsFinite(s.dd52w) ? s.dd52w : null,
+        cusum: typeof s.cusum === "string" ? s.cusum : null,
+        clenowZone: s.clenowZone || null,
+        elo: Number.isInteger(s.elo) ? s.elo : null,
+        ens: Number.isInteger(s.ens) ? s.ens : null,
+      };
+    };
+    const wsComputeMaterialChanges = (feed, state) => {
+      if (!feed || !Array.isArray(feed.stocks) || !state || !Array.isArray(state.starred) || !state.starred.length) {
+        return [];
+      }
+      const byTicker = new Map();
+      for (const s of feed.stocks) {
+        if (s && s.t) byTicker.set(wsNormTicker(s.t), s);
+      }
+      const asOf = typeof feed.asOf === "string" ? feed.asOf : null;
+      const baseStocks = (state.baseline && state.baseline.stocks) || {};
+      const changes = [];
+      const pushChange = (item) => changes.push(item);
+
+      for (const rawT of state.starred) {
+        const t = wsNormTicker(rawT);
+        const s = byTicker.get(t);
+        if (!s) continue;
+        const meta = (state.meta && state.meta[t]) || {};
+        const base = Object.prototype.hasOwnProperty.call(baseStocks, t) ? baseStocks[t] : null;
+        const pd = s.pubDelta || null;
+        const since = base ? (state.baseline.reviewedAt || asOf) : (pd?.since || asOf);
+        const src = base ? "personal" : "public";
+        const slugUrl = s.u || `/stocks/${t.replace(/\./g, "-")}-US`;
+        const expUrl = `/expectations?ticker=${encodeURIComponent(t)}`;
+        const riskUrl = `/?ticker=${encodeURIComponent(t)}#portfolio`;
+        const earnUrl = `/earnings-calendar?ticker=${encodeURIComponent(t)}`;
+
+        // 1. User triggers (highest priority)
+        const hits = wsEvaluateTriggers(s, meta.triggers || []);
+        for (const h of hits) {
+          pushChange({
+            ticker: t,
+            priority: 1,
+            kind: "trigger",
+            badge: "Trigger",
+            tone: "positive",
+            text: `Trigger hit: ${h.label}`,
+            since: asOf,
+            source: "personal",
+            href: (h.trigger.field === "imp10y" || h.trigger.field === "pe") ? expUrl
+              : (h.trigger.field === "dd52w" || h.trigger.field === "ma200") ? riskUrl : slugUrl,
+          });
+        }
+
+        // 2. Valuation / Expectations shifts (Quiet by Default: imp10y >= 1.5pp, regime flip, fcf/ey >= 0.5pp)
+        const impD = base && wsIsFinite(s.imp10y) && wsIsFinite(base.imp10y)
+          ? Number((s.imp10y - base.imp10y).toFixed(1))
+          : (!base && pd && wsIsFinite(pd.imp10yD) ? pd.imp10yD : null);
+        if (impD !== null && Math.abs(impD) >= 1.5) {
+          const prevImp = base ? base.imp10y : Number((s.imp10y - impD).toFixed(1));
+          pushChange({
+            ticker: t,
+            priority: 2,
+            kind: "valuation",
+            badge: "Valuation",
+            tone: impD < 0 ? "positive" : "warn",
+            text: `Implied 10Y EPS moved ${prevImp}% → ${s.imp10y}% (${impD > 0 ? "+" : ""}${impD} pp)`,
+            since,
+            source: src,
+            href: expUrl,
+          });
+        }
+        const regPrev = base ? base.regime : (pd ? pd.regPrev : null);
+        if (regPrev && s.regime && regPrev !== s.regime) {
+          pushChange({
+            ticker: t,
+            priority: 2,
+            kind: "valuation",
+            badge: "Regime",
+            tone: s.regime === "Low-Bar Quality" ? "positive" : "info",
+            text: `Expectations regime: ${regPrev} → ${s.regime}`,
+            since,
+            source: src,
+            href: expUrl,
+          });
+        }
+        const fcfD = base && wsIsFinite(s.fcfYld) && wsIsFinite(base.fcfYld)
+          ? Number((s.fcfYld - base.fcfYld).toFixed(2))
+          : (!base && pd && wsIsFinite(pd.fcfYldD) ? pd.fcfYldD : null);
+        if (fcfD !== null && Math.abs(fcfD) >= 0.5) {
+          const prevF = base ? base.fcfYld : Number((s.fcfYld - fcfD).toFixed(2));
+          pushChange({
+            ticker: t,
+            priority: 2,
+            kind: "valuation",
+            badge: "Valuation",
+            tone: fcfD > 0 ? "positive" : "warn",
+            text: `FCF yield moved ${prevF}% → ${s.fcfYld}% (${fcfD > 0 ? "+" : ""}${fcfD} pp)`,
+            since,
+            source: src,
+            href: slugUrl,
+          });
+        } else {
+          const eyD = base && wsIsFinite(s.ey) && wsIsFinite(base.ey)
+            ? Number((s.ey - base.ey).toFixed(2))
+            : (!base && pd && wsIsFinite(pd.eyD) ? pd.eyD : null);
+          if (eyD !== null && Math.abs(eyD) >= 0.5) {
+            const prevE = base ? base.ey : Number((s.ey - eyD).toFixed(2));
+            pushChange({
+              ticker: t,
+              priority: 2,
+              kind: "valuation",
+              badge: "Valuation",
+              tone: eyD > 0 ? "positive" : "warn",
+              text: `Earnings yield moved ${prevE}% → ${s.ey}% (${eyD > 0 ? "+" : ""}${eyD} pp)`,
+              since,
+              source: src,
+              href: slugUrl,
+            });
+          }
+        }
+
+        // 3. Catalysts & Filings (earnings <= 14d, new annual 10-K + |ΔROIC| >= 1.5pp)
+        if (s.earn && s.earn.d && asOf) {
+          const dEarn = wsDaysBetween(asOf, s.earn.d);
+          if (dEarn !== null && dEarn >= 0 && dEarn <= 14) {
+            const tm = s.earn.tm && s.earn.tm !== "tbd" ? ` ${s.earn.tm.toUpperCase()}` : "";
+            const bar = wsIsFinite(s.imp10y) ? ` · Imp. 10Y ${s.imp10y}%` : "";
+            pushChange({
+              ticker: t,
+              priority: 3,
+              kind: "catalyst",
+              badge: "Earnings",
+              tone: "info",
+              text: `${dEarn === 0 ? "Reports today" : `Reports in ${dEarn}d`} (${s.earn.d}${tm})${bar}`,
+              since: s.earn.st === "confirmed" ? "Confirmed" : "Estimated",
+              source: "public",
+              href: earnUrl,
+            });
+          }
+        }
+        const isNewFy = (base && Number.isInteger(s.fy) && Number.isInteger(base.fy) && s.fy > base.fy)
+          || (!base && pd && pd.newFy);
+        if (isNewFy) {
+          const roicD = base && wsIsFinite(s.roic) && wsIsFinite(base.roic)
+            ? Number((s.roic - base.roic).toFixed(1))
+            : (!base && pd && wsIsFinite(pd.roicD) ? pd.roicD : null);
+          const roicTxt = roicD !== null && Math.abs(roicD) >= 1.5
+            ? ` · ROIC ${roicD > 0 ? "+" : ""}${roicD} pp`
+            : "";
+          pushChange({
+            ticker: t,
+            priority: 3,
+            kind: "catalyst",
+            badge: "Filing",
+            tone: "info",
+            text: `New FY${s.fy} annual 10-K ingested${roicTxt}`,
+            since,
+            source: src,
+            href: slugUrl,
+          });
+        } else {
+          const roicD = base && wsIsFinite(s.roic) && wsIsFinite(base.roic)
+            ? Number((s.roic - base.roic).toFixed(1))
+            : (!base && pd && wsIsFinite(pd.roicD) ? pd.roicD : null);
+          if (roicD !== null && Math.abs(roicD) >= 1.5) {
+            pushChange({
+              ticker: t,
+              priority: 3,
+              kind: "quality",
+              badge: "Quality",
+              tone: roicD > 0 ? "positive" : "warn",
+              text: `ROIC shifted ${roicD > 0 ? "+" : ""}${roicD} pp (now ${s.roic}%)`,
+              since,
+              source: src,
+              href: slugUrl,
+            });
+          }
+        }
+
+        // 4. Risk & Trend Regime Flips (200-DMA cross, CUSUM, 52W DD <= -20%, Clenow zone)
+        if (base && wsIsFinite(s.ma200) && wsIsFinite(base.ma200)) {
+          if (base.ma200 >= 0 && s.ma200 < 0) {
+            pushChange({
+              ticker: t,
+              priority: 4,
+              kind: "risk",
+              badge: "Risk",
+              tone: "danger",
+              text: `Crossed below 200-DMA (${base.ma200}% → ${s.ma200}%)`,
+              since,
+              source: "personal",
+              href: riskUrl,
+            });
+          } else if (base.ma200 <= 0 && s.ma200 > 0) {
+            pushChange({
+              ticker: t,
+              priority: 4,
+              kind: "risk",
+              badge: "Trend",
+              tone: "positive",
+              text: `Reclaimed 200-DMA (${base.ma200}% → +${s.ma200}%)`,
+              since,
+              source: "personal",
+              href: riskUrl,
+            });
+          }
+        } else if (!base && s.ma200X && s.ma200X.d && asOf) {
+          const dCross = wsDaysBetween(s.ma200X.d, asOf);
+          if (dCross !== null && dCross >= 0 && dCross <= 14) {
+            pushChange({
+              ticker: t,
+              priority: 4,
+              kind: "risk",
+              badge: s.ma200X.dir === "below" ? "Risk" : "Trend",
+              tone: s.ma200X.dir === "below" ? "danger" : "positive",
+              text: `Crossed ${s.ma200X.dir} 200-DMA on ${s.ma200X.d} (now ${s.ma200 > 0 ? "+" : ""}${s.ma200}%)`,
+              since: s.ma200X.d,
+              source: "public",
+              href: riskUrl,
+            });
+          }
+        }
+        const cusumDays = s.cusum && asOf ? wsDaysBetween(s.cusum, asOf) : null;
+        if (base && s.cusum && s.cusum !== base.cusum && cusumDays !== null && cusumDays >= 0 && cusumDays <= 30) {
+          pushChange({
+            ticker: t,
+            priority: 4,
+            kind: "risk",
+            badge: "CUSUM",
+            tone: "warn",
+            text: `New CUSUM left-tail oversold signal (${s.cusum})`,
+            since: s.cusum,
+            source: "personal",
+            href: riskUrl,
+          });
+        } else if (!base && s.cusum && cusumDays !== null && cusumDays >= 0 && cusumDays <= 21) {
+          pushChange({
+            ticker: t,
+            priority: 4,
+            kind: "risk",
+            badge: "CUSUM",
+            tone: "warn",
+            text: `Recent CUSUM oversold signal (${s.cusum})`,
+            since: s.cusum,
+            source: "public",
+            href: riskUrl,
+          });
+        }
+        if (wsIsFinite(s.dd52w) && s.dd52w <= -20) {
+          const newlyDeep = !base || !wsIsFinite(base.dd52w) || base.dd52w > -20;
+          if (newlyDeep) {
+            pushChange({
+              ticker: t,
+              priority: 4,
+              kind: "risk",
+              badge: "Drawdown",
+              tone: "danger",
+              text: `52W drawdown at ${s.dd52w}% from high`,
+              since,
+              source: src,
+              href: riskUrl,
+            });
+          }
+        }
+        const prevCl = base ? base.clenowZone : (pd ? pd.clenowPrev : null);
+        if (prevCl && s.clenowZone && prevCl !== s.clenowZone) {
+          pushChange({
+            ticker: t,
+            priority: 4,
+            kind: "risk",
+            badge: "Momentum",
+            tone: s.clenowZone === "BUY_TOP_N" ? "positive" : "warn",
+            text: `Clenow zone: ${prevCl} → ${s.clenowZone}`,
+            since,
+            source: src,
+            href: "/power_law",
+          });
+        }
+
+        // 5. Ranking shifts (|Δ Elo| >= 5 or |Δ Ens| >= 5 or Top-10 cross)
+        const eloD = base && Number.isInteger(s.elo) && Number.isInteger(base.elo)
+          ? s.elo - base.elo
+          : (!base && pd && Number.isInteger(pd.eloD) ? pd.eloD : null);
+        const prevElo = eloD !== null && Number.isInteger(s.elo) ? s.elo - eloD : null;
+        if (eloD !== null && prevElo !== null) {
+          const top10Cross = (prevElo > 10 && s.elo <= 10) || (prevElo <= 10 && s.elo > 10);
+          if (top10Cross || Math.abs(eloD) >= 5) {
+            const improved = eloD < 0;
+            pushChange({
+              ticker: t,
+              priority: 5,
+              kind: "ranking",
+              badge: "Ranking",
+              tone: improved ? "positive" : "warn",
+              text: top10Cross
+                ? `${s.elo <= 10 ? "Entered" : "Exited"} Elo Top 10 (#${prevElo} → #${s.elo})`
+                : `Elo rank #${prevElo} → #${s.elo} (${improved ? "↑" : "↓"}${Math.abs(eloD)})`,
+              since,
+              source: src,
+              href: "/stock-rankings",
+            });
+          }
+        }
+        const ensD = base && Number.isInteger(s.ens) && Number.isInteger(base.ens)
+          ? s.ens - base.ens
+          : (!base && pd && Number.isInteger(pd.ensD) ? pd.ensD : null);
+        const prevEns = ensD !== null && Number.isInteger(s.ens) ? s.ens - ensD : null;
+        if (ensD !== null && prevEns !== null) {
+          const top10Ens = (prevEns > 10 && s.ens <= 10) || (prevEns <= 10 && s.ens > 10);
+          if (top10Ens || Math.abs(ensD) >= 5) {
+            const improvedEns = ensD < 0;
+            pushChange({
+              ticker: t,
+              priority: 5,
+              kind: "ranking",
+              badge: "Ranking",
+              tone: improvedEns ? "positive" : "warn",
+              text: top10Ens
+                ? `${s.ens <= 10 ? "Entered" : "Exited"} Ensemble Top 10 (#${prevEns} → #${s.ens})`
+                : `Ensemble rank #${prevEns} → #${s.ens} (${improvedEns ? "↑" : "↓"}${Math.abs(ensD)})`,
+              since,
+              source: src,
+              href: "/stock-rankings",
+            });
+          }
+        }
+      }
+
+      changes.sort((a, b) => a.priority - b.priority || a.ticker.localeCompare(b.ticker));
+      return changes;
+    };
+
+    const wsParseFilterQuery = (raw) => {
+      const m = String(raw || "").trim().match(/^(w:\s*)?([a-z0-9_]+)\s*(<=|>=|<|>|=)\s*(-?\d+(?:\.\d+)?)\s*%?$/i);
+      if (!m) return null;
+      const key = m[2].toLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(WS_FILTER_FIELDS, key)) return null;
+      const meta = WS_FILTER_FIELDS[key];
+      const op = m[3];
+      const value = Number(m[4]);
+      if (!Number.isFinite(value)) return null;
+      return {
+        scopedWorkspace: Boolean(m[1]),
+        fieldKey: key,
+        prop: meta.prop,
+        label: meta.label,
+        unit: meta.unit,
+        op,
+        value,
+      };
+    };
+
+    const wsRunFilterQuery = (feed, state, parsed, defaultWorkspaceScope) => {
+      if (!feed || !Array.isArray(feed.stocks) || !parsed) return [];
+      const useWs = parsed.scopedWorkspace || Boolean(defaultWorkspaceScope && state && state.starred.length);
+      const starSet = new Set((state && Array.isArray(state.starred) ? state.starred : []).map(wsNormTicker));
+      const pool = useWs ? feed.stocks.filter((s) => starSet.has(wsNormTicker(s.t))) : feed.stocks;
+      const hits = pool.filter((s) => wsEvalField(s, parsed.prop, parsed.op, parsed.value));
+      const meta = WS_FILTER_FIELDS[parsed.fieldKey] || {};
+      hits.sort((a, b) => {
+        const va = a[parsed.prop];
+        const vb = b[parsed.prop];
+        if (!wsIsFinite(va) && !wsIsFinite(vb)) return 0;
+        if (!wsIsFinite(va)) return 1;
+        if (!wsIsFinite(vb)) return -1;
+        if (meta.isDrawdown) return va - vb;
+        return meta.higherBetter ? vb - va : va - vb;
+      });
+      return hits;
+    };
+
+    let wsFeedPromise = null;
+    let wsFeedCache = null;
+    let wsFeedLoadFailed = false;
+    const wsLoadFeed = () => {
+      if (wsFeedCache) return Promise.resolve(wsFeedCache);
+      if (!wsFeedPromise) {
+        wsFeedLoadFailed = false;
+        const url = resolveSiteUrl("/data/workspace_feed.json");
+        wsFeedPromise = fetch(url, { cache: "no-store" })
+          .then((resp) => {
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            return resp.json();
+          })
+          .then((data) => {
+            if (!data || !Array.isArray(data.stocks)) throw new Error("Invalid workspace_feed.json");
+            wsFeedCache = data;
+            wsFeedLoadFailed = false;
+            return data;
+          })
+          .catch(() => {
+            wsFeedPromise = null;
+            wsFeedLoadFailed = true;
+            return null;
+          });
+      }
+      return wsFeedPromise;
+    };
+
+    const wsEmitChange = (next) => {
+      if (typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
+        window.dispatchEvent(new CustomEvent("bayesdemon:workspace-change", { detail: next }));
+      }
+    };
+    const wsSaveState = (next) => {
+      const clean = wsSanitizeState(next);
+      safeSet(WS_STORAGE_KEY, JSON.stringify(clean));
+      wsEmitChange(clean);
+      return clean;
+    };
+    const wsIsStarred = (ticker) => {
+      const t = wsNormTicker(ticker);
+      return Boolean(t && wsLoadState().starred.includes(t));
+    };
+    const wsAddStar = (ticker, opts = {}) => {
+      const t = wsNormTicker(ticker);
+      if (!t) return wsLoadState();
+      const st = wsLoadState();
+      if (!st.starred.includes(t)) st.starred.push(t);
+      if (!st.meta[t]) {
+        st.meta[t] = {
+          bucket: opts.bucket === "core" ? "core" : "watchlist",
+          note: "",
+          triggers: [],
+          addedAt: new Date().toISOString().slice(0, 10),
+        };
+      } else if (opts.bucket === "core" || opts.bucket === "watchlist") {
+        st.meta[t].bucket = opts.bucket;
+      }
+      return wsSaveState(st);
+    };
+    const wsRemoveStar = (ticker) => {
+      const t = wsNormTicker(ticker);
+      const st = wsLoadState();
+      if (!t) return st;
+      st.starred = st.starred.filter((x) => x !== t);
+      return wsSaveState(st);
+    };
+    const wsToggleStar = (ticker, opts = {}) => {
+      const t = wsNormTicker(ticker);
+      if (!t) return { starred: false, state: wsLoadState() };
+      if (wsIsStarred(t)) {
+        return { starred: false, state: wsRemoveStar(t) };
+      }
+      return { starred: true, state: wsAddStar(t, opts) };
+    };
+    const wsMarkReviewed = (feed, state) => {
+      const st = wsSanitizeState(state || wsLoadState());
+      if (!feed || !Array.isArray(feed.stocks)) return st;
+      const byT = new Map();
+      for (const s of feed.stocks) {
+        if (s && s.t) byT.set(wsNormTicker(s.t), s);
+      }
+      const nextStocks = {};
+      for (const t of st.starred) {
+        const s = byT.get(wsNormTicker(t));
+        if (s) nextStocks[wsNormTicker(t)] = wsSnapshotStock(s);
+      }
+      st.baseline = {
+        reviewedAt: feed.asOf || new Date().toISOString().slice(0, 10),
+        stocks: nextStocks,
+      };
+      return wsSaveState(st);
+    };
+
+    window.BayesDemonWorkspace = {
+      STORAGE_KEY: WS_STORAGE_KEY,
+      FILTER_FIELDS: WS_FILTER_FIELDS,
+      normTicker: wsNormTicker,
+      loadState: wsLoadState,
+      saveState: wsSaveState,
+      sanitizeState: wsSanitizeState,
+      isStarred: wsIsStarred,
+      addStar: wsAddStar,
+      removeStar: wsRemoveStar,
+      toggleStar: wsToggleStar,
+      loadFeed: wsLoadFeed,
+      evaluateTriggers: wsEvaluateTriggers,
+      computeMaterialChanges: wsComputeMaterialChanges,
+      markReviewed: wsMarkReviewed,
+      parseFilterQuery: wsParseFilterQuery,
+      runFilterQuery: wsRunFilterQuery,
+    };
+
+    // Opt-in default home redirect (Option 2A): bare "/" ONLY when user enabled defaultHome and has >= 1 star.
+    const initWsState = wsLoadState();
+    if (
+      onHome &&
+      !location.hash &&
+      !location.search &&
+      initWsState.prefs.defaultHome === true &&
+      initWsState.starred.length > 0 &&
+      typeof window.location.replace === "function"
+    ) {
+      window.location.replace(resolveSiteUrl("/workspace"));
+      return;
+    }
 
     const isCompact = () => document.documentElement.dataset.density === "compact";
     const isWide = () => document.documentElement.dataset.width === "wide";
@@ -396,6 +1085,21 @@
     wsControls.className = "nav-ws-controls";
     wsControls.setAttribute("role", "group");
     wsControls.setAttribute("aria-label", "Workspace layout");
+
+    const wsNavLink = document.createElement("a");
+    wsNavLink.className = "nav-ws-btn nav-ws-btn--workspace";
+    wsNavLink.href = resolveSiteUrl("/workspace");
+    wsNavLink.title = "Workspace (g w)";
+    wsNavLink.setAttribute("aria-label", "Open Workspace");
+    const wsStarIcon = makeWsIcon("star");
+    const wsCountSpan = document.createElement("span");
+    wsCountSpan.className = "nav-ws-count";
+    wsCountSpan.hidden = true;
+    const wsDotSpan = document.createElement("span");
+    wsDotSpan.className = "nav-ws-dot";
+    wsDotSpan.hidden = true;
+    wsDotSpan.setAttribute("aria-hidden", "true");
+    wsNavLink.append(wsStarIcon, wsCountSpan, wsDotSpan);
 
     const themeBtn = document.createElement("button");
     themeBtn.type = "button";
@@ -421,7 +1125,7 @@
     wideBtn.setAttribute("aria-pressed", "false");
     wideBtn.append(makeWsIcon("wide"));
 
-    wsControls.append(themeBtn, densityBtn, wideBtn);
+    wsControls.append(wsNavLink, themeBtn, densityBtn, wideBtn);
 
     const navbarEl = header.querySelector(".navbar");
     const searchTriggerEl = navbarEl?.querySelector(".nav-search-trigger");
@@ -437,6 +1141,16 @@
 
     const mobileWsItem = document.createElement("li");
     mobileWsItem.className = "nav-ws-mobile-item";
+
+    const mobileWsLink = document.createElement("a");
+    mobileWsLink.className = "nav-ws-mobile-btn nav-ws-mobile-btn--workspace";
+    mobileWsLink.href = resolveSiteUrl("/workspace");
+    const mobileWsLabel = document.createElement("span");
+    mobileWsLabel.textContent = "Workspace";
+    const mobileWsState = document.createElement("kbd");
+    mobileWsState.className = "nav-ws-mobile-state";
+    mobileWsState.textContent = "0";
+    mobileWsLink.append(mobileWsLabel, mobileWsState);
 
     const mobileThemeBtn = document.createElement("button");
     mobileThemeBtn.type = "button";
@@ -457,7 +1171,7 @@
     mobileDensityState.className = "nav-ws-mobile-state";
     mobileDensityState.textContent = "Off";
     mobileDensityBtn.append(mobileDensityLabel, mobileDensityState);
-    mobileWsItem.append(mobileThemeBtn, mobileDensityBtn);
+    mobileWsItem.append(mobileWsLink, mobileThemeBtn, mobileDensityBtn);
     nav.append(mobileWsItem);
 
     const syncWorkspaceButtons = () => {
@@ -1280,6 +1994,145 @@
           })()
         : null;
 
+      if (vsItem) {
+        // Handled alongside extended structured commands below.
+      }
+      // Extended Omarchy Wave 5 structured ⌘K commands (D084).
+      const onWorkspacePage = Boolean(document.body.classList?.contains("workspace-page"));
+      const starCmdMatch = (activeMode === "all" || activeMode === "stocks")
+        ? qRaw.match(/^([+-]|star|unstar)\s+([A-Za-z0-9._-]{1,12}(?::[A-Za-z]{2})?)$/i)
+        : null;
+      const starCmdItem = starCmdMatch
+        ? (() => {
+            const verb = starCmdMatch[1].toLowerCase();
+            const isAdd = verb === "+" || verb === "star";
+            const tkr = wsNormTicker(starCmdMatch[2]);
+            if (!tkr) return null;
+            return {
+              kind: "Action",
+              label: isAdd ? `Add ${tkr} to Workspace` : `Remove ${tkr} from Workspace`,
+              sub: isAdd ? "Persist locally in your browser (zero login)" : "Unstar from your local universe",
+              ticker: tkr,
+              run: () => {
+                if (isAdd) {
+                  wsAddStar(tkr);
+                  showOsd(`★ ${tkr} added to Workspace`);
+                } else {
+                  wsRemoveStar(tkr);
+                  showOsd(`☆ ${tkr} removed from Workspace`);
+                }
+              },
+            };
+          })()
+        : null;
+
+      const engineCmdMatch = (activeMode === "all" || activeMode === "stocks")
+        ? qRaw.match(/^([A-Za-z0-9._-]{1,12}(?::[A-Za-z]{2})?)\s+(dcf|exp|expectations|anatomy|tsr|risk|signals|earnings|cal)$/i)
+        : null;
+      const engineCmdItem = engineCmdMatch
+        ? (() => {
+            const tkr = wsNormTicker(engineCmdMatch[1]);
+            const cmd = engineCmdMatch[2].toLowerCase();
+            if (!tkr) return null;
+            if (cmd === "dcf" || cmd === "exp" || cmd === "expectations") {
+              return { kind: "Engine", label: `${tkr} · Reverse-DCF`, sub: "Market expectations & base-rate odds", href: resolveSiteUrl(`/expectations?ticker=${encodeURIComponent(tkr)}`), ticker: tkr };
+            }
+            if (cmd === "anatomy" || cmd === "tsr") {
+              return { kind: "Engine", label: `${tkr} · Return Anatomy`, sub: "10Y TSR driver waterfall", href: resolveSiteUrl(`/return-anatomy?ticker=${encodeURIComponent(tkr)}`), ticker: tkr };
+            }
+            if (cmd === "risk" || cmd === "signals") {
+              return { kind: "Engine", label: `${tkr} · Risk Signals`, sub: "Live portfolio risk dossier", href: resolveSiteUrl(`/?ticker=${encodeURIComponent(tkr)}#portfolio`), ticker: tkr };
+            }
+            return { kind: "Engine", label: `${tkr} · Earnings`, sub: "Upcoming earnings date & estimate", href: resolveSiteUrl(`/earnings-calendar?ticker=${encodeURIComponent(tkr)}`), ticker: tkr };
+          })()
+        : null;
+
+      const changesCmd = (activeMode === "all" && /^(changes|morning|updates)$/i.test(qRaw));
+      const filterParsed = (activeMode === "all" || activeMode === "stocks") ? wsParseFilterQuery(qRaw) : null;
+
+      if (filterParsed) {
+        if (!wsFeedCache) {
+          if (wsFeedLoadFailed) {
+            appendNotice("Metrics feed temporarily unavailable — reopen ⌘K to retry.");
+            updateActiveHighlight();
+            return;
+          }
+          appendNotice("Loading metrics for inline screener…");
+          wsLoadFeed().then(() => {
+            if (backdrop && !backdrop.hidden && searchInput && searchInput.value.trim() === qRaw) {
+              renderResults();
+            }
+          });
+          updateActiveHighlight();
+          return;
+        }
+        const wsSt = wsLoadState();
+        const hits = wsRunFilterQuery(wsFeedCache, wsSt, filterParsed, onWorkspacePage);
+        const scopeLabel = (filterParsed.scopedWorkspace || (onWorkspacePage && wsSt.starred.length))
+          ? "Workspace"
+          : `All ${wsFeedCache.stocks.length} stocks`;
+        appendGroupHeader(`${scopeLabel} · ${filterParsed.label} ${filterParsed.op} ${filterParsed.value}${filterParsed.unit} (${hits.length})`);
+        if (!hits.length) {
+          appendNotice("No matching companies for this filter.");
+          return;
+        }
+        hits.slice(0, 15).forEach((s) => {
+          const val = s[filterParsed.prop];
+          const valStr = `${filterParsed.label} ${val}${filterParsed.unit}`;
+          const eloStr = Number.isInteger(s.elo) ? ` · Elo #${s.elo}` : "";
+          appendSelectableItem({
+            kind: "Stock",
+            label: s.t,
+            sub: `${valStr}${eloStr}${s.n ? ` · ${s.n}` : ""}`,
+            href: resolveSiteUrl(s.u || `/stocks/${s.t.replace(/\./g, "-")}-US`),
+            signalsHref: resolveSiteUrl(`/?ticker=${encodeURIComponent(s.t)}#portfolio`),
+            ticker: s.t,
+          });
+        });
+        activeIdx = Math.min(activeIdx, Math.max(0, selectableEntries.length - 1));
+        updateActiveHighlight();
+        return;
+      }
+
+      if (starCmdItem || engineCmdItem) {
+        if (starCmdItem) appendSelectableItem(starCmdItem);
+        if (engineCmdItem) appendSelectableItem(engineCmdItem);
+        activeIdx = 0;
+        updateActiveHighlight();
+        return;
+      }
+      if (changesCmd) {
+        appendSelectableItem({
+          kind: "Tool",
+          label: "Workspace · Material changes",
+          sub: "Open your 60-second morning review",
+          href: resolveSiteUrl("/workspace#ws-changes"),
+          ticker: "",
+        });
+        const wsSt = wsLoadState();
+        if (wsSt.starred.length > 0 && wsFeedCache) {
+          const chs = wsComputeMaterialChanges(wsFeedCache, wsSt);
+          chs.slice(0, 3).forEach((ch) => {
+            appendSelectableItem({
+              kind: ch.badge || "Change",
+              label: `${ch.ticker} · ${ch.text}`,
+              sub: ch.since ? `Since ${ch.since}` : "",
+              href: resolveSiteUrl(ch.href || "/workspace"),
+              ticker: ch.ticker,
+            });
+          });
+        } else if (wsSt.starred.length > 0 && !wsFeedCache) {
+          wsLoadFeed().then((loaded) => {
+            if (loaded && backdrop && !backdrop.hidden && searchInput && searchInput.value.trim() === qRaw) {
+              renderResults();
+            }
+          });
+        }
+        activeIdx = Math.min(activeIdx, Math.max(0, selectableEntries.length - 1));
+        updateActiveHighlight();
+        return;
+      }
+
       if (needsIndex && !searchItems && !vsItem) {
         appendNotice(
           searchLoadFailed
@@ -1581,6 +2434,7 @@
 
     function openSearch(trigger, mode = "all") {
       closeKeys();
+      wsFeedLoadFailed = false;
       lastTrigger = trigger || document.activeElement;
       closeMenu();
       ensureDialog();
@@ -1618,12 +2472,14 @@
           ["⌘K / Ctrl+K / /", "Open command center"],
           [">", "Open Actions mode"],
           ["$ / # / ? / @", "Filter stocks, sectors, glossary, page sections"],
+          ["+ T / T dcf / roic > 20", "Star stock, jump to engine, inline filter"],
           ["Alt + Enter", "Open stock live risk signals directly"],
         ],
       },
       {
         title: "Navigation chords (g + key)",
         rows: [
+          ["g w", "Workspace"],
           ["g h", "Overview"],
           ["g r", "Stock rankings"],
           ["g c", "Compare stocks"],
@@ -1643,6 +2499,7 @@
       {
         title: "Workspace",
         rows: [
+          ["s", "Star / unstar current stock"],
           ["o", "Page outline drawer (↑↓, 1–9, Tab, Enter)"],
           ["z", "Maximize nearest chart (Focus-Zoom)"],
           ["t", "Cycle color theme (4 curated palettes)"],
@@ -1818,8 +2675,29 @@
       const noticeHidden = !templateNotice || templateNotice.hidden || templateNotice.hasAttribute("hidden");
       if (stockSym && noticeHidden) {
         const headingActions = document.querySelector(".stock-heading-actions");
+        const baseSymLink = stockSym.split(":", 1)[0].trim().toUpperCase();
+        if (headingActions && !headingActions.querySelector(".stock-star-btn")) {
+          const starBtn = document.createElement("button");
+          starBtn.type = "button";
+          starBtn.className = "stock-star-btn";
+          starBtn.setAttribute("data-star-ticker", baseSymLink);
+          const syncStarBtn = () => {
+            const on = wsIsStarred(baseSymLink);
+            starBtn.setAttribute("aria-pressed", String(on));
+            starBtn.classList.toggle("is-starred", on);
+            starBtn.textContent = on ? "★ In Workspace" : "☆ Star";
+            starBtn.title = on ? "Remove from Workspace (s)" : "Add to Workspace (s)";
+          };
+          syncStarBtn();
+          starBtn.addEventListener("click", () => {
+            const res = wsToggleStar(baseSymLink);
+            syncStarBtn();
+            showOsd(res.starred ? `★ ${baseSymLink} added to Workspace` : `☆ ${baseSymLink} removed from Workspace`);
+          });
+          window.addEventListener("bayesdemon:workspace-change", syncStarBtn);
+          headingActions.append(starBtn);
+        }
         if (headingActions && !headingActions.querySelector(".stock-compare-link")) {
-          const baseSymLink = stockSym.split(":", 1)[0].trim().toUpperCase();
           const cmpLink = document.createElement("a");
           cmpLink.className = "stock-compare-link";
           cmpLink.href = resolveSiteUrl(`/compare?a=${encodeURIComponent(baseSymLink)}`);
@@ -2761,8 +3639,116 @@
       openSearch(trigger);
     });
 
+    // === Workspace Header Pill, Cross-Tab Sync & Homepage Morning Strip (Option 2A, D084) ===
+    const renderMorningStrip = (state, feed) => {
+      if (!onHome) return;
+      const overviewEl = document.getElementById("overview");
+      if (!overviewEl) return;
+      const existing = overviewEl.querySelector(".ws-morning-strip");
+      if (
+        !state.starred.length ||
+        !feed ||
+        state.prefs.stripDismissedAsOf === feed.asOf
+      ) {
+        if (existing && typeof existing.remove === "function") existing.remove();
+        return;
+      }
+      const chs = wsComputeMaterialChanges(feed, state);
+      const nextEarn = chs.find((c) => c.kind === "catalyst" && c.badge === "Earnings");
+      const strip = existing || document.createElement("aside");
+      strip.className = "ws-morning-strip";
+      strip.setAttribute("aria-label", "Workspace morning summary");
+      strip.replaceChildren();
+
+      const lead = document.createElement("div");
+      lead.className = "ws-morning-strip-copy";
+      const mark = document.createElement("span");
+      mark.className = "ws-morning-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "◈";
+      const strong = document.createElement("strong");
+      strong.textContent = "Workspace";
+      const summary = document.createElement("span");
+      summary.textContent = ` · ${state.starred.length} tracked · ${
+        chs.length ? `${chs.length} material change${chs.length === 1 ? "" : "s"}` : "0 changes — quiet today"
+      }`;
+      lead.append(mark, strong, summary);
+      if (nextEarn) {
+        const pill = document.createElement("span");
+        pill.className = "ws-morning-pill";
+        pill.textContent = `${nextEarn.ticker}: ${nextEarn.text}`;
+        lead.append(pill);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "ws-morning-strip-actions";
+      const openA = document.createElement("a");
+      openA.className = "ws-morning-open";
+      openA.href = resolveSiteUrl("/workspace");
+      openA.textContent = "Open Workspace →";
+      const dismissBtn = document.createElement("button");
+      dismissBtn.type = "button";
+      dismissBtn.className = "ws-morning-dismiss";
+      dismissBtn.setAttribute("aria-label", "Dismiss Workspace strip for today");
+      dismissBtn.textContent = "×";
+      dismissBtn.addEventListener("click", () => {
+        const cur = wsLoadState();
+        cur.prefs.stripDismissedAsOf = feed.asOf || new Date().toISOString().slice(0, 10);
+        wsSaveState(cur);
+      });
+      actions.append(openA, dismissBtn);
+      strip.append(lead, actions);
+
+      if (!existing) {
+        const gridEl = overviewEl.querySelector(".overview-grid");
+        if (gridEl && typeof overviewEl.insertBefore === "function") {
+          overviewEl.insertBefore(strip, gridEl);
+        } else {
+          overviewEl.append(strip);
+        }
+      }
+    };
+
+    const syncWorkspaceChrome = (state) => {
+      const st = state || wsLoadState();
+      const cnt = st.starred.length;
+      wsCountSpan.hidden = cnt === 0;
+      wsCountSpan.textContent = cnt > 0 ? String(cnt) : "";
+      wsNavLink.classList.toggle("has-stars", cnt > 0);
+      wsNavLink.setAttribute("aria-label", cnt > 0 ? `Open Workspace (${cnt} tracked)` : "Open Workspace");
+      mobileWsState.textContent = cnt > 0 ? String(cnt) : "Empty";
+      // Zero cold fetch when user has 0 starred stocks!
+      if (cnt === 0) {
+        wsDotSpan.hidden = true;
+        renderMorningStrip(st, null);
+        return;
+      }
+      wsLoadFeed().then((feed) => {
+        if (!feed) return;
+        const latest = wsLoadState();
+        const chs = wsComputeMaterialChanges(feed, latest);
+        wsDotSpan.hidden = chs.length === 0;
+        if (chs.length > 0) {
+          wsNavLink.title = `Workspace (${chs.length} material change${chs.length === 1 ? "" : "s"}) — g w`;
+        } else {
+          wsNavLink.title = "Workspace (quiet today) — g w";
+        }
+        renderMorningStrip(latest, feed);
+      });
+    };
+
+    syncWorkspaceChrome(initWsState);
+    window.addEventListener("bayesdemon:workspace-change", (ev) => syncWorkspaceChrome(ev.detail));
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === WS_STORAGE_KEY) {
+        const next = wsLoadState();
+        wsEmitChange(next);
+      }
+    });
+
     const CHORD_ROUTES = {
-      h: "/",
+      w: "/workspace",
+      h: "/#overview",
       r: "/stock-rankings",
       c: "/compare",
       a: "/return-anatomy",
@@ -2795,11 +3781,13 @@
       if (event.key === "Escape") {
         if (keysBackdrop && !keysBackdrop.hidden) {
           event.preventDefault();
+          event.stopImmediatePropagation?.();
           closeKeys();
           return;
         }
         if (backdrop && !backdrop.hidden) {
           event.preventDefault();
+          event.stopImmediatePropagation?.();
           closeSearch();
           return;
         }
@@ -2809,11 +3797,13 @@
             return;
           }
           event.preventDefault();
+          event.stopImmediatePropagation?.();
           closeChartZoom(true);
           return;
         }
         if (secDrawer && !secDrawer.hidden) {
           event.preventDefault();
+          event.stopImmediatePropagation?.();
           closeSectionDrawer(true);
           return;
         }
@@ -2943,11 +3933,13 @@
         }
         if (event.key === " " && curIdx >= 0) {
           event.preventDefault();
+          event.stopImmediatePropagation?.();
           links[curIdx].click();
           return;
         }
         if (event.key === "o") {
           event.preventDefault();
+          event.stopImmediatePropagation?.();
           closeSectionDrawer(true);
           return;
         }
@@ -2955,6 +3947,7 @@
           const numIdx = event.key === "0" ? 9 : Number(event.key) - 1;
           if (numIdx >= 0 && numIdx < links.length) {
             event.preventDefault();
+            event.stopImmediatePropagation?.();
             links[numIdx].click();
           }
           return;
@@ -2971,6 +3964,7 @@
         clearChord();
         if (Object.prototype.hasOwnProperty.call(CHORD_ROUTES, lower)) {
           event.preventDefault();
+          event.stopImmediatePropagation?.();
           window.location.assign(resolveSiteUrl(CHORD_ROUTES[lower]));
         }
         return;
@@ -3004,6 +3998,14 @@
         if (window.innerWidth >= 1280) {
           event.preventDefault();
           toggleWide();
+        }
+      } else if (key === "s" && !document.body.classList?.contains("workspace-page")) {
+        const stockSym = document.body.getAttribute("data-stock-symbol") || "";
+        const baseSym = wsNormTicker(stockSym);
+        if (baseSym) {
+          event.preventDefault();
+          const res = wsToggleStar(baseSym);
+          showOsd(res.starred ? `★ ${baseSym} added to Workspace` : `☆ ${baseSym} removed from Workspace`);
         }
       } else if (key === "g") {
         chordArmed = true;

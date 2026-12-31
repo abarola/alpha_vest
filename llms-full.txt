@@ -1,64 +1,64 @@
 # BayesDemon — Full Public Research Digest (llms-full.txt)
 
-Snapshot date: 2026-12-29 · Canonical site: https://bayesdemon.com/ · Compact index: https://bayesdemon.com/llms.txt
+Snapshot date: 2026-12-31 · Canonical site: https://bayesdemon.com/ · Compact index: https://bayesdemon.com/llms.txt
 Public market research only. Educational purposes only; not investment advice.
 
 ## 1. S&P 500 Drawdown & EUR Benchmark Hurdle
 
 Source: https://bayesdemon.com/sp500-drawdown · Symbol: CSSPX.MI (EUR)
-- Analysis date: 2026-12-29 (price date: 2026-12-28)
-- Drawdown quantile score (0–100, lower = deeper drawdown): 74.5
-- Drawdown from ATH: -0.65%
-- YTD (EUR): +19.11%
+- Analysis date: 2026-12-31 (price date: 2026-12-30)
+- Drawdown quantile score (0–100, lower = deeper drawdown): 76.0
+- Drawdown from ATH: -0.58%
+- YTD (EUR): +19.20%
 - 1Y CAGR (EUR): +19.21%
-- 5Y CAGR (EUR): +11.64%
+- 5Y CAGR (EUR): +11.63%
 
 ## 2. Macroeconomic & Commodities Snapshot
 
-Source: https://bayesdemon.com/macro · As of: 2026-12-29
+Source: https://bayesdemon.com/macro · As of: 2026-12-31
 
 | Indicator | Value | Date | Hist. Pct |
 | --- | --- | --- | --- |
-| Current Fed Rate | 4.14% | 2026-12-25 | 49th |
+| Current Fed Rate | 4.14% | 2026-12-29 | 49th |
 | Bank Prime Loan Rate | 7.25% | 2026-12-14 | 78th |
 | Yearly Inflation Rate | 3.73% | 2026-11-01 | 67th |
 | US Unemployment Rate | 4.0% | 2026-11-01 | 18th |
 | ISM Manufacturing PMI | 55.4 | 2026-12-01 | 70th |
-| VIX | 15.43 | 2026-12-28 | 35th |
-| Brent Oil Price | 93.05$ | 2026-12-22 | 84th |
-| 10Y-3M Treasury Spread | 0.54% | 2026-12-28 | 24th |
-| NYSE Advance/Decline Volume Ratio | 0.78× | 2026-12-28 | 37th |
-| Equity risk premium | -0.08% | 2026-12-28 | 4th |
-| High-yield spread | 352 bp | 2026-12-28 | 91st |
-| Coal price | 158.35$/t | 2026-12-28 | 87th |
-| Lithium price | 87,250CNY/t | 2026-12-29 | 23rd |
-| Cobalt price | 49,585$/t | 2026-12-24 | 52nd |
-| Copper price | 5.38$/lb | 2026-12-29 | 45th |
-| Gold price | 3,544$/oz | 2026-12-29 | 41st |
+| VIX | 16.82 | 2026-12-30 | 45th |
+| Brent Oil Price | 88.09$ | 2026-12-29 | 82nd |
+| 10Y-3M Treasury Spread | 0.60% | 2026-12-30 | 26th |
+| NYSE Advance/Decline Volume Ratio | 0.18× | 2026-12-30 | 5th |
+| Equity risk premium | -0.55% | 2026-12-30 | 3rd |
+| High-yield spread | 356 bp | 2026-12-30 | 93rd |
+| Coal price | 158.60$/t | 2026-12-30 | 87th |
+| Lithium price | 87,450CNY/t | 2026-12-30 | 23rd |
+| Cobalt price | 49,585$/t | 2026-12-30 | 52nd |
+| Copper price | 6.05$/lb | 2026-12-31 | 69th |
+| Gold price | 3,578$/oz | 2026-12-31 | 42nd |
 
-EUR/USD & Yield Spread (2026-12-28): EUR/USD 1.0677, US 10Y 5.04%, Germany 10Y 3.27%, US–DE 10Y spread 177 bps.
+EUR/USD & Yield Spread (2026-12-30): EUR/USD 1.0597, US 10Y 5.06%, Germany 10Y 3.30%, US–DE 10Y spread 176 bps.
 
 ## 3. S&P 500 Sector Valuations (11 Sectors)
 
-Source: https://bayesdemon.com/sector-monitor · As of: 2026-12-28
+Source: https://bayesdemon.com/sector-monitor · As of: 2026-12-30
 
 | Sector | Stocks | Median P/E | 10Y Median | 10Y Pct | Regime | ETF (P/E) | URL |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Communication Services | 19 | 22.9× | 25.1× | 34th | normal | XLC (16.8×) | https://bayesdemon.com/sectors/communication-services |
-| Consumer Discretionary | 48 | 20.4× | 23.3× | 8th | cheap | XLY (24.7×) | https://bayesdemon.com/sectors/consumer-discretionary |
-| Consumer Staples | 33 | 21.3× | 25.7× | 3rd | cheap | XLP (25.6×) | https://bayesdemon.com/sectors/consumer-staples |
-| Energy | 22 | 14.6× | 19.0× | 33rd | normal | XLE (13.9×) | https://bayesdemon.com/sectors/energy |
-| Financials | 77 | 14.7× | 16.2× | 31st | normal | XLF (15.9×) | https://bayesdemon.com/sectors/financials |
-| Health Care | 60 | 34.7× | 30.3× | 86th | rich | XLV (31.1×) | https://bayesdemon.com/sectors/health-care |
-| Industrials | 83 | 26.5× | 25.4× | 60th | normal | XLI (26.6×) | https://bayesdemon.com/sectors/industrials |
-| Information Technology | 76 | 32.7× | 32.5× | 50th | normal | XLK (25.5×) | https://bayesdemon.com/sectors/information-technology |
-| Materials | 23 | 28.7× | 23.9× | 83rd | rich | XLB (22.6×) | https://bayesdemon.com/sectors/materials |
-| Real Estate | 29 | 30.9× | 38.2× | 12th | cheap | XLRE (31.3×) | https://bayesdemon.com/sectors/real-estate |
-| Utilities | 30 | 19.7× | 21.4× | 15th | cheap | XLU (18.1×) | https://bayesdemon.com/sectors/utilities |
+| Communication Services | 19 | 22.0× | 25.1× | 28th | normal | XLC (16.4×) | https://bayesdemon.com/sectors/communication-services |
+| Consumer Discretionary | 48 | 20.1× | 23.3× | 4th | cheap | XLY (24.4×) | https://bayesdemon.com/sectors/consumer-discretionary |
+| Consumer Staples | 33 | 21.0× | 25.7× | 2nd | cheap | XLP (25.2×) | https://bayesdemon.com/sectors/consumer-staples |
+| Energy | 22 | 14.7× | 19.0× | 33rd | normal | XLE (13.8×) | https://bayesdemon.com/sectors/energy |
+| Financials | 77 | 14.6× | 16.2× | 30th | normal | XLF (15.6×) | https://bayesdemon.com/sectors/financials |
+| Health Care | 60 | 34.5× | 30.3× | 83rd | rich | XLV (30.7×) | https://bayesdemon.com/sectors/health-care |
+| Industrials | 83 | 26.1× | 25.4× | 57th | normal | XLI (26.0×) | https://bayesdemon.com/sectors/industrials |
+| Information Technology | 76 | 32.8× | 32.5× | 51st | normal | XLK (25.0×) | https://bayesdemon.com/sectors/information-technology |
+| Materials | 23 | 28.4× | 23.9× | 81st | rich | XLB (22.2×) | https://bayesdemon.com/sectors/materials |
+| Real Estate | 29 | 29.8× | 38.2× | 5th | cheap | XLRE (30.5×) | https://bayesdemon.com/sectors/real-estate |
+| Utilities | 30 | 19.3× | 21.4× | 12th | cheap | XLU (17.7×) | https://bayesdemon.com/sectors/utilities |
 
 ## 4. Venture Capital Portfolio Signals
 
-Source: https://bayesdemon.com/venture-capital · As of: 2026-12-29 · 499 companies, 10 funds, 46 co-invested.
+Source: https://bayesdemon.com/venture-capital · As of: 2026-12-31 · 499 companies, 10 funds, 46 co-invested.
 
 | Fund | Tracked Companies | URL |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ Top 15 co-invested VC companies:
 
 ## 5. Superinvestor 13F Consensus (Top 25)
 
-Source: https://bayesdemon.com/superinvestors · As of: 2026-12-29 · Investors tracked: 83
+Source: https://bayesdemon.com/superinvestors · As of: 2026-12-31 · Investors tracked: 83
 
 | Ticker | Company | Managers | #1 Positions | URL |
 | --- | --- | --- | --- | --- |
@@ -763,7 +763,7 @@ Top 10Y Derated Growers:
 
 ## 7c. Market Expectations & Bayesian Base Rates (10Y Snapshot)
 
-Source: https://bayesdemon.com/expectations · As of: 2026-12-28 · Eligible stocks: 515 · Median implied 10Y EPS: +9.7%/yr · Median base-rate odds: 36.2% · Low-Bar Quality: 59 · Priced for Perfection: 74
+Source: https://bayesdemon.com/expectations · As of: 2026-12-30 · Eligible stocks: 515 · Median implied 10Y EPS: +9.6%/yr · Median base-rate odds: 36.9% · Low-Bar Quality: 63 · Priced for Perfection: 70
 
 Empirical 10Y EPS CAGR Base Rates (1995–2026, surviving listed firms):
 
@@ -779,53 +779,53 @@ Top 10Y Low-Bar Quality (Odds ≥50% & ROIC ≥15%, default 10% target / own med
 
 | Ticker | P/E | Exit P/E | Tier | Implied EPS | Odds | ROIC | URL |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
-| TROW | 9.6× | 18.9× | $5B–$25B | -2.4% | 86.9% | 18.4% | https://bayesdemon.com/expectations?ticker=TROW&h=10y |
-| SMCI | 5.6× | 18.6× | $25B–$100B | -2.4% | 86.1% | 16.1% | https://bayesdemon.com/expectations?ticker=SMCI&h=10y |
-| NVO | 10.3× | 23.0× | $25B–$100B | -1.9% | 85.2% | 52.7% | https://bayesdemon.com/expectations?ticker=NVO&h=10y |
-| LULU | 8.8× | 25.0× | $5B–$25B | -1.0% | 83.8% | 31.5% | https://bayesdemon.com/expectations?ticker=LULU&h=10y |
-| HRB | 8.7× | 13.2× | $1B–$5B | +2.0% | 82.7% | 58.4% | https://bayesdemon.com/expectations?ticker=HRB&h=10y |
-| WTM | 5.3× | 10.4× | $1B–$5B | +2.8% | 80.6% | 17.3% | https://bayesdemon.com/expectations?ticker=WTM&h=10y |
-| PDD | 9.9× | 25.0× | $25B–$100B | +0.2% | 80.0% | 24.6% | https://bayesdemon.com/expectations?ticker=PDD&h=10y |
-| LVS | 15.1× | 25.0× | $5B–$25B | +1.2% | 77.6% | 16.9% | https://bayesdemon.com/expectations?ticker=LVS&h=10y |
-| PYPL | 10.8× | 25.0× | $25B–$100B | +0.9% | 77.5% | 22.0% | https://bayesdemon.com/expectations?ticker=PYPL&h=10y |
-| PRI | 10.4× | 13.1× | $1B–$5B | +4.2% | 76.6% | 42.8% | https://bayesdemon.com/expectations?ticker=PRI&h=10y |
+| TROW | 9.4× | 18.9× | $5B–$25B | -2.8% | 87.5% | 18.4% | https://bayesdemon.com/expectations?ticker=TROW&h=10y |
+| SMCI | 5.5× | 18.6× | $25B–$100B | -2.6% | 86.5% | 16.1% | https://bayesdemon.com/expectations?ticker=SMCI&h=10y |
+| NVO | 10.1× | 23.0× | $25B–$100B | -2.1% | 85.7% | 52.7% | https://bayesdemon.com/expectations?ticker=NVO&h=10y |
+| LULU | 8.7× | 25.0× | $5B–$25B | -1.1% | 84.1% | 31.5% | https://bayesdemon.com/expectations?ticker=LULU&h=10y |
+| HRB | 8.6× | 13.2× | $1B–$5B | +1.8% | 82.9% | 58.4% | https://bayesdemon.com/expectations?ticker=HRB&h=10y |
+| PDD | 9.5× | 25.0× | $25B–$100B | -0.2% | 81.2% | 24.6% | https://bayesdemon.com/expectations?ticker=PDD&h=10y |
+| WTM | 5.4× | 10.4× | $1B–$5B | +2.9% | 80.4% | 17.3% | https://bayesdemon.com/expectations?ticker=WTM&h=10y |
+| LVS | 14.7× | 25.0× | $5B–$25B | +0.9% | 78.7% | 16.9% | https://bayesdemon.com/expectations?ticker=LVS&h=10y |
+| PYPL | 10.7× | 25.0× | $25B–$100B | +0.8% | 78.1% | 22.0% | https://bayesdemon.com/expectations?ticker=PYPL&h=10y |
+| PRI | 10.2× | 13.1× | $1B–$5B | +4.0% | 77.2% | 42.8% | https://bayesdemon.com/expectations?ticker=PRI&h=10y |
 
 Top 10Y Priced for Perfection (Odds ≤10%, default 10% target / own med ≤25× exit):
 
 | Ticker | P/E | Exit P/E | Tier | Implied EPS | Odds | ROIC | URL |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
-| MRK | 139.6× | 19.4× | $25B–$100B | +30.9% | 0.1% | 20.6% | https://bayesdemon.com/expectations?ticker=MRK&h=10y |
-| IFF | 224.7× | 20.1× | $5B–$25B | +37.2% | 0.4% | -1.6% | https://bayesdemon.com/expectations?ticker=IFF&h=10y |
-| AMD | 103.4× | 25.0× | $25B–$100B | +26.8% | 0.7% | 5.1% | https://bayesdemon.com/expectations?ticker=AMD&h=10y |
-| BIIB | 131.4× | 21.8× | $5B–$25B | +31.6% | 0.8% | 5.9% | https://bayesdemon.com/expectations?ticker=BIIB&h=10y |
-| VTR | 177.7× | 25.0× | $5B–$25B | +31.3% | 0.9% | 0.8% | https://bayesdemon.com/expectations?ticker=VTR&h=10y |
-| GPN | 160.7× | 25.0× | $5B–$25B | +31.1% | 0.9% | 3.5% | https://bayesdemon.com/expectations?ticker=GPN&h=10y |
-| SHOP | 107.4× | 20.0× | $5B–$25B | +30.1% | 1.0% | 9.6% | https://bayesdemon.com/expectations?ticker=SHOP&h=10y |
-| OMC | 91.5× | 16.2× | $5B–$25B | +29.7% | 1.0% | 1.6% | https://bayesdemon.com/expectations?ticker=OMC&h=10y |
-| DD | 53.5× | 8.0× | $5B–$25B | +29.3% | 1.1% | 0.9% | https://bayesdemon.com/expectations?ticker=DD&h=10y |
-| SOLV | 100.3× | 20.0× | $5B–$25B | +29.2% | 1.1% | 19.7% | https://bayesdemon.com/expectations?ticker=SOLV&h=10y |
+| MRK | 138.6× | 19.4× | $25B–$100B | +30.8% | 0.1% | 20.6% | https://bayesdemon.com/expectations?ticker=MRK&h=10y |
+| IFF | 224.1× | 20.1× | $5B–$25B | +37.2% | 0.4% | -1.6% | https://bayesdemon.com/expectations?ticker=IFF&h=10y |
+| BIIB | 131.8× | 21.8× | $5B–$25B | +31.7% | 0.8% | 5.9% | https://bayesdemon.com/expectations?ticker=BIIB&h=10y |
+| AMD | 101.1× | 25.0× | $25B–$100B | +26.5% | 0.8% | 5.1% | https://bayesdemon.com/expectations?ticker=AMD&h=10y |
+| VTR | 175.5× | 25.0× | $5B–$25B | +31.1% | 0.9% | 0.8% | https://bayesdemon.com/expectations?ticker=VTR&h=10y |
+| GPN | 155.8× | 25.0× | $5B–$25B | +30.6% | 0.9% | 3.5% | https://bayesdemon.com/expectations?ticker=GPN&h=10y |
+| SHOP | 108.0× | 20.0× | $5B–$25B | +30.2% | 1.0% | 9.6% | https://bayesdemon.com/expectations?ticker=SHOP&h=10y |
+| OMC | 92.5× | 16.2× | $5B–$25B | +29.8% | 1.0% | 1.6% | https://bayesdemon.com/expectations?ticker=OMC&h=10y |
+| DD | 52.9× | 8.0× | $5B–$25B | +29.1% | 1.1% | 0.9% | https://bayesdemon.com/expectations?ticker=DD&h=10y |
+| SOLV | 99.1× | 20.0× | $5B–$25B | +29.1% | 1.1% | 19.7% | https://bayesdemon.com/expectations?ticker=SOLV&h=10y |
 
 ## 7d. Upcoming Earnings Calendar (Covered Stocks)
 
-Source: https://bayesdemon.com/earnings-calendar · As of: 2026-12-30 · Covered: 542 · Scheduled: 541 · Confirmed: 77 · Next 7D: 1 · Next 30D: 126
+Source: https://bayesdemon.com/earnings-calendar · As of: 2026-12-31 · Covered: 542 · Scheduled: 541 · Confirmed: 87 · Next 7D: 2 · Next 30D: 128
 
 | Date | Ticker | Time | Status | Est. EPS | Elo | Implied 10Y | URL |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
-| 2027-01-06 | STZ | AMC | Confirmed | $2.74 | — | +2.3%/yr | https://bayesdemon.com/earnings-calendar?ticker=STZ |
-| 2027-01-07 | SNX | BMO | Confirmed | $5.64 | — | +16.2%/yr | https://bayesdemon.com/earnings-calendar?ticker=SNX |
-| 2027-01-12 | GMWKF | BMO | Confirmed | — | #13 | +8.0%/yr | https://bayesdemon.com/earnings-calendar?ticker=GMWKF |
-| 2027-01-12 | DAL | BMO | Confirmed | $1.36 | — | +15.6%/yr | https://bayesdemon.com/earnings-calendar?ticker=DAL |
-| 2027-01-14 | C | BMO | Confirmed | $2.31 | — | +5.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=C |
-| 2027-01-14 | JPM | BMO | Confirmed | $5.92 | — | +8.8%/yr | https://bayesdemon.com/earnings-calendar?ticker=JPM |
-| 2027-01-14 | WFC | BMO | Confirmed | $1.85 | — | +5.6%/yr | https://bayesdemon.com/earnings-calendar?ticker=WFC |
-| 2027-01-15 | BAC | BMO | Confirmed | $1.10 | — | +5.5%/yr | https://bayesdemon.com/earnings-calendar?ticker=BAC |
-| 2027-01-15 | BNY | BMO | Confirmed | $2.36 | — | +9.6%/yr | https://bayesdemon.com/earnings-calendar?ticker=BNY |
-| 2027-01-15 | CFG | BMO | Confirmed | $1.48 | — | +5.0%/yr | https://bayesdemon.com/earnings-calendar?ticker=CFG |
-| 2027-01-15 | PNC | BMO | Confirmed | $5.08 | — | +4.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=PNC |
-| 2027-01-15 | STT | BMO | Confirmed | $3.64 | — | +6.2%/yr | https://bayesdemon.com/earnings-calendar?ticker=STT |
-| 2027-01-15 | UNH | BMO | Confirmed | $2.43 | — | +7.3%/yr | https://bayesdemon.com/earnings-calendar?ticker=UNH |
-| 2027-01-15 | USB | BMO | Confirmed | $1.41 | — | +3.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=USB |
-| 2027-01-19 | DHI | BMO | Confirmed | $1.33 | — | +9.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=DHI |
+| 2027-01-06 | STZ | AMC | Confirmed | $2.74 | — | +2.0%/yr | https://bayesdemon.com/earnings-calendar?ticker=STZ |
+| 2027-01-07 | SNX | BMO | Confirmed | $5.64 | #61 | +16.3%/yr | https://bayesdemon.com/earnings-calendar?ticker=SNX |
+| 2027-01-12 | GMWKF | BMO | Confirmed | — | #13 | +7.5%/yr | https://bayesdemon.com/earnings-calendar?ticker=GMWKF |
+| 2027-01-12 | DAL | BMO | Confirmed | $1.36 | #119 | +15.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=DAL |
+| 2027-01-14 | JPM | BMO | Confirmed | $5.92 | #248 | +8.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=JPM |
+| 2027-01-14 | C | BMO | Confirmed | $2.31 | #353 | +5.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=C |
+| 2027-01-14 | WFC | BMO | Confirmed | $1.85 | #556 | +5.5%/yr | https://bayesdemon.com/earnings-calendar?ticker=WFC |
+| 2027-01-14 | TSM | BMO | Confirmed | $5.17 | — | +12.6%/yr | https://bayesdemon.com/earnings-calendar?ticker=TSM |
+| 2027-01-15 | PNC | BMO | Confirmed | $5.08 | #251 | +4.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=PNC |
+| 2027-01-15 | BAC | BMO | Confirmed | $1.10 | #289 | +5.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=BAC |
+| 2027-01-15 | BNY | BMO | Confirmed | $2.36 | #338 | +9.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=BNY |
+| 2027-01-15 | STT | BMO | Confirmed | $3.64 | #342 | +5.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=STT |
+| 2027-01-15 | CFG | BMO | Confirmed | $1.48 | #437 | +4.8%/yr | https://bayesdemon.com/earnings-calendar?ticker=CFG |
+| 2027-01-15 | UNH | BMO | Confirmed | $2.43 | #461 | +7.1%/yr | https://bayesdemon.com/earnings-calendar?ticker=UNH |
+| 2027-01-15 | USB | BMO | Confirmed | $1.41 | — | +3.2%/yr | https://bayesdemon.com/earnings-calendar?ticker=USB |
 
 ## 8. Calculator Reference Formulas
 

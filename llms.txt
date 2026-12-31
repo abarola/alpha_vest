@@ -2,7 +2,7 @@
 
 > Independent quantitative investment research built around evidence before conviction: SEC-backed stock fundamentals, side-by-side stock comparisons, S&P 500 drawdown context, 10Y/15Y sector P/E history, Clenow 12–1 momentum, 13F superinvestor consensus, macroeconomic regimes, corporate spinoffs, VC portfolio overlap, and interactive calculators.
 
-Latest public snapshot: 2026-12-29 · Prerendered stock scorecards: 542 · Sectors: 11 · VC funds: 10.
+Latest public snapshot: 2026-12-31 · Prerendered stock scorecards: 542 · Sectors: 11 · VC funds: 10.
 All published pages, text digests, and JSON endpoints listed below contain **public market research only** (educational purposes; not investment advice).
 
 - [Full Machine-Readable Research Digest (llms-full.txt)](https://bayesdemon.com/llms-full.txt): Consolidated S&P 500 drawdown, macro snapshot, 11 sector valuations, VC overlap, 13F top 25, top 50 ranked stocks, all 542 prerendered stock scorecards, calculator formulas, and glossary.
@@ -26,6 +26,7 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 - [Return Anatomy (10Y Return Drivers)](https://bayesdemon.com/return-anatomy): Decompose 10Y/5Y/3Y stock total returns into Revenue, Net Margin, Buybacks/Dilution, Dividends, and P/E Multiple Shift; screen Pure Compounders, Derated Growers, Multiple-Driven winners, and Share Cannibals.
 - [Market Expectations (Reverse-DCF Base Rates)](https://bayesdemon.com/expectations): Reverse-engineer implied 10Y/5Y EPS growth for 500+ stocks and grade it against empirical 1995–2026 revenue-tier base-rate odds; screen Low-Bar Quality and Priced for Perfection.
 - [Earnings Calendar](https://bayesdemon.com/earnings-calendar): Upcoming reporting dates, BMO/AMC timing, confirmed vs estimated flags, consensus EPS, Elo ranks, and implied 10Y EPS growth across all covered stocks.
+- [Workspace (Persistent Research & Material Changes)](https://bayesdemon.com/workspace): Browser-local investor workspace for tracking a custom universe, reviewing Quiet-by-Default material changes, saving local thesis notes/triggers, and keyboard-first research.
 - [S&P 500 Drawdown Tracker](https://bayesdemon.com/sp500-drawdown): CSSPX.MI EUR benchmark hurdle metrics (YTD, 1Y, 5Y CAGR, drawdown from ATH), 0–100 drawdown quantile, moving averages, and real-price 2σ bubble bands.
 - [S&P 500 Market Movers](https://bayesdemon.com/market-movers): Advancing/declining breadth and top 15 gainers and losers across 1D, 3M, 6M, and 1Y windows.
 - [S&P 500 Sector Monitor](https://bayesdemon.com/sector-monitor): Sector and sub-industry returns, breadth, 10Y/15Y equal-weight median P/E valuation ranges, and SPDR market stress correlations.
@@ -41,17 +42,17 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 
 ## S&P 500 Sector Valuation Pages (11)
 
-- [Communication Services](https://bayesdemon.com/sectors/communication-services): 22.9× P/E, 34th 10Y pct, normal
-- [Consumer Discretionary](https://bayesdemon.com/sectors/consumer-discretionary): 20.4× P/E, 8th 10Y pct, cheap
-- [Consumer Staples](https://bayesdemon.com/sectors/consumer-staples): 21.3× P/E, 3rd 10Y pct, cheap
-- [Energy](https://bayesdemon.com/sectors/energy): 14.6× P/E, 33rd 10Y pct, normal
-- [Financials](https://bayesdemon.com/sectors/financials): 14.7× P/E, 31st 10Y pct, normal
-- [Health Care](https://bayesdemon.com/sectors/health-care): 34.7× P/E, 86th 10Y pct, rich
-- [Industrials](https://bayesdemon.com/sectors/industrials): 26.5× P/E, 60th 10Y pct, normal
-- [Information Technology](https://bayesdemon.com/sectors/information-technology): 32.7× P/E, 50th 10Y pct, normal
-- [Materials](https://bayesdemon.com/sectors/materials): 28.7× P/E, 83rd 10Y pct, rich
-- [Real Estate](https://bayesdemon.com/sectors/real-estate): 30.9× P/E, 12th 10Y pct, cheap
-- [Utilities](https://bayesdemon.com/sectors/utilities): 19.7× P/E, 15th 10Y pct, cheap
+- [Communication Services](https://bayesdemon.com/sectors/communication-services): 22.0× P/E, 28th 10Y pct, normal
+- [Consumer Discretionary](https://bayesdemon.com/sectors/consumer-discretionary): 20.1× P/E, 4th 10Y pct, cheap
+- [Consumer Staples](https://bayesdemon.com/sectors/consumer-staples): 21.0× P/E, 2nd 10Y pct, cheap
+- [Energy](https://bayesdemon.com/sectors/energy): 14.7× P/E, 33rd 10Y pct, normal
+- [Financials](https://bayesdemon.com/sectors/financials): 14.6× P/E, 30th 10Y pct, normal
+- [Health Care](https://bayesdemon.com/sectors/health-care): 34.5× P/E, 83rd 10Y pct, rich
+- [Industrials](https://bayesdemon.com/sectors/industrials): 26.1× P/E, 57th 10Y pct, normal
+- [Information Technology](https://bayesdemon.com/sectors/information-technology): 32.8× P/E, 51st 10Y pct, normal
+- [Materials](https://bayesdemon.com/sectors/materials): 28.4× P/E, 81st 10Y pct, rich
+- [Real Estate](https://bayesdemon.com/sectors/real-estate): 29.8× P/E, 5th 10Y pct, cheap
+- [Utilities](https://bayesdemon.com/sectors/utilities): 19.3× P/E, 12th 10Y pct, cheap
 
 ## Venture Capital Fund Pages (10)
 
@@ -79,6 +80,10 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 - [Index Snapshot](https://bayesdemon.com/data/index_snapshot.json): CSSPX.MI drawdown score and EUR performance metrics.
 - [S&P 500 Benchmark Series](https://bayesdemon.com/data/sp500_benchmark.json): CSSPX.MI price/SMA/drawdown, entry-year CAGR, and real-price 2σ bubble series.
 - [Macro Summary](https://bayesdemon.com/data/macro_summary.json): Latest readings, dates, and historical quantiles for 16 macro indicators.
+- [Fed Rate, Inflation, M1 & Treasuries](https://bayesdemon.com/data/macro_rates_inflation.json): Interactive FRED time series for Fed funds rate (DFF), CPI YoY (CPIAUCSL), M1 % of Real GDP, and 10Y/30Y Treasury yields.
+- [Market Risk, Credit & Prime Rate](https://bayesdemon.com/data/macro_market_signals.json): Interactive FRED series for 10Y–3M spread, High-Yield OAS, VIX, trailing equity risk premium, and bank prime loan rate (with last 5 moves).
+- [Growth, Breadth & Macro Cycle](https://bayesdemon.com/data/macro_growth_breadth.json): Interactive series for US unemployment (UNRATE), ISM Manufacturing PMI (with monthly change), log-scale NYSE volume breadth (UVOL/DVOL), copper/gold ratio, and gold volatility (GVZCLS).
+- [Structural Cycles, M1 & Valuation](https://bayesdemon.com/data/macro_structural_cycles.json): Interactive COVID/Reg-D-adjusted real M1 YoY, Mises Stationarity Index (4 native windows), USD purchasing power (5Y/10Y/20Y), FHFA & Case-Shiller HPI / debt service (TDSP), corporate debt % GDP, and housing starts per 1,000 residents.
 - [Commodity Price History (100/200 MA)](https://bayesdemon.com/data/commodities_history.json): Brent oil, copper, gold, coal, lithium, and cobalt history with 100/200-day moving averages.
 - [EUR/USD & US–DE 10Y Spread](https://bayesdemon.com/data/eurusd_yield_spread.json): Daily EUR/USD exchange rate and 10Y sovereign yield spread.
 - [Market Movers](https://bayesdemon.com/data/market_movers.json): S&P 500 gainers, losers, and breadth across 1D/3M/6M/1Y.
