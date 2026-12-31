@@ -33,10 +33,12 @@
 
     const metaBar = el("ws-meta-bar");
     const statusEl = el("ws-status");
+    const syncBannerEl = el("ws-sync-banner");
     const addForm = el("ws-add-form");
     const addInput = el("ws-add-input");
     const datalist = el("ws-ticker-datalist");
     const markBtn = el("ws-mark-reviewed");
+    const syncLinkBtn = el("ws-sync-link-btn");
     const exportBtn = el("ws-export-btn");
     const importBtn = el("ws-import-btn");
     const importFile = el("ws-import-file");
@@ -79,6 +81,8 @@
     let visibleRows = [];
     let currentChanges = [];
     let statusTimer = null;
+    let syncCopiedTimer = null;
+    let pendingSyncState = null;
 
     const showStatus = (msg, isErr = false) => {
       if (!statusEl) return;
@@ -840,6 +844,121 @@
       renderAll();
     });
 
+    const hideSyncBanner = () => {
+      pendingSyncState = null;
+      if (syncBannerEl) {
+        syncBannerEl.hidden = true;
+        syncBannerEl.replaceChildren();
+      }
+    };
+
+    const handleSyncHash = () => {
+      const hash = String(location.hash || "");
+      if (!hash.startsWith("#sync=")) return;
+      const token = hash.slice(6);
+      try {
+        history.replaceState(null, "", `${location.pathname}${location.search}`);
+      } catch {
+        /* ignore */
+      }
+      const incoming = typeof ws.decodeSyncPayload === "function" ? ws.decodeSyncPayload(token) : null;
+      if (!incoming) {
+        showStatus("Invalid or corrupted sync link — local workspace unchanged.", true);
+        return;
+      }
+      const local = ws.loadState();
+      if (!local.starred.length) {
+        state = ws.saveState(incoming);
+        hideSyncBanner();
+        showStatus(`Synced ${state.starred.length} compan${state.starred.length === 1 ? "y" : "ies"} from link.`);
+        renderAll();
+        return;
+      }
+      pendingSyncState = incoming;
+      const localSet = new Set(local.starred);
+      const newCount = incoming.starred.filter((t) => !localSet.has(t)).length;
+      const noteCount = incoming.starred.filter((t) => Boolean(incoming.meta?.[t]?.note)).length;
+      const trigCount = incoming.starred.reduce((sum, t) => sum + (incoming.meta?.[t]?.triggers?.length || 0), 0);
+      const extraParts = [];
+      if (noteCount) extraParts.push(`${noteCount} note${noteCount === 1 ? "" : "s"}`);
+      if (trigCount) extraParts.push(`${trigCount} trigger${trigCount === 1 ? "" : "s"}`);
+      const extraStr = extraParts.length ? ` · ${extraParts.join(", ")}` : "";
+      const summary = `Sync link contains ${incoming.starred.length} compan${incoming.starred.length === 1 ? "y" : "ies"} (${newCount} new${extraStr}). You already have ${local.starred.length} tracked locally.`;
+      if (syncBannerEl) {
+        syncBannerEl.replaceChildren(
+          h("div", { class: "ws-sync-banner-text" },
+            h("strong", { text: "Import workspace from sync link?" }),
+            h("span", { text: summary })
+          ),
+          h("div", { class: "ws-sync-banner-actions" },
+            h("button", {
+              type: "button",
+              class: "ws-btn ws-btn--primary",
+              text: "Merge (keep both)",
+              onClick: () => {
+                if (!pendingSyncState) return;
+                state = ws.saveState(ws.mergeStates(ws.loadState(), pendingSyncState));
+                hideSyncBanner();
+                showStatus(`Merged workspace — now tracking ${state.starred.length} compan${state.starred.length === 1 ? "y" : "ies"}.`);
+                renderAll();
+              },
+            }),
+            h("button", {
+              type: "button",
+              class: "ws-btn",
+              text: "Replace local",
+              onClick: () => {
+                if (!pendingSyncState) return;
+                state = ws.saveState(pendingSyncState);
+                hideSyncBanner();
+                showStatus(`Replaced local workspace with ${state.starred.length} compan${state.starred.length === 1 ? "y" : "ies"}.`);
+                renderAll();
+              },
+            }),
+            h("button", {
+              type: "button",
+              class: "ws-btn",
+              text: "Cancel",
+              onClick: () => {
+                hideSyncBanner();
+                showStatus("Sync import cancelled — local workspace unchanged.");
+              },
+            })
+          )
+        );
+        syncBannerEl.hidden = false;
+        syncBannerEl.querySelector("button")?.focus?.();
+      }
+    };
+
+    syncLinkBtn?.addEventListener("click", () => {
+      const cur = ws.loadState();
+      if (!cur.starred.length) {
+        showStatus("Add at least one company before copying a sync link.", true);
+        return;
+      }
+      const token = ws.encodeSyncPayload(cur);
+      if (!token) {
+        showStatus("Workspace is too large for a sync link — use Export JSON instead.", true);
+        return;
+      }
+      const baseUrl = String(location.href || "").split("#")[0].split("?")[0];
+      const url = `${baseUrl}#sync=${token}`;
+      const doCopy = typeof ws.copyText === "function"
+        ? ws.copyText(url)
+        : (navigator.clipboard?.writeText ? navigator.clipboard.writeText(url) : Promise.reject(new Error("Clipboard unavailable")));
+      Promise.resolve(doCopy)
+        .then(() => {
+          syncLinkBtn.textContent = "Copied ✓";
+          if (syncCopiedTimer) clearTimeout(syncCopiedTimer);
+          syncCopiedTimer = setTimeout(() => { syncLinkBtn.textContent = "Sync link"; }, 2000);
+          showStatus(`Sync link copied (${cur.starred.length} compan${cur.starred.length === 1 ? "y" : "ies"}) — paste in another browser. Stays in the #hash and is never sent to any server.`);
+        })
+        .catch(() => {
+          showStatus("Could not copy link automatically — use Export JSON instead.", true);
+        });
+    });
+
     const triggerExport = () => {
       const payload = JSON.stringify(ws.loadState(), null, 2);
       const blob = new Blob([payload], { type: "application/json" });
@@ -956,7 +1075,11 @@
 
       const k = ev.key;
       if (k === "Escape") {
-        if (!settingsPop.hidden) {
+        if (syncBannerEl && !syncBannerEl.hidden) {
+          ev.preventDefault();
+          hideSyncBanner();
+          showStatus("Sync import cancelled — local workspace unchanged.");
+        } else if (!settingsPop.hidden) {
           ev.preventDefault();
           settingsPop.hidden = true;
           settingsBtn.setAttribute("aria-expanded", "false");
@@ -1056,12 +1179,14 @@
       }
     });
 
-    // Listen to external changes (e.g. ⌘K + TICKER or cross-tab sync)
+    // Listen to external changes (e.g. ⌘K + TICKER, cross-tab sync, or pasted #sync= hash)
     window.addEventListener("bayesdemon:workspace-change", () => {
       renderAll();
     });
+    window.addEventListener("hashchange", handleSyncHash);
 
-    // Initial render + feed load
+    // Handle #sync= transfer before initial render + feed load
+    handleSyncHash();
     renderAll();
     feed = await ws.loadFeed();
     if (feed) {

@@ -481,9 +481,27 @@
       const id = String(tr.id || `${field}_${op}_${value}_${Math.random().toString(36).slice(2, 6)}`).slice(0, 48);
       return { id, field, op, value };
     };
+    const wsCleanStr = (val, maxLen) => (typeof val === "string" && val.length ? val.slice(0, maxLen) : null);
+    const wsSnapshotStock = (s) => {
+      if (!s || typeof s !== "object" || Array.isArray(s)) return null;
+      return {
+        imp10y: wsIsFinite(s.imp10y) ? s.imp10y : null,
+        regime: wsCleanStr(s.regime, 40),
+        fcfYld: wsIsFinite(s.fcfYld) ? s.fcfYld : null,
+        ey: wsIsFinite(s.ey) ? s.ey : null,
+        roic: wsIsFinite(s.roic) ? s.roic : null,
+        fy: Number.isInteger(s.fy) ? s.fy : null,
+        ma200: wsIsFinite(s.ma200) ? s.ma200 : null,
+        dd52w: wsIsFinite(s.dd52w) ? s.dd52w : null,
+        cusum: wsCleanStr(s.cusum, 24),
+        clenowZone: wsCleanStr(s.clenowZone, 32),
+        elo: Number.isInteger(s.elo) ? s.elo : null,
+        ens: Number.isInteger(s.ens) ? s.ens : null,
+      };
+    };
     const wsSanitizeState = (raw) => {
       const out = wsDefaultState();
-      if (!raw || typeof raw !== "object") return out;
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
       const seen = new Set();
       if (Array.isArray(raw.starred)) {
         for (const item of raw.starred) {
@@ -494,10 +512,10 @@
           }
         }
       }
-      if (raw.meta && typeof raw.meta === "object") {
+      if (raw.meta && typeof raw.meta === "object" && !Array.isArray(raw.meta)) {
         for (const [k, v] of Object.entries(raw.meta)) {
           const t = wsNormTicker(k);
-          if (!t || !v || typeof v !== "object") continue;
+          if (!t || !v || typeof v !== "object" || Array.isArray(v)) continue;
           const bucket = v.bucket === "core" ? "core" : "watchlist";
           const note = typeof v.note === "string" ? v.note.slice(0, 280) : "";
           const addedAt = typeof v.addedAt === "string" ? v.addedAt.slice(0, 10) : null;
@@ -507,17 +525,18 @@
           out.meta[t] = { bucket, note, triggers, addedAt };
         }
       }
-      if (raw.baseline && typeof raw.baseline === "object") {
+      if (raw.baseline && typeof raw.baseline === "object" && !Array.isArray(raw.baseline)) {
         out.baseline.reviewedAt = typeof raw.baseline.reviewedAt === "string" ? raw.baseline.reviewedAt.slice(0, 10) : null;
-        if (raw.baseline.stocks && typeof raw.baseline.stocks === "object") {
+        if (raw.baseline.stocks && typeof raw.baseline.stocks === "object" && !Array.isArray(raw.baseline.stocks)) {
           for (const [k, v] of Object.entries(raw.baseline.stocks)) {
             const t = wsNormTicker(k);
-            if (!t || !v || typeof v !== "object") continue;
-            out.baseline.stocks[t] = { ...v };
+            if (!t) continue;
+            const snap = wsSnapshotStock(v);
+            if (snap) out.baseline.stocks[t] = snap;
           }
         }
       }
-      if (raw.prefs && typeof raw.prefs === "object") {
+      if (raw.prefs && typeof raw.prefs === "object" && !Array.isArray(raw.prefs)) {
         out.prefs.defaultHome = Boolean(raw.prefs.defaultHome);
         out.prefs.stripDismissedAsOf = typeof raw.prefs.stripDismissedAsOf === "string" ? raw.prefs.stripDismissedAsOf.slice(0, 10) : null;
       }
@@ -570,23 +589,6 @@
         }
       }
       return hits;
-    };
-    const wsSnapshotStock = (s) => {
-      if (!s) return null;
-      return {
-        imp10y: wsIsFinite(s.imp10y) ? s.imp10y : null,
-        regime: s.regime || null,
-        fcfYld: wsIsFinite(s.fcfYld) ? s.fcfYld : null,
-        ey: wsIsFinite(s.ey) ? s.ey : null,
-        roic: wsIsFinite(s.roic) ? s.roic : null,
-        fy: Number.isInteger(s.fy) ? s.fy : null,
-        ma200: wsIsFinite(s.ma200) ? s.ma200 : null,
-        dd52w: wsIsFinite(s.dd52w) ? s.dd52w : null,
-        cusum: typeof s.cusum === "string" ? s.cusum : null,
-        clenowZone: s.clenowZone || null,
-        elo: Number.isInteger(s.elo) ? s.elo : null,
-        ens: Number.isInteger(s.ens) ? s.ens : null,
-      };
     };
     const wsComputeMaterialChanges = (feed, state) => {
       if (!feed || !Array.isArray(feed.stocks) || !state || !Array.isArray(state.starred) || !state.starred.length) {
@@ -1044,6 +1046,214 @@
       return wsSaveState(st);
     };
 
+    const WS_MAX_SYNC_TOKEN_LEN = 32768;
+    const wsEncodeBase64Url = (str) => {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    };
+    const wsDecodeBase64Url = (token) => {
+      if (typeof token !== "string" || !/^[A-Za-z0-9_-]+$/.test(token)) return null;
+      const b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = b64.length % 4 === 0 ? "" : "=".repeat(4 - (b64.length % 4));
+      const bin = atob(b64 + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    };
+    const wsEncodeSyncPayload = (rawState) => {
+      const st = wsSanitizeState(rawState);
+      if (!st.starred.length) return null;
+      const meta = {};
+      for (const t of st.starred) {
+        const m = st.meta[t];
+        if (!m) continue;
+        const compact = {};
+        if (m.bucket === "core") compact.b = "c";
+        if (m.note) compact.n = m.note;
+        if (Array.isArray(m.triggers) && m.triggers.length) {
+          compact.t = m.triggers.map((tr) => [tr.field, tr.op, tr.value]);
+        }
+        if (m.addedAt) compact.a = m.addedAt;
+        if (Object.keys(compact).length) meta[t] = compact;
+      }
+      const prefs = {};
+      if (st.prefs?.defaultHome) prefs.h = 1;
+      const payload = { v: 1, s: st.starred };
+      if (Object.keys(meta).length) payload.m = meta;
+      if (Object.keys(prefs).length) payload.p = prefs;
+      if (st.baseline?.reviewedAt) {
+        const bStocks = {};
+        for (const t of st.starred) {
+          const bs = st.baseline.stocks?.[t];
+          if (bs && typeof bs === "object") bStocks[t] = bs;
+        }
+        payload.b = Object.keys(bStocks).length
+          ? { r: st.baseline.reviewedAt, s: bStocks }
+          : { r: st.baseline.reviewedAt };
+      }
+      let token = wsEncodeBase64Url(JSON.stringify(payload));
+      if (token.length > 6000 && payload.b && payload.b.s) {
+        payload.b = { r: payload.b.r };
+        token = wsEncodeBase64Url(JSON.stringify(payload));
+      }
+      if (token.length > WS_MAX_SYNC_TOKEN_LEN) return null;
+      return token;
+    };
+    const wsDecodeSyncPayload = (token) => {
+      if (typeof token !== "string" || !token || token.length > WS_MAX_SYNC_TOKEN_LEN) return null;
+      let parsed = null;
+      try {
+        const text = wsDecodeBase64Url(token);
+        if (!text) return null;
+        parsed = JSON.parse(text);
+      } catch {
+        return null;
+      }
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+      const collectStarred = (arr) => {
+        const seen = new Set();
+        const list = [];
+        for (const item of arr) {
+          const t = wsNormTicker(item);
+          if (t && !seen.has(t)) {
+            seen.add(t);
+            list.push(t);
+          }
+        }
+        return { list, seen };
+      };
+      let expanded = null;
+      if (Array.isArray(parsed.starred)) {
+        const { list: starred, seen: starredSet } = collectStarred(parsed.starred);
+        if (!starred.length) return null;
+        const meta = Object.create(null);
+        if (parsed.meta && typeof parsed.meta === "object" && !Array.isArray(parsed.meta)) {
+          for (const [k, v] of Object.entries(parsed.meta)) {
+            const t = wsNormTicker(k);
+            if (!t || !starredSet.has(t) || !v || typeof v !== "object" || Array.isArray(v)) continue;
+            meta[t] = v;
+          }
+        }
+        const bStocks = Object.create(null);
+        const rawBase = parsed.baseline && typeof parsed.baseline === "object" && !Array.isArray(parsed.baseline)
+          ? parsed.baseline
+          : null;
+        if (rawBase && rawBase.stocks && typeof rawBase.stocks === "object" && !Array.isArray(rawBase.stocks)) {
+          for (const [k, v] of Object.entries(rawBase.stocks)) {
+            const t = wsNormTicker(k);
+            if (!t || !starredSet.has(t)) continue;
+            const snap = wsSnapshotStock(v);
+            if (snap) bStocks[t] = snap;
+          }
+        }
+        expanded = {
+          version: 1,
+          starred,
+          meta,
+          baseline: {
+            reviewedAt: rawBase && typeof rawBase.reviewedAt === "string" ? rawBase.reviewedAt : null,
+            stocks: bStocks,
+          },
+          prefs: {
+            defaultHome: Boolean(parsed.prefs?.defaultHome),
+            stripDismissedAsOf: null,
+          },
+        };
+      } else if (parsed.v === 1 && Array.isArray(parsed.s)) {
+        const { list: starred, seen: starredSet } = collectStarred(parsed.s);
+        if (!starred.length) return null;
+        const meta = Object.create(null);
+        if (parsed.m && typeof parsed.m === "object" && !Array.isArray(parsed.m)) {
+          for (const [k, v] of Object.entries(parsed.m)) {
+            const t = wsNormTicker(k);
+            if (!t || !starredSet.has(t) || !v || typeof v !== "object" || Array.isArray(v)) continue;
+            const trs = Array.isArray(v.t)
+              ? v.t
+                  .filter((arr) => Array.isArray(arr) && arr.length === 3)
+                  .map(([field, op, value]) => ({ field, op, value }))
+              : [];
+            meta[t] = {
+              bucket: v.b === "c" ? "core" : "watchlist",
+              note: typeof v.n === "string" ? v.n : "",
+              triggers: trs,
+              addedAt: typeof v.a === "string" ? v.a : null,
+            };
+          }
+        }
+        const bStocks = Object.create(null);
+        const rawBase = parsed.b && typeof parsed.b === "object" && !Array.isArray(parsed.b) ? parsed.b : null;
+        if (rawBase && rawBase.s && typeof rawBase.s === "object" && !Array.isArray(rawBase.s)) {
+          for (const [k, v] of Object.entries(rawBase.s)) {
+            const t = wsNormTicker(k);
+            if (!t || !starredSet.has(t)) continue;
+            const snap = wsSnapshotStock(v);
+            if (snap) bStocks[t] = snap;
+          }
+        }
+        expanded = {
+          v: 1,
+          starred,
+          meta,
+          baseline: {
+            reviewedAt: rawBase && typeof rawBase.r === "string" ? rawBase.r : null,
+            stocks: bStocks,
+          },
+          prefs: {
+            defaultHome: Boolean(parsed.p?.h),
+            stripDismissedAsOf: null,
+          },
+        };
+      } else {
+        return null;
+      }
+      const clean = wsSanitizeState(expanded);
+      return clean.starred.length ? clean : null;
+    };
+    const wsMergeStates = (localRaw, incomingRaw) => {
+      const local = wsSanitizeState(localRaw);
+      const inc = wsSanitizeState(incomingRaw);
+      const seen = new Set();
+      const starred = [];
+      for (const t of [...local.starred, ...inc.starred]) {
+        if (!seen.has(t)) {
+          seen.add(t);
+          starred.push(t);
+        }
+      }
+      const meta = {};
+      for (const t of starred) {
+        const lm = local.meta[t] || { bucket: "watchlist", note: "", triggers: [], addedAt: null };
+        const im = inc.meta[t] || { bucket: "watchlist", note: "", triggers: [], addedAt: null };
+        const trigSeen = new Set();
+        const triggers = [];
+        for (const tr of [...(lm.triggers || []), ...(im.triggers || [])]) {
+          const sig = `${tr.field}|${tr.op}|${tr.value}`;
+          if (!trigSeen.has(sig) && triggers.length < 12) {
+            trigSeen.add(sig);
+            triggers.push(tr);
+          }
+        }
+        let addedAt = lm.addedAt || im.addedAt || null;
+        if (lm.addedAt && im.addedAt) addedAt = lm.addedAt <= im.addedAt ? lm.addedAt : im.addedAt;
+        meta[t] = {
+          bucket: lm.bucket === "core" || im.bucket === "core" ? "core" : "watchlist",
+          note: lm.note ? lm.note : im.note || "",
+          triggers,
+          addedAt,
+        };
+      }
+      const hasLocalBase = Boolean(local.baseline?.reviewedAt);
+      return wsSanitizeState({
+        v: 1,
+        starred,
+        meta,
+        baseline: hasLocalBase ? local.baseline : inc.baseline,
+        prefs: local.prefs,
+      });
+    };
+
     window.BayesDemonWorkspace = {
       STORAGE_KEY: WS_STORAGE_KEY,
       FILTER_FIELDS: WS_FILTER_FIELDS,
@@ -1061,6 +1271,10 @@
       markReviewed: wsMarkReviewed,
       parseFilterQuery: wsParseFilterQuery,
       runFilterQuery: wsRunFilterQuery,
+      encodeSyncPayload: wsEncodeSyncPayload,
+      decodeSyncPayload: wsDecodeSyncPayload,
+      mergeStates: wsMergeStates,
+      copyText,
     };
 
     // Opt-in default home redirect (Option 2A): bare "/" ONLY when user enabled defaultHome and has >= 1 star.
@@ -1571,6 +1785,33 @@
             triggerNearestChartZoom();
           },
           search: "focus zoom expand maximize fullscreen chart svg z".toLowerCase(),
+        });
+      }
+
+      const curWsState = wsLoadState();
+      if (curWsState.starred.length > 0) {
+        actions.push({
+          kind: "Action",
+          label: "Copy Workspace sync link",
+          sub: `Encode ${curWsState.starred.length} tracked compan${curWsState.starred.length === 1 ? "y" : "ies"} into a private #sync= URL`,
+          run: () => {
+            const st = wsLoadState();
+            if (!st.starred.length) {
+              showOsd("No tracked companies to sync", 2200);
+              return;
+            }
+            const token = wsEncodeSyncPayload(st);
+            if (!token) {
+              showOsd("Workspace too large for sync link — use Export JSON", 2800);
+              return;
+            }
+            const target = location.protocol === "file:" ? "workspace.html" : "/workspace";
+            const url = resolveSiteUrl(`${target}#sync=${token}`);
+            copyText(url)
+              .then(() => showOsd(`Sync link copied (${st.starred.length})`))
+              .catch(() => showOsd("Copy failed — use Sync link button in /workspace", 2400));
+          },
+          search: "copy workspace sync link transfer export browser edge chrome hash url share".toLowerCase(),
         });
       }
 

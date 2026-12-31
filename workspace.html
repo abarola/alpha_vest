@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=dbde8d03" />
+    <link rel="stylesheet" href="styles.css?v=89aee234" />
   </head>
   <body class="workspace-page standalone-tool-page">
     <header class="main-header">
@@ -101,6 +101,7 @@
               <button type="submit" class="ws-btn ws-btn--primary">Add</button>
             </form>
             <button type="button" id="ws-mark-reviewed" class="ws-btn" title="Mark current metrics as your baseline (m)">Mark reviewed</button>
+            <button type="button" id="ws-sync-link-btn" class="ws-btn" title="Copy a private #sync= link to transfer this workspace to another browser (never sent to any server)">Sync link</button>
             <button type="button" id="ws-export-btn" class="ws-btn">Export</button>
             <button type="button" id="ws-import-btn" class="ws-btn">Import</button>
             <input type="file" id="ws-import-file" accept=".json,application/json" hidden />
@@ -111,6 +112,7 @@
           <span>Loading public research feed…</span>
         </div>
         <div id="ws-status" class="ws-status" role="status" aria-live="polite" hidden></div>
+        <div id="ws-sync-banner" class="ws-sync-banner" role="region" aria-live="polite" aria-label="Import workspace from sync link" hidden></div>
         <div id="ws-settings-popover" class="ws-settings-popover" role="region" aria-label="Workspace settings" hidden>
           <div class="ws-settings-head">
             <h2>Workspace settings</h2>
@@ -121,7 +123,7 @@
             <span>Open Workspace when visiting <code>bayesdemon.com</code> (bare <code>/</code> only; <code>Overview</code> link still opens <code>/#overview</code>)</span>
           </label>
           <p class="ws-privacy-note">
-            <strong>Own your machine:</strong> Your starred tickers, Core/Watchlist buckets, thesis notes, triggers, and review baseline live exclusively inside this browser’s <code>localStorage</code>. Nothing personal is uploaded or stored on any server. Use Export/Import JSON to move between devices.
+            <strong>Own your machine:</strong> Your starred tickers, Core/Watchlist buckets, thesis notes, triggers, and review baseline live exclusively inside this browser’s <code>localStorage</code>. Nothing personal is uploaded or stored on any server. Use <strong>Sync link</strong> (stays in the URL <code>#hash</code>, never sent to any server) or <strong>Export/Import JSON</strong> to move between browsers and devices.
           </p>
         </div>
       </section>
@@ -218,8 +220,8 @@
       <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
     </footer>
 
-    <script src="js/nav.js?v=e5841a1a" defer></script>
+    <script src="js/nav.js?v=725ac3c3" defer></script>
     <script src="js/glossary.js?v=bcf114ab" defer></script>
-    <script src="js/workspace.js?v=a062213e" defer></script>
+    <script src="js/workspace.js?v=7c43763b" defer></script>
   </body>
 </html>

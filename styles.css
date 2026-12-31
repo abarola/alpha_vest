@@ -12428,6 +12428,34 @@ html[data-density="compact"] .ec-table td {
 .ws-status.is-error {
   color: var(--bad);
 }
+.ws-sync-banner {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+.ws-sync-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+.ws-sync-banner-text span {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+.ws-sync-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
 .ws-settings-popover {
   margin-top: 0.85rem;
   padding: 0.85rem 1rem;
@@ -13073,6 +13101,7 @@ html[data-density="compact"] .ws-change-link {
 /* === 16. Hidden State (last in cascade; zero !important) === */
 [hidden],
 .ws-status[hidden],
+.ws-sync-banner[hidden],
 .ws-settings-popover[hidden],
 .ws-empty[hidden],
 .ws-changes[hidden],
