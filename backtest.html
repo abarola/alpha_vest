@@ -25,11 +25,12 @@
     <meta name="twitter:description" content="Review staggered-offset cumulative return backtests for the Elo stock ranking strategy across multiple historical rebalance calendars." />
     <meta name="twitter:image" content="https://bayesdemon.com/og-image.png" />
     <meta name="twitter:image:alt" content="BayesDemon — Independent Quantitative Investment Research" />
-    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Elo Strategy Backtest | BayesDemon","url":"https://bayesdemon.com/backtest","description":"Review staggered-offset cumulative return backtests for the Elo stock ranking strategy across multiple historical rebalance calendars.","isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Elo Strategy Backtest","item":"https://bayesdemon.com/backtest"}]}]}</script>
+    <script type="application/ld+json" data-seo-chrome="1">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"Elo Strategy Backtest | BayesDemon","url":"https://bayesdemon.com/backtest","description":"Review staggered-offset cumulative return backtests for the Elo stock ranking strategy across multiple historical rebalance calendars.","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-30","variableMeasured":["Elo Cumulative Return by Rank Threshold","TOPSIS Cumulative Return by Rank Threshold","Ensemble Cumulative Return by Rank Threshold","Staggered Rebalance Offset Robustness (8 Calendars)"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bayesdemon.com/data/backtest_offsets.json"}]},{"@type":"WebPage","name":"Elo Strategy Backtest | BayesDemon","url":"https://bayesdemon.com/backtest","description":"Review staggered-offset cumulative return backtests for the Elo stock ranking strategy across multiple historical rebalance calendars.","isPartOf":{"@type":"WebSite","name":"BayesDemon","url":"https://bayesdemon.com/"},"dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bayesdemon.com/"},{"@type":"ListItem","position":2,"name":"Elo Strategy Backtest","item":"https://bayesdemon.com/backtest"}]}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=69c773f4" />
+    <link rel="stylesheet" href="styles.css?v=b98a0057" />
+    <link rel="stylesheet" href="css/backtest.css?v=92a0276a" />
   </head>
   <body>
     <header class="main-header">
@@ -91,147 +92,41 @@
       <section class="hero hero-compact">
         <h1>Elo strategy backtest</h1>
         <p class="hero-description">
-          Staggered-offset cumulative return backtests comparing Elo, TOPSIS, and Ensemble stock rankings across eight historical rebalance calendars.
+          Interactive staggered-offset cumulative return backtests comparing Elo, TOPSIS, and Ensemble stock rankings across eight historical rebalance calendars.
         </p>
       </section>
 
-      <section id="strategy" class="content-section">
-        <h2 class="sr-only">Staggered rebalance offsets</h2>
-        <div id="gallery-strategy-return" class="image-section">
-          <figure class="image-card">
-            <img
-              src="images/cumulative_return_BT_strategy_offset_1.png"
-              width="1280"
-              height="960"
-              alt="Cumulative return BT strategy offset 1"
-              loading="eager"
-              decoding="async"
-              tabindex="0"
-            />
-            <figcaption>Cumulative return BT strategy offset 1</figcaption>
-            <details class="chart-explainer">
-              <summary>How to read this</summary>
-              <div class="explainer-grid">
-                <div class="explainer-item">
-                  <h3>What this shows</h3>
-                  <p>
-                    Cumulative return across staggered start dates by investing
-                    in companies with different rank thresholds.
-                  </p>
-                </div>
-                <div class="explainer-item">
-                  <h3>How to read</h3>
-                  <p>
-                    Look for curves that remain above baseline across offsets,
-                    not one isolated strong run.
-                  </p>
-                </div>
-                <div class="explainer-item">
-                  <h3>Why it matters</h3>
-                  <p>
-                    Robust rankings should work across multiple rebalance
-                    calendars, not only one lucky start date.
-                  </p>
-                </div>
-                <div class="explainer-item">
-                  <h3>Caveats</h3>
-                  <p>Trading costs/slippage depend on the backtest setup. These offset curves are pre-tax; test realized turnover effects in the <a href="/tax-drag-calculator">Tax Drag Calculator</a>.</p>
-                </div>
-              </div>
-            </details>
-          </figure>
+      <section id="bt-explorer" class="content-section">
+        <h2 class="sr-only">Staggered rebalance offset explorer</h2>
+        <div id="bt-explorer-root"><div class="ssr-snapshot"><p class="ssr-meta">Staggered-offset backtest snapshot · 2026-12-30 · 8 rebalance calendars · Ranks 1–1006</p><svg class="bt-ssr-svg" viewBox="0 0 760 220" role="img" aria-label="Median Elo, TOPSIS, and Ensemble cumulative returns across 8 staggered backtest offsets"><title>Elo vs. TOPSIS &amp; Ensemble Cumulative Return (Median across 8 Offsets, Ranks 1–50)</title><desc>Staggered-offset median cumulative forward returns compared against overall universe average return.</desc><line x1="104.5" x2="104.5" y1="18" y2="192" stroke="var(--text-muted)" stroke-dasharray="3 3" stroke-width="1" /><line x1="175.1" x2="175.1" y1="18" y2="192" stroke="var(--text-muted)" stroke-dasharray="3 3" stroke-width="1" /><line x1="316.3" x2="316.3" y1="18" y2="192" stroke="var(--text-muted)" stroke-dasharray="3 3" stroke-width="1" /><path d="M48.0,117.3L62.1,117.3L76.2,117.3L90.4,117.3L104.5,117.3L118.6,117.3L132.7,117.3L146.9,117.3L161.0,117.3L175.1,117.3L189.2,117.3L203.3,117.3L217.5,117.3L231.6,117.3L245.7,117.3L259.8,117.3L274.0,117.3L288.1,117.3L302.2,117.3L316.3,117.3L330.4,117.3L344.6,117.3L358.7,117.3L372.8,117.3L386.9,117.3L401.1,117.3L415.2,117.3L429.3,117.3L443.4,117.3L457.6,117.3L471.7,117.3L485.8,117.3L499.9,117.3L514.0,117.3L528.2,117.3L542.3,117.3L556.4,117.3L570.5,117.3L584.7,117.3L598.8,117.3L612.9,117.3L627.0,117.3L641.1,117.3L655.3,117.3L669.4,117.3L683.5,117.3L697.6,117.3L711.8,117.3L725.9,117.3L740.0,117.3" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="5 4" /><path d="M48.0,164.0L62.1,160.1L76.2,166.5L90.4,159.6L104.5,180.0L118.6,167.8L132.7,162.9L146.9,160.4L161.0,174.8L175.1,148.6L189.2,129.9L203.3,130.0L217.5,107.4L231.6,98.0L245.7,109.3L259.8,101.8L274.0,103.1L288.1,111.9L302.2,109.2L316.3,93.8L330.4,90.5L344.6,90.3L358.7,96.8L372.8,103.7L386.9,105.3L401.1,104.6L415.2,102.7L429.3,104.2L443.4,108.9L457.6,110.3L471.7,113.0L485.8,109.4L499.9,110.9L514.0,120.2L528.2,119.3L542.3,120.4L556.4,125.6L570.5,127.9L584.7,134.2L598.8,128.1L612.9,131.6L627.0,131.3L641.1,130.9L655.3,129.7L669.4,130.3L683.5,125.9L697.6,125.7L711.8,128.6L725.9,128.2L740.0,130.6" fill="none" stroke="var(--warn)" stroke-width="1.8" /><path d="M48.0,144.5L62.1,106.2L76.2,112.5L90.4,136.0L104.5,132.1L118.6,119.5L132.7,101.6L146.9,77.6L161.0,67.1L175.1,81.3L189.2,71.2L203.3,86.2L217.5,92.9L231.6,97.7L245.7,99.0L259.8,94.9L274.0,87.4L288.1,96.3L302.2,91.2L316.3,101.7L330.4,102.0L344.6,105.6L358.7,109.0L372.8,108.5L386.9,103.9L401.1,111.1L415.2,102.5L429.3,100.7L443.4,102.3L457.6,104.2L471.7,109.5L485.8,109.2L499.9,112.3L514.0,114.0L528.2,122.9L542.3,125.0L556.4,100.6L570.5,99.1L584.7,100.6L598.8,99.3L612.9,98.2L627.0,91.2L641.1,90.7L655.3,92.2L669.4,91.9L683.5,92.2L697.6,91.9L711.8,93.0L725.9,97.7L740.0,103.8" fill="none" stroke="var(--cool)" stroke-width="1.8" /><path d="M48.0,36.3L62.1,95.0L76.2,68.2L90.4,95.9L104.5,102.4L118.6,114.8L132.7,94.4L146.9,67.7L161.0,48.8L175.1,44.3L189.2,63.0L203.3,40.4L217.5,30.0L231.6,56.9L245.7,56.9L259.8,72.0L274.0,93.6L288.1,100.6L302.2,108.1L316.3,110.2L330.4,112.7L344.6,122.3L358.7,123.4L372.8,130.2L386.9,128.4L401.1,80.8L415.2,76.6L429.3,88.0L443.4,79.3L457.6,85.7L471.7,82.4L485.8,86.8L499.9,90.8L514.0,82.1L528.2,84.4L542.3,86.9L556.4,86.3L570.5,93.5L584.7,94.0L598.8,105.6L612.9,108.6L627.0,109.5L641.1,110.2L655.3,112.5L669.4,113.7L683.5,108.8L697.6,112.0L711.8,116.4L725.9,117.5L740.0,112.0" fill="none" stroke="var(--accent)" stroke-width="1.8" /><text x="48" y="212" fill="var(--text-muted)" font-size="11">Rank 1</text><text x="740" y="212" text-anchor="end" fill="var(--text-muted)" font-size="11">Rank 50</text></svg><div class="table-container"><table class="reference-table"><thead><tr><th>Calendar</th><th>Elo @5</th><th>Elo @10</th><th>TOPSIS @10</th><th>Ens @10</th><th>Elo @20</th><th>Baseline</th><th>Top-10 Spread</th></tr></thead><tbody><tr><td><strong>Offset 1</strong></td><td>106.7%</td><td>64.0%</td><td>37.2%</td><td>48.9%</td><td>20.0%</td><td>14.0%</td><td>+49.9 pp</td></tr><tr><td><strong>Offset 2</strong></td><td>33.3%</td><td>40.0%</td><td>1.9%</td><td>13.5%</td><td>20.3%</td><td>13.9%</td><td>+26.1 pp</td></tr><tr><td><strong>Offset 3</strong></td><td>11.1%</td><td>30.8%</td><td>11.3%</td><td>26.3%</td><td>39.3%</td><td>23.6%</td><td>+7.2 pp</td></tr><tr><td><strong>Offset 4</strong></td><td>−4.8%</td><td>1.3%</td><td>5.7%</td><td>0.3%</td><td>15.0%</td><td>2.3%</td><td>−1.0 pp</td></tr><tr><td><strong>Offset 5</strong></td><td>6.4%</td><td>21.0%</td><td>9.5%</td><td>27.7%</td><td>15.2%</td><td>47.0%</td><td>−26.1 pp</td></tr><tr><td><strong>Offset 6</strong></td><td>50.1%</td><td>52.2%</td><td>78.3%</td><td>85.3%</td><td>66.5%</td><td>52.4%</td><td>−0.2 pp</td></tr><tr><td><strong>Offset 7</strong></td><td>7.5%</td><td>25.9%</td><td>12.2%</td><td>24.3%</td><td>20.6%</td><td>7.6%</td><td>+18.2 pp</td></tr><tr><td><strong>Offset 8</strong></td><td>84.2%</td><td>61.4%</td><td>58.4%</td><td>61.4%</td><td>47.5%</td><td>24.7%</td><td>+36.7 pp</td></tr><tr><td><strong>Median (All 8)</strong></td><td><strong>22.2%</strong></td><td><strong>35.4%</strong></td><td><strong>11.7%</strong></td><td><strong>27.0%</strong></td><td><strong>20.5%</strong></td><td><strong>18.8%</strong></td><td><strong>+12.7 pp</strong></td></tr></tbody></table></div></div></div>
 
-          <figure class="image-card">
-            <img
-              src="images/cumulative_return_BT_strategy_offset_2.png"
-              width="1280"
-              height="960"
-              alt="Cumulative return BT strategy offset 2"
-              loading="lazy"
-              decoding="async"
-              tabindex="0"
-            />
-            <figcaption>Cumulative return BT strategy offset 2</figcaption>
-          </figure>
-
-          <figure class="image-card">
-            <img
-              src="images/cumulative_return_BT_strategy_offset_3.png"
-              width="1280"
-              height="960"
-              alt="Cumulative return BT strategy offset 3"
-              loading="lazy"
-              decoding="async"
-              tabindex="0"
-            />
-            <figcaption>Cumulative return BT strategy offset 3</figcaption>
-          </figure>
-
-          <figure class="image-card">
-            <img
-              src="images/cumulative_return_BT_strategy_offset_4.png"
-              width="1280"
-              height="960"
-              alt="Cumulative return BT strategy offset 4"
-              loading="lazy"
-              decoding="async"
-              tabindex="0"
-            />
-            <figcaption>Cumulative return BT strategy offset 4</figcaption>
-          </figure>
-
-          <figure class="image-card">
-            <img
-              src="images/cumulative_return_BT_strategy_offset_5.png"
-              width="1280"
-              height="960"
-              alt="Cumulative return BT strategy offset 5"
-              loading="lazy"
-              decoding="async"
-              tabindex="0"
-            />
-            <figcaption>Cumulative return BT strategy offset 5</figcaption>
-          </figure>
-
-          <figure class="image-card">
-            <img
-              src="images/cumulative_return_BT_strategy_offset_6.png"
-              width="1280"
-              height="960"
-              alt="Cumulative return BT strategy offset 6"
-              loading="lazy"
-              decoding="async"
-              tabindex="0"
-            />
-            <figcaption>Cumulative return BT strategy offset 6</figcaption>
-          </figure>
-
-          <figure class="image-card">
-            <img
-              src="images/cumulative_return_BT_strategy_offset_7.png"
-              width="1280"
-              height="960"
-              alt="Cumulative return BT strategy offset 7"
-              loading="lazy"
-              decoding="async"
-              tabindex="0"
-            />
-            <figcaption>Cumulative return BT strategy offset 7</figcaption>
-          </figure>
-
-          <figure class="image-card">
-            <img
-              src="images/cumulative_return_BT_strategy_offset_8.png"
-              width="1280"
-              height="960"
-              alt="Cumulative return BT strategy offset 8"
-              loading="lazy"
-              decoding="async"
-              tabindex="0"
-            />
-            <figcaption>Cumulative return BT strategy offset 8</figcaption>
-          </figure>
-        </div>
+        <details class="chart-explainer">
+          <summary>How to read this</summary>
+          <div class="explainer-grid">
+            <div class="explainer-item">
+              <h3>What this shows</h3>
+              <p>
+                Cumulative forward average return by portfolio rank threshold across eight staggered historical rebalance start dates (Elo, TOPSIS, Ensemble vs. overall universe baseline).
+              </p>
+            </div>
+            <div class="explainer-item">
+              <h3>How to read</h3>
+              <p>
+                In <strong>All 8</strong> view, the bold curve is the cross-offset median and the shaded band shows the 25th–75th percentile range. Look for curves that stay above the dashed baseline across calendars rather than one lucky run.
+              </p>
+            </div>
+            <div class="explainer-item">
+              <h3>Why it matters</h3>
+              <p>
+                Robust rankings should survive across multiple rebalance calendars and rank cutoffs (e.g. Top 10 and Top 20), not only one optimized start date or single stock concentration.
+              </p>
+            </div>
+            <div class="explainer-item">
+              <h3>Caveats</h3>
+              <p>Trading costs/slippage depend on the backtest setup. These offset curves are pre-tax; test realized turnover effects in the <a href="/tax-drag-calculator">Tax Drag Calculator</a>.</p>
+            </div>
+          </div>
+        </details>
 
         <nav class="related-links" aria-label="Related research tools">
           <a href="/stock-rankings">Quantitative Stock Rankings →</a>
@@ -242,27 +137,13 @@
       </section>
     </main>
 
-    <div
-      class="lightbox-backdrop"
-      aria-modal="true"
-      role="dialog"
-      aria-label="Image preview"
-    >
-      <button class="lightbox-close" aria-label="Close">×</button>
-      <img class="lightbox-image" alt="" />
-      <div class="lightbox-caption"></div>
-    </div>
-
-    <button class="scroll-to-top" aria-label="Scroll to top">↑</button>
-
     <footer class="site-footer">
       <nav class="footer-links" aria-label="Footer navigation"><a href="/workspace">Workspace</a><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
       <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
     </footer>
 
-    <script src="js/chart-reader.js?v=eb6ee006" defer></script>
-    <script src="js/nav.js?v=16a986ec" defer></script>
+    <script src="js/nav.js?v=3d445596" defer></script>
     <script src="js/glossary.js?v=bcf114ab" defer></script>
-    <script src="js/script.js?v=c9956e49" defer></script>
+    <script src="js/backtest-explorer.js?v=f189f9a0" defer></script>
   </body>
 </html>

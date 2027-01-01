@@ -1,0 +1,319 @@
+/* === 8b. Tax Drag & Turnover Lab === */
+.tax-drag-card {
+  padding: clamp(1rem, 2.4vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.tax-drag-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+}
+.tax-drag-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.tax-drag-tab:hover {
+  border-color: var(--accent-line);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+.tax-drag-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tax-drag-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--text);
+}
+.tax-drag-tab-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.tax-drag-tab-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.tax-drag-tab[aria-selected="true"] .tax-drag-tab-sub {
+  color: var(--accent-hover);
+}
+.tax-drag-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.48fr);
+  gap: 1.1rem clamp(1.35rem, 3vw, 2.25rem);
+  align-items: start;
+}
+.tax-drag-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.tax-drag-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.tax-drag-preset-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.tax-drag-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.td-preset-btn {
+  padding: 0.32rem 0.62rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.td-preset-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--text);
+}
+.td-preset-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.td-preset-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+.td-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0.95rem;
+}
+.td-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.td-field--full {
+  grid-column: 1 / -1;
+}
+.td-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.td-field-head label {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+.td-field-head input[type="number"] {
+  width: 5.5rem;
+  flex-shrink: 0;
+  padding: 0.24rem 0.42rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.td-field-head input[type="number"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.td-field input[type="range"] {
+  width: 100%;
+  height: 30px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.tax-drag-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.td-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.td-kpi {
+  padding: 0.72rem 0.88rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  min-width: 0;
+}
+.td-kpi span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.td-kpi strong {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: clamp(1.1rem, 2vw, 1.48rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.td-kpi small {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+}
+.td-accent { color: var(--accent); }
+.td-warn { color: var(--warn); }
+.td-bad { color: var(--bad); }
+.td-text { color: var(--text); }
+.tax-drag-figure { margin: 0; }
+.tax-drag-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.05rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.tax-drag-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.td-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2.2px solid var(--accent);
+}
+.td-swatch--unliq { border-top: 1.8px dotted var(--text-muted); }
+.td-swatch--active { border-top: 2.2px solid var(--bad); }
+.td-swatch--switch { border-top: 2.2px dashed var(--warn); }
+.tax-drag-plot {
+  display: block;
+  width: 100%;
+  height: clamp(235px, 30vw, 315px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+.tax-drag-figure figcaption {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.79rem;
+  text-align: center;
+}
+.td-curve-unliq { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 2 4; opacity: 0.85; }
+.td-curve-bh { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.td-curve-active { stroke: var(--bad); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.td-curve-switch { stroke: var(--warn); stroke-width: 2.4; stroke-dasharray: 7 4; stroke-linecap: round; stroke-linejoin: round; }
+.td-dot-unliq { fill: var(--text-muted); }
+.td-dot-bh { fill: var(--accent); stroke: var(--bg); stroke-width: 1.8; }
+.td-dot-active { fill: var(--bad); stroke: var(--bg); stroke-width: 1.8; }
+.td-dot-switch { fill: var(--warn); stroke: var(--bg); stroke-width: 1.8; }
+.td-label-unliq { fill: var(--text-muted); font-size: 10.8px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.td-label-bh { fill: var(--accent); font-size: 11.2px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.td-label-active { fill: var(--bad); font-size: 11.2px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.td-label-switch { fill: var(--warn); font-size: 11.2px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.td-crossover-line { stroke: var(--warn); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0.8; }
+.td-crossover-dot { fill: var(--warn); stroke: var(--bg); stroke-width: 2; }
+.td-crossover-label { fill: var(--warn); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.td-attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.td-bar-track {
+  display: flex;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.td-bar-seg { display: block; height: 100%; min-width: 0; }
+.td-bar-seg--principal { background: var(--cool); }
+.td-bar-seg--gain { background: var(--accent); }
+.td-bar-seg--lost { background: var(--bad); }
+.td-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.td-bar-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.td-bar-legend strong { color: var(--text); }
+.td-dot-chip {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.td-dot-chip--principal { background: var(--cool); }
+.td-dot-chip--gain { background: var(--accent); }
+.td-dot-chip--lost { background: var(--bad); }
+.tax-drag-takeaway {
+  margin: 0;
+  padding: 0.72rem 0.92rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.td-guide-subhead {
+  margin-top: 2.2rem;
+}
+
+@media (max-width: 768px) {
+  .tax-drag-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .tax-drag-tabs,
+  .td-control-grid,
+  .td-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+[hidden] {
+  display: none;
+}

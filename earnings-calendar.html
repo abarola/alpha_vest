@@ -29,7 +29,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=69c773f4" />
+    <link rel="stylesheet" href="styles.css?v=b98a0057" />
+    <link rel="stylesheet" href="css/earnings-calendar.css?v=a3e53397" />
   </head>
   <body class="earnings-calendar-page standalone-tool-page">
     <header class="main-header">
@@ -245,16 +246,19 @@
         </div>
       </section>
 
-      <details class="ec-method">
-        <summary>Methodology, sources &amp; refresh behavior</summary>
+      <section id="ec-method" class="content-section ec-method-section" aria-labelledby="ec-method-heading" data-no-reveal>
+        <h2 id="ec-method-heading">Methodology &amp; sources</h2>
+        <details class="ec-method">
+          <summary>Data sources, Confirmed vs. Estimated rules &amp; refresh behavior</summary>
         <p><strong>Public universe:</strong> Covers every stock with a pre-rendered scorecard on BayesDemon. Zero personal holdings, quantities, weights, or private watchlists are read or published.</p>
         <p><strong>Data sources:</strong> Primary schedule data comes from Nasdaq’s public earnings calendar API across upcoming weekdays (next 100 days plus a 7-day lookback). Covered stocks without an upcoming Nasdaq date fall back to Yahoo Finance earnings timestamps and calendar estimates via a local disk cache.</p>
         <p><strong>Confirmed vs. Estimated:</strong> Nasdaq dates with an explicit pre-market (BMO) or after-hours (AMC) session assignment, or dates where Yahoo Finance explicitly marks the date as non-estimated, are tagged <strong>Confirmed</strong>. All other dates—including Yahoo session timestamps flagged as estimated—are <strong>Estimated</strong> projections that commonly shift by 1–7 days once the company issues a press release.</p>
         <p><strong>Static snapshot rollover:</strong> The site updates when the deploy script runs. In your browser, any date earlier than today is automatically moved out of the Upcoming views into a <em>refresh pending</em> notice so past events never appear upcoming.</p>
         <p><strong>Long-term lens:</strong> Pair each reporting date with the company’s Reverse-DCF implied 10Y EPS growth bar from <a href="/expectations">Market Expectations</a>. Earnings calls are quarterly checkpoints to verify business fundamentals—not short-term beat/miss trading triggers.</p>
-      </details>
+        </details>
+      </section>
 
-      <section class="content-section seo-faq" aria-labelledby="ec-faq-title" data-no-reveal>
+      <section id="ec-faq" class="content-section seo-faq" aria-labelledby="ec-faq-title" data-no-reveal>
         <h2 id="ec-faq-title">Frequently asked questions</h2>
         <details class="seo-faq-item">
           <summary>How is the difference between Confirmed and Estimated earnings dates determined?</summary>
@@ -277,7 +281,8 @@
     </footer>
 
     <script defer src="js/earnings-calendar.js?v=35e4dd8d"></script>
-    <script defer src="js/nav.js?v=16a986ec"></script>
+    <script defer src="js/nav.js?v=3d445596"></script>
+    <script defer src="js/screener-nav.js?v=0b9545c5"></script>
     <script defer src="js/glossary.js?v=bcf114ab"></script>
   </body>
 </html>

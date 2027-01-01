@@ -1,0 +1,24 @@
+/* === Page-Scoped Styles: Macro Dashboard Wide 2-Pane Tiling (/macro) === */
+@media (min-width: 1280px) {
+  html[data-width="wide"] .macro-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+  html[data-width="wide"] .macro-board > #macro-summary,
+  html[data-width="wide"] .macro-board > #structural-cycles-macro {
+    grid-column: 1 / -1;
+  }
+  html[data-width="wide"] .macro-board > .macro-summary {
+    min-width: 0;
+    margin: 0;
+  }
+  html[data-width="wide"][data-density="compact"] .macro-board {
+    gap: 0.65rem;
+  }
+}
+
+[hidden] {
+  display: none;
+}

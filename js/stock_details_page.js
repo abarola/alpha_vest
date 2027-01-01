@@ -733,6 +733,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     return;
   }
   document.title = `${symbol} financial analysis`;
+  document.body.setAttribute("data-stock-symbol", symbol);
   document.getElementById("stock-symbol-header").textContent = symbol;
   const signalsLink = document.getElementById("stock-signals-link");
   if (signalsLink) {

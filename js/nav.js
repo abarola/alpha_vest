@@ -79,19 +79,25 @@
     }
   };
 
+  let storageAvailable = true;
   const safeGet = (key) => {
     try {
       return window.localStorage ? window.localStorage.getItem(key) : null;
     } catch {
+      storageAvailable = false;
       return null;
     }
   };
   const safeSet = (key, val) => {
     try {
-      if (!window.localStorage) return;
+      if (!window.localStorage) {
+        storageAvailable = false;
+        return;
+      }
       if (val === null) window.localStorage.removeItem(key);
       else window.localStorage.setItem(key, val);
     } catch {
+      storageAvailable = false;
       // Ignore storage quota or private-browsing errors.
     }
   };
@@ -550,9 +556,17 @@
       }
       return out;
     };
+    let wsMemoryState = null;
     const wsLoadState = () => {
+      if (!storageAvailable && wsMemoryState) {
+        return wsSanitizeState(wsMemoryState);
+      }
       const raw = safeGet(WS_STORAGE_KEY);
-      if (!raw) return wsDefaultState();
+      if (!raw) {
+        return !storageAvailable && wsMemoryState
+          ? wsSanitizeState(wsMemoryState)
+          : wsDefaultState();
+      }
       try {
         return wsSanitizeState(JSON.parse(raw));
       } catch {
@@ -620,7 +634,7 @@
         const pd = s.pubDelta || null;
         const since = base ? (state.baseline.reviewedAt || asOf) : (pd?.since || asOf);
         const src = base ? "personal" : "public";
-        const slugUrl = s.u || `/stocks/${t.replace(/\./g, "-")}-US`;
+        const slugUrl = s.u || `/stocks/${encodeURIComponent(t)}-US`;
         const expUrl = `/expectations?ticker=${encodeURIComponent(t)}`;
         const riskUrl = `/?ticker=${encodeURIComponent(t)}#portfolio`;
         const earnUrl = `/earnings-calendar?ticker=${encodeURIComponent(t)}`;
@@ -995,6 +1009,7 @@
     };
     const wsSaveState = (next) => {
       const clean = wsSanitizeState(next);
+      wsMemoryState = clean;
       safeSet(WS_STORAGE_KEY, JSON.stringify(clean));
       wsEmitChange(clean);
       return clean;
@@ -1262,6 +1277,78 @@
       });
     };
 
+    const STOCK_QUEUE_KEY = "bd-stock-queue-v1";
+    const isSafeQueueHref = (href) => {
+      if (typeof href !== "string") return false;
+      const h = href.trim();
+      return (
+        /^\/stocks\/[A-Za-z0-9._-]+(?:\.html)?(?:[?#].*)?$/i.test(h) ||
+        /^\/stock-details(?:\.html)?\?symbol=[A-Za-z0-9._:%-]+(?:&.*)?$/i.test(h)
+      );
+    };
+    const isSafeReturnUrl = (url) => {
+      if (typeof url !== "string") return false;
+      const u = url.trim();
+      return u.startsWith("/") && !u.startsWith("//") && !/[<>]/.test(u);
+    };
+    const saveStockQueue = (source, items, returnUrl) => {
+      if (!Array.isArray(items) || items.length < 2) return;
+      const clean = [];
+      const seen = new Set();
+      for (let i = 0; i < items.length && clean.length < 200; i += 1) {
+        const raw = items[i];
+        if (!raw || typeof raw !== "object") continue;
+        const t = wsNormTicker(raw.t || "");
+        const href = String(raw.href || "").trim();
+        if (!t || !isSafeQueueHref(href) || seen.has(t)) continue;
+        seen.add(t);
+        clean.push({ t, href });
+      }
+      if (clean.length < 2) return;
+      const payload = {
+        source: String(source || "List").slice(0, 40),
+        returnUrl: isSafeReturnUrl(returnUrl) ? returnUrl.slice(0, 120) : "/stock-rankings",
+        items: clean,
+      };
+      try {
+        window.sessionStorage?.setItem(STOCK_QUEUE_KEY, JSON.stringify(payload));
+      } catch (_err) {
+        // Ignore private browsing / storage quota errors.
+      }
+    };
+    const loadStockQueue = () => {
+      try {
+        const raw = window.sessionStorage?.getItem(STOCK_QUEUE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.items)) return null;
+        const items = parsed.items
+          .filter((it) => it && typeof it.t === "string" && isSafeQueueHref(it.href))
+          .map((it) => ({ t: wsNormTicker(it.t), href: it.href.trim() }))
+          .filter((it) => it.t);
+        if (items.length < 2) return null;
+        return {
+          source: String(parsed.source || "List").slice(0, 40),
+          returnUrl: isSafeReturnUrl(parsed.returnUrl) ? parsed.returnUrl : "/stock-rankings",
+          items,
+        };
+      } catch (_err) {
+        return null;
+      }
+    };
+
+    const isUiBusy = () => {
+      if (document.documentElement.dataset.bdChordArmed === "1") return true;
+      const searchOpen = document.querySelector(".cmdk-backdrop:not([hidden])");
+      const keysOpen = document.querySelector(".cmdk-keys-backdrop:not([hidden])");
+      const drawerOpen = document.querySelector(".sec-drawer:not([hidden])");
+      const zoomOpen = document.querySelector(".bd-zoom-active");
+      const vitalsOpen = document.querySelector(".vitals-popover:not([hidden])");
+      const lbOpen = document.querySelector(".lightbox-backdrop.open, #lightbox.open");
+      const spFsOpen = document.querySelector(".sp500-fs-backdrop:not([hidden])");
+      return Boolean(searchOpen || keysOpen || drawerOpen || zoomOpen || vitalsOpen || lbOpen || spFsOpen);
+    };
+
     window.BayesDemonWorkspace = {
       STORAGE_KEY: WS_STORAGE_KEY,
       FILTER_FIELDS: WS_FILTER_FIELDS,
@@ -1283,6 +1370,10 @@
       decodeSyncPayload: wsDecodeSyncPayload,
       mergeStates: wsMergeStates,
       copyText,
+      showOsd,
+      isUiBusy,
+      saveStockQueue,
+      loadStockQueue,
     };
 
     // Opt-in default home redirect (Option 2A): bare "/" ONLY when user enabled defaultHome and has >= 1 star.
@@ -1506,6 +1597,7 @@
       "ticker-results",
       "stock-charts-status",
       "current-portfolio-status",
+      "ws-regime-strip",
     ]);
     const collectPageSections = () => {
       const main = document.querySelector("main") || document.body;
@@ -1520,10 +1612,13 @@
         const id = node.id;
         if (!id || EXCLUDED_SECTION_IDS.has(id) || seenIds.has(id)) return;
         if (node.closest?.("[hidden]") || node.hasAttribute("hidden")) return;
-        const headingEl = isHeading ? node : node.querySelector("h2, h3");
-        if (headingEl && (headingEl.classList?.contains("sr-only") || headingEl.classList?.contains("visually-hidden"))) {
-          return;
-        }
+        const isHiddenHeading = (h) =>
+          !h || h.hidden || h.hasAttribute?.("hidden") || Boolean(h.closest?.("[hidden]")) ||
+          Boolean(h.classList?.contains("sr-only")) || Boolean(h.classList?.contains("visually-hidden"));
+        const headingEl = isHeading
+          ? (isHiddenHeading(node) ? null : node)
+          : Array.from(node.querySelectorAll?.("h2, h3") || []).find((h) => !isHiddenHeading(h)) || null;
+        if (!headingEl && id !== "overview") return;
         let label = "";
         if (id === "overview") {
           label = "Overview";
@@ -2345,7 +2440,7 @@
             kind: "Stock",
             label: s.t,
             sub: `${valStr}${eloStr}${s.n ? ` · ${s.n}` : ""}`,
-            href: resolveSiteUrl(s.u || `/stocks/${s.t.replace(/\./g, "-")}-US`),
+            href: resolveSiteUrl(s.u || `/stocks/${encodeURIComponent(s.t)}-US`),
             signalsHref: resolveSiteUrl(`/?ticker=${encodeURIComponent(s.t)}#portfolio`),
             ticker: s.t,
           });
@@ -2759,6 +2854,16 @@
         ],
       },
       {
+        title: "Screeners & Stock Cycling",
+        rows: [
+          ["j / k", "Move active row cursor on screeners"],
+          ["s", "Star / unstar active row or current stock"],
+          ["x / c", "Pick 2 stocks to compare (c opens /compare)"],
+          ["Enter", "Open active screener row"],
+          ["[ / ]", "Previous / next stock in queue (or zoomed chart)"],
+        ],
+      },
+      {
         title: "Workspace",
         rows: [
           ["s", "Star / unstar current stock"],
@@ -2932,15 +3037,20 @@
       return { tsv: lines.join("\n"), rowCount: bodyRows };
     };
 
+    let stockCycleState = null;
+
     const enhanceCopyUtilities = () => {
       // A. Stock scorecard quick-copy bar & Compare link (public metadata only)
-      const stockSym = document.body.getAttribute("data-stock-symbol") || "";
+      const bodySym = document.body.getAttribute("data-stock-symbol") || "";
+      const isFallbackDetail = /\/stock-details(?:\.html)?$/i.test(location.pathname || "");
+      const querySym = isFallbackDetail ? (new URLSearchParams(location.search || "").get("symbol") || "") : "";
+      const stockSym = bodySym || querySym;
       const templateNotice = document.getElementById("template-notice");
       const noticeHidden = !templateNotice || templateNotice.hidden || templateNotice.hasAttribute("hidden");
       if (stockSym && noticeHidden) {
         const headingActions = document.querySelector(".stock-heading-actions");
-        const baseSymLink = stockSym.split(":", 1)[0].trim().toUpperCase();
-        if (headingActions && !headingActions.querySelector(".stock-star-btn")) {
+        const baseSymLink = wsNormTicker(stockSym);
+        if (headingActions && baseSymLink && !headingActions.querySelector(".stock-star-btn")) {
           const starBtn = document.createElement("button");
           starBtn.type = "button";
           starBtn.className = "stock-star-btn";
@@ -2961,12 +3071,108 @@
           window.addEventListener("bayesdemon:workspace-change", syncStarBtn);
           headingActions.append(starBtn);
         }
-        if (headingActions && !headingActions.querySelector(".stock-compare-link")) {
+        if (headingActions && baseSymLink && !headingActions.querySelector(".stock-compare-link")) {
           const cmpLink = document.createElement("a");
           cmpLink.className = "stock-compare-link";
           cmpLink.href = resolveSiteUrl(`/compare?a=${encodeURIComponent(baseSymLink)}`);
           cmpLink.textContent = "Compare →";
           headingActions.append(cmpLink);
+        }
+        const headingEl = document.querySelector(".stock-heading");
+        if (headingEl && baseSymLink && !headingEl.dataset.bdCycleBound) {
+          headingEl.dataset.bdCycleBound = "1";
+          const resolveCycleState = () => {
+            const q = loadStockQueue();
+            if (q && q.items.length >= 2) {
+              const qi = q.items.findIndex((it) => it.t === baseSymLink);
+              if (qi >= 0) {
+                const len = q.items.length;
+                const prev = q.items[(qi - 1 + len) % len];
+                const next = q.items[(qi + 1) % len];
+                return {
+                  source: q.source,
+                  returnUrl: q.returnUrl,
+                  index: qi,
+                  total: len,
+                  prevTicker: prev.t,
+                  prevHref: resolveSiteUrl(prev.href),
+                  nextTicker: next.t,
+                  nextHref: resolveSiteUrl(next.href),
+                };
+              }
+            }
+            const starred = wsLoadState().starred || [];
+            if (starred.length >= 2) {
+              const si = starred.indexOf(baseSymLink);
+              if (si >= 0) {
+                const len = starred.length;
+                const prevT = starred[(si - 1 + len) % len];
+                const nextT = starred[(si + 1) % len];
+                return {
+                  source: "Workspace",
+                  returnUrl: resolveSiteUrl("/workspace"),
+                  index: si,
+                  total: len,
+                  prevTicker: prevT,
+                  prevHref: resolveSiteUrl(`/stocks/${encodeURIComponent(prevT)}-US`),
+                  nextTicker: nextT,
+                  nextHref: resolveSiteUrl(`/stocks/${encodeURIComponent(nextT)}-US`),
+                };
+              }
+            }
+            return null;
+          };
+          const renderStockCycleBar = () => {
+            const existingBar = headingEl.querySelector(".stock-cycle-bar");
+            const cyc = resolveCycleState();
+            stockCycleState = cyc;
+            if (!cyc) {
+              if (existingBar && typeof existingBar.remove === "function") existingBar.remove();
+              return;
+            }
+            const cycleBar = existingBar || document.createElement("nav");
+            cycleBar.className = "stock-cycle-bar";
+            cycleBar.setAttribute("aria-label", `Cycle stocks in ${cyc.source}`);
+            cycleBar.replaceChildren();
+
+            const prevA = document.createElement("a");
+            prevA.className = "stock-cycle-btn";
+            prevA.href = cyc.prevHref;
+            prevA.setAttribute("aria-label", `Previous stock ${cyc.prevTicker}`);
+            prevA.title = `Previous stock in ${cyc.source} ([)`;
+            const prevKbd = document.createElement("kbd");
+            prevKbd.setAttribute("aria-hidden", "true");
+            prevKbd.textContent = "[";
+            prevA.append(document.createTextNode(`← ${cyc.prevTicker} `), prevKbd);
+
+            const posSpan = document.createElement("span");
+            posSpan.className = "stock-cycle-pos";
+            const posLink = document.createElement("a");
+            posLink.href = cyc.returnUrl;
+            posLink.textContent = `${cyc.index + 1} / ${cyc.total} in ${cyc.source}`;
+            posSpan.append(posLink);
+
+            const nextA = document.createElement("a");
+            nextA.className = "stock-cycle-btn";
+            nextA.href = cyc.nextHref;
+            nextA.setAttribute("aria-label", `Next stock ${cyc.nextTicker}`);
+            nextA.title = `Next stock in ${cyc.source} (])`;
+            const nextKbd = document.createElement("kbd");
+            nextKbd.setAttribute("aria-hidden", "true");
+            nextKbd.textContent = "]";
+            nextA.append(nextKbd, document.createTextNode(` ${cyc.nextTicker} →`));
+
+            cycleBar.append(prevA, posSpan, nextA);
+            if (!existingBar) {
+              if (headingActions && headingActions.nextSibling) {
+                headingEl.insertBefore(cycleBar, headingActions.nextSibling);
+              } else {
+                headingEl.append(cycleBar);
+              }
+            }
+          };
+          renderStockCycleBar();
+          window.addEventListener("bayesdemon:workspace-change", renderStockCycleBar);
         }
       }
       if (stockSym && noticeHidden && !document.querySelector(".stock-copy-bar")) {
@@ -3378,6 +3584,7 @@
       ".tax-drag-figure",
       ".compounding-figure",
       ".break-even-figure",
+      ".bt-chart-card",
     ].join(", ");
 
     let zoomBackdrop = null;
@@ -4016,6 +4223,7 @@
         if (ev.newValue === "hidden") {
           closeVitalsPopover(false);
           if (vitalsBar) vitalsBar.hidden = true;
+          syncVitalsVisibleAttr();
         } else {
           mountVitalsBar();
           loadVitalsData();
@@ -4027,6 +4235,13 @@
     const VITALS_CACHE_KEY = "bd-vitals-cache-v1";
     const VITALS_CACHE_TTL_MS = 10 * 60 * 1000;
     let vitalsBar = null;
+    const syncVitalsVisibleAttr = () => {
+      if (vitalsBar && !vitalsBar.hidden) {
+        document.documentElement.dataset.vitalsVisible = "1";
+      } else {
+        delete document.documentElement.dataset.vitalsVisible;
+      }
+    };
     let vitalsPopover = null;
     let vitalsActiveBtn = null;
     let vitalsActiveId = "";
@@ -4217,7 +4432,7 @@
         gaugeTicks: [],
         meaning: vitalsMeaning("ism", ismVal, ismPct),
         stats: [],
-        links: [{ label: "Open Growth & Cycle chart →", href: pageHref("macro", "#growth-breadth-macro") }],
+        links: [{ label: "Open ISM PMI chart →", href: pageHref("macro", "#cycle-ism") }],
       };
 
       // 3. VIX
@@ -4244,7 +4459,7 @@
         gaugeTicks: [90],
         meaning: vitalsMeaning("vix", vixVal, vixPct),
         stats: [],
-        links: [{ label: "Open Market Signals chart →", href: pageHref("macro", "#market-signals-macro") }],
+        links: [{ label: "Open VIX chart →", href: pageHref("macro", "#signal-vix") }],
       };
 
       // 4. Fed Rate
@@ -4599,6 +4814,7 @@
     const renderVitalsBar = (data) => {
       if (!vitalsBar || !data || (!isValidMacroPayload(data.macro) && !isValidIndexPayload(data.index))) {
         if (vitalsBar) vitalsBar.hidden = true;
+        syncVitalsVisibleAttr();
         return;
       }
       const listEl = vitalsBar.querySelector(".bd-vitals-list");
@@ -4608,6 +4824,7 @@
       const items = buildVitalsItems(data);
       if (!items.some((it) => it.shortValue !== "—")) {
         vitalsBar.hidden = true;
+        syncVitalsVisibleAttr();
         return;
       }
       vitalsBtnMap.clear();
@@ -4648,6 +4865,7 @@
         asofEl.textContent = formatUtcIso(asofIso, { noYear: true });
       }
       vitalsBar.hidden = !isVitalsEnabled();
+      syncVitalsVisibleAttr();
     };
 
     const loadVitalsData = () => {
@@ -4690,6 +4908,7 @@
         if (!indexEntry && index) indexEntry = { ts: now, data: index };
         if (!macro && !index) {
           if (vitalsBar) vitalsBar.hidden = true;
+          syncVitalsVisibleAttr();
           return;
         }
         vitalsData = { macro, index };
@@ -4729,6 +4948,7 @@
         closeVitalsPopover(false);
         safeSet(STORAGE_KEYS.vitals, "hidden");
         if (vitalsBar) vitalsBar.hidden = true;
+        syncVitalsVisibleAttr();
         showOsd("Macro vitals: Hidden (press v to restore)", 2200);
       });
       meta.append(asof, hideBtn);
@@ -4747,12 +4967,14 @@
         closeVitalsPopover(false);
         safeSet(STORAGE_KEYS.vitals, "hidden");
         if (vitalsBar) vitalsBar.hidden = true;
+        syncVitalsVisibleAttr();
         showOsd("Macro vitals: Hidden (press v to restore)", 2200);
       } else {
         safeSet(STORAGE_KEYS.vitals, "shown");
         loadVitalsData();
         if (vitalsBar && vitalsData) {
           vitalsBar.hidden = false;
+          syncVitalsVisibleAttr();
         }
         showOsd("Macro vitals: Shown", 1600);
       }
@@ -4808,6 +5030,7 @@
     let chordTimer = null;
     const clearChord = () => {
       chordArmed = false;
+      delete document.documentElement.dataset.bdChordArmed;
       if (chordTimer) {
         clearTimeout(chordTimer);
         chordTimer = null;
@@ -5014,9 +5237,9 @@
         }
         const lower = key.toLowerCase();
         clearChord();
+        event.preventDefault();
+        event.stopImmediatePropagation?.();
         if (Object.prototype.hasOwnProperty.call(CHORD_ROUTES, lower)) {
-          event.preventDefault();
-          event.stopImmediatePropagation?.();
           window.location.assign(resolveSiteUrl(CHORD_ROUTES[lower]));
         }
         return;
@@ -5062,8 +5285,15 @@
           const res = wsToggleStar(baseSym);
           showOsd(res.starred ? `★ ${baseSym} added to Workspace` : `☆ ${baseSym} removed from Workspace`);
         }
+      } else if (key === "[" && stockCycleState) {
+        event.preventDefault();
+        window.location.assign(stockCycleState.prevHref);
+      } else if (key === "]" && stockCycleState) {
+        event.preventDefault();
+        window.location.assign(stockCycleState.nextHref);
       } else if (key === "g") {
         chordArmed = true;
+        document.documentElement.dataset.bdChordArmed = "1";
         showOsd("g …", 1200);
         if (chordTimer) clearTimeout(chordTimer);
         chordTimer = setTimeout(clearChord, 1200);

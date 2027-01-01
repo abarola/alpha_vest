@@ -1022,12 +1022,67 @@
 
     render();
 
+    if (hashMatch && ORDER.includes(hashMatch[1]) && typeof root.scrollIntoView === "function") {
+      const initialHash = typeof location !== "undefined" ? location.hash : "";
+      let cancelled = false;
+      let timerId = null;
+      let ro = null;
+      const align = () => {
+        if (cancelled) return;
+        if (typeof location !== "undefined" && location.hash !== initialHash) {
+          cleanup();
+          return;
+        }
+        root.scrollIntoView({ behavior: "instant", block: "start" });
+      };
+      const cleanup = () => {
+        if (cancelled) return;
+        cancelled = true;
+        if (timerId !== null) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+        if (ro) {
+          ro.disconnect();
+          ro = null;
+        }
+        if (typeof window !== "undefined" && typeof window.removeEventListener === "function") {
+          window.removeEventListener("wheel", cleanup);
+          window.removeEventListener("touchstart", cleanup);
+          window.removeEventListener("pointerdown", cleanup);
+          window.removeEventListener("keydown", cleanup);
+          window.removeEventListener("hashchange", cleanup);
+        }
+      };
+      align();
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("wheel", cleanup, { passive: true });
+        window.addEventListener("touchstart", cleanup, { passive: true });
+        window.addEventListener("pointerdown", cleanup, { passive: true });
+        window.addEventListener("keydown", cleanup);
+        window.addEventListener("hashchange", cleanup);
+        if (typeof ResizeObserver === "function") {
+          const watchEl = document.querySelector("main") || document.body;
+          if (watchEl) {
+            ro = new ResizeObserver(align);
+            ro.observe(watchEl);
+          }
+        }
+        timerId = setTimeout(cleanup, 2000);
+      }
+    }
+
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("hashchange", () => {
         const m = (typeof location !== "undefined" ? location.hash : "").match(/^#cycle-([a-z0-9_]+)$/);
-        if (m && ORDER.includes(m[1]) && state.active !== m[1]) {
-          state.active = m[1];
-          render();
+        if (m && ORDER.includes(m[1])) {
+          if (state.active !== m[1]) {
+            state.active = m[1];
+            render();
+          }
+          if (typeof root.scrollIntoView === "function") {
+            root.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         }
       });
     }

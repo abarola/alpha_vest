@@ -161,14 +161,14 @@
       }
       if (feed?.market && typeof feed.market.sp500Score === "number") {
         parts.push(h("a", {
-          class: "ws-meta-pill ws-meta-link",
+          class: "ws-meta-pill ws-meta-link ws-meta-regime",
           href: "/sp500-drawdown",
           text: `S&P DD ${Math.round(feed.market.sp500Score)} (${feed.market.sp500Label || "—"})`,
         }));
       }
       const alertCount = feed?.market?.macroAlerts?.length || 0;
       parts.push(h("a", {
-        class: `ws-meta-pill ws-meta-link ${alertCount ? "is-warn" : ""}`,
+        class: `ws-meta-pill ws-meta-link ws-meta-regime ${alertCount ? "is-warn" : ""}`,
         href: "/macro",
         text: alertCount ? `${alertCount} macro alert${alertCount === 1 ? "" : "s"}` : "Macro: 0 alerts",
       }));
@@ -523,9 +523,18 @@
             chDot,
             h("a", {
               class: "ws-stock-link",
-              href: row.stock?.u || `/stocks/${row.ticker.replace(/\./g, "-")}-US`,
+              href: row.stock?.u || `/stocks/${encodeURIComponent(row.ticker)}-US`,
               text: row.ticker,
-              onClick: (ev) => ev.stopPropagation(),
+              onClick: (ev) => {
+                ev.stopPropagation();
+                if (typeof ws.saveStockQueue === "function") {
+                  const items = Array.from(tableBody.querySelectorAll?.("a.ws-stock-link") || []).map((a) => ({
+                    t: a.textContent || "",
+                    href: a.getAttribute("href") || "",
+                  }));
+                  ws.saveStockQueue("Workspace", items, "/workspace");
+                }
+              },
             }),
             bucketTag
           ),
@@ -755,7 +764,7 @@
 
       // Quick links
       const links = h("div", { class: "ws-prev-links" },
-        h("a", { class: "ws-btn", href: s?.u || `/stocks/${t.replace(/\./g, "-")}-US`, text: "Scorecard" }),
+        h("a", { class: "ws-btn", href: s?.u || `/stocks/${encodeURIComponent(t)}-US`, text: "Scorecard" }),
         h("a", { class: "ws-btn", href: `/expectations?ticker=${encodeURIComponent(t)}`, text: "Reverse-DCF (e)" }),
         h("a", { class: "ws-btn", href: `/return-anatomy?ticker=${encodeURIComponent(t)}`, text: "Anatomy (a)" }),
         h("a", { class: "ws-btn", href: `/?ticker=${encodeURIComponent(t)}#portfolio`, text: "Risk (r)" }),
@@ -1129,8 +1138,15 @@
         const tag = (document.activeElement?.tagName || "").toUpperCase();
         if (tag !== "BUTTON" && tag !== "A") {
           ev.preventDefault();
+          if (typeof ws.saveStockQueue === "function") {
+            const items = Array.from(tableBody.querySelectorAll?.("a.ws-stock-link") || []).map((a) => ({
+              t: a.textContent || "",
+              href: a.getAttribute("href") || "",
+            }));
+            ws.saveStockQueue("Workspace", items, "/workspace");
+          }
           const s = getStock(activeTicker);
-          window.location.assign(s?.u || `/stocks/${activeTicker.replace(/\./g, "-")}-US`);
+          window.location.assign(s?.u || `/stocks/${encodeURIComponent(activeTicker)}-US`);
         }
       } else if (k === "x" && activeTicker) {
         ev.preventDefault();

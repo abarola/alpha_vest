@@ -32,7 +32,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=69c773f4" />
+    <link rel="stylesheet" href="styles.css?v=b98a0057" />
+    <link rel="stylesheet" href="css/sp500-benchmark.css?v=c7e72923" />
+    <noscript><style>.homepage main > section[hidden] { display: block; }</style></noscript>
   </head>
   <body class="homepage">
     <header class="main-header">
@@ -166,7 +168,7 @@
       <noscript>Enable JavaScript for search and live tables. The research sections follow below.</noscript>
       </div>
 
-      <section id="current-portfolio" class="content-section current-portfolio-section" data-no-reveal>
+      <section id="current-portfolio" class="content-section current-portfolio-section" data-no-reveal hidden>
         <div class="portfolio-section-heading">
           <div>
             <h2>Model portfolio targets</h2>
@@ -240,7 +242,7 @@
       </section>
 
       <!-- Rankings section -->
-      <section id="rankings" class="content-section" data-no-reveal>
+      <section id="rankings" class="content-section" data-no-reveal hidden>
         <h2>Company rankings</h2>
         <p class="section-lead">
           Ranked from #1 (strongest) down by financial quality, profitability, and valuation. Click any ticker for its full financial scorecard, or jump straight to its live risk signals.
@@ -305,7 +307,7 @@
       </section>
 
       <!-- Compounding Effect Insight section -->
-      <section id="compounding-insight" class="content-section compounding-section" aria-labelledby="compounding-title" data-no-reveal>
+      <section id="compounding-insight" class="content-section compounding-section" aria-labelledby="compounding-title" data-no-reveal hidden>
         <h2 id="compounding-title">The Magic of Compounding</h2>
         <div class="compounding-card">
           <div class="compounding-copy">
@@ -374,7 +376,7 @@
         </div>
       </section>
 
-      <section id="break-even" class="content-section break-even" aria-labelledby="break-even-title" data-no-reveal>
+      <section id="break-even" class="content-section break-even" aria-labelledby="break-even-title" data-no-reveal hidden>
         <h2 id="break-even-title">The Break-Even Curve</h2>
         <div class="break-even-card">
           <div class="break-even-copy">
@@ -433,7 +435,7 @@
       </section>
 
       <!-- Portfolio section -->
-      <section id="portfolio" class="content-section">
+      <section id="portfolio" class="content-section" hidden>
         <h2>Portfolio risk signals</h2>
 
         <section id="ticker-dossier" class="ticker-dossier" aria-label="Single-ticker signal dossier"></section>
@@ -921,7 +923,7 @@
       </section>
 
       <!-- Index Stats section -->
-      <section id="stats" class="content-section">
+      <section id="stats" class="content-section" hidden>
         <h2>Index statistics</h2>
       <section class="market-snapshot" aria-labelledby="market-snapshot-title" data-no-reveal>
         <div class="market-snapshot-heading">
@@ -1159,7 +1161,7 @@
       </section>
 
       <!-- Resources section -->
-      <section id="links" class="content-section resources-section">
+      <section id="links" class="content-section resources-section" hidden>
         <h2>Investment Resources</h2>
         <p class="section-lead">
           Authoritative public filings, academic datasets, and central-bank
@@ -1295,7 +1297,7 @@
     <script src="js/cagr-drawdown.js?v=3591e367" defer></script>
     <script src="js/portfolio-signals-extra.js?v=bdc5afa2" defer></script>
     <script src="js/ticker-dossier.js?v=9bf170bb" defer></script>
-    <script src="js/nav.js?v=16a986ec" defer></script>
+    <script src="js/nav.js?v=3d445596" defer></script>
     <script src="js/glossary.js?v=bcf114ab" defer></script>
     <script src="js/script.js?v=c9956e49" defer></script>
   </body>

@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
-  <link rel="stylesheet" href="styles.css?v=69c773f4">
+  <link rel="stylesheet" href="styles.css?v=b98a0057">
   <style>
     :where(:root) {
       color-scheme: dark;
@@ -228,6 +228,15 @@
     .sector-monitor-links a:hover, .sector-monitor-links a:focus-visible { border-color: var(--accent, #4fc3a1); color: var(--accent, #4fc3a1); }
     .sector-drill-page-link { display: inline-flex; align-items: center; gap: .25rem; color: var(--accent, #4fc3a1); text-decoration: none; font-size: .82rem; font-weight: 600; white-space: nowrap; }
     .sector-drill-page-link:hover { text-decoration: underline; }
+    @media (min-width: 1280px) {
+      html[data-width="wide"] #report-view:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; align-items: start; }
+      html[data-width="wide"] #report-view > .overview,
+      html[data-width="wide"] #report-view > #drilldown,
+      html[data-width="wide"] #report-view > #sector-pages-directory,
+      html[data-width="wide"] #report-view > .method { grid-column: 1 / -1; margin-top: 0; }
+      html[data-width="wide"] #valuation-panel,
+      html[data-width="wide"] #correlation-panel { margin-top: 0; min-width: 0; }
+    }
     #sector-monitor [hidden] { display: none; }
     @media (max-width: 960px) {
       .column-full { display: none; }
@@ -419,7 +428,7 @@
   <nav class="footer-links" aria-label="Footer navigation"><a href="/workspace">Workspace</a><a href="/about">About &amp; methodology</a><a href="/glossary">Glossary</a><a href="/stock-rankings">Stock rankings</a><a href="/sector-monitor">Sector monitor</a><a href="/macro">Macro dashboard</a><a href="/compounding-calculator">Compounding</a><a href="/break-even-calculator">Break-even</a><a href="/tax-drag-calculator">Tax drag</a><a href="/feed.xml">RSS feed</a></nav>
   <p>BayesDemon · Independent investment research · For educational purposes only; not investment advice.</p>
 </footer>
-<script src="js/nav.js?v=16a986ec" defer></script>
+<script src="js/nav.js?v=3d445596" defer></script>
 <script type="application/json" id="report-data" data-src="data/sector_monitor.json"></script>
 <script>
   "use strict";

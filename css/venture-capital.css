@@ -1,0 +1,129 @@
+/* === 13. Venture Capital Page === */
+#company-explorer { margin-top: 1.75rem; }
+#company-explorer h1 { font-size: clamp(1.65rem, 3.8vw, 2.35rem); margin: 0; }
+.vc-intro { margin: 0.35rem 0; font-size: 0.95rem; }
+#vc-status { display: block; width: fit-content; margin: 0.5rem 0; font-size: 0.84rem; }
+.vc-shortcuts { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-bottom: 1.1rem; font-size: 0.88rem; }
+.vc-panel-kicker { margin: 0 0 0.55rem; color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.vc-overview { margin-top: 1rem; }
+.vc-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; margin-bottom: 1.1rem; }
+.vc-kpi-card { min-height: 120px; align-content: center; }
+.vc-kpi-card strong { font-size: clamp(1.4rem, 2.8vw, 1.9rem); }
+.vc-kpi-accent { border-color: var(--warn); background: var(--warn-bg); }
+.vc-kpi-accent strong,
+.vc-score-pill { color: var(--warn); }
+
+.vc-insight-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1rem; }
+.vc-panel,
+.vc-fund-bars,
+.vc-method-grid article { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.vc-panel { padding: 1.3rem; }
+.vc-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.vc-panel-heading h3 { margin: 0 0 0.65rem; color: var(--text); font-size: clamp(1.45rem, 2.8vw, 2.05rem); }
+.vc-score-pill { flex: 0 0 auto; padding: 0.35rem 0.7rem; border: 1px solid var(--warn); border-radius: var(--radius-sm); background: var(--warn-bg); font-size: 0.8rem; font-weight: 700; }
+.vc-top-funds { min-height: 4.5rem; margin-bottom: 1.15rem; font-size: 0.92rem; line-height: 1.65; }
+.vc-distribution { display: grid; gap: 0.6rem; }
+.vc-distribution-row { display: grid; grid-template-columns: 4.6rem minmax(80px, 1fr) 3rem; align-items: center; gap: 0.7rem; }
+.vc-distribution-label,
+.vc-distribution-value { font-size: 0.78rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.vc-distribution-value { color: var(--text); text-align: right; }
+.vc-distribution-track,
+.vc-fund-track { display: block; overflow: hidden; height: 0.45rem; border-radius: 4px; background: var(--line); }
+.vc-distribution-bar,
+.vc-fund-bar { display: block; height: 100%; background: var(--accent); }
+.vc-fund-bar { width: var(--fund-width); }
+
+.vc-fund-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; padding: 1rem 1.25rem; }
+.vc-fund-card { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+.vc-fund-card:nth-last-child(-n + 2) { border-bottom: 0; }
+.vc-fund-heading { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; font-size: 0.9rem; }
+.vc-fund-name { color: var(--text-secondary); }
+.vc-fund-count { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.vc-explorer-controls { display: grid; grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(140px, 0.7fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.vc-control { display: grid; gap: 0.35rem; }
+.vc-control span { color: var(--text-muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.vc-control input,
+.vc-control select { width: 100%; min-height: 44px; padding: 0.58rem 0.75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); font: inherit; font-size: 0.9rem; }
+.vc-control input:focus,
+.vc-control select:focus { border-color: var(--accent); }
+
+.vc-table-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.65rem; color: var(--text-secondary); font-size: 0.9rem; }
+.vc-reset-button { padding: 0.35rem 0.7rem; border: 0; border-radius: var(--radius-sm); color: var(--accent); background: transparent; cursor: pointer; font: 600 0.84rem var(--font-ui); }
+.vc-reset-button:hover { background: var(--surface); color: var(--accent-hover); }
+
+.vc-table-container { max-height: 660px; overflow: auto; }
+#vc-company-table { min-width: 720px; }
+#vc-company-table th { position: sticky; top: 0; z-index: 1; }
+.vc-rank-cell { width: 64px; color: var(--text-muted); }
+.vc-company-name { min-width: 185px; color: var(--text); font-weight: 700; }
+.vc-overlap-badge { display: inline-grid; width: 1.9rem; height: 1.9rem; place-items: center; border: 1px solid var(--accent-line); border-radius: 50%; color: var(--accent); background: var(--accent-bg); font-weight: 700; }
+.vc-overlap-badge.is-strong { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.vc-fund-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.vc-fund-tag { padding: 0.22rem 0.5rem; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--text-secondary); background: var(--bg); font-size: 0.74rem; white-space: nowrap; }
+.vc-empty { margin: 0; padding: 2rem; text-align: center; }
+
+.vc-method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.vc-method-grid article { padding: 1.25rem; }
+.vc-method-grid article > span { color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; }
+.vc-method-grid h3 { margin: 0.5rem 0; color: var(--text); }
+.vc-method-grid p { margin: 0; font-size: 0.9rem; }
+
+
+/* === 15b. Venture Capital Fund Pages & Cross-Links === */
+.vc-fund-summary { max-width: 72ch; color: var(--text-secondary); font-size: 1.02rem; line-height: 1.65; margin: 0 0 1.35rem; }
+.vc-kpi-small { font-size: 1.05rem; line-height: 1.3; }
+.vc-fund-link { color: var(--text); text-decoration: none; font-weight: 600; }
+.vc-fund-link:hover { color: var(--accent); text-decoration: underline; }
+.vc-fund-tag-link { color: inherit; text-decoration: none; transition: border-color 120ms ease, color 120ms ease; }
+.vc-fund-tag-link:hover { border-color: var(--accent); color: var(--accent); }
+.vc-stock-link { color: var(--text); font-weight: 600; text-decoration: none; }
+.vc-stock-link:hover { color: var(--accent); text-decoration: underline; }
+.vc-ticker-pill { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.45rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; vertical-align: middle; }
+.vc-scorecard-link { color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+.vc-scorecard-link:hover { color: var(--accent-hover); text-decoration: underline; }
+.vc-muted { color: var(--text-muted); font-size: 0.84rem; }
+.vc-coinvestor-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.vc-coinvestor-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.48rem 0.85rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+.vc-coinvestor-pill span { color: var(--text-muted); font-size: 0.78rem; font-weight: 500; }
+.vc-coinvestor-pill:hover { border-color: var(--accent); color: var(--accent); }
+.vc-fund-table-wrap { max-height: 760px; overflow: auto; }
+.vc-fund-table { width: 100%; border-collapse: collapse; }
+.vc-fund-table th { position: sticky; top: 0; z-index: 1; }
+.vc-fund-directory { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.65rem; margin-bottom: 1.2rem; }
+.vc-fund-directory a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+.vc-fund-directory a span { color: var(--text-muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.vc-fund-directory a:hover, .vc-fund-directory a.is-active { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 768px) {
+  .vc-fund-table { min-width: 560px; }
+  .vc-fund-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .vc-fund-directory { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1000px) {
+  .vc-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vc-explorer-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .vc-kpi-grid, .vc-insight-grid, .vc-fund-bars, .vc-method-grid { grid-template-columns: minmax(0, 1fr); }
+  .vc-kpi-card { min-height: auto; }
+  .vc-fund-card:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .vc-control, .vc-control select, .vc-control input { min-width: 0; }
+  #vc-company-table { min-width: 0; }
+  #vc-company-table th:last-child { display: none; }
+  #vc-company-table :is(th, td) { white-space: normal; padding: 0.55rem; }
+  #vc-company-table .vc-rank-cell { width: 3rem; }
+  #vc-company-table .vc-company-name { min-width: 0; overflow-wrap: anywhere; }
+  #vc-company-table summary { cursor: pointer; color: var(--accent); padding: 0.4rem 0; }
+  #vc-company-table .vc-fund-tag { white-space: normal; }
+}
+@media (max-width: 480px) {
+  .vc-panel, .vc-method-grid article { padding: 1rem; }
+  .vc-distribution-row { grid-template-columns: 3.9rem minmax(70px, 1fr) 2.5rem; gap: 0.45rem; }
+}
+
+[hidden] {
+  display: none;
+}

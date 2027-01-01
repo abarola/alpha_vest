@@ -1285,8 +1285,12 @@
         renderKpis();
         document.getElementById("ra-spotlight-section").scrollIntoView({ behavior: "smooth", block: "start" });
       };
-      tr.addEventListener("click", selectRow);
+      tr.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        selectRow();
+      });
       tr.addEventListener("keydown", e => {
+        if (e.target.closest("a, button")) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           selectRow();

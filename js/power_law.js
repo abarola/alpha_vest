@@ -1118,7 +1118,7 @@
         );
 
         tr.addEventListener("click", (ev) => {
-          if (ev.target.closest("a")) return;
+          if (ev.target.closest("a, button")) return;
           state.selectedTicker = stock.ticker;
           updateReadout(stock);
           renderDetail(stock);
