@@ -129,58 +129,58 @@ Source: https://bayesdemon.com/stock-rankings · Generated: 2027-01-01
 
 | Elo | TOPSIS | Ensemble | Ticker | ROIC/WACC | FCF Yield | P/E | URL |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 5 | 2 | NVDA | 4.53× | 2.1% | 38.2× | https://bayesdemon.com/stocks/NVDA-US |
+| 1 | 2 | 2 | NVDA | 4.53× | 2.1% | 38.2× | https://bayesdemon.com/stocks/NVDA-US |
 | 2 | 1 | 1 | PDD | 5.46× | 8.3% | 12.0× | https://bayesdemon.com/stocks/PDD-US |
-| 3 | 11 | 4 | BKNG | — | 131.3% | 1.3× | https://bayesdemon.com/stocks/BKNG-US |
-| 4 | 7 | 5 | SMCI | 1.26× | -39.1% | 9.0× | https://bayesdemon.com/stocks/SMCI-US |
-| 5 | 26 | 13 | CIVI | 1.36× | 20.7% | 5.1× | https://bayesdemon.com/stock-rankings |
-| 6 | 2 | 3 | FICO | 7.45× | 22.1% | 16.3× | https://bayesdemon.com/stocks/FICO-US |
-| 7 | 21 | 12 | MLI | 4.06× | 5.3% | 17.2× | https://bayesdemon.com/stocks/MLI-US |
-| 8 | 6 | 6 | ACGL | 2.91× | 12.5% | 8.3× | https://bayesdemon.com/stocks/ACGL-US |
-| 9 | 24 | 14 | APP | 7.31× | 1.4% | 69.1× | https://bayesdemon.com/stocks/APP-US |
-| 10 | 43 | 20 | VIRT | 3.77× | 25.3% | 6.5× | https://bayesdemon.com/stocks/VIRT-US |
-| 11 | 9 | 8 | THG | 3.38× | 16.5% | 9.9× | https://bayesdemon.com/stocks/THG-US |
-| 12 | 25 | 15 | DECK | 10.41× | 7.1% | 14.3× | https://bayesdemon.com/stocks/DECK-US |
-| 13 | 45 | 27 | FIX | 2.88× | 6.0% | 32.2× | https://bayesdemon.com/stocks/FIX-US |
-| 14 | 28 | 17 | GMWKF | 7.47× | 4.2% | 27.0× | https://bayesdemon.com/stocks/GMWKF-US |
-| 15 | 73 | 37 | CF | 2.80× | 12.2% | 8.5× | https://bayesdemon.com/stocks/CF-US |
-| 16 | 38 | 29 | NVO | 4.90× | 5.0% | 13.9× | https://bayesdemon.com/stocks/NVO-US |
-| 17 | 4 | 7 | NVR | 7.03× | 6.0% | 16.7× | https://bayesdemon.com/stocks/NVR-US |
-| 18 | 20 | 16 | MU | 5.14× | 3.8% | 12.9× | https://bayesdemon.com/stocks/MU-US |
-| 19 | 70 | 38 | APH | 2.40× | 3.2% | 20.1× | https://bayesdemon.com/stocks/APH-US |
-| 20 | 13 | 11 | MTG | 1.97× | 10.9% | 9.2× | https://bayesdemon.com/stocks/MTG-US |
-| 21 | 32 | 28 | WBS | 1.24× | 7.8% | 10.6× | https://bayesdemon.com/stocks/WBS-US |
-| 22 | 40 | 33 | LULU | 3.90× | 5.4% | 13.2× | https://bayesdemon.com/stocks/LULU-US |
-| 23 | 62 | 36 | KNSL | 2.98× | 5.5% | 18.0× | https://bayesdemon.com/stocks/KNSL-US |
-| 24 | 8 | 10 | VICI | 0.87× | 9.7% | 10.4× | https://bayesdemon.com/stocks/VICI-US |
-| 25 | 36 | 32 | FTNT | 7.71× | 2.8% | 32.8× | https://bayesdemon.com/stocks/FTNT-US |
-| 26 | 29 | 26 | PGR | 5.17× | 9.0% | 11.1× | https://bayesdemon.com/stocks/PGR-US |
-| 27 | 31 | 31 | TPL | 4.38× | 2.9% | 41.0× | https://bayesdemon.com/stocks/TPL-US |
-| 28 | 54 | 34 | ANET | 2.12× | 2.9% | 47.6× | https://bayesdemon.com/stocks/ANET-US |
-| 29 | 30 | 30 | ADP | 7.21× | 6.5% | 20.3× | https://bayesdemon.com/stocks/ADP-US |
-| 30 | 63 | 41 | INCY | 6.51× | 6.5% | 15.4× | https://bayesdemon.com/stocks/INCY-US |
-| 31 | 22 | 21 | EXEL | 5.58× | 6.3% | 15.7× | https://bayesdemon.com/stocks/EXEL-US |
-| 32 | 66 | 43 | TSM | 4.11× | 2.3% | 28.8× | https://bayesdemon.com/stocks/TSM-US |
-| 33 | 3 | 9 | MOH | 2.16× | 10.4% | 19.5× | https://bayesdemon.com/stocks/MOH-US |
-| 34 | 17 | 18 | RLI | 3.63× | 6.9% | 14.6× | https://bayesdemon.com/stocks/RLI-US |
-| 35 | 61 | 45 | COP | 1.72× | 22.4% | 14.3× | https://bayesdemon.com/stocks/COP-US |
-| 36 | 67 | 50 | PHM | 1.96× | 9.6% | 10.5× | https://bayesdemon.com/stocks/PHM-US |
-| 37 | 77 | 54 | LNG | 3.81× | 5.1% | 8.0× | https://bayesdemon.com/stocks/LNG-US |
-| 38 | 142 | 79 | VAL | 1.21× | 25.3% | 3.6× | https://bayesdemon.com/stocks/VAL-US |
-| 39 | 92 | 62 | PRI | 4.95× | 9.2% | 11.2× | https://bayesdemon.com/stocks/PRI-US |
-| 40 | 105 | 65 | PAYC | 3.37× | 3.7% | 19.7× | https://bayesdemon.com/stocks/PAYC-US |
-| 41 | 74 | 55 | WTM | 2.79× | 26.0% | 4.8× | https://bayesdemon.com/stocks/WTM-US |
-| 42 | 37 | 39 | TJX | 4.27× | 2.5% | 30.5× | https://bayesdemon.com/stocks/TJX-US |
-| 43 | 64 | 53 | MTDR | 1.40× | 6.0% | 6.9× | https://bayesdemon.com/stocks/MTDR-US |
-| 44 | 147 | 85 | EIX | 1.61× | 27.5% | 4.9× | https://bayesdemon.com/stocks/EIX-US |
-| 45 | 16 | 24 | CACC | 1.63× | 8.2% | 12.2× | https://bayesdemon.com/stocks/CACC-US |
-| 46 | 103 | 70 | WAL | 0.87× | 8.0% | 9.5× | https://bayesdemon.com/stocks/WAL-US |
-| 47 | 76 | 57 | EME | 3.02× | 4.1% | 21.7× | https://bayesdemon.com/stocks/EME-US |
-| 48 | 99 | 71 | BYD | 1.45× | 7.1% | 3.8× | https://bayesdemon.com/stocks/BYD-US |
-| 49 | 127 | 82 | RMD | 2.98× | 5.2% | 18.6× | https://bayesdemon.com/stocks/RMD-US |
-| 50 | 107 | 72 | LLY | 4.86× | 1.3% | 46.6× | https://bayesdemon.com/stocks/LLY-US |
+| 3 | 3 | 3 | SMCI | 1.26× | -39.1% | 9.0× | https://bayesdemon.com/stocks/SMCI-US |
+| 4 | 37 | 13 | FIX | 2.88× | 6.0% | 32.2× | https://bayesdemon.com/stocks/FIX-US |
+| 5 | 7 | 4 | APP | 7.31× | 1.4% | 69.1× | https://bayesdemon.com/stocks/APP-US |
+| 6 | 55 | 21 | APH | 2.40× | 3.2% | 20.1× | https://bayesdemon.com/stocks/APH-US |
+| 7 | 6 | 5 | TJX | 4.27× | 2.5% | 30.5× | https://bayesdemon.com/stocks/TJX-US |
+| 8 | 22 | 12 | MLI | 4.06× | 5.3% | 17.2× | https://bayesdemon.com/stocks/MLI-US |
+| 9 | 18 | 10 | TPL | 4.38× | 2.9% | 41.0× | https://bayesdemon.com/stocks/TPL-US |
+| 10 | 29 | 17 | ANET | 2.12× | 2.9% | 47.6× | https://bayesdemon.com/stocks/ANET-US |
+| 11 | 21 | 14 | GMWKF | 7.47× | 4.2% | 27.0× | https://bayesdemon.com/stocks/GMWKF-US |
+| 12 | 12 | 9 | ROST | 3.53× | 1.9% | 28.4× | https://bayesdemon.com/stocks/ROST-US |
+| 13 | 39 | 23 | KLAC | 3.38× | 1.4% | 82.2× | https://bayesdemon.com/stocks/KLAC-US |
+| 14 | 8 | 7 | FICO | 7.45× | 22.1% | 16.3× | https://bayesdemon.com/stocks/FICO-US |
+| 15 | 23 | 16 | FTNT | 7.71× | 2.8% | 32.8× | https://bayesdemon.com/stocks/FTNT-US |
+| 16 | 24 | 20 | DECK | 10.41× | 7.1% | 14.3× | https://bayesdemon.com/stocks/DECK-US |
+| 17 | 4 | 6 | NVR | 7.03× | 6.0% | 16.7× | https://bayesdemon.com/stocks/NVR-US |
+| 18 | 49 | 32 | KNSL | 2.98× | 5.5% | 18.0× | https://bayesdemon.com/stocks/KNSL-US |
+| 19 | 31 | 24 | LULU | 3.90× | 5.4% | 13.2× | https://bayesdemon.com/stocks/LULU-US |
+| 20 | 32 | 25 | DAL | 1.35× | 4.1% | 9.0× | https://bayesdemon.com/stocks/DAL-US |
+| 21 | 85 | 46 | LLY | 4.86× | 1.3% | 46.6× | https://bayesdemon.com/stocks/LLY-US |
+| 22 | 15 | 15 | MU | 5.14× | 3.8% | 12.9× | https://bayesdemon.com/stocks/MU-US |
+| 23 | 9 | 11 | BKNG | — | 131.3% | 1.3× | https://bayesdemon.com/stocks/BKNG-US |
+| 24 | 40 | 31 | NVO | 4.90× | 5.0% | 13.9× | https://bayesdemon.com/stocks/NVO-US |
+| 25 | 5 | 8 | MOH | 2.16× | 10.4% | 19.5× | https://bayesdemon.com/stocks/MOH-US |
+| 26 | 97 | 51 | CF | 2.80× | 12.2% | 8.5× | https://bayesdemon.com/stocks/CF-US |
+| 27 | 46 | 38 | EME | 3.02× | 4.1% | 21.7× | https://bayesdemon.com/stocks/EME-US |
+| 28 | 33 | 29 | ADP | 7.21× | 6.5% | 20.3× | https://bayesdemon.com/stocks/ADP-US |
+| 29 | 16 | 18 | ACGL | 2.91× | 12.5% | 8.3× | https://bayesdemon.com/stocks/ACGL-US |
+| 30 | 25 | 26 | BX | 1.54× | 3.5% | 38.6× | https://bayesdemon.com/stocks/BX-US |
+| 31 | 95 | 55 | BYD | 1.45× | 7.1% | 3.8× | https://bayesdemon.com/stocks/BYD-US |
+| 32 | 60 | 43 | MPWR | 1.92× | 0.5% | 96.4× | https://bayesdemon.com/stocks/MPWR-US |
+| 33 | 72 | 49 | TSM | 4.11× | 2.3% | 28.8× | https://bayesdemon.com/stocks/TSM-US |
+| 34 | 38 | 36 | EXEL | 5.58× | 6.3% | 15.7× | https://bayesdemon.com/stocks/EXEL-US |
+| 35 | 120 | 68 | VIRT | 3.77× | 25.3% | 6.5× | https://bayesdemon.com/stocks/VIRT-US |
+| 36 | 82 | 54 | LII | 3.02× | 1.9% | 21.2× | https://bayesdemon.com/stocks/LII-US |
+| 37 | 65 | 50 | CIVI | 1.36× | 20.7% | 5.1× | https://bayesdemon.com/stock-rankings |
+| 38 | 13 | 19 | CORT | 0.94× | 2.8% | 42.4× | https://bayesdemon.com/stocks/CORT-US |
+| 39 | 51 | 42 | PODD | 2.05× | 0.6% | 81.7× | https://bayesdemon.com/stocks/PODD-US |
+| 40 | 30 | 35 | CHWY | 7.92× | 1.6% | 56.0× | https://bayesdemon.com/stocks/CHWY-US |
+| 41 | 42 | 39 | MANH | 6.62× | 2.4% | 48.1× | https://bayesdemon.com/stocks/MANH-US |
+| 42 | 26 | 34 | RLI | 3.63× | 6.9% | 14.6× | https://bayesdemon.com/stocks/RLI-US |
+| 43 | 73 | 52 | MTDR | 1.40× | 6.0% | 6.9× | https://bayesdemon.com/stocks/MTDR-US |
+| 44 | 20 | 27 | VICI | 0.87× | 9.7% | 10.4× | https://bayesdemon.com/stocks/VICI-US |
+| 45 | 54 | 47 | LNG | 3.81× | 5.1% | 8.0× | https://bayesdemon.com/stocks/LNG-US |
+| 46 | 90 | 63 | PHM | 1.96× | 9.6% | 10.5× | https://bayesdemon.com/stocks/PHM-US |
+| 47 | 126 | 84 | CTAS | 3.19× | 2.8% | 34.8× | https://bayesdemon.com/stocks/CTAS-US |
+| 48 | 47 | 44 | CTRA | 1.68× | -15.2% | 11.7× | https://bayesdemon.com/stocks/CTRA-US |
+| 49 | 75 | 59 | ASML | 3.47× | 2.2% | 38.1× | https://bayesdemon.com/stocks/ASML-US |
+| 50 | 83 | 64 | ULTA | 2.78× | 4.2% | 25.2× | https://bayesdemon.com/stocks/ULTA-US |
 
-## 7. Complete Stock Scorecard Index (543 Stocks)
+## 7. Complete Stock Scorecard Index (546 Stocks)
 
 | Ticker | Company | FY | ROIC | OpM | FCF Yld | P/E | URL |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -281,6 +281,7 @@ Source: https://bayesdemon.com/stock-rankings · Generated: 2027-01-01
 | CHD | Church & Dwight Co. Inc. | FY25 | 13.9% | 17.4% | 4.8% | 27.5× | https://bayesdemon.com/stocks/CHD-US |
 | CHRW | C. H. Robinson Worldwide, I… | FY25 | 21.0% | 4.9% | 2.3% | 32.9× | https://bayesdemon.com/stocks/CHRW-US |
 | CHTR | Charter Communications, Inc. | FY25 | 8.4% | 23.6% | 8.7% | 5.8× | https://bayesdemon.com/stocks/CHTR-US |
+| CHWY | Chewy, Inc. | FY26 | 84.2% | 2.0% | 1.6% | 56.0× | https://bayesdemon.com/stocks/CHWY-US |
 | CI | Cigna Group | FY25 | 11.4% | 3.3% | 3.4% | 12.2× | https://bayesdemon.com/stocks/CI-US |
 | CIEN | Ciena Corp. | FY26 | 18.5% | 14.9% | 5.1% | 55.2× | https://bayesdemon.com/stocks/CIEN-US |
 | CINF | Cincinnati Financial Corp. | FY25 | 15.7% | 23.6% | 9.5% | 10.6× | https://bayesdemon.com/stocks/CINF-US |
@@ -314,6 +315,7 @@ Source: https://bayesdemon.com/stock-rankings · Generated: 2027-01-01
 | CSGP | Costar Group, Inc. | FY25 | -0.7% | -2.2% | -0.1% | 3362.0× | https://bayesdemon.com/stocks/CSGP-US |
 | CSX | CSX Corp. | FY25 | 10.9% | 32.1% | 2.3% | 23.3× | https://bayesdemon.com/stocks/CSX-US |
 | CTAS | Cintas Corp. | FY26 | 27.5% | 23.1% | 2.8% | 34.8× | https://bayesdemon.com/stocks/CTAS-US |
+| CTRA | CTRA | FY25 | 7.5% | 46.3% | -15.2% | 11.7× | https://bayesdemon.com/stocks/CTRA-US |
 | CTSH | Cognizant Technology Soluti… | FY25 | 14.6% | 16.1% | 4.5% | 17.9× | https://bayesdemon.com/stocks/CTSH-US |
 | CVNA | Carvana Co. | FY25 | 23.3% | 9.3% | 0.0% | 10.0× | https://bayesdemon.com/stocks/CVNA-US |
 | CVS | CVS Health Corp. | FY25 | 2.6% | 1.2% | -5.3% | 55.4× | https://bayesdemon.com/stocks/CVS-US |
@@ -496,6 +498,7 @@ Source: https://bayesdemon.com/stock-rankings · Generated: 2027-01-01
 | LYV | Live Nation Entertainment… | FY25 | 8.7% | 5.0% | — | — | https://bayesdemon.com/stocks/LYV-US |
 | MA | Mastercard Inc. | FY25 | 89.5% | 57.6% | 3.0% | 34.3× | https://bayesdemon.com/stocks/MA-US |
 | MAA | Mid America Apartment Commu… | FY25 | 7.8% | 20.8% | 6.7% | 35.5× | https://bayesdemon.com/stocks/MAA-US |
+| MANH | Manhattan Associates Inc. | FY25 | 57.3% | 25.9% | 2.4% | 48.1× | https://bayesdemon.com/stocks/MANH-US |
 | MAR | Marriott International Inc. | FY25 | — | 15.8% | 2.5% | 32.4× | https://bayesdemon.com/stocks/MAR-US |
 | MAS | Masco Corp. | FY25 | 35.5% | 16.5% | 5.5% | 16.2× | https://bayesdemon.com/stocks/MAS-US |
 | MCD | Mcdonalds Corp. | FY25 | 23.6% | 46.1% | 4.1% | 25.1× | https://bayesdemon.com/stocks/MCD-US |
@@ -730,7 +733,7 @@ Source: https://bayesdemon.com/stock-rankings · Generated: 2027-01-01
 
 ## 7b. Return Anatomy (10Y TSR Attribution Snapshot)
 
-Source: https://bayesdemon.com/return-anatomy · As of: 2027-01-01 · Eligible 10Y stocks: 345 · Median TSR: +12.5%/yr · Median Fundamentals: +11.9%/yr · Median P/E Shift: +1.1%/yr
+Source: https://bayesdemon.com/return-anatomy · As of: 2027-01-01 · Eligible 10Y stocks: 346 · Median TSR: +12.5%/yr · Median Fundamentals: +11.9%/yr · Median P/E Shift: +1.1%/yr
 
 Top 10Y Pure Compounders:
 
@@ -764,7 +767,7 @@ Top 10Y Derated Growers:
 
 ## 7c. Market Expectations & Bayesian Base Rates (10Y Snapshot)
 
-Source: https://bayesdemon.com/expectations · As of: 2027-01-01 · Eligible stocks: 516 · Median implied 10Y EPS: +9.6%/yr · Median base-rate odds: 36.9% · Low-Bar Quality: 63 · Priced for Perfection: 69
+Source: https://bayesdemon.com/expectations · As of: 2027-01-01 · Eligible stocks: 518 · Median implied 10Y EPS: +9.6%/yr · Median base-rate odds: 36.8% · Low-Bar Quality: 63 · Priced for Perfection: 69
 
 Empirical 10Y EPS CAGR Base Rates (1995–2026, surviving listed firms):
 
@@ -813,20 +816,20 @@ Source: https://bayesdemon.com/earnings-calendar · As of: 2026-12-31 · Covered
 | Date | Ticker | Time | Status | Est. EPS | Elo | Implied 10Y | URL |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
 | 2027-01-06 | STZ | AMC | Confirmed | $2.74 | — | +2.0%/yr | https://bayesdemon.com/earnings-calendar?ticker=STZ |
-| 2027-01-07 | SNX | BMO | Confirmed | $5.64 | #60 | +16.3%/yr | https://bayesdemon.com/earnings-calendar?ticker=SNX |
-| 2027-01-12 | GMWKF | BMO | Confirmed | — | #14 | +7.5%/yr | https://bayesdemon.com/earnings-calendar?ticker=GMWKF |
-| 2027-01-12 | DAL | BMO | Confirmed | $1.36 | #122 | +15.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=DAL |
-| 2027-01-14 | TSM | BMO | Confirmed | $5.17 | #32 | +12.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=TSM |
-| 2027-01-14 | JPM | BMO | Confirmed | $5.92 | #261 | +8.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=JPM |
-| 2027-01-14 | C | BMO | Confirmed | $2.31 | #364 | +5.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=C |
-| 2027-01-14 | WFC | BMO | Confirmed | $1.85 | #596 | +5.5%/yr | https://bayesdemon.com/earnings-calendar?ticker=WFC |
-| 2027-01-15 | PNC | BMO | Confirmed | $5.08 | #266 | +4.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=PNC |
-| 2027-01-15 | BAC | BMO | Confirmed | $1.10 | #296 | +5.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=BAC |
-| 2027-01-15 | USB | BMO | Confirmed | $1.41 | #324 | +3.2%/yr | https://bayesdemon.com/earnings-calendar?ticker=USB |
-| 2027-01-15 | BNY | BMO | Confirmed | $2.36 | #348 | +9.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=BNY |
-| 2027-01-15 | STT | BMO | Confirmed | $3.64 | #358 | +5.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=STT |
-| 2027-01-15 | CFG | BMO | Confirmed | $1.48 | #468 | +4.8%/yr | https://bayesdemon.com/earnings-calendar?ticker=CFG |
-| 2027-01-15 | UNH | BMO | Confirmed | $2.43 | #492 | +7.1%/yr | https://bayesdemon.com/earnings-calendar?ticker=UNH |
+| 2027-01-07 | SNX | BMO | Confirmed | $5.64 | #77 | +16.3%/yr | https://bayesdemon.com/earnings-calendar?ticker=SNX |
+| 2027-01-12 | GMWKF | BMO | Confirmed | — | #11 | +7.5%/yr | https://bayesdemon.com/earnings-calendar?ticker=GMWKF |
+| 2027-01-12 | DAL | BMO | Confirmed | $1.36 | #20 | +15.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=DAL |
+| 2027-01-14 | TSM | BMO | Confirmed | $5.17 | #33 | +12.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=TSM |
+| 2027-01-14 | JPM | BMO | Confirmed | $5.92 | #303 | +8.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=JPM |
+| 2027-01-14 | WFC | BMO | Confirmed | $1.85 | #403 | +5.5%/yr | https://bayesdemon.com/earnings-calendar?ticker=WFC |
+| 2027-01-14 | C | BMO | Confirmed | $2.31 | #521 | +5.7%/yr | https://bayesdemon.com/earnings-calendar?ticker=C |
+| 2027-01-15 | BAC | BMO | Confirmed | $1.10 | #406 | +5.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=BAC |
+| 2027-01-15 | UNH | BMO | Confirmed | $2.43 | #455 | +7.1%/yr | https://bayesdemon.com/earnings-calendar?ticker=UNH |
+| 2027-01-15 | BNY | BMO | Confirmed | $2.36 | #465 | +9.4%/yr | https://bayesdemon.com/earnings-calendar?ticker=BNY |
+| 2027-01-15 | STT | BMO | Confirmed | $3.64 | #490 | +5.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=STT |
+| 2027-01-15 | USB | BMO | Confirmed | $1.41 | #492 | +3.2%/yr | https://bayesdemon.com/earnings-calendar?ticker=USB |
+| 2027-01-15 | PNC | BMO | Confirmed | $5.08 | #527 | +4.9%/yr | https://bayesdemon.com/earnings-calendar?ticker=PNC |
+| 2027-01-15 | CFG | BMO | Confirmed | $1.48 | #539 | +4.8%/yr | https://bayesdemon.com/earnings-calendar?ticker=CFG |
 
 ## 8. Calculator Reference Formulas
 
