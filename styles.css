@@ -939,6 +939,8 @@ main > .hero + .content-section { margin-top: 1rem; }
 #macro-brief small { display: block; color: var(--text-muted); font: 400 0.75rem/1.35 var(--font-ui); margin-top: 0.12rem; }
 #macro-brief .brief-alert small { color: inherit; }
 #macro-brief dd { text-align: right; }
+.brief-sublink { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--line-strong); }
+.brief-sublink:hover, .brief-sublink:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
 
 .brief-score { color: var(--text-secondary); }
 .brief-score strong {
@@ -4024,6 +4026,146 @@ abbr.glossary-term.is-open {
 .ms-move-cut { color: var(--accent); font-weight: 600; }
 .ms-ssr-svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--line); }
 
+/* Interactive FOMC Rate Expectations (CME FedWatch Methodology) */
+.fw-panel { scroll-margin-top: 72px; }
+.fw-panel[data-state="stale"] #fw-status { color: var(--warn); }
+.fw-panel .fw-kpis { margin-bottom: 1.1rem; }
+.fw-kpis .macro-summary-card { display: flex; flex-direction: column; }
+.fw-kpis .macro-summary-label,
+.fw-kpis .macro-summary-detail { min-height: 0; }
+.fw-panel .fw-kpis .macro-summary-value { font-size: clamp(0.98rem, 3.2vw, 1.32rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fw-action-value[data-action="cut"] { color: var(--cool); }
+.fw-action-value[data-action="hike"] { color: var(--warn); }
+.fw-action-value[data-action="hold"] { color: var(--accent); }
+.fw-meeting-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.fw-meeting-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+}
+.fw-sep-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  padding: 0.08rem 0.32rem;
+  border-radius: 2px;
+  background: var(--bg-deep);
+  border: 1px solid var(--line-strong);
+  color: var(--text-secondary);
+}
+.fw-meeting-chip.active .fw-sep-tag {
+  border-color: currentColor;
+  color: inherit;
+}
+.fw-prob-panel {
+  margin-bottom: 1.15rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.fw-prob-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.8rem;
+}
+.fw-prob-title { margin: 0; font: 600 0.95rem/1.35 var(--font-ui); color: var(--text); }
+.fw-prob-note { margin: -0.35rem 0 0.7rem; font: 400 0.78rem/1.35 var(--font-ui); color: var(--text-muted); }
+.fw-prob-summary { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.fw-pill {
+  padding: 0.18rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: var(--bg-deep);
+  color: var(--text-secondary);
+  font: 600 0.74rem/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fw-pill.is-cut { color: var(--cool); }
+.fw-pill.is-hold { color: var(--accent); }
+.fw-pill.is-hike { color: var(--warn); }
+.fw-prob-list { display: grid; gap: 0.55rem; }
+.fw-prob-row {
+  display: grid;
+  grid-template-columns: minmax(145px, auto) minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.fw-prob-label-wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; }
+.fw-prob-range { font: 600 0.84rem/1.25 var(--font-mono); color: var(--text); }
+.fw-prob-move { font: 400 0.74rem/1.2 var(--font-mono); color: var(--text-muted); }
+.fw-prob-row.is-leading .fw-prob-range { color: var(--text); }
+.fw-prob-row.is-leading .fw-prob-pct { color: var(--text); font-weight: 700; }
+.fw-prob-pct { text-align: right; font: 500 0.84rem/1.2 var(--font-mono); color: var(--text-secondary); }
+/* Native <progress> custom styling (separate vendor pseudo-element rules per spec) */
+.fw-prob-bar {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 100%;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--bg-deep);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.fw-prob-bar::-webkit-progress-bar {
+  background: transparent;
+}
+.fw-prob-bar::-webkit-progress-value {
+  background: var(--fw-bar-fill, var(--accent));
+  border-radius: 2px;
+  transition: inline-size 0.25s ease;
+}
+.fw-prob-bar::-moz-progress-bar {
+  background: var(--fw-bar-fill, var(--accent));
+  border-radius: 2px;
+  transition: inline-size 0.25s ease;
+}
+.fw-chart-wrap {
+  margin: 0.5rem 0 1.15rem;
+  padding: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.fw-chart-svg { width: 100%; height: auto; display: block; }
+.fw-grid-line { stroke: var(--line); stroke-width: 1; }
+.fw-baseline-line { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.75; }
+.fw-baseline-label { fill: var(--text-muted); font: 500 10px var(--font-mono); }
+.fw-guide-line { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.55; }
+.fw-path-line { stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fw-path-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2; cursor: pointer; }
+.fw-path-dot.is-active { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.fw-axis-label { fill: var(--text-muted); font: 500 10.5px var(--font-mono); }
+.fw-axis-label.is-active { fill: var(--accent); font-weight: 700; }
+.fw-dot-label { fill: var(--text); font: 700 10.5px var(--font-mono); }
+.fw-table-wrap { margin-bottom: 0.85rem; }
+.fw-table tbody tr { cursor: pointer; }
+.fw-table tbody tr:hover th,
+.fw-table tbody tr:hover td { background: var(--surface-raised); }
+.fw-table tbody tr[data-active="true"] th,
+.fw-table tbody tr[data-active="true"] td { background: var(--surface-hover); }
+.fw-table tbody tr[data-active="true"] th { color: var(--accent); }
+.fw-method a { color: var(--accent); text-decoration: none; }
+.fw-method a:hover, .fw-method a:focus-visible { text-decoration: underline; }
+@media (max-width: 640px) {
+  .fw-prob-row { grid-template-columns: minmax(0, 1fr) 52px; gap: 0.35rem 0.65rem; }
+  .fw-prob-bar { grid-column: 1 / -1; order: 3; }
+  .fw-prob-pct { order: 2; }
+  .fw-meeting-chip { min-height: 40px; }
+}
+
 /* Interactive Growth, Market Breadth & Macro Cycle Explorer */
 .gb-panel { scroll-margin-top: 72px; }
 .gb-panel[data-state="stale"] #gb-status { color: var(--warn); }
@@ -4894,7 +5036,7 @@ abbr.glossary-term.is-open {
 
 @media (min-width: 681px) and (max-width: 900px) {
   #macro-brief { grid-column: 1 / -1; }
-  #macro-brief dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  #macro-brief dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1.5rem; }
   .market-brief { grid-column: auto; }
 }
 

@@ -123,6 +123,72 @@
   }
   loadMacro();
 
+  async function loadFedWatch() {
+    const dateEl = document.getElementById("brief-fomc-date");
+    const valEl = document.getElementById("brief-fomc");
+    if (!dateEl || !valEl) return;
+    const format = (day) => {
+      if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+      const date = new Date(day + "T00:00:00Z");
+      if (!Number.isFinite(date.getTime()) || !date.toISOString().startsWith(day)) return null;
+      return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    };
+    const daysBetween = (fromIso, toIso) =>
+      Math.round((Date.parse(toIso + "T00:00:00Z") - Date.parse(fromIso + "T00:00:00Z")) / 86400000);
+    try {
+      const response = await fetch("data/fedwatch.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Missing FedWatch data");
+      const data = await response.json();
+      if (!data || data.schema_version !== 1 || !data.next_meeting || typeof data.next_meeting !== "object") {
+        throw new Error("Invalid FedWatch data");
+      }
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const asOfIso = format(data.as_of) ? data.as_of : null;
+      const isAgeStale = Boolean(asOfIso && daysBetween(asOfIso, todayIso) > 7);
+
+      let chosen = data.next_meeting;
+      let rolledOver = false;
+      if (format(chosen.meeting_date) && chosen.meeting_date < todayIso && Array.isArray(data.meetings)) {
+        const upcoming = data.meetings.find(m => m && format(m.meeting_date) && m.meeting_date >= todayIso);
+        if (upcoming) {
+          chosen = upcoming;
+          rolledOver = true;
+        }
+      }
+
+      const meetingDate = format(chosen.meeting_date);
+      const validProb = Number.isFinite(chosen.probability_pct) && chosen.probability_pct >= 0 && chosen.probability_pct <= 100;
+      const validLabel = typeof chosen.decision_label === "string" && chosen.decision_label.trim().length > 0;
+      if (!meetingDate || !validLabel || !validProb) {
+        throw new Error("Invalid FedWatch meeting");
+      }
+
+      const diffDays = daysBetween(todayIso, chosen.meeting_date);
+      const staleFlag = isAgeStale || rolledOver || diffDays < 0;
+      if (diffDays < 0) {
+        dateEl.textContent = `${meetingDate} · update overdue`;
+      } else {
+        const countdown = diffDays === 0 ? "today" : `in ${diffDays}d`;
+        dateEl.textContent = `${meetingDate} · ${countdown}${staleFlag ? " · stale" : ""}`;
+      }
+
+      const displayLabel = rolledOver && typeof chosen.cumulative_label === "string" && chosen.cumulative_label.trim()
+        ? chosen.cumulative_label
+        : chosen.decision_label;
+      if (typeof chosen.target_range_label === "string" && chosen.target_range_label.trim()) {
+        const context = document.createElement("small");
+        context.textContent = `${chosen.probability_pct.toFixed(1)}% · ${chosen.target_range_label}`;
+        valEl.replaceChildren(document.createTextNode(`${displayLabel} `), context);
+      } else {
+        valEl.textContent = displayLabel;
+      }
+    } catch {
+      dateEl.textContent = "Unavailable";
+      valEl.textContent = "—";
+    }
+  }
+  loadFedWatch();
+
   document.addEventListener("rankings-ready", ({ detail: findMatches }) => {
     const form = document.getElementById("company-search");
     const input = form.querySelector("input");

@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "generated_at": "2027-01-01",
+  "as_of": "2026-12-31",
+  "methodology": "Computed locally using the published CME FedWatch anchor-month bootstrapping and 25 bps binomial tree methodology from CBOT 30-day Fed Funds futures (ZQ), NY Fed EFFR, and the official Federal Reserve FOMC calendar.",
+  "reference_url": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+  "sources": {
+    "fomc_calendar": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "effr_api": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json",
+    "effr_as_of": "2026-12-30",
+    "zq_futures_provider": "Yahoo Finance (CBOT 30-Day Fed Funds Futures, ZQ*.CBT)",
+    "zq_as_of": "2026-12-31"
+  },
+  "current": {
+    "effr_pct": 4.14,
+    "target_low_bps": 400,
+    "target_high_bps": 425,
+    "target_range_label": "4.00\u20134.25%",
+    "effective_date": "2026-12-30"
+  },
+  "next_meeting": {
+    "meeting_start": "2027-01-26",
+    "meeting_date": "2027-01-27",
+    "label": "26\u201327 Jan 2027",
+    "short_label": "27 Jan 2027",
+    "has_sep": false,
+    "expected_action": "hike",
+    "expected_move_bps": 25,
+    "decision_label": "Hike +25 bps",
+    "cumulative_label": "+25 bps vs. now",
+    "target_range_label": "4.25\u20134.50%",
+    "probability_pct": 89.6,
+    "cut_prob_pct": 0.0,
+    "hold_prob_pct": 10.4,
+    "hike_prob_pct": 89.6,
+    "effr_end_pct": 4.36
+  },
+  "year_end": {
+    "meeting_date": "2027-11-17",
+    "short_label": "17 Nov 2027",
+    "implied_effr_pct": 4.84,
+    "cum_delta_bps": 70.0,
+    "target_range_label": "4.75\u20135.00%",
+    "probability_pct": 36.5
+  },
+  "horizon_end": {
+    "meeting_date": "2028-01-26",
+    "short_label": "26 Jan 2028",
+    "implied_effr_pct": 4.785,
+    "cum_delta_bps": 64.5,
+    "target_range_label": "4.75\u20135.00%",
+    "probability_pct": 33.1
+  },
+  "anchor_months": [
+    "2027-02",
+    "2027-05",
+    "2027-08",
+    "2027-12",
+    "2028-02",
+    "2028-03"
+  ],
+  "meetings": [
+    {
+      "meeting_start": "2027-01-26",
+      "meeting_date": "2027-01-27",
+      "label": "26\u201327 Jan 2027",
+      "short_label": "27 Jan 2027",
+      "has_sep": false,
+      "zq_ticker": "ZQF27.CBT",
+      "zq_close": 95.835,
+      "effr_start_pct": 4.1361,
+      "effr_end_pct": 4.36,
+      "step_delta_bps": 22.4,
+      "cum_delta_bps": 22.0,
+      "cut_prob_pct": 0.0,
+      "hold_prob_pct": 10.4,
+      "hike_prob_pct": 89.6,
+      "expected_action": "hike",
+      "expected_move_bps": 25,
+      "decision_label": "Hike +25 bps",
+      "cumulative_label": "+25 bps vs. now",
+      "target_range_label": "4.25\u20134.50%",
+      "probability_pct": 89.6,
+      "target_probs": [
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 10.4
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 89.6
+        }
+      ]
+    },
+    {
+      "meeting_start": "2027-03-16",
+      "meeting_date": "2027-03-17",
+      "label": "16\u201317 Mar 2027",
+      "short_label": "17 Mar 2027",
+      "has_sep": true,
+      "zq_ticker": "ZQH27.CBT",
+      "zq_close": 95.545,
+      "effr_start_pct": 4.36,
+      "effr_end_pct": 4.5704,
+      "step_delta_bps": 21.0,
+      "cum_delta_bps": 43.0,
+      "cut_prob_pct": 0.0,
+      "hold_prob_pct": 1.7,
+      "hike_prob_pct": 98.3,
+      "expected_action": "hike",
+      "expected_move_bps": 50,
+      "decision_label": "Hike +50 bps",
+      "cumulative_label": "+50 bps vs. now",
+      "target_range_label": "4.50\u20134.75%",
+      "probability_pct": 75.4,
+      "target_probs": [
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 1.7
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 23.0
+        },
+        {
+          "low_bps": 450,
+          "high_bps": 475,
+          "range_label": "4.50\u20134.75%",
+          "move_bps": 50,
+          "prob_pct": 75.4
+        }
+      ]
+    },
+    {
+      "meeting_start": "2027-04-27",
+      "meeting_date": "2027-04-28",
+      "label": "27\u201328 Apr 2027",
+      "short_label": "28 Apr 2027",
+      "has_sep": false,
+      "zq_ticker": "ZQJ27.CBT",
+      "zq_close": 95.43,
+      "effr_start_pct": 4.5704,
+      "effr_end_pct": 4.685,
+      "step_delta_bps": 11.5,
+      "cum_delta_bps": 54.5,
+      "cut_prob_pct": 0.0,
+      "hold_prob_pct": 0.9,
+      "hike_prob_pct": 99.1,
+      "expected_action": "hike",
+      "expected_move_bps": 50,
+      "decision_label": "Hike +50 bps",
+      "cumulative_label": "+50 bps vs. now",
+      "target_range_label": "4.50\u20134.75%",
+      "probability_pct": 51.3,
+      "target_probs": [
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 0.9
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 13.2
+        },
+        {
+          "low_bps": 450,
+          "high_bps": 475,
+          "range_label": "4.50\u20134.75%",
+          "move_bps": 50,
+          "prob_pct": 51.3
+        },
+        {
+          "low_bps": 475,
+          "high_bps": 500,
+          "range_label": "4.75\u20135.00%",
+          "move_bps": 75,
+          "prob_pct": 34.6
+        }
+      ]
+    },
+    {
+      "meeting_start": "2027-06-08",
+      "meeting_date": "2027-06-09",
+      "label": "8\u20139 Jun 2027",
+      "short_label": "9 Jun 2027",
+      "has_sep": true,
+      "zq_ticker": "ZQM27.CBT",
+      "zq_close": 95.225,
+      "effr_start_pct": 4.685,
+      "effr_end_pct": 4.8136,
+      "step_delta_bps": 12.9,
+      "cum_delta_bps": 67.4,
+      "cut_prob_pct": 0.0,
+      "hold_prob_pct": 0.4,
+      "hike_prob_pct": 99.6,
+      "expected_action": "hike",
+      "expected_move_bps": 75,
+      "decision_label": "Hike +75 bps",
+      "cumulative_label": "+75 bps vs. now",
+      "target_range_label": "4.75\u20135.00%",
+      "probability_pct": 43.2,
+      "target_probs": [
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 0.4
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 6.9
+        },
+        {
+          "low_bps": 450,
+          "high_bps": 475,
+          "range_label": "4.50\u20134.75%",
+          "move_bps": 50,
+          "prob_pct": 31.7
+        },
+        {
+          "low_bps": 475,
+          "high_bps": 500,
+          "range_label": "4.75\u20135.00%",
+          "move_bps": 75,
+          "prob_pct": 43.2
+        },
+        {
+          "low_bps": 500,
+          "high_bps": 525,
+          "range_label": "5.00\u20135.25%",
+          "move_bps": 100,
+          "prob_pct": 17.8
+        }
+      ]
+    },
+    {
+      "meeting_start": "2027-07-27",
+      "meeting_date": "2027-07-28",
+      "label": "27\u201328 Jul 2027",
+      "short_label": "28 Jul 2027",
+      "has_sep": false,
+      "zq_ticker": "ZQN27.CBT",
+      "zq_close": 95.18,
+      "effr_start_pct": 4.8136,
+      "effr_end_pct": 4.87,
+      "step_delta_bps": 5.6,
+      "cum_delta_bps": 73.0,
+      "cut_prob_pct": 0.0,
+      "hold_prob_pct": 0.3,
+      "hike_prob_pct": 99.7,
+      "expected_action": "hike",
+      "expected_move_bps": 75,
+      "decision_label": "Hike +75 bps",
+      "cumulative_label": "+75 bps vs. now",
+      "target_range_label": "4.75\u20135.00%",
+      "probability_pct": 40.6,
+      "target_probs": [
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 0.3
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 5.4
+        },
+        {
+          "low_bps": 450,
+          "high_bps": 475,
+          "range_label": "4.50\u20134.75%",
+          "move_bps": 50,
+          "prob_pct": 26.1
+        },
+        {
+          "low_bps": 475,
+          "high_bps": 500,
+          "range_label": "4.75\u20135.00%",
+          "move_bps": 75,
+          "prob_pct": 40.6
+        },
+        {
+          "low_bps": 500,
+          "high_bps": 525,
+          "range_label": "5.00\u20135.25%",
+          "move_bps": 100,
+          "prob_pct": 23.5
+        },
+        {
+          "low_bps": 525,
+          "high_bps": 550,
+          "range_label": "5.25\u20135.50%",
+          "move_bps": 125,
+          "prob_pct": 4.0
+        }
+      ]
+    },
+    {
+      "meeting_start": "2027-09-14",
+      "meeting_date": "2027-09-15",
+      "label": "14\u201315 Sep 2027",
+      "short_label": "15 Sep 2027",
+      "has_sep": true,
+      "zq_ticker": "ZQU27.CBT",
+      "zq_close": 95.12,
+      "effr_start_pct": 4.87,
+      "effr_end_pct": 4.89,
+      "step_delta_bps": 2.0,
+      "cum_delta_bps": 75.0,
+      "cut_prob_pct": 0.0,
+      "hold_prob_pct": 0.3,
+      "hike_prob_pct": 99.7,
+      "expected_action": "hike",
+      "expected_move_bps": 75,
+      "decision_label": "Hike +75 bps",
+      "cumulative_label": "+75 bps vs. now",
+      "target_range_label": "4.75\u20135.00%",
+      "probability_pct": 39.4,
+      "target_probs": [
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 0.3
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 5.0
+        },
+        {
+          "low_bps": 450,
+          "high_bps": 475,
+          "range_label": "4.50\u20134.75%",
+          "move_bps": 50,
+          "prob_pct": 24.5
+        },
+        {
+          "low_bps": 475,
+          "high_bps": 500,
+          "range_label": "4.75\u20135.00%",
+          "move_bps": 75,
+          "prob_pct": 39.4
+        },
+        {
+          "low_bps": 500,
+          "high_bps": 525,
+          "range_label": "5.00\u20135.25%",
+          "move_bps": 100,
+          "prob_pct": 24.9
+        },
+        {
+          "low_bps": 525,
+          "high_bps": 550,
+          "range_label": "5.25\u20135.50%",
+          "move_bps": 125,
+          "prob_pct": 5.6
+        },
+        {
+          "low_bps": 550,
+          "high_bps": 575,
+          "range_label": "5.50\u20135.75%",
+          "move_bps": 150,
+          "prob_pct": 0.3
+        }
+      ]
+    },
+    {
+      "meeting_start": "2027-10-26",
+      "meeting_date": "2027-10-27",
+      "label": "26\u201327 Oct 2027",
+      "short_label": "27 Oct 2027",
+      "has_sep": false,
+      "zq_ticker": "ZQV27.CBT",
+      "zq_close": 95.115,
+      "effr_start_pct": 4.89,
+      "effr_end_pct": 4.8841,
+      "step_delta_bps": -0.6,
+      "cum_delta_bps": 74.4,
+      "cut_prob_pct": 0.0,
+      "hold_prob_pct": 0.4,
+      "hike_prob_pct": 99.6,
+      "expected_action": "hike",
+      "expected_move_bps": 75,
+      "decision_label": "Hike +75 bps",
+      "cumulative_label": "+75 bps vs. now",
+      "target_range_label": "4.75\u20135.00%",
+      "probability_pct": 39.1,
+      "target_probs": [
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 0.4
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 5.5
+        },
+        {
+          "low_bps": 450,
+          "high_bps": 475,
+          "range_label": "4.50\u20134.75%",
+          "move_bps": 50,
+          "prob_pct": 24.8
+        },
+        {
+          "low_bps": 475,
+          "high_bps": 500,
+          "range_label": "4.75\u20135.00%",
+          "move_bps": 75,
+          "prob_pct": 39.1
+        },
+        {
+          "low_bps": 500,
+          "high_bps": 525,
+          "range_label": "5.00\u20135.25%",
+          "move_bps": 100,
+          "prob_pct": 24.4
+        },
+        {
+          "low_bps": 525,
+          "high_bps": 550,
+          "range_label": "5.25\u20135.50%",
+          "move_bps": 125,
+          "prob_pct": 5.4
+        },
+        {
+          "low_bps": 550,
+          "high_bps": 575,
+          "range_label": "5.50\u20135.75%",
+          "move_bps": 150,
+          "prob_pct": 0.3
+        }
+      ]
+    },
+    {
+      "meeting_start": "2027-11-16",
+      "meeting_date": "2027-11-17",
+      "label": "16\u201317 Nov 2027",
+      "short_label": "17 Nov 2027",
+      "has_sep": true,
+      "zq_ticker": "ZQX27.CBT",
+      "zq_close": 95.135,
+      "effr_start_pct": 4.8841,
+      "effr_end_pct": 4.84,
+      "step_delta_bps": -4.4,
+      "cum_delta_bps": 70.0,
+      "cut_prob_pct": 0.1,
+      "hold_prob_pct": 1.3,
+      "hike_prob_pct": 98.6,
+      "expected_action": "hike",
+      "expected_move_bps": 75,
+      "decision_label": "Hike +75 bps",
+      "cumulative_label": "+75 bps vs. now",
+      "target_range_label": "4.75\u20135.00%",
+      "probability_pct": 36.5,
+      "target_probs": [
+        {
+          "low_bps": 375,
+          "high_bps": 400,
+          "range_label": "3.75\u20134.00%",
+          "move_bps": -25,
+          "prob_pct": 0.1
+        },
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 1.3
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 8.9
+        },
+        {
+          "low_bps": 450,
+          "high_bps": 475,
+          "range_label": "4.50\u20134.75%",
+          "move_bps": 50,
+          "prob_pct": 27.3
+        },
+        {
+          "low_bps": 475,
+          "high_bps": 500,
+          "range_label": "4.75\u20135.00%",
+          "move_bps": 75,
+          "prob_pct": 36.5
+        },
+        {
+          "low_bps": 500,
+          "high_bps": 525,
+          "range_label": "5.00\u20135.25%",
+          "move_bps": 100,
+          "prob_pct": 21.1
+        },
+        {
+          "low_bps": 525,
+          "high_bps": 550,
+          "range_label": "5.25\u20135.50%",
+          "move_bps": 125,
+          "prob_pct": 4.5
+        },
+        {
+          "low_bps": 550,
+          "high_bps": 575,
+          "range_label": "5.50\u20135.75%",
+          "move_bps": 150,
+          "prob_pct": 0.3
+        }
+      ]
+    },
+    {
+      "meeting_start": "2028-01-25",
+      "meeting_date": "2028-01-26",
+      "label": "25\u201326 Jan 2028",
+      "short_label": "26 Jan 2028",
+      "has_sep": false,
+      "zq_ticker": "ZQF28.CBT",
+      "zq_close": 95.17,
+      "effr_start_pct": 4.84,
+      "effr_end_pct": 4.785,
+      "step_delta_bps": -5.5,
+      "cum_delta_bps": 64.5,
+      "cut_prob_pct": 0.4,
+      "hold_prob_pct": 3.0,
+      "hike_prob_pct": 96.7,
+      "expected_action": "hike",
+      "expected_move_bps": 75,
+      "decision_label": "Hike +75 bps",
+      "cumulative_label": "+75 bps vs. now",
+      "target_range_label": "4.75\u20135.00%",
+      "probability_pct": 33.1,
+      "target_probs": [
+        {
+          "low_bps": 375,
+          "high_bps": 400,
+          "range_label": "3.75\u20134.00%",
+          "move_bps": -25,
+          "prob_pct": 0.4
+        },
+        {
+          "low_bps": 400,
+          "high_bps": 425,
+          "range_label": "4.00\u20134.25%",
+          "move_bps": 0,
+          "prob_pct": 3.0
+        },
+        {
+          "low_bps": 425,
+          "high_bps": 450,
+          "range_label": "4.25\u20134.50%",
+          "move_bps": 25,
+          "prob_pct": 12.9
+        },
+        {
+          "low_bps": 450,
+          "high_bps": 475,
+          "range_label": "4.50\u20134.75%",
+          "move_bps": 50,
+          "prob_pct": 29.4
+        },
+        {
+          "low_bps": 475,
+          "high_bps": 500,
+          "range_label": "4.75\u20135.00%",
+          "move_bps": 75,
+          "prob_pct": 33.1
+        },
+        {
+          "low_bps": 500,
+          "high_bps": 525,
+          "range_label": "5.00\u20135.25%",
+          "move_bps": 100,
+          "prob_pct": 17.4
+        },
+        {
+          "low_bps": 525,
+          "high_bps": 550,
+          "range_label": "5.25\u20135.50%",
+          "move_bps": 125,
+          "prob_pct": 3.6
+        },
+        {
+          "low_bps": 550,
+          "high_bps": 575,
+          "range_label": "5.50\u20135.75%",
+          "move_bps": 150,
+          "prob_pct": 0.2
+        }
+      ]
+    }
+  ]
+}

@@ -80,6 +80,7 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 - [Index Snapshot](https://bayesdemon.com/data/index_snapshot.json): CSSPX.MI drawdown score and EUR performance metrics.
 - [S&P 500 Benchmark Series](https://bayesdemon.com/data/sp500_benchmark.json): CSSPX.MI price/SMA/drawdown, entry-year CAGR, and real-price 2σ bubble series.
 - [Macro Summary](https://bayesdemon.com/data/macro_summary.json): Latest readings, dates, and historical quantiles for 16 macro indicators.
+- [FOMC Rate Expectations (FedWatch)](https://bayesdemon.com/data/fedwatch.json): Next FOMC meeting date, implied rate path, and 25 bps target-rate probabilities via CME FedWatch anchor-month methodology from ZQ futures.
 - [Fed Rate, Inflation, M1 & Treasuries](https://bayesdemon.com/data/macro_rates_inflation.json): Interactive FRED time series for Fed funds rate (DFF), CPI YoY (CPIAUCSL), M1 % of Real GDP, and 10Y/30Y Treasury yields.
 - [Market Risk, Credit & Prime Rate](https://bayesdemon.com/data/macro_market_signals.json): Interactive FRED series for 10Y–3M spread, High-Yield OAS, VIX, trailing equity risk premium, and bank prime loan rate (with last 5 moves).
 - [Growth, Breadth & Macro Cycle](https://bayesdemon.com/data/macro_growth_breadth.json): Interactive series for US unemployment (UNRATE), ISM Manufacturing PMI (with monthly change), log-scale NYSE volume breadth (UVOL/DVOL), copper/gold ratio, and gold volatility (GVZCLS).
