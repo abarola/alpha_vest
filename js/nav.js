@@ -7,6 +7,7 @@
     width: "bd-width",
     recent: "bd-recent",
     workspace: "bd-workspace-v1",
+    vitals: "bd-vitals",
   };
   const MAX_RECENT = 8;
 
@@ -132,7 +133,14 @@
       }
     };
     const onHome = pathKey(location) === pathKey(siteIndex);
+    const normPath = (u) => pathKey(u).replace(/\/+$/, "");
+    const onMacroPage = Boolean(document.body.classList?.contains("macro-page"))
+      || normPath(location) === normPath(new URL("macro.html", siteRootUrl))
+      || /\/macro$/i.test(normPath(location));
     const resolveSiteUrl = (relPath) => new URL(relPath, siteRootUrl).href;
+    let closeVitalsPopover = () => {};
+    let toggleVitalsBar = () => {};
+    let isVitalsEnabled = () => false;
 
     const mobile = window.matchMedia("(max-width: 768px)");
     const coarsePointer = window.matchMedia("(hover: none) and (pointer: coarse)");
@@ -1852,6 +1860,18 @@
         });
       }
 
+      if (!onMacroPage) {
+        actions.push({
+          kind: "Action",
+          label: `Macro vitals: ${isVitalsEnabled() ? "On" : "Off"}`,
+          sub: coarsePointer.matches
+            ? "Top ribbon with S&P DD, ISM, VIX, Fed, CPI & Brent"
+            : "Top ribbon with S&P DD, ISM, VIX, Fed, CPI & Brent · shortcut v",
+          run: toggleVitalsBar,
+          search: "macro vitals bar ribbon ism vix fed cpi brent oil sp500 drawdown toggle v".toLowerCase(),
+        });
+      }
+
       actions.push({
         kind: "Action",
         label: "Copy page link",
@@ -2674,6 +2694,7 @@
     }
 
     function openSearch(trigger, mode = "all") {
+      closeVitalsPopover(false);
       closeKeys();
       wsFeedLoadFailed = false;
       lastTrigger = trigger || document.activeElement;
@@ -2746,6 +2767,7 @@
           ["t", "Cycle color theme (4 curated palettes)"],
           ["d", "Toggle compact density"],
           ["f", "Toggle wide focus (≥1280px)"],
+          ["v", "Toggle macro vitals bar"],
           ["?", "Toggle this shortcut guide"],
           ["Esc", "Close active modal"],
         ],
@@ -2821,6 +2843,7 @@
     }
 
     function openKeys(trigger) {
+      closeVitalsPopover(false);
       closeSearch();
       lastKeysTrigger = trigger || document.activeElement;
       ensureKeysModal();
@@ -3157,8 +3180,12 @@
 
     const toggleSectionDrawer = () => {
       if (!secDrawer || secDrawerSections.length < 3) return;
-      if (secDrawer.hidden) openSectionDrawer();
-      else closeSectionDrawer(true);
+      if (secDrawer.hidden) {
+        closeVitalsPopover(false);
+        openSectionDrawer();
+      } else {
+        closeSectionDrawer(true);
+      }
     };
 
     const initOrRefreshSectionDrawer = () => {
@@ -3617,6 +3644,7 @@
 
     const openChartZoom = (target, openerBtn = null, keepFocusOn = null) => {
       if (!target) return;
+      closeVitalsPopover(false);
       ensureZoomChrome();
       closeSectionDrawer(false);
       if (activeZoomTarget && activeZoomTarget !== target) {
@@ -3984,8 +4012,780 @@
       if (ev.key === WS_STORAGE_KEY) {
         const next = wsLoadState();
         wsEmitChange(next);
+      } else if (ev.key === STORAGE_KEYS.vitals && !onMacroPage) {
+        if (ev.newValue === "hidden") {
+          closeVitalsPopover(false);
+          if (vitalsBar) vitalsBar.hidden = true;
+        } else {
+          mountVitalsBar();
+          loadVitalsData();
+        }
       }
     });
+
+    // === Omarchy Macro Vitals Ribbon & OmaStats Popover (D086) ===
+    const VITALS_CACHE_KEY = "bd-vitals-cache-v1";
+    const VITALS_CACHE_TTL_MS = 10 * 60 * 1000;
+    let vitalsBar = null;
+    let vitalsPopover = null;
+    let vitalsActiveBtn = null;
+    let vitalsActiveId = "";
+    let vitalsData = null; // { macro, index }
+    let vitalsLoading = false;
+    let vitalsFedWatch = undefined; // undefined=unloaded, null=failed, object=loaded
+    let vitalsFedWatchLoading = false;
+    const vitalsBtnMap = new Map();
+
+    const safeSessionGet = (key) => {
+      try {
+        return window.sessionStorage ? window.sessionStorage.getItem(key) : null;
+      } catch {
+        return null;
+      }
+    };
+    const safeSessionSet = (key, val) => {
+      try {
+        if (window.sessionStorage) window.sessionStorage.setItem(key, val);
+      } catch {
+        // Ignore storage quota or private-browsing errors.
+      }
+    };
+
+    const parseFiniteNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+    const parseIsoUtc = (stamp) => {
+      if (typeof stamp !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(stamp)) return null;
+      const d = new Date(`${stamp}T00:00:00Z`);
+      if (!Number.isFinite(d.getTime()) || d.toISOString().slice(0, 10) !== stamp) return null;
+      return d;
+    };
+    const formatUtcIso = (stamp, opts = {}) => {
+      const d = parseIsoUtc(stamp);
+      if (!d) return "";
+      const fmt = { month: "short", timeZone: "UTC" };
+      if (!opts.monthOnly) fmt.day = "numeric";
+      if (!opts.noYear) fmt.year = "numeric";
+      return d.toLocaleDateString("en-GB", fmt);
+    };
+    const formatYearMonth = (ym) => {
+      if (typeof ym !== "string" || !/^\d{4}-\d{2}$/.test(ym)) return "";
+      return formatUtcIso(`${ym}-01`, { monthOnly: true });
+    };
+    const pageHref = (slug, hash = "") => {
+      const base = location.protocol === "file:" ? `${slug}.html` : slug;
+      return resolveSiteUrl(`${base}${hash}`);
+    };
+    const classifyDrawdownScore = (score) => {
+      if (score === null || score < 0 || score > 100) return null;
+      if (score < 25) return { tone: "good", label: "Very cheap", detail: "A deep drawdown relative to its own history. A strong signal to investigate potential value." };
+      if (score < 50) return { tone: "good", label: "May be cheap", detail: "A deeper-than-usual drawdown. The index may offer an opportunity worth a closer look." };
+      if (score === 50) return { tone: "neutral", label: "Neutral", detail: "At the midpoint of its historical drawdown range. No cheap or expensive signal." };
+      if (score <= 80) return { tone: "neutral", label: "Expensive", detail: "A shallower-than-usual drawdown. The index offers less of a drawdown discount." };
+      return { tone: "warn", label: "Very expensive", detail: "Near the high end of its historical drawdown range. Little drawdown discount is available." };
+    };
+    const vitalsMeaning = (id, val, pct) => {
+      if (id === "ism") {
+        if (val === null) return "Monthly US factory survey. Above 50 signals expansion; below 50 signals contraction.";
+        if (val < 50) return "Below 50 signals shrinking US factory activity.";
+        if (val === 50) return "Right at the 50 neutral line between expansion and contraction.";
+        return "Above 50 signals expanding US factory activity.";
+      }
+      if (id === "vix") {
+        if (pct === null) return "Implied 30-day S&P 500 volatility priced by options traders.";
+        if (pct > 90) return "Top 10% of history: elevated fear and wide expected stock swings.";
+        if (pct > 80) return "Elevated fear; market expects large stock swings.";
+        if (pct < 20) return "Unusually quiet market with low priced-in fear.";
+        return "Calm expected stock market swings.";
+      }
+      if (id === "fed_rate") {
+        if (pct === null) return "Effective overnight interbank rate anchoring the risk-free hurdle.";
+        if (pct > 80) return "Restrictive overnight policy rate relative to history.";
+        if (pct < 20) return "Accommodative overnight policy rate relative to history.";
+        return "Mid-range policy rate anchoring valuation hurdle rates.";
+      }
+      if (id === "inflation") {
+        if (pct === null) return "Year-over-year change in US consumer prices (CPI).";
+        if (pct > 80) return "Inflation sits high versus history, pressuring real returns and rates.";
+        if (pct < 20) return "Disinflationary backdrop relative to historical CPI readings.";
+        return "Moderate year-over-year consumer price growth.";
+      }
+      if (id === "oil") {
+        if (pct === null) return "Global Brent crude oil benchmark in USD per barrel.";
+        if (pct > 90) return "Top 10% of history: acute energy cost pressure on margins and CPI.";
+        if (pct > 80) return "High crude prices relative to history; watch inflation pass-through.";
+        if (pct < 20) return "Historically low energy prices easing input-cost pressure.";
+        return "Mid-range crude price relative to long-run history.";
+      }
+      return "";
+    };
+    const formatSignedPct = (val, decimals = 2) => {
+      if (val === null) return "—";
+      const clean = Math.abs(val) < 0.5 * Math.pow(10, -decimals) ? 0 : val;
+      return `${clean > 0 ? "+" : ""}${clean.toFixed(decimals)}%`;
+    };
+    const formatDrawdownPct = (val, decimals = 2) => {
+      if (val === null || val > 0) return "—";
+      const clean = Math.abs(val) < 0.5 * Math.pow(10, -decimals) ? 0 : val;
+      return `${clean.toFixed(decimals)}%`;
+    };
+
+    const findMacroMetric = (macro, id) => {
+      const list = macro && Array.isArray(macro.metrics) ? macro.metrics : [];
+      return list.find((m) => m && m.id === id) || null;
+    };
+
+    const buildVitalsItems = (data) => {
+      const macro = data && data.macro ? data.macro : null;
+      const idx = data && data.index ? data.index : null;
+      const perf = idx && idx.performance && typeof idx.performance === "object" && idx.performance.currency === "EUR"
+        ? idx.performance
+        : null;
+
+      // 1. S&P 500 Drawdown (CSSPX.MI EUR)
+      const ddScore = idx ? parseFiniteNum(idx.invquant_dd) : null;
+      const ddScoreValid = ddScore !== null && ddScore >= 0 && ddScore <= 100 ? ddScore : null;
+      const ddClass = classifyDrawdownScore(ddScoreValid);
+      const ddAth = perf ? parseFiniteNum(perf.drawdown_ath_pct) : null;
+      const ddAthValid = ddAth !== null && ddAth <= 0 ? ddAth : null;
+      const cagr1y = perf ? parseFiniteNum(perf.cagr_1y_pct) : null;
+      const cagr5y = perf ? parseFiniteNum(perf.cagr_5y_pct) : null;
+      const priceDate = perf ? parseIsoUtc(perf.price_date) : null;
+      const analysisDate = idx ? parseIsoUtc(idx.analysis_date) : null;
+      const lagDays = priceDate && analysisDate
+        ? Math.round((analysisDate.getTime() - priceDate.getTime()) / 86400000)
+        : null;
+      const isLag = lagDays !== null && lagDays > 3;
+      const priceDateFmt = priceDate ? formatUtcIso(perf.price_date) : "";
+      const ddDateLabel = priceDateFmt
+        ? `${priceDateFmt}${isLag ? " · quote lag" : ""}`
+        : (idx && idx.analysis_date ? formatUtcIso(idx.analysis_date) : "");
+      const ddShortValue = (ddAthValid !== null || ddScoreValid !== null)
+        ? `${ddAthValid !== null ? formatDrawdownPct(ddAthValid, 1) : "—"} (${ddScoreValid !== null ? Math.round(ddScoreValid) : "—"})`
+        : "—";
+
+      const spItem = {
+        id: "sp500_dd",
+        shortLabel: "S&P DD",
+        shortValue: ddShortValue,
+        tone: ddClass ? ddClass.tone : "neutral",
+        title: "S&P 500 Drawdown (CSSPX.MI EUR)",
+        dateLabel: ddDateLabel,
+        bigValue: ddAthValid !== null ? formatDrawdownPct(ddAthValid, 2) : "—",
+        badge: ddClass ? `${ddClass.label} · ${ddScoreValid.toFixed(1)}` : "",
+        badgeTone: ddClass ? ddClass.tone : "neutral",
+        gaugePct: ddScoreValid,
+        gaugeLabelLeft: "0 · Deepest",
+        gaugeLabelRight: "100 · Highs",
+        gaugeTicks: [25, 80],
+        meaning: ddClass
+          ? `${ddClass.detail} Score measures drawdown depth vs history, not fundamental value.`
+          : "Historical drawdown context unavailable.",
+        stats: [
+          (() => {
+            const athFmt = perf && perf.ath_date ? formatUtcIso(perf.ath_date) : "";
+            return athFmt ? ["ATH", athFmt] : null;
+          })(),
+          cagr1y !== null ? ["1Y CAGR", formatSignedPct(cagr1y, 1)] : null,
+          cagr5y !== null ? ["5Y CAGR", formatSignedPct(cagr5y, 1)] : null,
+        ].filter(Boolean),
+        links: [{ label: "Open S&P 500 Drawdown →", href: pageHref("sp500-drawdown") }],
+      };
+
+      // 2. ISM Manufacturing PMI
+      const ismM = findMacroMetric(macro, "ism");
+      const ismVal = ismM ? parseFiniteNum(ismM.value) : null;
+      const ismPctRaw = ismM ? parseFiniteNum(ismM.quantile) : null;
+      const ismPct = ismVal !== null && ismPctRaw !== null && ismPctRaw >= 0 && ismPctRaw <= 100 ? ismPctRaw : null;
+      const ismAlert = ismVal !== null && ismVal < 50;
+      const ismDate = ismM
+        ? (formatYearMonth(ismM.reference_period) || formatUtcIso(ismM.date, { monthOnly: true }))
+        : "";
+      const ismItem = {
+        id: "ism",
+        shortLabel: "ISM",
+        shortValue: ismVal !== null ? ismVal.toFixed(1) : "—",
+        tone: ismAlert ? "bad" : "neutral",
+        title: "ISM Manufacturing PMI",
+        dateLabel: ismDate,
+        bigValue: ismVal !== null ? ismVal.toFixed(1) : "—",
+        badge: ismAlert
+          ? `Below 50 · Contraction${ismPct !== null ? ` · P${ismPct.toFixed(0)}` : ""}`
+          : (ismVal !== null ? `${ismVal > 50 ? "Expansion" : "Neutral"}${ismPct !== null ? ` · P${ismPct.toFixed(0)}` : ""}` : ""),
+        badgeTone: ismAlert ? "bad" : "neutral",
+        gaugePct: ismPct,
+        gaugeLabelLeft: "P0",
+        gaugeLabelRight: "P100",
+        gaugeTicks: [],
+        meaning: vitalsMeaning("ism", ismVal, ismPct),
+        stats: [],
+        links: [{ label: "Open Growth & Cycle chart →", href: pageHref("macro", "#growth-breadth-macro") }],
+      };
+
+      // 3. VIX
+      const vixM = findMacroMetric(macro, "vix");
+      const vixVal = vixM ? parseFiniteNum(vixM.value) : null;
+      const vixPctRaw = vixM ? parseFiniteNum(vixM.quantile) : null;
+      const vixPct = vixVal !== null && vixPctRaw !== null && vixPctRaw >= 0 && vixPctRaw <= 100 ? vixPctRaw : null;
+      const vixAlert = vixPct !== null && vixPct > 90;
+      const vixItem = {
+        id: "vix",
+        shortLabel: "VIX",
+        shortValue: vixVal !== null ? vixVal.toFixed(2) : "—",
+        tone: vixAlert ? "bad" : "neutral",
+        title: "CBOE Volatility Index (VIX)",
+        dateLabel: vixM ? formatUtcIso(vixM.date) : "",
+        bigValue: vixVal !== null ? vixVal.toFixed(2) : "—",
+        badge: vixAlert
+          ? `Top 10% of history · P${vixPct.toFixed(1)}`
+          : (vixPct !== null ? `P${vixPct.toFixed(1)} of history` : ""),
+        badgeTone: vixAlert ? "bad" : "neutral",
+        gaugePct: vixPct,
+        gaugeLabelLeft: "P0",
+        gaugeLabelRight: "P100",
+        gaugeTicks: [90],
+        meaning: vitalsMeaning("vix", vixVal, vixPct),
+        stats: [],
+        links: [{ label: "Open Market Signals chart →", href: pageHref("macro", "#market-signals-macro") }],
+      };
+
+      // 4. Fed Rate
+      const fedM = findMacroMetric(macro, "fed_rate");
+      const fedVal = fedM ? parseFiniteNum(fedM.value) : null;
+      const fedPctRaw = fedM ? parseFiniteNum(fedM.quantile) : null;
+      const fedPct = fedVal !== null && fedPctRaw !== null && fedPctRaw >= 0 && fedPctRaw <= 100 ? fedPctRaw : null;
+      const fedItem = {
+        id: "fed_rate",
+        shortLabel: "FED",
+        shortValue: fedVal !== null ? `${fedVal.toFixed(2)}%` : "—",
+        tone: "neutral",
+        title: "Effective Fed Funds Rate",
+        dateLabel: fedM ? formatUtcIso(fedM.date) : "",
+        bigValue: fedVal !== null ? `${fedVal.toFixed(2)}%` : "—",
+        badge: fedPct !== null ? `P${fedPct.toFixed(1)} of history` : "",
+        badgeTone: "neutral",
+        gaugePct: fedPct,
+        gaugeLabelLeft: "P0",
+        gaugeLabelRight: "P100",
+        gaugeTicks: [],
+        meaning: vitalsMeaning("fed_rate", fedVal, fedPct),
+        hasFedWatch: true,
+        stats: [],
+        links: [
+          { label: "Open FedWatch →", href: pageHref("macro", "#fedwatch-macro") },
+          { label: "Rates chart →", href: pageHref("macro", "#rates-inflation-macro") },
+        ],
+      };
+
+      // 5. US Inflation (CPI YoY)
+      const cpiM = findMacroMetric(macro, "inflation");
+      const cpiVal = cpiM ? parseFiniteNum(cpiM.value) : null;
+      const cpiPctRaw = cpiM ? parseFiniteNum(cpiM.quantile) : null;
+      const cpiPct = cpiVal !== null && cpiPctRaw !== null && cpiPctRaw >= 0 && cpiPctRaw <= 100 ? cpiPctRaw : null;
+      const realFed = fedVal !== null && cpiVal !== null ? fedVal - cpiVal : null;
+      const cpiItem = {
+        id: "inflation",
+        shortLabel: "CPI",
+        shortValue: cpiVal !== null ? `${cpiVal.toFixed(2)}%` : "—",
+        tone: "neutral",
+        title: "US Inflation (CPI YoY)",
+        dateLabel: cpiM ? formatUtcIso(cpiM.date, { monthOnly: true }) : "",
+        bigValue: cpiVal !== null ? `${cpiVal.toFixed(2)}%` : "—",
+        badge: cpiPct !== null ? `P${cpiPct.toFixed(1)} of history` : "",
+        badgeTone: "neutral",
+        gaugePct: cpiPct,
+        gaugeLabelLeft: "P0",
+        gaugeLabelRight: "P100",
+        gaugeTicks: [],
+        meaning: vitalsMeaning("inflation", cpiVal, cpiPct),
+        stats: realFed !== null ? [["Implied real Fed rate", formatSignedPct(realFed, 2)]] : [],
+        links: [{ label: "Open Rates & Inflation chart →", href: pageHref("macro", "#rates-inflation-macro") }],
+      };
+
+      // 6. Brent Oil
+      const oilM = findMacroMetric(macro, "oil");
+      const oilVal = oilM ? parseFiniteNum(oilM.value) : null;
+      const oilPctRaw = oilM ? parseFiniteNum(oilM.quantile) : null;
+      const oilPct = oilVal !== null && oilPctRaw !== null && oilPctRaw >= 0 && oilPctRaw <= 100 ? oilPctRaw : null;
+      const oilAlert = oilPct !== null && oilPct > 90;
+      const oilItem = {
+        id: "oil",
+        shortLabel: "BRENT",
+        shortValue: oilVal !== null ? `$${oilVal.toFixed(2)}` : "—",
+        tone: oilAlert ? "bad" : "neutral",
+        title: "Brent Crude Oil",
+        dateLabel: oilM ? formatUtcIso(oilM.date) : "",
+        bigValue: oilVal !== null ? `$${oilVal.toFixed(2)}/bbl` : "—",
+        badge: oilAlert
+          ? `Top 10% of history · P${oilPct.toFixed(1)}`
+          : (oilPct !== null ? `P${oilPct.toFixed(1)} of history` : ""),
+        badgeTone: oilAlert ? "bad" : "neutral",
+        gaugePct: oilPct,
+        gaugeLabelLeft: "P0",
+        gaugeLabelRight: "P100",
+        gaugeTicks: [90],
+        meaning: vitalsMeaning("oil", oilVal, oilPct),
+        stats: [],
+        links: [{ label: "Open Commodities chart →", href: pageHref("macro", "#commodities-explorer") }],
+      };
+
+      return [spItem, ismItem, vixItem, fedItem, cpiItem, oilItem];
+    };
+
+    const positionVitalsPopover = () => {
+      if (!vitalsPopover || vitalsPopover.hidden || !vitalsActiveBtn) return;
+      const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 800;
+      const btnRect = typeof vitalsActiveBtn.getBoundingClientRect === "function"
+        ? vitalsActiveBtn.getBoundingClientRect()
+        : { left: 16, right: 120, top: 60, bottom: 88, width: 104, height: 28 };
+      const popRect = typeof vitalsPopover.getBoundingClientRect === "function"
+        ? vitalsPopover.getBoundingClientRect()
+        : { width: 312, height: 220 };
+      const popW = popRect.width > 0 ? popRect.width : Math.min(312, vw - 16);
+      const popH = popRect.height > 0 ? popRect.height : 220;
+
+      const rawLeft = btnRect.left;
+      const left = Math.max(8, Math.min(rawLeft, vw - popW - 8));
+      let top = btnRect.bottom + 6;
+      if (top + popH > vh - 8 && btnRect.top - popH - 6 >= 8) {
+        top = btnRect.top - popH - 6;
+      } else if (top + popH > vh - 8) {
+        top = Math.max(8, vh - popH - 8);
+      }
+      vitalsPopover.style.left = `${Math.round(left)}px`;
+      vitalsPopover.style.top = `${Math.round(top)}px`;
+    };
+
+    closeVitalsPopover = (restoreFocus = false) => {
+      if (!vitalsPopover) return;
+      const prevBtn = vitalsActiveBtn;
+      vitalsPopover.hidden = true;
+      vitalsActiveBtn = null;
+      vitalsActiveId = "";
+      vitalsBtnMap.forEach((btn) => btn.setAttribute("aria-expanded", "false"));
+      if (restoreFocus && prevBtn && typeof prevBtn.focus === "function") {
+        prevBtn.focus();
+      }
+    };
+
+    const renderFedWatchRow = (container) => {
+      if (!container) return;
+      const fw = vitalsFedWatch;
+      const nm = fw && fw.next_meeting && typeof fw.next_meeting === "object" ? fw.next_meeting : null;
+      const prob = nm ? parseFiniteNum(nm.probability_pct) : null;
+      if (!nm || !nm.short_label || !nm.decision_label || prob === null || prob < 0 || prob > 100) {
+        container.hidden = true;
+        return;
+      }
+      const label = document.createElement("span");
+      label.className = "bd-vp-stat-k";
+      label.textContent = `FOMC · ${nm.short_label}`;
+      const val = document.createElement("span");
+      val.className = "bd-vp-stat-v";
+      val.textContent = `${nm.decision_label} (${prob.toFixed(1)}%)`;
+      container.replaceChildren(label, val);
+      container.hidden = false;
+      if (container.parentElement) container.parentElement.hidden = false;
+    };
+
+    const ensureFedWatchLoaded = () => {
+      if (vitalsFedWatch !== undefined) return;
+      if (vitalsFedWatchLoading) return;
+      vitalsFedWatchLoading = true;
+      fetch(resolveSiteUrl("data/fedwatch.json"), { cache: "no-cache" })
+        .then((res) => (res && res.ok ? res.json() : null))
+        .catch(() => null)
+        .then((json) => {
+          vitalsFedWatchLoading = false;
+          if (json && typeof json === "object" && json.next_meeting && typeof json.next_meeting === "object") {
+            vitalsFedWatch = json;
+          } else {
+            vitalsFedWatch = undefined;
+          }
+          if (vitalsPopover && !vitalsPopover.hidden && vitalsActiveId === "fed_rate") {
+            const slot = vitalsPopover.querySelector(".bd-vp-fedwatch");
+            if (slot) {
+              renderFedWatchRow(slot);
+              positionVitalsPopover();
+            }
+          }
+        });
+    };
+
+    const ensureVitalsPopover = () => {
+      if (vitalsPopover) return;
+      vitalsPopover = document.createElement("div");
+      vitalsPopover.id = "bd-vitals-popover";
+      vitalsPopover.className = "bd-vitals-popover";
+      vitalsPopover.setAttribute("role", "region");
+      vitalsPopover.setAttribute("aria-label", "Macro vital details");
+      vitalsPopover.hidden = true;
+      document.body.append(vitalsPopover);
+    };
+
+    const openVitalsPopover = (item, btn) => {
+      ensureVitalsPopover();
+      if (!vitalsPopover.hidden && vitalsActiveId === item.id) {
+        closeVitalsPopover(false);
+        return;
+      }
+      closeMenu();
+      closeSectionDrawer(false);
+      vitalsBtnMap.forEach((b) => b.setAttribute("aria-expanded", b === btn ? "true" : "false"));
+      vitalsActiveBtn = btn;
+      vitalsActiveId = item.id;
+
+      const head = document.createElement("div");
+      head.className = "bd-vp-head";
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "bd-vp-title-wrap";
+      const titleEl = document.createElement("strong");
+      titleEl.className = "bd-vp-title";
+      titleEl.textContent = item.title;
+      titleWrap.append(titleEl);
+      if (item.dateLabel) {
+        const dateEl = document.createElement("span");
+        dateEl.className = "bd-vp-date";
+        dateEl.textContent = item.dateLabel;
+        titleWrap.append(dateEl);
+      }
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "bd-vp-close";
+      closeBtn.textContent = "×";
+      closeBtn.setAttribute("aria-label", "Close macro vital details");
+      closeBtn.addEventListener("click", () => closeVitalsPopover(true));
+      head.append(titleWrap, closeBtn);
+
+      const metricRow = document.createElement("div");
+      metricRow.className = "bd-vp-metric-row";
+      const bigEl = document.createElement("span");
+      bigEl.className = "bd-vp-value";
+      bigEl.textContent = item.bigValue;
+      metricRow.append(bigEl);
+      if (item.badge) {
+        const badgeEl = document.createElement("span");
+        badgeEl.className = "bd-vp-badge";
+        badgeEl.dataset.tone = item.badgeTone || "neutral";
+        badgeEl.textContent = item.badge;
+        metricRow.append(badgeEl);
+      }
+
+      const nodes = [head, metricRow];
+
+      if (item.gaugePct !== null && item.gaugePct !== undefined) {
+        const gaugeWrap = document.createElement("div");
+        gaugeWrap.className = "bd-vp-gauge";
+        const track = document.createElement("div");
+        track.className = "bd-vp-track";
+        const fill = document.createElement("div");
+        fill.className = "bd-vp-fill";
+        fill.dataset.tone = item.badgeTone || "neutral";
+        fill.style.width = `${Math.max(0, Math.min(100, item.gaugePct)).toFixed(1)}%`;
+        track.append(fill);
+        (item.gaugeTicks || []).forEach((tickPct) => {
+          const tick = document.createElement("span");
+          tick.className = "bd-vp-tick";
+          tick.style.left = `${tickPct}%`;
+          track.append(tick);
+        });
+        const pin = document.createElement("span");
+        pin.className = "bd-vp-marker";
+        pin.dataset.tone = item.badgeTone || "neutral";
+        pin.style.left = `${Math.max(0, Math.min(100, item.gaugePct)).toFixed(1)}%`;
+        track.append(pin);
+
+        const labels = document.createElement("div");
+        labels.className = "bd-vp-scale";
+        const lSpan = document.createElement("span");
+        lSpan.textContent = item.gaugeLabelLeft || "0";
+        const rSpan = document.createElement("span");
+        rSpan.textContent = item.gaugeLabelRight || "100";
+        labels.append(lSpan, rSpan);
+        gaugeWrap.append(track, labels);
+        nodes.push(gaugeWrap);
+      }
+
+      if ((item.stats && item.stats.length) || item.hasFedWatch) {
+        const statsWrap = document.createElement("div");
+        statsWrap.className = "bd-vp-stats";
+        statsWrap.hidden = !(item.stats && item.stats.length);
+        (item.stats || []).forEach(([k, v]) => {
+          const row = document.createElement("div");
+          row.className = "bd-vp-stat";
+          const kEl = document.createElement("span");
+          kEl.className = "bd-vp-stat-k";
+          kEl.textContent = k;
+          const vEl = document.createElement("span");
+          vEl.className = "bd-vp-stat-v";
+          vEl.textContent = v;
+          row.append(kEl, vEl);
+          statsWrap.append(row);
+        });
+        if (item.hasFedWatch) {
+          const fwRow = document.createElement("div");
+          fwRow.className = "bd-vp-stat bd-vp-fedwatch";
+          fwRow.hidden = true;
+          statsWrap.append(fwRow);
+          if (vitalsFedWatch && vitalsFedWatch !== null) {
+            renderFedWatchRow(fwRow);
+          } else {
+            ensureFedWatchLoaded();
+          }
+        }
+        nodes.push(statsWrap);
+      }
+
+      if (item.meaning) {
+        const desc = document.createElement("p");
+        desc.className = "bd-vp-desc";
+        desc.textContent = item.meaning;
+        nodes.push(desc);
+      }
+
+      if (item.links && item.links.length) {
+        const foot = document.createElement("div");
+        foot.className = "bd-vp-links";
+        item.links.forEach((lnk) => {
+          const a = document.createElement("a");
+          a.className = "bd-vp-link";
+          a.href = lnk.href;
+          a.textContent = lnk.label;
+          foot.append(a);
+        });
+        nodes.push(foot);
+      }
+
+      vitalsPopover.replaceChildren(...nodes);
+      vitalsPopover.hidden = false;
+      positionVitalsPopover();
+    };
+
+    const isValidMacroPayload = (m) => Boolean(m && typeof m === "object" && Array.isArray(m.metrics) && m.metrics.length > 0);
+    const isValidIndexPayload = (x) => Boolean(x && typeof x === "object" && x.schema_version === 1 && x.symbol === "CSSPX.MI");
+
+    const readVitalsCache = () => {
+      const raw = safeSessionGet(VITALS_CACHE_KEY);
+      if (!raw) return { macro: null, index: null };
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return { macro: null, index: null };
+        const now = Date.now();
+        const readEntry = (entry, validator) => {
+          if (!entry || typeof entry !== "object") return null;
+          if (typeof entry.ts !== "number" || entry.ts > now + 60000 || now - entry.ts > VITALS_CACHE_TTL_MS) return null;
+          return validator(entry.data) ? entry : null;
+        };
+        const macroEntry = readEntry(parsed.macro, isValidMacroPayload);
+        const indexEntry = readEntry(parsed.index, isValidIndexPayload);
+        return {
+          macro: macroEntry ? macroEntry.data : null,
+          index: indexEntry ? indexEntry.data : null,
+          _macroEntry: macroEntry,
+          _indexEntry: indexEntry,
+        };
+      } catch {
+        return { macro: null, index: null };
+      }
+    };
+
+    const writeVitalsCache = (macroEntry, indexEntry) => {
+      if (!macroEntry && !indexEntry) return;
+      safeSessionSet(VITALS_CACHE_KEY, JSON.stringify({
+        macro: macroEntry || null,
+        index: indexEntry || null,
+      }));
+    };
+
+    const renderVitalsBar = (data) => {
+      if (!vitalsBar || !data || (!isValidMacroPayload(data.macro) && !isValidIndexPayload(data.index))) {
+        if (vitalsBar) vitalsBar.hidden = true;
+        return;
+      }
+      const listEl = vitalsBar.querySelector(".bd-vitals-list");
+      const asofEl = vitalsBar.querySelector(".bd-vitals-asof");
+      if (!listEl) return;
+
+      const items = buildVitalsItems(data);
+      if (!items.some((it) => it.shortValue !== "—")) {
+        vitalsBar.hidden = true;
+        return;
+      }
+      vitalsBtnMap.clear();
+      const buttons = items.map((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bd-vital-btn";
+        btn.dataset.vitalId = item.id;
+        btn.dataset.tone = item.tone;
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-controls", "bd-vitals-popover");
+        const dot = document.createElement("span");
+        dot.className = "bd-vital-dot";
+        dot.setAttribute("aria-hidden", "true");
+        const lbl = document.createElement("span");
+        lbl.className = "bd-vital-lbl";
+        lbl.textContent = item.shortLabel;
+        const val = document.createElement("span");
+        val.className = "bd-vital-val";
+        val.textContent = item.shortValue;
+        btn.append(dot, lbl, val);
+        btn.addEventListener("click", () => {
+          openVitalsPopover(item, btn);
+        });
+        vitalsBtnMap.set(item.id, btn);
+        return btn;
+      });
+      listEl.replaceChildren(...buttons);
+
+      if (asofEl) {
+        const macroAsof = data.macro && parseIsoUtc(data.macro.as_of) ? data.macro.as_of : "";
+        const perfEur = data.index && data.index.performance && data.index.performance.currency === "EUR"
+          ? data.index.performance
+          : null;
+        const perfDate = perfEur && parseIsoUtc(perfEur.price_date) ? perfEur.price_date : "";
+        const analysisDate = data.index && parseIsoUtc(data.index.analysis_date) ? data.index.analysis_date : "";
+        const asofIso = macroAsof || perfDate || analysisDate || "";
+        asofEl.textContent = formatUtcIso(asofIso, { noYear: true });
+      }
+      vitalsBar.hidden = !isVitalsEnabled();
+    };
+
+    const loadVitalsData = () => {
+      if (onMacroPage || vitalsLoading) return;
+      if (vitalsData && isValidMacroPayload(vitalsData.macro) && isValidIndexPayload(vitalsData.index)) {
+        renderVitalsBar(vitalsData);
+        return;
+      }
+      const cached = readVitalsCache();
+      let macroEntry = cached._macroEntry || null;
+      let indexEntry = cached._indexEntry || null;
+      if (macroEntry && indexEntry) {
+        vitalsData = { macro: macroEntry.data, index: indexEntry.data };
+        renderVitalsBar(vitalsData);
+        return;
+      }
+      if (macroEntry || indexEntry) {
+        vitalsData = {
+          macro: macroEntry ? macroEntry.data : null,
+          index: indexEntry ? indexEntry.data : null,
+        };
+        renderVitalsBar(vitalsData);
+      }
+      vitalsLoading = true;
+      const fetchJson = (rel) =>
+        fetch(resolveSiteUrl(rel), { cache: "no-cache" })
+          .then((res) => (res && res.ok ? res.json() : null))
+          .catch(() => null);
+      const now = Date.now();
+      Promise.allSettled([
+        macroEntry ? Promise.resolve(macroEntry.data) : fetchJson("data/macro_summary.json"),
+        indexEntry ? Promise.resolve(indexEntry.data) : fetchJson("data/index_snapshot.json"),
+      ]).then((results) => {
+        vitalsLoading = false;
+        const rawMacro = results[0].status === "fulfilled" ? results[0].value : null;
+        const rawIndex = results[1].status === "fulfilled" ? results[1].value : null;
+        const macro = isValidMacroPayload(rawMacro) ? rawMacro : null;
+        const index = isValidIndexPayload(rawIndex) ? rawIndex : null;
+        if (!macroEntry && macro) macroEntry = { ts: now, data: macro };
+        if (!indexEntry && index) indexEntry = { ts: now, data: index };
+        if (!macro && !index) {
+          if (vitalsBar) vitalsBar.hidden = true;
+          return;
+        }
+        vitalsData = { macro, index };
+        writeVitalsCache(macroEntry, indexEntry);
+        renderVitalsBar(vitalsData);
+      });
+    };
+
+    const mountVitalsBar = () => {
+      if (onMacroPage || vitalsBar || !header.parentElement) return;
+      vitalsBar = document.createElement("aside");
+      vitalsBar.id = "bd-vitals-bar";
+      vitalsBar.className = "bd-vitals-bar";
+      vitalsBar.setAttribute("aria-label", "Macro vitals");
+      vitalsBar.hidden = true;
+
+      const inner = document.createElement("div");
+      inner.className = "bd-vitals-inner";
+
+      const list = document.createElement("div");
+      list.className = "bd-vitals-list";
+      list.addEventListener("scroll", () => {
+        if (vitalsPopover && !vitalsPopover.hidden) closeVitalsPopover(false);
+      }, { passive: true });
+
+      const meta = document.createElement("div");
+      meta.className = "bd-vitals-meta";
+      const asof = document.createElement("span");
+      asof.className = "bd-vitals-asof";
+      const hideBtn = document.createElement("button");
+      hideBtn.type = "button";
+      hideBtn.className = "bd-vitals-hide";
+      hideBtn.textContent = "×";
+      hideBtn.title = "Hide macro vitals (v)";
+      hideBtn.setAttribute("aria-label", "Hide macro vitals bar");
+      hideBtn.addEventListener("click", () => {
+        closeVitalsPopover(false);
+        safeSet(STORAGE_KEYS.vitals, "hidden");
+        if (vitalsBar) vitalsBar.hidden = true;
+        showOsd("Macro vitals: Hidden (press v to restore)", 2200);
+      });
+      meta.append(asof, hideBtn);
+
+      inner.append(list, meta);
+      vitalsBar.append(inner);
+      header.parentElement.insertBefore(vitalsBar, header.nextSibling);
+    };
+
+    isVitalsEnabled = () => !onMacroPage && safeGet(STORAGE_KEYS.vitals) !== "hidden";
+
+    toggleVitalsBar = () => {
+      if (onMacroPage) return;
+      mountVitalsBar();
+      if (isVitalsEnabled()) {
+        closeVitalsPopover(false);
+        safeSet(STORAGE_KEYS.vitals, "hidden");
+        if (vitalsBar) vitalsBar.hidden = true;
+        showOsd("Macro vitals: Hidden (press v to restore)", 2200);
+      } else {
+        safeSet(STORAGE_KEYS.vitals, "shown");
+        loadVitalsData();
+        if (vitalsBar && vitalsData) {
+          vitalsBar.hidden = false;
+        }
+        showOsd("Macro vitals: Shown", 1600);
+      }
+    };
+
+    if (!onMacroPage) {
+      mountVitalsBar();
+      if (isVitalsEnabled()) {
+        loadVitalsData();
+      }
+      document.addEventListener("click", (event) => {
+        if (!vitalsPopover || vitalsPopover.hidden) return;
+        const t = event.target;
+        if (vitalsPopover.contains?.(t)) return;
+        if (vitalsActiveBtn && vitalsActiveBtn.contains?.(t)) return;
+        if (t && t.closest?.(".bd-vital-btn")) return;
+        closeVitalsPopover(false);
+      });
+      window.addEventListener("scroll", () => {
+        if (!vitalsPopover || vitalsPopover.hidden || !vitalsActiveBtn) return;
+        const rect = typeof vitalsActiveBtn.getBoundingClientRect === "function"
+          ? vitalsActiveBtn.getBoundingClientRect()
+          : null;
+        if (rect && (rect.bottom < (header.offsetHeight || 56) || rect.top > (window.innerHeight || 800))) {
+          closeVitalsPopover(false);
+          return;
+        }
+        positionVitalsPopover();
+      }, { passive: true });
+      window.addEventListener("resize", () => {
+        if (vitalsPopover && !vitalsPopover.hidden) positionVitalsPopover();
+      });
+    }
 
     const CHORD_ROUTES = {
       w: "/workspace",
@@ -4030,6 +4830,16 @@
           event.preventDefault();
           event.stopImmediatePropagation?.();
           closeSearch();
+          return;
+        }
+        if (vitalsPopover && !vitalsPopover.hidden) {
+          const openGlossary = document.getElementById("glossary-popover");
+          if (openGlossary && !openGlossary.hidden) {
+            return;
+          }
+          event.preventDefault();
+          event.stopImmediatePropagation?.();
+          closeVitalsPopover(true);
           return;
         }
         if (activeZoomTarget) {
@@ -4082,6 +4892,7 @@
       }
 
       if (document.querySelector(".sp500-fs-backdrop:not([hidden])")) return;
+      if (document.querySelector(".lightbox-backdrop.open")) return;
 
       if (activeZoomTarget) {
         if (event.key === "Tab") {
@@ -4240,6 +5051,9 @@
           event.preventDefault();
           toggleWide();
         }
+      } else if (key === "v" && !onMacroPage) {
+        event.preventDefault();
+        toggleVitalsBar();
       } else if (key === "s" && !document.body.classList?.contains("workspace-page")) {
         const stockSym = document.body.getAttribute("data-stock-symbol") || "";
         const baseSym = wsNormTicker(stockSym);
