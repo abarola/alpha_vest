@@ -2,10 +2,10 @@
 
 > Independent quantitative investment research built around evidence before conviction: SEC-backed stock fundamentals, side-by-side stock comparisons, S&P 500 drawdown context, 10Y/15Y sector P/E history, Clenow 12–1 momentum, 13F superinvestor consensus, macroeconomic regimes, corporate spinoffs, VC portfolio overlap, and interactive calculators.
 
-Latest public snapshot: 2026-12-31 · Prerendered stock scorecards: 542 · Sectors: 11 · VC funds: 10.
+Latest public snapshot: 2027-01-01 · Prerendered stock scorecards: 543 · Sectors: 11 · VC funds: 10.
 All published pages, text digests, and JSON endpoints listed below contain **public market research only** (educational purposes; not investment advice).
 
-- [Full Machine-Readable Research Digest (llms-full.txt)](https://bayesdemon.com/llms-full.txt): Consolidated S&P 500 drawdown, macro snapshot, 11 sector valuations, VC overlap, 13F top 25, top 50 ranked stocks, all 542 prerendered stock scorecards, calculator formulas, and glossary.
+- [Full Machine-Readable Research Digest (llms-full.txt)](https://bayesdemon.com/llms-full.txt): Consolidated S&P 500 drawdown, macro snapshot, 11 sector valuations, VC overlap, 13F top 25, top 50 ranked stocks, all 543 prerendered stock scorecards, calculator formulas, and glossary.
 
 ## AI Agent Quick-Answer URL Patterns
 
@@ -21,7 +21,7 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 ## Core Dashboards & Calculators
 
 - [Home & Research Overview](https://bayesdemon.com/): Live snapshot of macro conditions, S&P 500 drawdown score, and risk indicators.
-- [Quantitative Stock Rankings](https://bayesdemon.com/stock-rankings): Multi-factor Elo, TOPSIS, and Ensemble company rankings with A–Z directory of 542 stock scorecards.
+- [Quantitative Stock Rankings](https://bayesdemon.com/stock-rankings): Multi-factor Elo, TOPSIS, and Ensemble company rankings with A–Z directory of 543 stock scorecards.
 - [Compare Stocks Side by Side](https://bayesdemon.com/compare): Compare two US stocks across 6 fundamental pillars, an overlaid radar chart, 10Y/5Y/3Y Return Anatomy waterfalls, forward Market Expectations base rates, 28 metrics, and 11 live market signals.
 - [Return Anatomy (10Y Return Drivers)](https://bayesdemon.com/return-anatomy): Decompose 10Y/5Y/3Y stock total returns into Revenue, Net Margin, Buybacks/Dilution, Dividends, and P/E Multiple Shift; screen Pure Compounders, Derated Growers, Multiple-Driven winners, and Share Cannibals.
 - [Market Expectations (Reverse-DCF Base Rates)](https://bayesdemon.com/expectations): Reverse-engineer implied 10Y/5Y EPS growth for 500+ stocks and grade it against empirical 1995–2026 revenue-tier base-rate odds; screen Low-Bar Quality and Priced for Perfection.
