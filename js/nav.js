@@ -1,5 +1,5 @@
 // Progressive enhancement for the canonical shared site header,
-// Walker-style Command Center (desktop keyboard + mobile thumb sheet), and keyboard grammar.
+// Walker-style Command Center, Macro Vitals (D086), and keyboard grammar.
 (() => {
   const STORAGE_KEYS = {
     theme: "bd-theme",
