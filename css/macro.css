@@ -14,6 +14,9 @@
     min-width: 0;
     margin: 0;
   }
+  html[data-width="wide"] .macro-board > .macro-summary:not(#macro-summary):not(#structural-cycles-macro) :is(.fw-kpis, .fx-values) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   html[data-width="wide"][data-density="compact"] .macro-board {
     gap: 0.65rem;
   }

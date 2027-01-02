@@ -3348,6 +3348,13 @@
       secDrawerActiveId = activeSec.id;
       if (secDrawerCurrentEl) secDrawerCurrentEl.textContent = activeSec.label;
       if (secDrawerCountEl) secDrawerCountEl.textContent = `${activeIdxSafe + 1}/${secDrawerSections.length}`;
+      if (secDrawerToggle) {
+        secDrawerToggle.setAttribute(
+          "aria-label",
+          `Page outline: ${activeSec.label} (${activeIdxSafe + 1} of ${secDrawerSections.length})`
+        );
+        secDrawerToggle.title = `${activeSec.label} (${activeIdxSafe + 1}/${secDrawerSections.length}) · Press o`;
+      }
       if (secDrawerList) {
         secDrawerList.querySelectorAll(".sec-drawer-link").forEach((a) => {
           const isMatch = a.dataset?.secId === activeSec.id || a.getAttribute("data-sec-id") === activeSec.id;
@@ -3464,7 +3471,21 @@
         footHint.textContent = "↑↓ / Tab · 1–9 · Enter";
         secDrawer.append(head, secDrawerList, footHint);
 
-        document.body.append(secDrawerToggle, secDrawer);
+        const navbarForDrawer = header?.querySelector(".navbar");
+        const wsCtrlForDrawer = navbarForDrawer?.querySelector(".nav-ws-controls");
+        const menuBtnForDrawer = navbarForDrawer?.querySelector(".menu-toggle");
+        if (navbarForDrawer && typeof navbarForDrawer.insertBefore === "function") {
+          if (wsCtrlForDrawer && wsCtrlForDrawer.nextSibling) {
+            navbarForDrawer.insertBefore(secDrawerToggle, wsCtrlForDrawer.nextSibling);
+          } else if (menuBtnForDrawer) {
+            navbarForDrawer.insertBefore(secDrawerToggle, menuBtnForDrawer);
+          } else {
+            navbarForDrawer.append(secDrawerToggle);
+          }
+        } else {
+          document.body.append(secDrawerToggle);
+        }
+        document.body.append(secDrawer);
 
         document.addEventListener("click", (event) => {
           if (!secDrawer || secDrawer.hidden) return;

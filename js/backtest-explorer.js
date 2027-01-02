@@ -322,7 +322,10 @@
       el("h3", null, "Cross-Offset Robustness Table"),
       el("span", "bt-table-hint", "Click any row to isolate that calendar in the chart")
     );
-    const tableContainer = el("div", "table-container");
+    const tableContainer = el("div", "table-container bt-table-wrap");
+    tableContainer.tabIndex = 0;
+    tableContainer.setAttribute("role", "region");
+    tableContainer.setAttribute("aria-label", "Cross-Offset Robustness Table");
     const table = el("table", "bt-summary-table");
     const thead = document.createElement("thead");
     const headRow = document.createElement("tr");
@@ -355,7 +358,6 @@
         : (num(elo10) !== null && num(base) !== null ? elo10 - base : null);
       const beat = spread !== null ? (spread > 0 ? "Yes" : "No") : "—";
       const cells = [
-        { text: label, cls: "" },
         { text: fmtPct(elo5, 1), cls: "" },
         { text: fmtPct(elo10, 1), cls: "" },
         { text: fmtPct(top10, 1), cls: "" },
@@ -371,6 +373,10 @@
           cls: beat === "Yes" ? "bt-pos" : beat === "No" ? "bt-neg" : "bt-muted",
         },
       ];
+      const thRow = document.createElement("th");
+      thRow.setAttribute("scope", "row");
+      thRow.textContent = label;
+      tr.append(thRow);
       cells.forEach((c) => {
         const td = el("td", c.cls, c.text);
         tr.append(td);
@@ -425,10 +431,31 @@
     );
     table.append(thead, tbody);
     tableContainer.append(table);
-    tableCard.append(tableHead, tableContainer);
+    const tableShell = el("div", "bt-table-shell");
+    tableShell.append(tableContainer);
+    const syncTableScrollHint = () => {
+      const sw = tableContainer.scrollWidth;
+      const cw = tableContainer.clientWidth;
+      const sl = tableContainer.scrollLeft || 0;
+      if (typeof sw === "number" && typeof cw === "number" && sw - cw - sl > 2) {
+        tableShell.dataset.scrollRight = "1";
+      } else {
+        tableShell.dataset.scrollRight = "0";
+      }
+    };
+    tableContainer.addEventListener("scroll", syncTableScrollHint, { passive: true });
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("resize", syncTableScrollHint, { passive: true });
+    }
+    tableCard.append(tableHead, tableShell);
 
     wrap.append(kpiGrid, toolbar, chartCard, tableCard);
     root.replaceChildren(wrap);
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(syncTableScrollHint);
+    } else {
+      syncTableScrollHint();
+    }
 
     // Chart geometry state for pointer/keyboard crosshair
     const PAD = { left: 60, right: 24, top: 24, bottom: 42 };
