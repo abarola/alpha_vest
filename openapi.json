@@ -1,0 +1,461 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BayesDemon Public Quantitative Research API",
+    "version": "2027-01-01",
+    "description": "Static, read-only public market research JSON and Markdown endpoints served over HTTPS with CORS enabled. Covers 546 US equities with SEC fundamentals, 3Y/5Y/10Y Return Anatomy TSR attribution, Bayesian Base-Rate Reverse-DCF expectations, Elo/TOPSIS/Ensemble rankings, 13F superinvestor consensus, earnings calendar, 11 GICS sector valuations, macroeconomic regimes, and FOMC rate expectations. Public market research only. Educational purposes; not investment advice.",
+    "contact": {
+      "name": "BayesDemon",
+      "url": "https://bayesdemon.com/about"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://bayesdemon.com",
+      "description": "Production static edge (Cloudflare Pages)"
+    }
+  ],
+  "paths": {
+    "/data/dossiers/index.json": {
+      "get": {
+        "operationId": "listStockDossiers",
+        "summary": "List all covered stock dossiers with key screening metrics and macro context",
+        "responses": {
+          "200": {
+            "description": "Discovery index of unified stock dossiers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/dossiers/{slug}.json": {
+      "get": {
+        "operationId": "getStockDossier",
+        "summary": "Retrieve a single-call unified financial dossier for one stock",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Scorecard slug using hyphen before exchange, preserving share-class dots (e.g. NVDA-US, AAPL-US, BRK.B-US, BF.B-US).",
+            "schema": {
+              "type": "string",
+              "example": "NVDA-US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unified BayesDemonStockDossier JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockDossier"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Stock slug is not in the public research coverage universe"
+          }
+        }
+      }
+    },
+    "/data/stocks/{slug}.json": {
+      "get": {
+        "operationId": "getStockPriceHistory",
+        "summary": "Retrieve historical daily/weekly prices and annual EPS/NI series for one stock",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "NVDA-US"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Compact epoch-day price and fundamentals history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/workspace_feed.json": {
+      "get": {
+        "operationId": "getScreeningUniverse",
+        "summary": "Full screening universe feed with live TTM EY/FCF yield, Elo/TOPSIS/Ensemble ranks, Clenow momentum, and material deltas",
+        "responses": {
+          "200": {
+            "description": "Screening universe JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/fundamentals_compare.json": {
+      "get": {
+        "operationId": "getCompareFundamentals",
+        "summary": "28 SEC fundamental metrics and 6 pillar percentiles across covered US equities",
+        "responses": {
+          "200": {
+            "description": "Compare fundamentals JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/return_anatomy.json": {
+      "get": {
+        "operationId": "getReturnAnatomy",
+        "summary": "3Y/5Y/10Y log-proportional TSR attribution (Revenue, Margin, Shares, Dividends, P/E Shift)",
+        "responses": {
+          "200": {
+            "description": "Return Anatomy JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/expectations.json": {
+      "get": {
+        "operationId": "getMarketExpectations",
+        "summary": "Reverse-DCF implied 5Y/10Y EPS growth and 1995-2026 revenue-tier base-rate odds",
+        "responses": {
+          "200": {
+            "description": "Market Expectations JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/earnings_calendar.json": {
+      "get": {
+        "operationId": "getEarningsCalendar",
+        "summary": "Upcoming earnings dates, BMO/AMC timing, consensus EPS, and expectations context",
+        "responses": {
+          "200": {
+            "description": "Earnings Calendar JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/macro_summary.json": {
+      "get": {
+        "operationId": "getMacroSummary",
+        "summary": "Latest readings, dates, and historical quantiles for 16 macroeconomic indicators",
+        "responses": {
+          "200": {
+            "description": "Macro summary JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/fedwatch.json": {
+      "get": {
+        "operationId": "getFomcRateExpectations",
+        "summary": "Next FOMC meeting date, implied rate path, and 25 bps probabilities from CBOT ZQ futures",
+        "responses": {
+          "200": {
+            "description": "FedWatch JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/index_snapshot.json": {
+      "get": {
+        "operationId": "getSp500DrawdownSnapshot",
+        "summary": "CSSPX.MI EUR S&P 500 drawdown quantile score (0-100) and benchmark CAGR metrics",
+        "responses": {
+          "200": {
+            "description": "Index snapshot JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/sector_monitor.json": {
+      "get": {
+        "operationId": "getSectorValuations",
+        "summary": "S&P 500 GICS sector returns, breadth, 10Y/15Y median P/E ranges, and stress correlations",
+        "responses": {
+          "200": {
+            "description": "Sector monitor JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/superinvestors.json": {
+      "get": {
+        "operationId": "getSuperinvestor13fHoldings",
+        "summary": "Aggregated 13F Top 10 consensus holdings ranked by manager breadth and conviction",
+        "responses": {
+          "200": {
+            "description": "Superinvestor 13F JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/spinoffs.json": {
+      "get": {
+        "operationId": "getCorporateSpinoffs",
+        "summary": "Public corporate spinoff events archive",
+        "responses": {
+          "200": {
+            "description": "Spinoffs JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/venture_capital.json": {
+      "get": {
+        "operationId": "getVentureCapitalOverlap",
+        "summary": "Public and exited venture capital portfolio companies and co-investment overlap",
+        "responses": {
+          "200": {
+            "description": "Venture capital JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/clenow_momentum.json": {
+      "get": {
+        "operationId": "getClenowMomentum",
+        "summary": "Clenow 12-1 trend-smoothness momentum rankings and diagnostics",
+        "responses": {
+          "200": {
+            "description": "Clenow momentum JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/search_index.json": {
+      "get": {
+        "operationId": "getSearchIndex",
+        "summary": "Compact lookup index of tickers, sectors, VC funds, and glossary terms",
+        "responses": {
+          "200": {
+            "description": "Search index JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsIndex",
+        "summary": "Compact Markdown routing index for AI search and grounding agents",
+        "responses": {
+          "200": {
+            "description": "llms.txt Markdown",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "operationId": "getLlmsFullDigest",
+        "summary": "Consolidated Markdown research digest covering macro, sectors, VC, 13F, and all covered stocks",
+        "responses": {
+          "200": {
+            "description": "llms-full.txt Markdown",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StockDossier": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "type",
+          "asOf",
+          "identity",
+          "urls",
+          "market",
+          "rankings",
+          "fundamentals"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "type": {
+            "type": "string",
+            "const": "BayesDemonStockDossier"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "disclaimer": {
+            "type": "string"
+          },
+          "identity": {
+            "type": "object"
+          },
+          "urls": {
+            "type": "object"
+          },
+          "market": {
+            "type": "object"
+          },
+          "rankings": {
+            "type": "object"
+          },
+          "fundamentals": {
+            "type": "object"
+          },
+          "returnAnatomy": {
+            "type": "object"
+          },
+          "expectations": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "catalysts": {
+            "type": "object"
+          },
+          "sectorContext": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "macroContext": {
+            "type": "object"
+          },
+          "relatedEndpoints": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

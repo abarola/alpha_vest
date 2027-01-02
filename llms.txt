@@ -9,6 +9,10 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 
 ## AI Agent Quick-Answer URL Patterns
 
+- Single-stock unified financial dossier JSON (1 GET = 28 SEC metrics, Return Anatomy, Reverse-DCF, 13F, earnings, sector & macro): `https://bayesdemon.com/data/dossiers/<TICKER>-US.json` (example: `https://bayesdemon.com/data/dossiers/NVDA-US.json`; preserve share-class dots like `BRK.B-US`, `BF.B-US`)
+- All-stock dossiers index & macro snapshot JSON: `https://bayesdemon.com/data/dossiers/index.json`
+- OpenAPI 3.1 tool specification: `https://bayesdemon.com/openapi.json`
+- Portable AI agent analysis skill (Markdown): `https://bayesdemon.com/agent-skill.md`
 - Single-stock SEC scorecard (ROIC, WACC, margins, FCF yield, P/E, 10Y charts): `https://bayesdemon.com/stocks/<TICKER>-US` (example: `https://bayesdemon.com/stocks/NVDA-US`)
 - 10-year Return Anatomy TSR decomposition (Sales, Margin, Buybacks, Div, P/E Shift): `https://bayesdemon.com/return-anatomy?ticker=<TICKER>&h=10y` (example: `https://bayesdemon.com/return-anatomy?ticker=AAPL&h=10y`)
 - Bayesian Base-Rate Reverse-DCF & Market Expectations (implied EPS growth vs 1995–2026 size-tier odds): `https://bayesdemon.com/expectations?ticker=<TICKER>&h=10y` (example: `https://bayesdemon.com/expectations?ticker=AAPL&h=10y`)
@@ -72,11 +76,15 @@ All published pages, text digests, and JSON endpoints listed below contain **pub
 - [About BayesDemon](https://bayesdemon.com/about): Research philosophy, public data provenance, methodology overview, and educational disclaimer.
 - [Quantitative Investing Glossary](https://bayesdemon.com/glossary): Plain-English definitions of 18 quantitative investing terms (ROIC, WACC, ROE, FCF yield, P/TBV, PEG, tax drag, turnover, Elo, TOPSIS, CUSUM, and 13F).
 - [Full LLM Digest](https://bayesdemon.com/llms-full.txt): Single-file structured snapshot for grounding and citations.
+- [OpenAPI 3.1 Specification](https://bayesdemon.com/openapi.json): Machine-readable API contract for public JSON and Markdown endpoints.
+- [AI Agent Skill (Markdown)](https://bayesdemon.com/agent-skill.md): Portable 6-workflow playbook for external financial-analysis agents.
 - [Sitemap](https://bayesdemon.com/sitemap.xml): Complete XML index of canonical public URLs.
 - [Research Updates RSS Feed](https://bayesdemon.com/feed.xml): Machine-readable feed of latest public research snapshots.
 
 ## Public JSON Data Endpoints
 
+- [Unified Stock Dossiers Index](https://bayesdemon.com/data/dossiers/index.json): Compact screening index of all 546 stocks linking to 1-call per-stock JSON dossiers.
+- [Workspace Screening Feed](https://bayesdemon.com/data/workspace_feed.json): Full screening universe with live TTM EY/FCF yield, Elo/TOPSIS/Ensemble ranks, Clenow zones, and material deltas.
 - [Index Snapshot](https://bayesdemon.com/data/index_snapshot.json): CSSPX.MI drawdown score and EUR performance metrics.
 - [S&P 500 Benchmark Series](https://bayesdemon.com/data/sp500_benchmark.json): CSSPX.MI price/SMA/drawdown, entry-year CAGR, and real-price 2σ bubble series.
 - [Macro Summary](https://bayesdemon.com/data/macro_summary.json): Latest readings, dates, and historical quantiles for 16 macro indicators.
