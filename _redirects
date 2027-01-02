@@ -1,6 +1,8 @@
 # Legacy / non-canonical route redirects (Cloudflare Pages)
 /portfolio/strategies /backtest 301
 /portfolio/strategies/ /backtest 301
+/company_verdict_overview /stock-rankings 301
+/company_verdict_overview.html /stock-rankings 301
 
 # Removed / delisted stock scorecards -> live GICS sector valuation pages (clean + .html)
 /stocks/RGA-US /sectors/financials 301
@@ -35,3 +37,7 @@
 /stocks/AU-US.html /sectors/materials 301
 /stocks/CRUS-US /sectors/information-technology 301
 /stocks/CRUS-US.html /sectors/information-technology 301
+/stocks/SFM-US /sectors/consumer-staples 301
+/stocks/SFM-US.html /sectors/consumer-staples 301
+/stocks/ZM-US /sectors/information-technology 301
+/stocks/ZM-US.html /sectors/information-technology 301
